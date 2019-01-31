@@ -1,10 +1,17 @@
+require('dotenv');
 const body_parser = require("body-parser");
 const cookie_parser = require("cookie-parser");
 const csurf = require("csurf");
 const helmet = require('helmet')
 const session = require("express-session");
 const mongoStore = require("connect-mongo")(session);
+const passport = require('passport')
+const express_validator = require('express-validator')
+const Page_views_model = require('../models/page_views_model.js')
 
+const {router} = require('../routes/AppRouter')
+
+const helper = require('./helper.js')
 module.exports = app => {
   app.use(helmet());
 
@@ -34,12 +41,79 @@ module.exports = app => {
 
   const session_middlesware = session(session_options);
   app.use(session_middlesware);
+
+  //PASSPORT
+  app.use(passport.initialize())
+  app.use(passport.session(session_options))
+
+  //Validation
+app.use(express_validator(
+  helper.express_validator_options()
+));
+
   app.use(csurf());
 
+//New user messages
+app.use((req, res, next) => {
+  if (req.user) {
+    if(req.user.transaction_in_progress) req.session.messages.push({
+      warning:`Transaction in progress.....  <a class='alert-link' href='/account-wallet'>VIEW</a>`
+    })
+    if (!req.user.email_verifed && req.path != '/account') req.session.messages.push({
+      warning: `
+    Please verify your Email address - ${req.user.primary_email} <a class='alert-link' href='/account'>HERE</a>`
+    })
+    if (!req.user.phone_verified && req.path != '/account') req.session.messages.push({
+      info: `
+    Please verify your Phone Number <a class='alert-link' href='/account'>HERE</a>`})
+
+  }
+  next()
+})
+
+app.use((req, res, next) => {
+  //SESSIONS
+  // logger.log(req.session.id)
+  // logger.log(req.sessionID)
+  // logger.log(`***********************         SEEEESSSSIIIIOOONNNNNN     **************************`.bgBlue)
+  // logger.log(req.session)
+  // logger.log(`***********************         CCCOOOOOKKKKIIIIIEEEEEEEE     **************************`.bgBlue)
+  // logger.log(DATA.get('current_eth_price'))
+  // logger.log(req.cookies)
+
+  
+  res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
+  // res.locals.current_eth_price = DATA.get('current_eth_price') || '0'
+  res.locals.csrf_token_function = req.csrfToken
+  res.locals.user = req.user || null;
+  res.locals.session_messages = req.session.messages
+  res.locals.NODE_ENV = process.env.NODE_ENV
+  res.locals.DOLLARS_PER_TOKEN = process.env.DOLLARS_PER_TOKEN
+  res.locals.SOCKET_PROTOCOL = process.env.SOCKET_PROTOCOL
+  res.locals.SOCKET_HOST = process.env.SOCKET_HOST
+  res.locals.SOCKET_PORT = process.env.SOCKET_PORT
+  res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
+  req.session.messages = []
+  // logger.log(req.session.messages)
+  next()
+});
+
+//PAGE VIEWS 
+app.use((req, res, next) => {
+  if(env.process.NODE_ENV=="development")
+    Page_views_model.add_page_view(req)
+  
+  next()
+})
+
+
+
+
+
   app.use((err, req, res, next) => {
-    logger.log(req.session);
-    logger.log(req.cookie);
-    logger.log(req.body._csrf);
+    // logger.log(req.session);
+    // logger.log(req.cookie);
+    // logger.log(req.body._csrf);
     next();
   });
   // app.use(csurf({ cookie: true }))
@@ -54,4 +128,8 @@ module.exports = app => {
     res.status(403);
     res.send("form tampered with");
   });
+
+  app.use(router)
+  // app.use('/test',test)
+  // app.use('/hello',hello)
 };

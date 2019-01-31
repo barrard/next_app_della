@@ -4,6 +4,7 @@ logger = require('tracer').colorConsole({
   dateformat: "HH:MM:ss.L"
 })
 require('dotenv');
+require('./db/db.js')
 const {parse} = require('url')
 const express = require('express')
 const next = require('next')

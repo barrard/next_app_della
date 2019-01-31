@@ -1,4 +1,6 @@
 import Head from "next/head";
+import jQuery from "jquery";
+window.jQuery = jQuery
 
 const My_Head = () => (
   <Head>
