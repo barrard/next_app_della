@@ -3,24 +3,38 @@ logger = require('tracer').colorConsole({
   format: "{{timestamp.green}} <{{title.yellow}}> {{message.cyan}} (in {{file.red}}:{{line}})",
   dateformat: "HH:MM:ss.L"
 })
+// import {Logger, createConsoleProcessor} from '@grabrinc/isomorphic-logger';
+ 
+// const logger = new Logger;
+ 
+// logger.channel(createConsoleProcessor());
 require('dotenv');
 require('./db/db.js')
 const {parse} = require('url')
 const express = require('express')
 const next = require('next')
+
 const middleware = require('./middleware/use.js');
 
 
     
 const dev = process.env.NODE_ENV !== 'production'
 const port = process.env.PORT || 3000;
-const app = next({ dir:'./next_app', dev })
-const handle = app.getRequestHandler()
+const next_app = next({ dir:'./next_app', dev })
+const handle = next_app.getRequestHandler()
 
 const get_routes = require('./routes');
 const routes = get_routes();
+
+//TODO figure out if this will be useful
+// const LRUCache = require('lru-cache')
+// const ssrCache = new LRUCache({
+//   max: 100,
+//   maxAge: dev ? 5 : 1000 * 60 * 60 // 1hour
+// })
+
     
-app.prepare()
+next_app.prepare()
 .then(() => {
   const server = express()
   middleware(server);
@@ -32,7 +46,10 @@ app.prepare()
     // const route = routes[pathname];
     /* pull in front end routes and check against routes */
     const route = routes[pathname];
-    if(route) return app.render(req, res, route.page, query);
+    if(route) {
+      logger.log(`hit the route here ${route}`)
+      return next_app.render(req, res, route.page, query);
+    }
 
     return handle(req, res)
   })
@@ -43,6 +60,6 @@ app.prepare()
   })
 })
 .catch((ex) => {
-  console.error(ex.stack)
+  logger.error(ex.stack)
   process.exit(1)
 })  

@@ -2,16 +2,7 @@ const User = require("./User_Controller.js");
 const passport = require('passport')
 const { create_user } = require("./User_Controller.js");
 
-function token_for_user(user) {
-  const timestamp = new Date().getTime(); //time in miliseconds
-  return jwt.encode(
-    {
-      sub: user.id,
-      iat: timestamp
-    },
-    "Top Secret"
-  );
-}
+
 
 class Auth_Controller {
   async sign_up(req, res){

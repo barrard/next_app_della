@@ -31,6 +31,19 @@ class AppRouter {
   }
 
   buildRoutes() {
+    /* TEST ROUTER HANDLER */
+    this.router.get("/fetch_get", (req, res)=>{
+      res.send('GOT IT!')
+    });
+        /* TEST ROUTER HANDLER */
+        this.router.get("/json", (req, res)=>{
+          const data = {
+            'd':1,
+            "l":2
+          }
+          res.json(data)
+        });
+
     /* Sign Up POST route */
     this.router.post("/signup", Auth_Controller.sign_up);
 

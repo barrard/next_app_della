@@ -1,63 +1,33 @@
 import React from "react";
+import { connect } from "react-redux";
+
 import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
-
-
+import Google_Tag_Manager from "../components/Landing_Page/Google_Tag_Manager.js";
+import Landing_Page_Masthead from "../components/Landing_Page/Landing_Page_Masthead.js";
+import Landing_Page_Nav from "../components/Landing_Page/Landing_Page_Nav.js";
 class Landing_Page extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
+  }
+  static getInitialProps({ store, isServer, pathname, query }) {
+    console.log('GET INITIAL PROPS INDEX.JS')
+    store.dispatch({ type: "FOO", payload: "foo" }); // component will be able to read from store's state when rendered
+    return { custom: "custom" }; // you can pass some custom props to component from here
   }
 
   render() {
     return (
       <Landing_Page_Layout>
         <div className="Landing_Page_Container">
-          {/* Google Tag Manager (noscript) */}
-          <noscript>
-            <iframe
-              src="https://www.googletagmanager.com/ns.html?id=GTM-TDP9RR8"
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-          {/* End Google Tag Manager (noscript) */}
+          <Google_Tag_Manager />
+
           <div className="Landing_Page_Inner_container">
             {/* Navigation */}
-            {/* Needs different nav for landing page */}
+            {/* Different nav for landing page */}
+            <Landing_Page_Nav />
             {/* Masthead */}
-            <header className="masthead text-white text-center">
-              <div className="overlay" />
-              <div className="container">
-                <div className="row">
-                  <div className="col-xl-9 mx-auto">
-                    <h1 className="text_shadow_contrast">
-                      We help connect great people.
-                    </h1>
-                    <h1 className="mb-5 text_shadow_contrast">
-                      {" "}
-                      Tokenize and share appreciation in residential real
-                      estate.
-                    </h1>
-                  </div>
-                  <div className="col-md-10 col-lg-8 col-xl-7 justify_center">
-                    {/*<div className="col-12 col-md-9 mb-2 mb-md-0">
-                  <input type="email" className="form-control form-control-lg" placeholder="Enter your email...">
-                </div> */}
-                    <div className="col-12 col-md-3">
-                      <button
-                        type="submit"
-                        className="btn btn-block btn-lg btn-primary"
-                        data-toggle="modal"
-                        data-target=".signup-modal-lg"
-                      >
-                        Sign up!
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </header>
+            <Landing_Page_Masthead />
             {/* Icons Grid */}
             <section className="features-icons bg-light text-center">
               <div className="container">
@@ -444,11 +414,11 @@ class Landing_Page extends React.Component {
           {/* Bootstrap core JavaScript */}
           <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment.min.js" />
           {/* <script src="/static/vendor/jquery/jquery.min.js" /> */}
-          <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+          <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" />
 
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" />
 
-          <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+          <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js" />
           {/* <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script> */}
           {/* <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/3.4.1/js/swiper.min.js"></script> */}
           {/* <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.2.4/vue.min.js" /> */}
@@ -535,4 +505,4 @@ class Landing_Page extends React.Component {
     );
   }
 }
-export default Landing_Page;
+export default connect(state => state)(Landing_Page);

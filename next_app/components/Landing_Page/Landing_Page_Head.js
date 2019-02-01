@@ -56,7 +56,7 @@ class Landing_Page_Head extends React.Component{
     
    {/*  End Google Tag Manager */}
    <link rel="icon" href="/static/img/favicon.png?" type="image/x-icon" />
-   <meta charset="utf-8" />
+   <meta charSet="utf-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
    <meta name="description" content="" />
    <meta name="author" content="" />

@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
-mongoose.connect('mongodb://localhost/next_app')
+mongoose.connect('mongodb://localhost/next_app',  { 
+  useNewUrlParser: true,
+  useCreateIndex: true,
+
+})
   .then(connection => {
     logger.log('Connected to MongoDB')
   })
