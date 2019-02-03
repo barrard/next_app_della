@@ -14,7 +14,10 @@ const {router} = require('../routes/AppRouter')
 const helper = require('./helper.js')
 module.exports = app => {
   app.use(helmet());
-
+  app.use((req, res, next)=>{
+    logger.log('res.checkBody')
+    next()
+  })
   app.use(body_parser.json());
   app.use(
     body_parser.urlencoded({
@@ -22,6 +25,16 @@ module.exports = app => {
       limit: "50mb"
     })
   );
+  /* DONT MOVE THIS!!!!!!  MUST STAY HERE NEXT TO BODY PARSER  FML */
+      //Validation
+app.use(express_validator(
+  helper.express_validator_options()
+));
+
+  app.use((req, res, next)=>{
+    logger.log('res.checkBody1')
+    next()
+  })
   app.use(cookie_parser());
   const mongo_store = new mongoStore({ url: "mongodb://localhost/qaltfi" });
   const session_options = {
@@ -41,15 +54,15 @@ module.exports = app => {
 
   const session_middlesware = session(session_options);
   app.use(session_middlesware);
-
+  app.use((req, res, next)=>{
+    logger.log('res.checkBody3')
+    next()
+  })
   //PASSPORT
   app.use(passport.initialize())
   app.use(passport.session(session_options))
 
-  //Validation
-app.use(express_validator(
-  helper.express_validator_options()
-));
+
 
   app.use(csurf());
 
@@ -70,7 +83,10 @@ app.use((req, res, next) => {
   }
   next()
 })
-
+app.use((req, res, next)=>{
+  logger.log('res.checkBody4')
+  next()
+})
 app.use((req, res, next) => {
   //SESSIONS
   // logger.log(req.session.id)
@@ -107,7 +123,10 @@ app.use((req, res, next) => {
 })
 
 
-
+app.use((req, res, next)=>{
+  logger.log('res.checkBod7y')
+  next()
+})
 
 
   app.use((err, req, res, next) => {
@@ -130,6 +149,10 @@ app.use((req, res, next) => {
   });
 
   app.use(router)
+  app.use((req, res, next)=>{
+    logger.log('res.checkBody9')
+    next()
+  })
   // app.use('/test',test)
   // app.use('/hello',hello)
 };

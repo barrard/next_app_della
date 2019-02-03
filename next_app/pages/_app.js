@@ -36,10 +36,14 @@ class MyApp extends App {
         //     logger.log('appContext.ctx'.yellow)
         //     logger.log(k)
         // }
-        if(appContext.ctx.res) appContext.ctx.reduxStore.dispatch({
-            type:SET_CSRF,
-            csrf:appContext.ctx.res.locals.csrf_token_function()    
-        })
+        if(appContext.ctx.res){
+            logger.log(appContext.ctx.locals)
+            appContext.ctx.reduxStore.dispatch({
+                type:SET_CSRF,
+                csrf:appContext.ctx.res.locals.csrf_token_function()    
+            })
+        }
+        
 
         return {_app:'is good'}
     }

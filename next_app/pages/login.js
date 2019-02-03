@@ -7,21 +7,14 @@ import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
 class Login extends React.Component {
   constructor(props) {
     super(props);
-    // this.state = {
-    //   csrf:''
-    // };
+    this.state = {
+      // csrf:''
+    };
   }
-  static async getInitialProps({store, isServer}) {
-    if(isServer){
-      logger.log('GET THE CSRF for the loginform!')
-      logger.log({store})
-    }else{
-      console.log(store)
-    }
-    
-    let csrf
-    return {}
-  }
+  // static async getInitialProps({store, isServer}) {
+
+  //   return {}
+  // }
 
   render() {
     return (

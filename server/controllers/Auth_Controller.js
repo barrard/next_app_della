@@ -10,6 +10,9 @@ class Auth_Controller {
       password,
       confirm_password
     });
+    // logger.log(res)
+    // logger.log(res.checkBody)
+    // return res.send({ok:'ok'})
 
     //validator
     req.checkBody("email", "Email address is required").notEmpty();
@@ -32,7 +35,7 @@ class Auth_Controller {
       });
 
       logger.log("errors");
-      res.redirect("/signup");
+      res.send({errors});
     } else {
       try {
         logger.log("no errors".green);

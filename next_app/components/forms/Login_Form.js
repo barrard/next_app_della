@@ -3,7 +3,7 @@
 // logger.channel(createConsoleProcessor());
 /* Get this logger thing figured out */
 import React from "react";
-import {request} from '../../shared.js'
+// import {request} from '../../shared.js'
 
 import Social_Buttons from "./Social_Buttons";
 
@@ -26,17 +26,18 @@ class Login_Form extends React.Component {
     console.log({ input, type });
   }
 
-  handle_login(event) {
-    alert('An essay was submitted: ' + this.state.value);
+  handle_login(e) {
+  alert('An essay was submitted: ' + this.state.value);
+  console.log('stop!!')
     // request('/login')
-    event.preventDefault();
+    e.preventDefault();
   }
 
 
   render() {
     return (
       <div className="container">
-        <form onSubmit={this.handle_login}>
+        <form onSubmit={()=>this.handle_login(event)}>
           <div className="form-group row">
             <label
               htmlFor="example-text-input"

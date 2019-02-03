@@ -85,6 +85,8 @@ class Landing_Page_Nav extends React.Component {
                 </Link>
               </li>
               <li className="nav-item">
+              <Link href="/signup">
+
                 <a
                   className="nav-link"
                   
@@ -93,6 +95,8 @@ class Landing_Page_Nav extends React.Component {
                 >
                   <i className="fa fa-wpforms" aria-hidden="true" /> Sign up
                 </a>
+                </Link>
+
               </li>
             </ul>
           </div>

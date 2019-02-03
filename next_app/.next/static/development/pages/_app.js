@@ -12023,20 +12023,20 @@ function (_App) {
       return react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(next_app__WEBPACK_IMPORTED_MODULE_2__["Container"], {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 54
+          lineNumber: 58
         },
         __self: this
       }, react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(react_redux__WEBPACK_IMPORTED_MODULE_5__["Provider"], {
         store: reduxStore,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 55
+          lineNumber: 59
         },
         __self: this
       }, react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(Component, _extends({}, pageProps, {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 56
+          lineNumber: 60
         },
         __self: this
       }))));
@@ -12062,10 +12062,14 @@ function (_App) {
                 //     logger.log('appContext.ctx'.yellow)
                 //     logger.log(k)
                 // }
-                if (appContext.ctx.res) appContext.ctx.reduxStore.dispatch({
-                  type: SET_CSRF,
-                  csrf: appContext.ctx.res.locals.csrf_token_function()
-                });
+                if (appContext.ctx.res) {
+                  logger.log(appContext.ctx.locals);
+                  appContext.ctx.reduxStore.dispatch({
+                    type: SET_CSRF,
+                    csrf: appContext.ctx.res.locals.csrf_token_function()
+                  });
+                }
+
                 return _context.abrupt("return", {
                   _app: 'is good'
                 });
@@ -12188,49 +12192,46 @@ function getOrCreateStore(initialState) {
           var _getInitialProps = _asyncToGenerator(
           /*#__PURE__*/
           _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(appContext) {
-            var k, _k, reduxStore, appProps;
-
+            var reduxStore, appProps;
             return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
               while (1) {
                 switch (_context.prev = _context.next) {
                   case 0:
                     /* Component, router, ctx */
-                    for (k in appContext) {
-                      logger.log('getInitialProps appContect'.green);
-                      logger.log(k);
-                    }
+                    // for(let k in appContext){
+                    //     logger.log('getInitialProps appContect'.green)
+                    //     logger.log(k)
+                    // }
+
                     /* err, req, res, pathname, query, aspPath, reduxStore */
-
-
-                    for (_k in appContext.ctx) {
-                      logger.log('appContext.ctx'.yellow);
-                      logger.log(_k);
-                    } // Get or Create the store with `undefined` as initialState
+                    // for(let k in appContext.ctx){
+                    //     logger.log('appContext.ctx'.yellow)
+                    //     logger.log(k)
+                    // }
+                    // Get or Create the store with `undefined` as initialState
                     // This allows you to set a custom default initialState
-
-
                     reduxStore = getOrCreateStore(); // Provide the store to getInitialProps of pages
 
                     appContext.ctx.reduxStore = reduxStore;
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === 'function')) {
-                      _context.next = 9;
+                      _context.next = 7;
                       break;
                     }
 
-                    _context.next = 8;
+                    _context.next = 6;
                     return App.getInitialProps(appContext);
 
-                  case 8:
+                  case 6:
                     appProps = _context.sent;
 
-                  case 9:
+                  case 7:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 10:
+                  case 8:
                   case "end":
                     return _context.stop();
                 }

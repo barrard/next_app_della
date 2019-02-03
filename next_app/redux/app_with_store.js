@@ -22,15 +22,15 @@ export default (App) => {
 
     static async getInitialProps (appContext) {
              /* Component, router, ctx */
-        for(let k in appContext){
-            logger.log('getInitialProps appContect'.green)
-            logger.log(k)
-        }
+        // for(let k in appContext){
+        //     logger.log('getInitialProps appContect'.green)
+        //     logger.log(k)
+        // }
         /* err, req, res, pathname, query, aspPath, reduxStore */
-        for(let k in appContext.ctx){
-            logger.log('appContext.ctx'.yellow)
-            logger.log(k)
-        }
+        // for(let k in appContext.ctx){
+        //     logger.log('appContext.ctx'.yellow)
+        //     logger.log(k)
+        // }
       // Get or Create the store with `undefined` as initialState
       // This allows you to set a custom default initialState
       const reduxStore = getOrCreateStore()

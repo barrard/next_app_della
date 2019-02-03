@@ -3,8 +3,8 @@ const withSass = require('@zeit/next-sass')
 
 
 
-module.exports = withSass({
+module.exports = /* withSass({ */
 
-  useFileSystemPublicRoutes: false
-
-})
+{  useFileSystemPublicRoutes: false
+}
+// })
