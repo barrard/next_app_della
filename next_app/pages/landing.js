@@ -1,8 +1,11 @@
+import {Logger, createConsoleProcessor} from '@grabrinc/isomorphic-logger';
+const logger = new Logger;
+logger.channel(createConsoleProcessor());
+/* Get this logger thing figured out */
 import React from "react";
 import { connect } from "react-redux";
 
 import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
-import Google_Tag_Manager from "../components/Landing_Page/Google_Tag_Manager.js";
 import Landing_Page_Masthead from "../components/Landing_Page/Landing_Page_Masthead.js";
 import Landing_Page_Nav from "../components/Landing_Page/Landing_Page_Nav.js";
 class Landing_Page extends React.Component {
@@ -10,9 +13,10 @@ class Landing_Page extends React.Component {
     super(props);
     this.state = {};
   }
-  static getInitialProps({ store, isServer, pathname, query }) {
-    console.log('GET INITIAL PROPS INDEX.JS')
-    store.dispatch({ type: "FOO", payload: "foo" }); // component will be able to read from store's state when rendered
+  static getInitialProps({ reduxStore, isServer, pathname, query, ctx }) {
+    // logger.log(ctx)
+    // logger.log('GET INITIAL PROPS INDEX.JS')
+    // reduxStore.dispatch({ type: "FOO", payload: "foo" }); // component will be able to read from store's state when rendered
     return { custom: "custom" }; // you can pass some custom props to component from here
   }
 
@@ -20,12 +24,9 @@ class Landing_Page extends React.Component {
     return (
       <Landing_Page_Layout>
         <div className="Landing_Page_Container">
-          <Google_Tag_Manager />
 
           <div className="Landing_Page_Inner_container">
-            {/* Navigation */}
-            {/* Different nav for landing page */}
-            <Landing_Page_Nav />
+ 
             {/* Masthead */}
             <Landing_Page_Masthead />
             {/* Icons Grid */}

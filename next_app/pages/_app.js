@@ -1,77 +1,63 @@
-// pages/_app.js
-import React from "react";
-import {createStore} from "redux";
-import {Provider} from "react-redux";
-import App, {Container} from "next/app";
-import Router from 'next/router'
-
-import NProgress from 'nprogress'
-import withRedux from "next-redux-wrapper";
+import loading_bar from '../components/loading_bar.js'
 
 
-/* NProgress bar setup */
-const linkStyle = {
-  margin: '0 10px 0 0'
-}
+import App, {Container} from 'next/app'
+import React from 'react'
+import withReduxStore from '../redux/app_with_store.js'
+import { Provider } from 'react-redux'
+import {actionTypes} from '../redux/store'
 
-Router.events.on('routeChangeStart', (url) => {
-  console.log(`Loading: ${url}`)
-  NProgress.start()
-})
-Router.events.on('routeChangeComplete', () => NProgress.done())
-Router.events.on('routeChangeError', () => NProgress.done())
-/* NProgress bar setup */
-
-
-
-const reducer = (state = {foo: ''}, action) => {
-    switch (action.type) {
-        case 'FOO':
-            return {...state, foo: action.payload};
-        default:
-            return state
-    }
-};
-
-/**
-* @param {object} initialState
-* @param {boolean} options.isServer indicates whether it is a server side or client side
-* @param {Request} options.req NodeJS Request object (not set when client applies initialState from server)
-* @param {Request} options.res NodeJS Request object (not set when client applies initialState from server)
-* @param {boolean} options.debug User-defined debug mode param
-* @param {string} options.storeKey This key will be used to preserve store in global namespace for safe HMR 
-*/
-const makeStore = (initialState, options) => {
-    return createStore(reducer, initialState);
-};
-
+const {SET_CSRF} = actionTypes; 
 class MyApp extends App {
+    /* Component ,  router ,  _app ,  initialReduxState ,  reduxStore */
+    constructor(props){
+        super(props)
+        console.log('initialReduxState')
+        console.log(props.initialReduxState)
+        console.log('initialReduxState')
+        // for(let k in props ){
+        //     logger.log('My_App prop.k'.magenta)
+        //     logger.log(k)
+        // }
+        // logger.log(props.Component)//The page being loaded
 
-    static async getInitialProps({Component, ctx, router}) {
-      console.log('WHERE AM I??')
-      console.log('WHERE AM I??')
 
 
-        // we can dispatch from here too
-        ctx.store.dispatch({type: 'FOO', payload: 'foo'});
-
-        const pageProps = Component.getInitialProps ? await Component.getInitialProps(ctx) : {};
-
-        return {pageProps};
 
     }
+    static async getInitialProps (appContext) {
+        /* Component, router, ctx */
+        // for(let k in appContext){
+        //     logger.log('getInitialProps appContect'.green)
+        //     logger.log(k)
+        // }
+        /* err, req, res, pathname, query, aspPath, reduxStore */
+        // for(let k in appContext.ctx){
+        //     logger.log('appContext.ctx'.yellow)
+        //     logger.log(k)
+        // }
+        if(appContext.ctx.res) appContext.ctx.reduxStore.dispatch({
+            type:SET_CSRF,
+            csrf:appContext.ctx.res.locals.csrf_token_function()    
+        })
 
-    render() {
-        const {Component, pageProps, store} = this.props;
-        return (
-            <Container>
-                <Provider store={store}>
-                    <Component {...pageProps} />
-                </Provider>
-            </Container>
-        );
+        return {_app:'is good'}
     }
 
+
+  render () {
+    const {Component, pageProps, reduxStore} = this.props
+    console.log('pageProps')
+    console.log(pageProps)
+    console.log('pageProps')
+    return (
+      <Container>
+        <Provider store={reduxStore}>
+          <Component {...pageProps} />
+        </Provider>
+      </Container>
+    )
+  }
 }
 
-export default withRedux(makeStore)(MyApp);
+export default withReduxStore(MyApp)

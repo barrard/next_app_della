@@ -49,12 +49,7 @@ class AppRouter {
 
     /* Login POST route */
     this.router.post(
-      "/login",
-      passport.authenticate("local", {
-        failureRedirect: "/login"
-      }),
-      Auth_Controller.login
-    );
+      "/login", Auth_Controller.login);
 
     
 

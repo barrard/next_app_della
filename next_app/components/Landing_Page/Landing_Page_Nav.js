@@ -36,6 +36,7 @@ class Landing_Page_Nav extends React.Component {
           >
             <ul className="navbar-nav mr-auto">
               <li className="nav-item">
+              
                 <a className="nav-link" href="/explore">
                   <i className="" aria-hidden="true" /> Explore
                 </a>
@@ -69,6 +70,29 @@ class Landing_Page_Nav extends React.Component {
                     <i className="" /> FAQs
                   </a>
                 </div>
+              </li>
+            </ul>
+            <ul className="navbar-nav">
+              <li className="nav-item">
+                <Link href="/login">
+                <a
+                  className="nav-link"
+                  // data-toggle="modal"
+                  // data-target=".login-modal-lg"
+                >
+                  <i className="fa fa-sign-in" aria-hidden="true" /> Login
+                </a>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <a
+                  className="nav-link"
+                  
+                  // data-toggle="modal"
+                  // data-target=".signup-modal-lg"
+                >
+                  <i className="fa fa-wpforms" aria-hidden="true" /> Sign up
+                </a>
               </li>
             </ul>
           </div>

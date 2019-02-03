@@ -417,44 +417,44 @@ function client_side_resp_handling_toast(resp_obj) {
 
 }
 
-Vue.component('transaction-popup', {
-  props: ['show_pw_input', 'gas_price', 'gas_estimate', 'transaction_type'],
+// Vue.component('transaction-popup', {
+//   props: ['show_pw_input', 'gas_price', 'gas_estimate', 'transaction_type'],
 
 
 
-  template: `
-  <transition name="slide-fade">
+//   template: `
+//   <transition name="slide-fade">
 
-  <div v-show="show_pw_input" class="card gas_price_password_popup_box shadow" style="width: 18rem;">
-    <div class="card-body">
-      <h5 class="card-title">{{transaction_type}}</h5>
-      <p class="card-text">Transaction details.</p>
-      <div class="form-group">
-        <label for="total gas">Total Gas Estimate</label>
-        <input :value="gas_estimate" type="number" class="form-control"  aria-describedby="total gas" placeholder="Total Gas">
-        <small class="form-text text-muted">Left over gas is returned.</small>
-      </div>
-      <div class="form-group">
-        <label for="exampleInputEmail1">Gas Price</label>
-        <input :value="gas_price" @input="$emit('gas_price_changed', ($event.target.value))" type="number" class="form-control" aria-describedby="gas price" placeholder="Gas Price">
-        <small class="form-text text-muted">Price per Gas Unit.</small>
-      </div>
+//   <div v-show="show_pw_input" class="card gas_price_password_popup_box shadow" style="width: 18rem;">
+//     <div class="card-body">
+//       <h5 class="card-title">{{transaction_type}}</h5>
+//       <p class="card-text">Transaction details.</p>
+//       <div class="form-group">
+//         <label for="total gas">Total Gas Estimate</label>
+//         <input :value="gas_estimate" type="number" class="form-control"  aria-describedby="total gas" placeholder="Total Gas">
+//         <small class="form-text text-muted">Left over gas is returned.</small>
+//       </div>
+//       <div class="form-group">
+//         <label for="exampleInputEmail1">Gas Price</label>
+//         <input :value="gas_price" @input="$emit('gas_price_changed', ($event.target.value))" type="number" class="form-control" aria-describedby="gas price" placeholder="Gas Price">
+//         <small class="form-text text-muted">Price per Gas Unit.</small>
+//       </div>
 
-      <div class="alert alert-info" role="alert">
-        Price check <span>{{gas_estimate * gas_price}}</span>
-      </div>
-      <div class="form-group">
-        <label for="wallet password">Wallet Password</label>
-        <input type="password" class="form-control" aria-describedby="wallet password" placeholder="Wallet Password">
-        <small class="form-text text-muted">Password set when when you created your wallet.</small>
-      </div>
-      <a href="#" @click="$emit('submit')" class="btn btn-primary">SUBMIT</a>
-    </div>
-  </div>
-  </transition>
+//       <div class="alert alert-info" role="alert">
+//         Price check <span>{{gas_estimate * gas_price}}</span>
+//       </div>
+//       <div class="form-group">
+//         <label for="wallet password">Wallet Password</label>
+//         <input type="password" class="form-control" aria-describedby="wallet password" placeholder="Wallet Password">
+//         <small class="form-text text-muted">Password set when when you created your wallet.</small>
+//       </div>
+//       <a href="#" @click="$emit('submit')" class="btn btn-primary">SUBMIT</a>
+//     </div>
+//   </div>
+//   </transition>
 
-  `
-})
+//   `
+// })
 
 function print_phone_number(phone) {
   if (phone.length != 10) return phone

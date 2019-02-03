@@ -3,12 +3,14 @@ logger = require('tracer').colorConsole({
   format: "{{timestamp.green}} <{{title.yellow}}> {{message.cyan}} (in {{file.red}}:{{line}})",
   dateformat: "HH:MM:ss.L"
 })
+require('dotenv').config();
+
 // import {Logger, createConsoleProcessor} from '@grabrinc/isomorphic-logger';
  
 // const logger = new Logger;
  
 // logger.channel(createConsoleProcessor());
-require('dotenv');
+require('dotenv').config();
 require('./db/db.js')
 const {parse} = require('url')
 const express = require('express')
@@ -60,6 +62,6 @@ next_app.prepare()
   })
 })
 .catch((ex) => {
-  logger.error(ex.stack)
+  logger.log(ex.stack)
   process.exit(1)
 })  

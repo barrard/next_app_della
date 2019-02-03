@@ -1,6 +1,6 @@
-import Landing_Page_Head from "../components/Landing_Page/Landing_Page_Head.js";
+import Main_Head from "../components/Main_Head.js";
 import { Fragment } from "react";
-import $ from "jquery";
+import Landing_Page_Nav from "../components/Landing_Page/Landing_Page_Nav.js";
 
 import React from "react";
 class Landing_Page_Layout extends React.Component {
@@ -9,13 +9,15 @@ class Landing_Page_Layout extends React.Component {
     this.state = {};
   }
   componentDidMount() {
-    window.jQuery = $;
     window.nuxtsucks = "true";
   }
   render() {
     return (
       <div>
-        <Landing_Page_Head />
+        <Main_Head />
+                   {/* Navigation */}
+            {/* Different nav for landing page */}
+            <Landing_Page_Nav />
 
         <Fragment>
           <main>{this.props.children}</main>
