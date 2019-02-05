@@ -5,19 +5,19 @@ import App, {Container} from 'next/app'
 import React from 'react'
 import withReduxStore from '../redux/app_with_store.js'
 import { Provider } from 'react-redux'
-import {actionTypes} from '../redux/store'
+// import {actionTypes} from '../redux/store'
 import ReduxToastr from 'react-redux-toastr'
 
 
-const {SET_CSRF, SET_USER} = actionTypes; 
+// const {SET_CSRF, SET_USER} = actionTypes; 
 
 class MyApp extends App {
     /* Component ,  router ,  _app ,  initialReduxState ,  reduxStore */
     constructor(props){
         super(props)
-        console.log('initialReduxState')
-        console.log(props.initialReduxState)
-        console.log('initialReduxState')
+        // console.log('initialReduxState')
+        // console.log(props.initialReduxState)
+        // console.log('initialReduxState')
         // for(let k in props ){
         //     logger.log('My_App prop.k'.magenta)
         //     logger.log(k)
@@ -28,8 +28,10 @@ class MyApp extends App {
 
 
     }
-    static async getInitialProps (appContext) {
-      console.log("getInitialProps _app")
+    // static async getInitialProps (appContext) {
+    //   console.log("getInitialProps _app")
+    //   console.log("getInitialProps _app")
+
 
         /* Component, router, ctx */
         // for(let k in appContext){
@@ -42,43 +44,42 @@ class MyApp extends App {
         //     console.log('appContext.ctx')
         //     console.log(k)
         // }
-        let data={}
-        if(appContext.ctx.req && appContext.ctx.req.user){
-          logger.log('GOT A USER HERE')
-          appContext.ctx.reduxStore.dispatch({
-            type:SET_USER,
-            user:appContext.ctx.req.user    
-        })
+        // if(appContext.ctx.req && appContext.ctx.req.user){
+        //   logger.log('GOT A USER HERE')
+        //   appContext.ctx.reduxStore.dispatch({
+        //     type:SET_USER,
+        //     user:appContext.ctx.req.user    
+        // })
 
-        }
-        if(appContext.ctx.res){
-          appContext.ctx.reduxStore.dispatch({
-                type:SET_CSRF,
-                csrf:appContext.ctx.res.locals.csrf_token_function()    
-            })
-        }
+        // }
+        // if(appContext.ctx.res){
+        //   appContext.ctx.reduxStore.dispatch({
+        //         type:SET_CSRF,
+        //         csrf:appContext.ctx.res.locals.csrf_token_function()    
+        //     })
+        // }
 
-        if(appContext.ctx && appContext.ctx.pathname){
-          let {app} = appContext.ctx.reduxStore.getState()
-          let path = appContext.ctx.pathname
+        // if(appContext.ctx && appContext.ctx.pathname){
+        //   let {app} = appContext.ctx.reduxStore.getState()
+        //   let path = appContext.ctx.pathname
 
-          console.log('Check for user?')
-          console.log()
-          if(path == '/login'){
-            if(app.user){
-              console.log('YOU ARE ALREADY LOGGED INNN!!!!!')
-            }
-          }
-        }
+        //   console.log('Check for user?')
+        //   if(path == '/login'){
+        //     console.log(app)
+        //     if(app.user){
+        //       console.log('YOU ARE ALREADY LOGGED INNN!!!!!//TODOO')
+        //     }
+        //   }
+        // }
         
 
-        return  appContext.ctx.reduxStore.getState() 
-    }
+        // return  appContext.ctx.reduxStore.getState() 
+    // }
 
 
   render () {
     const {Component, pageProps, reduxStore} = this.props
-    console.log({Component, pageProps, reduxStore})
+    // console.log({Component, pageProps, reduxStore})
     // console.log('pageProps')
     // console.log(pageProps)
     // console.log('pageProps')

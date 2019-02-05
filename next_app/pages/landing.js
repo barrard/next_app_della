@@ -14,6 +14,7 @@ class Landing_Page extends React.Component {
     this.state = {};
   }
   static getInitialProps({ reduxStore, isServer, pathname, query, ctx }) {
+    console.log(`getInitialProps LANDING PAGE`)
     // logger.log(ctx)
     // logger.log('GET INITIAL PROPS INDEX.JS')
     // reduxStore.dispatch({ type: "FOO", payload: "foo" }); // component will be able to read from store's state when rendered

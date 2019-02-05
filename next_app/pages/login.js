@@ -2,8 +2,12 @@ import React from "react";
 import {connect} from 'react-redux'
 import {toastr} from 'react-redux-toastr'
 import Router from 'next/router'
+// import {store}
 import Login_Form from "../components/forms/Login_Form.js";
 import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
+import {actionTypes} from '../redux/store'
+
+const { SET_USER} = actionTypes; 
 
 class Login extends React.Component {
   constructor(props) {
@@ -26,6 +30,9 @@ class Login extends React.Component {
 
     return {}
   }
+
+
+  
     /* Get form input */
     handle_input(input, type) {
       this.setState({ [type]: input });
@@ -65,32 +72,44 @@ class Login extends React.Component {
       /* Make a handler for signup resp */
   /* Should we log in or show errors */
   async handle_login_resp(resp){
-
-    console.log(resp)
-    let json = await resp.text()
-    console.log(json)
-
-    if(json.errors &&json.errors.length){
-      console.log('WE GOT ERRORS')
-      json.errors.map(err => {
-        toastr.error('Error Message', `${err.msg}`)
-      })
-      this.setState({
-        errors:json.errors.map(err => err)
-      })
-    }else if(json.success){
+    try {
+      console.log('handle_login_resp')
+      console.log(resp)
+      let json = await resp.json()
       console.log(json)
-      //TODO notify login
-      //Push page?
-      alert('you are signed up/in')
-      toastr.success(`Welcome back ${this.state.email}`, `You are being logged in as ${this.state.email}`)
-      Router.push('/account-profile')
-
+  
+      if(json.errors &&json.errors.length){
+        console.log('WE GOT ERRORS')
+        json.errors.map(err => {
+          toastr.error('Error Message', `${err.msg}`)
+        })
+        this.setState({
+          errors:json.errors.map(err => err)
+        })
+      }else if(json.success){
+        // console.log(json)
+        //TODO notify login
+        //Push page?
+        //Set timeout?  make moce transition//TODO
+        toastr.success(`Welcome back ${this.state.email}`, `You are being logged in as ${this.state.email}`)
+        Router.push('/account-profile')
+        this.props.dispatch({
+          type:SET_USER,
+          user:json.user    
+      })
+  
+  
+      }
+    } catch (err) {
+      //try text() on resp
+      logger.log('err'.bgRed)
+      logger.log(err)
     }
   }
   
 
   render() {
+    console.log(this.props)
     return (
       <Landing_Page_Layout className="container">
         <br />
@@ -128,8 +147,8 @@ class Login extends React.Component {
   }
 }
 function mapStateToProps (state) {
-  const { app } = state
-  return app
+  const { csrf } = state
+  return {...csrf}
 }
 export default connect(mapStateToProps)(Login)
 

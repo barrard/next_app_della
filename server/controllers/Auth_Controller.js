@@ -5,7 +5,7 @@ const sendgrid = require('../services/sendgrid.js');
 const { create_user } = require("./User_Controller.js");
 
 class Auth_Controller {
-  async sign_up(req, res) {
+  async sign_up(req, res, next) {
     const { email, password, confirm_password } = req.body;
     logger.log({
       email,
@@ -62,21 +62,33 @@ class Auth_Controller {
           });
           let user = await User.create_user(new_user);
           logger.log(user);
-          passport.authenticate("local", {
-            failureRedirect: "/signup"
-            //WTF IS THIS MADNESS
-          })(req, res, function() {
-            //////////////TODO  Wrap this in a function somewhere ///////////////////////////
-            let token = require("../server-utils.js").generate_token();
-            req.session.email_token = token;
-            sendgrid.verify_email(
-              email,
-              req.session.email_token,
-              process.env.VERIFY_EMAIL_URL
-            );
-            //////////////TODO  Wrap this in a function somewhere ///////////////////////////
-            return res.json({success: "You are now logged in" })
-          });
+
+
+          passport.authenticate("local", (err, user, info)=>{
+            logger.log({err, user, info})
+            if (err) { return next(err); }
+            if (!user) { 
+              //TODO track failed logins by session.id 10 max?
+              logger.log('sorry no user found')
+              return res.json({error:"Incorrect Username or Password"});
+            }
+            logger.log('Should be ok to log this user in?')
+            req.logIn(user, function(err) {
+              if (err) { return next(err); }
+              //////////////TODO  Wrap this in a function somewhere ///////////////////////////
+              let token = require("../server-utils.js").generate_token();
+              req.session.email_token = token;
+              sendgrid.verify_email(
+                email,
+                req.session.email_token,
+                process.env.VERIFY_EMAIL_URL
+              );
+              //////////////TODO  Wrap this in a function somewhere ///////////////////////////
+              return res.json({success: "You are now logged in", user })
+            });
+            
+          })(req, res, next);
+
         }
       } catch (err) {
         logger.log("err".red);
@@ -100,7 +112,7 @@ class Auth_Controller {
       if (!user) { 
         //TODO track failed logins by session.id 10 max?
         logger.log('sorry no user found')
-        return res.send({failed_login:"Incorrect Username or Password"});
+        return res.json({error:"Incorrect Username or Password"});
       }
       logger.log('Should be ok to log this user in?')
       req.logIn(user, function(err) {
@@ -111,7 +123,7 @@ class Auth_Controller {
         // req.session.messages.push({ success: "You are now logged in" });
         //  res.redirect('/edit-accounts/' + req.user.username);
         logger.log('WE LOHING IN')
-        return res.json({success: "You are now logged in" })
+        return res.json({success: "You are now logged in", user })
       });
  
     })(req, res, next);

@@ -1,13 +1,13 @@
-import My_Head from "../components/Main_Head.js";
-import Navbar from "../components/Navbar.js";
+import Main_Head from "../components/Main_Head.js";
+import Main_Nav from "../components/Main_Nav.js";
 import { Fragment } from "react";
 // import {toastr} from 'react-redux-toastr'
 
 const Layout = props => (
   <div>
-    <My_Head />
+    <Main_Head />
 
-    <Navbar />
+    <Main_Nav />
     <Fragment>
       <main>{props.children}</main>
     </Fragment>

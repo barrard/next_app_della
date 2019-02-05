@@ -5,8 +5,8 @@ import Social_Buttons from "./Social_Buttons";
 class Signup_Form extends React.Component {
   constructor(props) {
     super(props);
-    console.log('THS IS Signup FORM')
-    console.log(props)
+    // console.log('THS IS Signup FORM')
+    // console.log(props)
     this.state = {
 
       email: "",

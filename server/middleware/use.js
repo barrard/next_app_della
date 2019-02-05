@@ -111,6 +111,8 @@ app.use((req, res, next) => {
   res.locals.SOCKET_HOST = process.env.SOCKET_HOST
   res.locals.SOCKET_PORT = process.env.SOCKET_PORT
   res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
+  res.locals.GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY
+
   req.session.messages = []
   // logger.log(req.session.messages)
   next()

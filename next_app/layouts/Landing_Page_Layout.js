@@ -8,15 +8,12 @@ class Landing_Page_Layout extends React.Component {
     super(props);
     this.state = {};
   }
-  static async getInitialProps(app) {
-    logger.log('LAYOUT')
-    logger.log(app)
 
-    return {}
-  }
+
   componentDidMount() {
     window.nuxtsucks = "true";
   }
+
   render() {
     return (
       <div>

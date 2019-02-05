@@ -1,4 +1,5 @@
 import Head from "next/head";
+import {connect} from 'react-redux'
 
 
 import React from 'react';
@@ -46,9 +47,12 @@ class Main_Head extends React.Component{
   
   }
   render(){
+    const {GOOGLE_MAPS_API_KEY} = this.props.locals
     return(
       <Head>
-     
+        {/* GOOGLE MAPS */}
+     <script type="text/javascript" src={`https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places`}></script>
+
       {/*  Global site tag (gtag.js) - Google Analytics */}
    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-126660736-1"></script>
 
@@ -86,4 +90,10 @@ class Main_Head extends React.Component{
     )
   }
 }
-export default Main_Head
+function mapStateToProps (state) {
+  const { locals } = state
+  return {...locals}
+}
+export default connect(mapStateToProps)(Main_Head)
+
+

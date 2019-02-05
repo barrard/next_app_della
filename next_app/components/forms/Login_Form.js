@@ -11,8 +11,8 @@ import Social_Buttons from "./Social_Buttons";
 class Login_Form extends React.Component {
   constructor(props) {
     super(props);
-    console.log('THS IS LOGIN FORM')
-    console.log(props)
+    // console.log('THS IS LOGIN FORM')
+    // console.log(props)
     this.state = {
 
       email: "",
@@ -30,7 +30,7 @@ class Login_Form extends React.Component {
   }
 
   handle_login(e) {
-  console.log('stop!!')
+  console.log('handle_login!!')
     const {email, password} = this.state
     e.preventDefault();
     this.props.handle_login({email, password})

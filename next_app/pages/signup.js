@@ -136,9 +136,7 @@ class Signup extends React.Component {
   }
 }
 function mapStateToProps(state) {
-  const { app } = state;
-  console.log('MAP STATE TP PROPS')
-  console.log(state)
-  return  app ;
+  const { csrf } = state;
+  return  {...csrf} ;
 }
 export default connect(mapStateToProps)(Signup);
