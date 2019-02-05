@@ -1,4 +1,4 @@
-require('dotenv');
+require('dotenv').config();
 const body_parser = require("body-parser");
 const cookie_parser = require("cookie-parser");
 const csurf = require("csurf");
@@ -9,13 +9,14 @@ const passport = require('passport')
 const express_validator = require('express-validator')
 const Page_views_model = require('../models/page_views_model.js')
 
-const {router} = require('../routes/AppRouter')
 
 const helper = require('./helper.js')
-module.exports = app => {
+module.exports = (app, next_app) => {
+  const {router} = require('../routes/AppRouter')(next_app)
+
   app.use(helmet());
   app.use((req, res, next)=>{
-    logger.log('res.checkBody')
+    // logger.log('res.checkBody')
     next()
   })
   app.use(body_parser.json());
@@ -25,6 +26,7 @@ module.exports = app => {
       limit: "50mb"
     })
   );
+  
   /* DONT MOVE THIS!!!!!!  MUST STAY HERE NEXT TO BODY PARSER  FML */
       //Validation
 app.use(express_validator(
@@ -32,9 +34,10 @@ app.use(express_validator(
 ));
 
   app.use((req, res, next)=>{
-    logger.log('res.checkBody1')
+    // logger.log('res.checkBody1')
     next()
   })
+
   app.use(cookie_parser());
   const mongo_store = new mongoStore({ url: "mongodb://localhost/qaltfi" });
   const session_options = {
@@ -54,17 +57,16 @@ app.use(express_validator(
 
   const session_middlesware = session(session_options);
   app.use(session_middlesware);
+  app.use(csurf());
+
+
   app.use((req, res, next)=>{
-    logger.log('res.checkBody3')
+    // logger.log('res.checkBody3')
     next()
   })
-  //PASSPORT
-  app.use(passport.initialize())
-  app.use(passport.session(session_options))
 
 
 
-  app.use(csurf());
 
 //New user messages
 app.use((req, res, next) => {
@@ -84,7 +86,7 @@ app.use((req, res, next) => {
   next()
 })
 app.use((req, res, next)=>{
-  logger.log('res.checkBody4')
+  // logger.log('res.checkBody4')
   next()
 })
 app.use((req, res, next) => {
@@ -116,43 +118,53 @@ app.use((req, res, next) => {
 
 //PAGE VIEWS 
 app.use((req, res, next) => {
-  if(env.process.NODE_ENV=="development")
+  if(process.env.NODE_ENV!=="development")
     Page_views_model.add_page_view(req)
-  
   next()
 })
 
 
-app.use((req, res, next)=>{
-  logger.log('res.checkBod7y')
-  next()
-})
+// app.use((req, res, next)=>{
+//   logger.log('res.checkBod7y')
+//   next()
+// })
+
+app.use((err, req, res, next)=> {
+  logger.log("csrf_token".bgWhite);
+  logger.log(req.csrfToken());
+  logger.log(err);
+  if (err.code !== "EBADCSRFTOKEN") return next(err);
+
+  // handle CSRF token errors here
+  res.status(403);
+  res.send("form tampered with");
+});
 
 
-  app.use((err, req, res, next) => {
+
+  app.use((req, res, next) => {
     // logger.log(req.session);
     // logger.log(req.cookie);
     // logger.log(req.body._csrf);
     next();
   });
-  // app.use(csurf({ cookie: true }))
 
-  app.use(function(err, req, res, next) {
-    logger.log("csrf_token".bgWhite);
-    logger.log(req.csrfToken());
-    logger.log(err);
-    if (err.code !== "EBADCSRFTOKEN") return next(err);
 
-    // handle CSRF token errors here
-    res.status(403);
-    res.send("form tampered with");
-  });
+
+    //PASSPORT
+    app.use(passport.initialize())
+    app.use(passport.session(session_options))
+  
+  
 
   app.use(router)
-  app.use((req, res, next)=>{
-    logger.log('res.checkBody9')
-    next()
-  })
+  // app.use((req, res, next)=>{
+  //   logger.log('res.checkBody9')
+  //   next()
+  // })
+
+
+
   // app.use('/test',test)
   // app.use('/hello',hello)
 };

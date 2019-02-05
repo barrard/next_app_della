@@ -3,6 +3,8 @@ import Google_Tag_Manager from "../components/Google_Tag_Manager.js";
 
 export default class MyDocument extends Document {
   static async getInitialProps (ctx) {
+    console.log("getInitialProps _document")
+
     const initialProps = await Document.getInitialProps(ctx)
     return { ...initialProps }
   }
@@ -12,6 +14,7 @@ export default class MyDocument extends Document {
       <html>
         <Head>
 
+        <link href="https://diegoddox.github.io/react-redux-toastr/7.1/react-redux-toastr.min.css" rel="stylesheet" type="text/css" />
 
           {/* <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossOrigin="anonymous"/> */}
 

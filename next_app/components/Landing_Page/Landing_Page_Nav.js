@@ -73,6 +73,17 @@ class Landing_Page_Nav extends React.Component {
               </li>
             </ul>
             <ul className="navbar-nav">
+            <li className="nav-item">
+                <Link href="/logout">
+                <a
+                  className="nav-link"
+                  // data-toggle="modal"
+                  // data-target=".login-modal-lg"
+                >
+                  <i className="fa fa-sign-out" aria-hidden="true" /> LOGOUT
+                </a>
+                </Link>
+              </li>
               <li className="nav-item">
                 <Link href="/login">
                 <a

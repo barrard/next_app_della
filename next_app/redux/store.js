@@ -1,10 +1,15 @@
-import { createStore, applyMiddleware } from 'redux'
+import { createStore, applyMiddleware, combineReducers } from 'redux'
 import { composeWithDevTools } from 'redux-devtools-extension'
 import thunkMiddleware from 'redux-thunk'
+import {reducer as toastrReducer} from 'react-redux-toastr'
 
 const InitialState = {
-  is_window:false,
-  initial_state:'this is initial'
+  app:{
+    csrf:''
+  }
+  //possible add user reducer?
+  // is_window:false,
+  // initial_state:'this is initial'
 
   // lastUpdate: 0,
   // csrf: '',
@@ -13,25 +18,31 @@ const InitialState = {
 
 export const actionTypes = {
   SET_CSRF:'SET_CSRF',
-  IS_WINDOW: 'IS_WINDOW',
+  SET_USER:'SET_USER'
+  // IS_WINDOW: 'IS_WINDOW',
   // INCREMENT: 'INCREMENT',
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
 }
 
 // REDUCERS
-export const reducer = (state, action) => {
+export const app_reducer = (state={}, action) => {
   switch (action.type) {
     case actionTypes.SET_CSRF:
       console.log('SET_CSRF REDUCER!!!!')
       return {...state,
         csrf: action.csrf
       }
-      case actionTypes.IS_WINDOW:
-      console.log('IS_WINDOW REDUCER!!!!')
+    case actionTypes.SET_USER:
+      console.log('SET_USER REDUCER!!!!')
       return {...state,
-        is_window:typeof window === 'undefined'
+        user: action.user
       }
+      // case actionTypes.IS_WINDOW:
+      // console.log('IS_WINDOW REDUCER!!!!')
+      // return {...state,
+      //   is_window:typeof window === 'undefined'
+      // }
     // case actionTypes.INCREMENT:
     //   return Object.assign({}, state, {
     //     count: state.count + 1
@@ -47,6 +58,13 @@ export const reducer = (state, action) => {
     default: return state
   }
 }
+
+const resucers ={
+  toastr: toastrReducer,
+  app:app_reducer
+} 
+
+const combined_reducers = combineReducers(resucers)
 
 // ACTIONS
 export const set_csrf = (csrf) => dispatch => {
@@ -81,5 +99,5 @@ export const is_window = () => dispatch => {
 // }
 
 export function initializeStore (initialState = InitialState) {
-  return createStore(reducer, initialState, composeWithDevTools(applyMiddleware(thunkMiddleware)))
+  return createStore(combined_reducers, initialState, composeWithDevTools(applyMiddleware(thunkMiddleware)))
 }

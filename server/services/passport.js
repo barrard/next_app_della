@@ -14,6 +14,7 @@ const local_login = new Local_Strategy(local_options,
   logger.log('looking up user ' + email)
   try {
     let user = await User.get_user_by_email(email)
+    logger.log('looking up user')
     if (!user) throw 'No user found'
     if (user && user.auth_method != "LOCAL") throw 'Not local method'
     // let has_social = await User.check_social_logins(user)

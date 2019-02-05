@@ -1,6 +1,6 @@
-import {Logger, createConsoleProcessor} from '@grabrinc/isomorphic-logger';
-const logger = new Logger;
-logger.channel(createConsoleProcessor());
+// import {Logger, createConsoleProcessor} from '@grabrinc/isomorphic-logger';
+// const logger = new Logger;
+// logger.channel(createConsoleProcessor());
 /* Get this logger thing figured out */
 import React from "react";
 import { connect } from "react-redux";

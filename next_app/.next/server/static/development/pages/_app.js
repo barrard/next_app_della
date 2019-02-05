@@ -144,6 +144,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react-redux */ "react-redux");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_redux__WEBPACK_IMPORTED_MODULE_5__);
 /* harmony import */ var _redux_store__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../redux/store */ "./redux/store.js");
+/* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react-redux-toastr */ "react-redux-toastr");
+/* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_redux_toastr__WEBPACK_IMPORTED_MODULE_7__);
 
 var _jsxFileName = "/home/dave/code/nextjs/next_app_della/next_app/pages/_app.js";
 
@@ -177,7 +179,9 @@ function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || func
 
 
 
-var SET_CSRF = _redux_store__WEBPACK_IMPORTED_MODULE_6__["actionTypes"].SET_CSRF;
+
+var SET_CSRF = _redux_store__WEBPACK_IMPORTED_MODULE_6__["actionTypes"].SET_CSRF,
+    SET_USER = _redux_store__WEBPACK_IMPORTED_MODULE_6__["actionTypes"].SET_USER;
 
 var MyApp =
 /*#__PURE__*/
@@ -209,29 +213,48 @@ function (_App) {
           Component = _this$props.Component,
           pageProps = _this$props.pageProps,
           reduxStore = _this$props.reduxStore;
-      console.log('pageProps');
-      console.log(pageProps);
-      console.log('pageProps');
+      console.log({
+        Component: Component,
+        pageProps: pageProps,
+        reduxStore: reduxStore
+      }); // console.log('pageProps')
+      // console.log(pageProps)
+      // console.log('pageProps')
+
       return react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(next_app__WEBPACK_IMPORTED_MODULE_2__["Container"], {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 58
+          lineNumber: 86
         },
         __self: this
       }, react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(react_redux__WEBPACK_IMPORTED_MODULE_5__["Provider"], {
         store: reduxStore,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 59
+          lineNumber: 87
         },
         __self: this
-      }, react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(Component, _extends({}, pageProps, {
+      }, react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(react__WEBPACK_IMPORTED_MODULE_3___default.a.Fragment, null, react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(react_redux_toastr__WEBPACK_IMPORTED_MODULE_7___default.a, {
+        timeOut: 4000,
+        newestOnTop: false,
+        preventDuplicates: true,
+        position: "top-left",
+        transitionIn: "fadeIn",
+        transitionOut: "fadeOut",
+        progressBar: true,
+        closeOnToastrClick: true,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 60
+          lineNumber: 89
         },
         __self: this
-      }))));
+      }), react__WEBPACK_IMPORTED_MODULE_3___default.a.createElement(Component, _extends({}, pageProps, {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 98
+        },
+        __self: this
+      })))));
     }
   }], [{
     key: "getInitialProps",
@@ -239,34 +262,60 @@ function (_App) {
       var _getInitialProps = _asyncToGenerator(
       /*#__PURE__*/
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(appContext) {
+        var data, _appContext$ctx$redux, app, path;
+
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
+                console.log("getInitialProps _app");
                 /* Component, router, ctx */
                 // for(let k in appContext){
-                //     logger.log('getInitialProps appContect'.green)
-                //     logger.log(k)
+                //     console.log('getInitialProps appContect')
+                //     console.log(k)
                 // }
 
-                /* err, req, res, pathname, query, aspPath, reduxStore */
+                /* err, req, res ONLY ON SERVER */
+
+                /* BOTH CLIENT AND SERVER pathname, query, aspPath, reduxStore */
                 // for(let k in appContext.ctx){
-                //     logger.log('appContext.ctx'.yellow)
-                //     logger.log(k)
+                //     console.log('appContext.ctx')
+                //     console.log(k)
                 // }
+
+                data = {};
+
+                if (appContext.ctx.req && appContext.ctx.req.user) {
+                  logger.log('GOT A USER HERE');
+                  appContext.ctx.reduxStore.dispatch({
+                    type: SET_USER,
+                    user: appContext.ctx.req.user
+                  });
+                }
+
                 if (appContext.ctx.res) {
-                  logger.log(appContext.ctx.locals);
                   appContext.ctx.reduxStore.dispatch({
                     type: SET_CSRF,
                     csrf: appContext.ctx.res.locals.csrf_token_function()
                   });
                 }
 
-                return _context.abrupt("return", {
-                  _app: 'is good'
-                });
+                if (appContext.ctx && appContext.ctx.pathname) {
+                  _appContext$ctx$redux = appContext.ctx.reduxStore.getState(), app = _appContext$ctx$redux.app;
+                  path = appContext.ctx.pathname;
+                  console.log('Check for user?');
+                  console.log();
 
-              case 2:
+                  if (path == '/login') {
+                    if (app.user) {
+                      console.log('YOU ARE ALREADY LOGGED INNN!!!!!');
+                    }
+                  }
+                }
+
+                return _context.abrupt("return", appContext.ctx.reduxStore.getState());
+
+              case 6:
               case "end":
                 return _context.stop();
             }
@@ -365,16 +414,16 @@ function getOrCreateStore(initialState) {
           var _getInitialProps = _asyncToGenerator(
           /*#__PURE__*/
           _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(appContext) {
-            var reduxStore, appProps;
+            var k, reduxStore, appProps;
             return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
               while (1) {
                 switch (_context.prev = _context.next) {
                   case 0:
+                    console.log("getInitialProps app_with_store");
                     /* Component, router, ctx */
-                    // for(let k in appContext){
-                    //     logger.log('getInitialProps appContect'.green)
-                    //     logger.log(k)
-                    // }
+
+                    for (k in appContext) {} // logger.log('getInitialProps appContect'.green)
+                    // logger.log(k)
 
                     /* err, req, res, pathname, query, aspPath, reduxStore */
                     // for(let k in appContext.ctx){
@@ -383,28 +432,30 @@ function getOrCreateStore(initialState) {
                     // }
                     // Get or Create the store with `undefined` as initialState
                     // This allows you to set a custom default initialState
+
+
                     reduxStore = getOrCreateStore(); // Provide the store to getInitialProps of pages
 
                     appContext.ctx.reduxStore = reduxStore;
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === 'function')) {
-                      _context.next = 7;
+                      _context.next = 9;
                       break;
                     }
 
-                    _context.next = 6;
+                    _context.next = 8;
                     return App.getInitialProps(appContext);
 
-                  case 6:
+                  case 8:
                     appProps = _context.sent;
 
-                  case 7:
+                  case 9:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 8:
+                  case 10:
                   case "end":
                     return _context.stop();
                 }
@@ -437,7 +488,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 58
+              lineNumber: 59
             },
             __self: this
           }));
@@ -455,13 +506,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, reducer, set_csrf, is_window, initializeStore */
+/*! exports provided: actionTypes, app_reducer, set_csrf, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "reducer", function() { return reducer; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "app_reducer", function() { return app_reducer; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "set_csrf", function() { return set_csrf; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "is_window", function() { return is_window; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "initializeStore", function() { return initializeStore; });
@@ -471,6 +522,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var redux_devtools_extension__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(redux_devtools_extension__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var redux_thunk__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! redux-thunk */ "redux-thunk");
 /* harmony import */ var redux_thunk__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(redux_thunk__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-redux-toastr */ "react-redux-toastr");
+/* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__);
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -478,22 +531,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 
 
-var InitialState = {
-  is_window: false,
-  initial_state: 'this is initial' // lastUpdate: 0,
-  // csrf: '',
-  // count: 0
 
+var InitialState = {
+  app: {
+    csrf: '' //possible add user reducer?
+    // is_window:false,
+    // initial_state:'this is initial'
+    // lastUpdate: 0,
+    // csrf: '',
+    // count: 0
+
+  }
 };
 var actionTypes = {
   SET_CSRF: 'SET_CSRF',
-  IS_WINDOW: 'IS_WINDOW' // INCREMENT: 'INCREMENT',
+  SET_USER: 'SET_USER' // IS_WINDOW: 'IS_WINDOW',
+  // INCREMENT: 'INCREMENT',
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
   // REDUCERS
 
 };
-var reducer = function reducer(state, action) {
+var app_reducer = function app_reducer() {
+  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  var action = arguments.length > 1 ? arguments[1] : undefined;
+
   switch (action.type) {
     case actionTypes.SET_CSRF:
       console.log('SET_CSRF REDUCER!!!!');
@@ -501,10 +563,15 @@ var reducer = function reducer(state, action) {
         csrf: action.csrf
       });
 
-    case actionTypes.IS_WINDOW:
-      console.log('IS_WINDOW REDUCER!!!!');
+    case actionTypes.SET_USER:
+      console.log('SET_USER REDUCER!!!!');
       return _objectSpread({}, state, {
-        is_window: typeof window === 'undefined' // case actionTypes.INCREMENT:
+        user: action.user // case actionTypes.IS_WINDOW:
+        // console.log('IS_WINDOW REDUCER!!!!')
+        // return {...state,
+        //   is_window:typeof window === 'undefined'
+        // }
+        // case actionTypes.INCREMENT:
         //   return Object.assign({}, state, {
         //     count: state.count + 1
         //   })
@@ -522,7 +589,12 @@ var reducer = function reducer(state, action) {
     default:
       return state;
   }
-}; // ACTIONS
+};
+var resucers = {
+  toastr: react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__["reducer"],
+  app: app_reducer
+};
+var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(resucers); // ACTIONS
 
 var set_csrf = function set_csrf(csrf) {
   return function (dispatch) {
@@ -561,7 +633,7 @@ var is_window = function is_window() {
 
 function initializeStore() {
   var initialState = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : InitialState;
-  return Object(redux__WEBPACK_IMPORTED_MODULE_0__["createStore"])(reducer, initialState, Object(redux_devtools_extension__WEBPACK_IMPORTED_MODULE_1__["composeWithDevTools"])(Object(redux__WEBPACK_IMPORTED_MODULE_0__["applyMiddleware"])(redux_thunk__WEBPACK_IMPORTED_MODULE_2___default.a)));
+  return Object(redux__WEBPACK_IMPORTED_MODULE_0__["createStore"])(combined_reducers, initialState, Object(redux_devtools_extension__WEBPACK_IMPORTED_MODULE_1__["composeWithDevTools"])(Object(redux__WEBPACK_IMPORTED_MODULE_0__["applyMiddleware"])(redux_thunk__WEBPACK_IMPORTED_MODULE_2___default.a)));
 }
 
 /***/ }),
@@ -641,6 +713,17 @@ module.exports = require("react");
 /***/ (function(module, exports) {
 
 module.exports = require("react-redux");
+
+/***/ }),
+
+/***/ "react-redux-toastr":
+/*!*************************************!*\
+  !*** external "react-redux-toastr" ***!
+  \*************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+module.exports = require("react-redux-toastr");
 
 /***/ }),
 

@@ -1,5 +1,7 @@
 const User = require("./User_Controller.js");
 const passport = require("passport");
+const sendgrid = require('../services/sendgrid.js');
+
 const { create_user } = require("./User_Controller.js");
 
 class Auth_Controller {
@@ -46,11 +48,11 @@ class Auth_Controller {
           logger.log("Got a user with that email already".bgRed);
           const errors = [
             {
-              danger: "Email is already taken."
+              msg: `The Email ${email} is already registered.`
             }
           ];
           req.session.messages = [...errors];
-          return res.redirect("/signup");
+          return res.json({errors});
         } else {
           logger.log("no user with this email yet".bgGreen);
           const new_user = new User({
@@ -65,7 +67,7 @@ class Auth_Controller {
             //WTF IS THIS MADNESS
           })(req, res, function() {
             //////////////TODO  Wrap this in a function somewhere ///////////////////////////
-            let token = require("../services/sendgrid_email_verification.js").generate_token();
+            let token = require("../server-utils.js").generate_token();
             req.session.email_token = token;
             sendgrid.verify_email(
               email,
@@ -73,7 +75,7 @@ class Auth_Controller {
               process.env.VERIFY_EMAIL_URL
             );
             //////////////TODO  Wrap this in a function somewhere ///////////////////////////
-            res.redirect("/account-profile");
+            return res.json({success: "You are now logged in" })
           });
         }
       } catch (err) {
@@ -90,12 +92,17 @@ class Auth_Controller {
 
   async login(req, res, next) {
     logger.log("login hit");
+    logger.log('Body has')
+    logger.log(req.body)
     passport.authenticate("local", (err, user, info) => {
+      logger.log({err, user, info})
       if (err) { return next(err); }
       if (!user) { 
         //TODO track failed logins by session.id 10 max?
+        logger.log('sorry no user found')
         return res.send({failed_login:"Incorrect Username or Password"});
       }
+      logger.log('Should be ok to log this user in?')
       req.logIn(user, function(err) {
         if (err) { return next(err); }
         // If this function gets called, authentication was successful.
@@ -103,10 +110,17 @@ class Auth_Controller {
         //may not need?
         // req.session.messages.push({ success: "You are now logged in" });
         //  res.redirect('/edit-accounts/' + req.user.username);
-        return res.send({success: "You are now logged in" })
+        logger.log('WE LOHING IN')
+        return res.json({success: "You are now logged in" })
       });
  
     })(req, res, next);
+  }
+
+  async logout(req, res){
+    req.logOut();
+    req.session.messages.push({ "info": "You are now logged out" })
+    res.redirect('/')
   }
 }
 

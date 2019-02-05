@@ -4,6 +4,7 @@
 /* Get this logger thing figured out */
 import React from "react";
 // import {request} from '../../shared.js'
+import {toastr} from 'react-redux-toastr'
 
 import Social_Buttons from "./Social_Buttons";
 
@@ -16,21 +17,24 @@ class Login_Form extends React.Component {
 
       email: "",
       password: "",
-      csrf:props.csrf
+      _csrf:props.csrf
     };
   }
 
 
   handle_input(input, type) {
     this.setState({ [type]: input });
-    console.log({ input, type });
+    // console.log({ input, type });
+    this.props.handle_input(input, type)
+
   }
 
   handle_login(e) {
-  alert('An essay was submitted: ' + this.state.value);
   console.log('stop!!')
-    // request('/login')
+    const {email, password} = this.state
     e.preventDefault();
+    this.props.handle_login({email, password})
+
   }
 
 
@@ -97,7 +101,7 @@ class Login_Form extends React.Component {
           <input
             type="hidden"
             name="_csrf"
-            value={this.state.csrf}
+            value={this.state._csrf}
           />
 
           <br />

@@ -6,8 +6,11 @@ import React from 'react'
 import withReduxStore from '../redux/app_with_store.js'
 import { Provider } from 'react-redux'
 import {actionTypes} from '../redux/store'
+import ReduxToastr from 'react-redux-toastr'
 
-const {SET_CSRF} = actionTypes; 
+
+const {SET_CSRF, SET_USER} = actionTypes; 
+
 class MyApp extends App {
     /* Component ,  router ,  _app ,  initialReduxState ,  reduxStore */
     constructor(props){
@@ -26,38 +29,74 @@ class MyApp extends App {
 
     }
     static async getInitialProps (appContext) {
+      console.log("getInitialProps _app")
+
         /* Component, router, ctx */
         // for(let k in appContext){
-        //     logger.log('getInitialProps appContect'.green)
-        //     logger.log(k)
+        //     console.log('getInitialProps appContect')
+        //     console.log(k)
         // }
-        /* err, req, res, pathname, query, aspPath, reduxStore */
+        /* err, req, res ONLY ON SERVER */
+        /* BOTH CLIENT AND SERVER pathname, query, aspPath, reduxStore */
         // for(let k in appContext.ctx){
-        //     logger.log('appContext.ctx'.yellow)
-        //     logger.log(k)
+        //     console.log('appContext.ctx')
+        //     console.log(k)
         // }
+        let data={}
+        if(appContext.ctx.req && appContext.ctx.req.user){
+          logger.log('GOT A USER HERE')
+          appContext.ctx.reduxStore.dispatch({
+            type:SET_USER,
+            user:appContext.ctx.req.user    
+        })
+
+        }
         if(appContext.ctx.res){
-            logger.log(appContext.ctx.locals)
-            appContext.ctx.reduxStore.dispatch({
+          appContext.ctx.reduxStore.dispatch({
                 type:SET_CSRF,
                 csrf:appContext.ctx.res.locals.csrf_token_function()    
             })
         }
+
+        if(appContext.ctx && appContext.ctx.pathname){
+          let {app} = appContext.ctx.reduxStore.getState()
+          let path = appContext.ctx.pathname
+
+          console.log('Check for user?')
+          console.log()
+          if(path == '/login'){
+            if(app.user){
+              console.log('YOU ARE ALREADY LOGGED INNN!!!!!')
+            }
+          }
+        }
         
 
-        return {_app:'is good'}
+        return  appContext.ctx.reduxStore.getState() 
     }
 
 
   render () {
     const {Component, pageProps, reduxStore} = this.props
-    console.log('pageProps')
-    console.log(pageProps)
-    console.log('pageProps')
+    console.log({Component, pageProps, reduxStore})
+    // console.log('pageProps')
+    // console.log(pageProps)
+    // console.log('pageProps')
     return (
       <Container>
         <Provider store={reduxStore}>
-          <Component {...pageProps} />
+          <>
+          <ReduxToastr
+            timeOut={4000}
+            newestOnTop={false}
+            preventDuplicates
+            position="top-left"
+            transitionIn="fadeIn"
+            transitionOut="fadeOut"
+            progressBar
+            closeOnToastrClick/>
+            <Component {...pageProps} />
+            </>
         </Provider>
       </Container>
     )

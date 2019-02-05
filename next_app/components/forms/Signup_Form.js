@@ -1,10 +1,11 @@
 import React from "react";
 import Social_Buttons from "./Social_Buttons";
+// import fetch from "isomorphic-fetch";
 
 class Signup_Form extends React.Component {
   constructor(props) {
     super(props);
-    console.log('THS IS REGISTER FORM')
+    console.log('THS IS Signup FORM')
     console.log(props)
     this.state = {
 
@@ -18,14 +19,17 @@ class Signup_Form extends React.Component {
 
   handle_input(input, type) {
     this.setState({ [type]: input });
-    console.log({ input, type });
+    this.props.handle_input(input, type)
+
+    // console.log({ input, type });
   }
 
   handle_signup(event) {
-    alert('An SIGNUP: ' + this.state.value);
-    console.log('STOP!')
-    event.preventDefault();
+      const {email, password, confirm_password} = this.state
+      event.preventDefault();
+      this.props.handle_signup({email, password, confirm_password})
   }
+
 
   render() {
     return (

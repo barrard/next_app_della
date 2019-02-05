@@ -2,6 +2,9 @@ const { Router } = require("express");
 const Auth_Controller = require("../controllers/Auth_Controller");
 const passport = require("passport");
 const strats = require("../services/passport");
+const User = require('../controllers/User_Controller.js')
+const {ensure_not_logged_in, ensure_authenticated} = require('./../middleware/router_middleware.js');
+
 
 //PASSPORT FUNCTIONS
 passport.serializeUser(function(user, done) {
@@ -16,21 +19,21 @@ passport.deserializeUser(function(id, done) {
 
 passport.use("local", strats.local_login);
 
-function auth_user(req, res, next) {
-  passport.authenticate("local", {
-    failureRedirect: "/login"
-  });
-}
+// function auth_user(req, res, next) {
+//   passport.authenticate("local", {
+//     failureRedirect: "/login"
+//   });
+// }
 
 class AppRouter {
-  constructor() {
+  constructor(next_app) {
     // this.test = Router();
     // this.hello = Router();
     this.router = Router();
-    this.buildRoutes();
+    this.buildRoutes(next_app);
   }
 
-  buildRoutes() {
+  buildRoutes(next_app) {
     /* TEST ROUTER HANDLER */
     this.router.get("/fetch_get", (req, res)=>{
       res.send('GOT IT!')
@@ -43,14 +46,27 @@ class AppRouter {
           }
           res.json(data)
         });
+    /* GET LOGIN */
+    this.router.get('/login', [ensure_not_logged_in], (req, res)=>{
+      return next_app.render(req, res, '/login', '');
+
+    })
+
 
     /* Sign Up POST route */
-    this.router.post("/signup", Auth_Controller.sign_up);
+    this.router.post("/signup", 
+    Auth_Controller.sign_up);
+
+
+
 
     /* Login POST route */
-    this.router.post(
-      "/login", Auth_Controller.login);
+    this.router.post("/login",
+    [ensure_not_logged_in], Auth_Controller.login);
 
+    /* LOGOUT */
+    this.router.get('/logout', [ensure_authenticated], Auth_Controller.logout)
+    
     
 
     // this.test.get('/', (req, res) => {res.send('test')})
@@ -60,4 +76,4 @@ class AppRouter {
 
 const appRouter = new AppRouter();
 
-module.exports = appRouter;
+module.exports = (next_app) => new AppRouter(next_app);;

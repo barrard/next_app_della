@@ -2,16 +2,18 @@
   "name": "first_try",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "ssr-server.js",
   "scripts": {
     "dev": "nodemon ./server/ssr-server.js",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build ./next_app",
+    "export": "next export ./next_app",
+    "start": "next start ./next_app"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@grabrinc/isomorphic-logger": "^0.1.59",
+    "@sendgrid/mail": "^6.3.1",
     "@zeit/next-less": "^1.0.1",
     "@zeit/next-sass": "^1.0.1",
     "antd": "^3.13.0",
@@ -48,6 +50,9 @@
     "react": "^16.7.0",
     "react-dom": "^16.7.0",
     "react-redux": "^6.0.0",
+    "react-redux-toastr": "^7.4.7",
+    "react-toastr": "^3.0.0",
+    "react-transition-group": "^1.2.1",
     "redux": "^4.0.1",
     "redux-devtools-extension": "^2.13.8",
     "redux-thunk": "^2.3.0",

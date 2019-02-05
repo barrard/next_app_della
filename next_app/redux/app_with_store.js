@@ -21,11 +21,12 @@ export default (App) => {
   return class AppWithRedux extends React.Component {
 
     static async getInitialProps (appContext) {
+      console.log("getInitialProps app_with_store")
              /* Component, router, ctx */
-        // for(let k in appContext){
-        //     logger.log('getInitialProps appContect'.green)
-        //     logger.log(k)
-        // }
+        for(let k in appContext){
+            // logger.log('getInitialProps appContect'.green)
+            // logger.log(k)
+        }
         /* err, req, res, pathname, query, aspPath, reduxStore */
         // for(let k in appContext.ctx){
         //     logger.log('appContext.ctx'.yellow)

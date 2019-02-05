@@ -39,24 +39,26 @@ const routes = get_routes();
 next_app.prepare()
 .then(() => {
   const server = express()
+logger.log('I AM SERVER'.yellow)
 
-  middleware(server);
+  middleware(server, next_app);
+  
 
 
     
-  // server.get('*', (req, res) => {
-  //   const parsed_url = parse(req.url, true)
-  //   const {pathname, query = {} } = parsed_url
-  //   // const route = routes[pathname];
-  //   /* pull in front end routes and check against routes */
-  //   const route = routes[pathname];
-  //   if(route) {
-  //     logger.log(`hit the route here ${route}`)
-  //     return next_app.render(req, res, route.page, query);
-  //   }
+  server.get('*', (req, res) => {
+    const parsed_url = parse(req.url, true)
+    const {pathname, query = {} } = parsed_url
+    // const route = routes[pathname];
+    /* pull in front end routes and check against routes */
+    const route = routes[pathname];
+    if(route) {
+      logger.log(`hit the route here ${route.pathname}`)
+      return next_app.render(req, res, route.page, query);
+    }
 
-  //   return handle(req, res)
-  // })
+    return handle(req, res)
+  })
     
   server.listen(port, (err) => {
     if (err) throw err
