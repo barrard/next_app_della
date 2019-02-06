@@ -4,7 +4,7 @@ const Profile_Img = props => {
     return (
       <div>
         <img
-          src={`/user_profile_imgs/${img}`}
+          src={`/static/user_profile_imgs/${img}`}
           className="img-fluid"
         />
       </div>
@@ -15,7 +15,7 @@ const Profile_Img = props => {
         <span className="absolute top left zIndex1 white_transparent_background">
           <strong>Add a Profile pic</strong>
         </span>
-        <img src="/img/profile-placeholder.jpg" className="img-fluid" />
+        <img src="/static/img/profile-placeholder.jpg" className="img-fluid" />
       </div>
     );
   }

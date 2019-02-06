@@ -234,7 +234,13 @@ header.masthead {
   padding-top: 8rem;
   padding-bottom: 8rem
 }
-
+.nav_bar_logo{
+  width:100px;
+}
+ a{
+  color:#0275d8;
+}
+/* .bg-light{background-color:#f8f9fa!important} */
 /* .swiper-wrapper {
   display: -webkit-box;
 } */
@@ -1061,7 +1067,7 @@ table tr th {
 } */
 
 .thumbnail {
-  width: 75px;
+  height: 75px;
   border-radius: 5px;
   border: 1px solid black;
   padding: 1px;

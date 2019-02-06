@@ -32,13 +32,14 @@ class Auth_Controller {
       // [ { param: 'confirm_password',
       // msg: 'Password do not match',
       // value: '1' } ]
-      errors.forEach(err => {
-        req.session.messages.push({ danger: err.msg });
-      });
+      // errors.forEach(err => {
+      //   req.session.messages.push({ danger: err.msg });
+      // });
 
       logger.log("errors");
       res.send({errors});
     } else {
+      const errors = []//seperate errors from the form validation 
       try {
         logger.log("no errors".green);
         let user = await User.findOne({
@@ -46,12 +47,11 @@ class Auth_Controller {
         });
         if (user) {
           logger.log("Got a user with that email already".bgRed);
-          const errors = [
-            {
+            errors.push({
               msg: `The Email ${email} is already registered.`
-            }
-          ];
-          req.session.messages = [...errors];
+            })
+          
+          // req.session.messages = [...errors];
           return res.json({errors});
         } else {
           logger.log("no user with this email yet".bgGreen);
@@ -70,7 +70,8 @@ class Auth_Controller {
             if (!user) { 
               //TODO track failed logins by session.id 10 max?
               logger.log('sorry no user found')
-              return res.json({error:"Incorrect Username or Password"});
+              errors.push({msg:"Incorrect Username or Password"})
+              return res.json({errors});
             }
             logger.log('Should be ok to log this user in?')
             req.logIn(user, function(err) {
@@ -93,10 +94,10 @@ class Auth_Controller {
       } catch (err) {
         logger.log("err".red);
         logger.log(err);
-        req.session.messages.push({
-          danger: `Sorry an error occured trying to signup ${email}`
-        });
-        res.redirect("/signup");
+        errors.push({
+          msg: `Sorry an error occured trying to signup ${email}`
+        })
+        res.json({errors});
       }
     }
     // res.send(req.body)
@@ -106,13 +107,15 @@ class Auth_Controller {
     logger.log("login hit");
     logger.log('Body has')
     logger.log(req.body)
+    const errors = [];
     passport.authenticate("local", (err, user, info) => {
       logger.log({err, user, info})
       if (err) { return next(err); }
       if (!user) { 
         //TODO track failed logins by session.id 10 max?
         logger.log('sorry no user found')
-        return res.json({error:"Incorrect Username or Password"});
+        errors.push({msg:"Incorrect Username or Password"})
+        return res.json({errors});
       }
       logger.log('Should be ok to log this user in?')
       req.logIn(user, function(err) {

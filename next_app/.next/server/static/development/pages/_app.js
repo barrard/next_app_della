@@ -547,12 +547,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_PROFILE_IMGS", function() { return SET_PROFILE_IMGS; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_FIRST_NAME", function() { return SET_FIRST_NAME; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_CSRF", function() { return SET_CSRF; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_USER", function() { return SET_USER; });
@@ -604,14 +605,28 @@ var user_reducer = function user_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
-    case "SET_FIRST_NAME":
-      console.log('SET_FIRST_NAME');
-      console.log('SET_FIRST_NAME');
-      console.log(state); // return state
+    case "UPDATE_USER_PROFILE":
+      console.log(state);
+      console.log('UPDATE_USER_PROFILE');
+      console.log(action); // return state
 
       return _objectSpread({}, state, {
+        user: _objectSpread({}, state.user, _defineProperty({}, action.key, action.value))
+      });
+
+    case 'SET_PROFILE_IMGS':
+      return _objectSpread({}, state, {
         user: _objectSpread({}, state.user, {
-          firstname: action.input
+          profile_imgs: action.img_array
+        })
+      });
+
+    case "UPDATE_USER_CURRENT_ADDRESS":
+      return _objectSpread({}, state, {
+        user: _objectSpread({}, state.user, {
+          current_address: _objectSpread({}, state.user.current_address, {
+            formatted_address: action.value
+          })
         })
       });
 
@@ -673,11 +688,6 @@ var csrf_reducer = function csrf_reducer() {
 // }
 
 
-var app_reducer = {
-  user: user_reducer,
-  csrf: csrf_reducer,
-  locals: locals_reducer
-};
 var resucers = {
   toastr: react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__["reducer"],
   user: user_reducer,
@@ -686,6 +696,16 @@ var resucers = {
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(resucers); // ACTIONS
 
+var SET_PROFILE_IMGS = function SET_PROFILE_IMGS(img_array) {
+  return function (dispatch) {
+    console.log('SET_PROFILE_IMGS');
+    console.log(img_array);
+    return dispatch({
+      type: "SET_PROFILE_IMGS",
+      img_array: img_array
+    });
+  };
+};
 var SET_FIRST_NAME = function SET_FIRST_NAME(firstname) {
   return function (dispatch) {
     console.log('firstname ACTION'); // logger.log(firstname)

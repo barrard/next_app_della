@@ -16,11 +16,7 @@ export default class MyDocument extends Document {
         {/* React Resux Toastr  https://github.com/diegoddox/react-redux-toastr#readme */}
         <link href="https://diegoddox.github.io/react-redux-toastr/7.1/react-redux-toastr.min.css" rel="stylesheet" type="text/css" />
 
-          {/* <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossOrigin="anonymous"/> */}
 
-          {/* Import CSS for nprogress */}
-          {/* <link rel="stylesheet" href="/static/css/main.css"/> */}
-          {/* <link rel="stylesheet" href="/static/css/app.css"/> */}
         </Head>
         <body>
         <Google_Tag_Manager />

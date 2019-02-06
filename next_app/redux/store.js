@@ -30,15 +30,35 @@ export const actionTypes = {
 
 const user_reducer = (state={}, action)=>{
   switch(action.type){
-    case "SET_FIRST_NAME":
-    console.log('SET_FIRST_NAME')
-    console.log('SET_FIRST_NAME')
+    case "UPDATE_USER_PROFILE":
     console.log(state)
+    console.log('UPDATE_USER_PROFILE')
+    console.log(action)
     // return state
       return {...state,
       user:{
         ...state.user,
-        firstname:action.input
+        [action.key]:action.value
+      }
+    }
+    case 'SET_PROFILE_IMGS':
+    return{...state,
+      user:{
+        ...state.user,
+        profile_imgs:action.img_array
+      }
+
+    }
+
+    case "UPDATE_USER_CURRENT_ADDRESS":
+      return {...state,
+      user:{
+        ...state.user,
+        current_address:{
+        ...state.user.current_address,
+          formatted_address:action.value
+
+        }
       }
     }
 
@@ -98,11 +118,6 @@ const csrf_reducer = (state='', action) =>{
 //   }
 // }
 
-const app_reducer = {
-  user:user_reducer,
-  csrf:csrf_reducer,
-  locals:locals_reducer
-}
 
 const resucers ={
   toastr: toastrReducer,
@@ -114,6 +129,11 @@ const resucers ={
 const combined_reducers = combineReducers(resucers)
 
 // ACTIONS
+export const SET_PROFILE_IMGS = (img_array) => dispatch => {
+  console.log('SET_PROFILE_IMGS')
+  console.log(img_array)
+  return dispatch({ type: "SET_PROFILE_IMGS", img_array })
+}
 export const SET_FIRST_NAME = (firstname) => dispatch => {
   console.log('firstname ACTION')
   // logger.log(firstname)

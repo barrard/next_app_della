@@ -165,7 +165,7 @@ function setup_filereader(file, cb) {
     toast('That doesnt appear to be an image, try something with .png, .jpg, .jpeg etc...','ERROR')
   }
 }
-function upload_img(formData, url, cb) {
+function upload_img(_csrf,formData, url, cb) {
   console.log('ajax sending')
   console.log(_csrf)
   // formData.append('_csrf', _csrf)
@@ -223,7 +223,7 @@ function upload_img(formData, url, cb) {
     }
   });
 }
-function handle_img_upload(input, url, cb) {
+function handle_img_upload(_csrf, input, url, cb) {
   console.log('upload photo')
 
   if (window.File && window.FileReader && window.FileList && window.Blob) {
@@ -255,7 +255,7 @@ function handle_img_upload(input, url, cb) {
             data_sent = true
             // clearInterval(canvas_loop_interval)
             console.log('@@@@@@@@@@@@@@@2             Calling upload img @@@@@@@@@@@@@@@@@@@@@@@@@@@@2')
-            upload_img(formData, url, cb)
+            upload_img(_csrf, formData, url, cb)
 
           }else{console.error('dont send yet')}
         }else{

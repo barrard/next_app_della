@@ -70,7 +70,7 @@ class Main_Head extends React.Component{
 
    <link rel="stylesheet" href="https://unpkg.com/toaster-js/default.css" />
 
-   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ"
+   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
      crossOrigin="anonymous" />
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.css" />
    <link href="/static/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
@@ -80,7 +80,7 @@ class Main_Head extends React.Component{
    <link rel="stylesheet" href="/static/css/main.css"/>
 
    {/*  Custom styles for this template */}
-   <link href="/static/css/landing-page.min.css" rel="stylesheet" />
+   {/* <link href="/static/css/landing-page.min.css" rel="stylesheet" /> */}
    <link rel="stylesheet" href="/static/css/app.css" />
  
 

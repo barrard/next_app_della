@@ -2,7 +2,7 @@ import React from "react";
 import { connect } from "react-redux";
 import {toastr} from 'react-redux-toastr'
 import Router from 'next/router'
-
+import {SET_USER} from '../redux/store';
 import Signup_form from "../components/forms/Signup_Form.js";
 import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
 
@@ -79,13 +79,14 @@ class Signup extends React.Component {
       json.errors.map(err => {
         toastr.error('Error Message', `${err.msg}`)
       })
-      this.setState({
-        errors:json.errors.map(err => err)
-      })
-    }else if(json.success){
+      // this.setState({
+      //   errors:json.errors.map(err => err)
+      // })
+    }else if(json.success && json.user){
       //TODO notify login
       //Push page?
-      alert('you are signed up/in')
+      this.props.dispatch(SET_USER(json.user));
+
       toastr.success('New User', `You are being logged in as ${this.state.email}`)
       Router.push('/account-profile')
 

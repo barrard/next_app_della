@@ -1,11 +1,12 @@
 import React from "react";
 import { connect } from "react-redux";
 import fetch from "isomorphic-fetch";
+import {toastr} from 'react-redux-toastr'
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
 import Profile_Img from "../components/user/Profile_Img.js";
-import {SET_FIRST_NAME} from '../redux/store.js'
+import {SET_FIRST_NAME, SET_PROFILE_IMGS} from '../redux/store.js'
 
 class Account_Profile extends React.Component {
   constructor(props) {
@@ -22,7 +23,8 @@ class Account_Profile extends React.Component {
     };
 
     this.handle_input = this.handle_input.bind(this)
-
+    this.handle_profile_img_upload = this.handle_profile_img_upload.bind(this)
+    this.set_main_img = this.set_main_img.bind(this)
   }
   componentDidMount(){
     /* Init google maps and other things */
@@ -41,8 +43,9 @@ class Account_Profile extends React.Component {
     return {};
   }
 
-  handle_input(input, type) {
-    this.props.dispatch({type, input});
+  handle_input(value, type, key) {
+    console.log({value, type, key})
+    this.props.dispatch({type, value, key});
 
     // this.setState({ [type]: input });
     // this.props.handle_input(input, type)
@@ -128,11 +131,20 @@ class Account_Profile extends React.Component {
 
   handle_profile_img_upload(e) {
     var input = e.target;
-    handle_img_upload(input, "/upload_profile_imgs", photo_array => {
-      if (this.props.user.profile_imgs.length == 0 && Array.isArray(photo_array))
+    handle_img_upload(this.props.csrf, input, "/upload_profile_imgs", photo_array => {
+      console.log(photo_array)
+      if(photo_array.hasOwnProperty('img_processing')) {
+        return console.log(`img is in process ${photo_array.img_procesing}`)
+      }
+      if (this.props.user.profile_imgs.length == 0 && Array.isArray(photo_array)){
+        console.log(`User needs a main photo, so this is it ${photo_array[0]}`)
         this.set_main_img(photo_array[0]);
+      }
+        
         //TODO dispatch user action to update profile_imgs
-      account_profile_vue.user.profile_imgs = photo_array;
+        console.log('DISPATCH THE PHOTO ARRAY!!')
+        console.log(photo_array)
+        this.props.dispatch(SET_PROFILE_IMGS(photo_array)) 
     });
   }
 
@@ -165,9 +177,13 @@ class Account_Profile extends React.Component {
   }
 
   parse_address(place) {
+    console.log(place)
     // var street_number, route, locality,region,postal_code,country
     place.address_components.forEach(addr_compont => {
       let types = addr_compont.types;
+      console.log(this.props.user.current_address)
+      let {current_address} = this.props.user
+      console.log(current_address)
       if (types.indexOf("street_number") != -1) {
         this.props.user.current_address.street_number = addr_compont.short_name;
       }
@@ -202,8 +218,8 @@ class Account_Profile extends React.Component {
   }
 
   set_main_img(img) {
-    console.log(img);
-    this.props.user.main_profile_img = img;
+    this.handle_input(img, 'UPDATE_USER_PROFILE', 'main_profile_img')
+    // this.props.user.main_profile_img = img;
     this.state.save_state = false;
 
     this.auto_save();
@@ -222,10 +238,15 @@ class Account_Profile extends React.Component {
         lastname: this.props.user.lastname,
         main_profile_img: this.props.user.main_profile_img,
         biography: this.props.user.biography,
-        current_address: JSON.stringify(this.props.user.current_address),
+        current_address: this.props.user.current_address,
         user_youtube_link: this.props.user.user_youtube_link
       })
     });
+    let json = await resp.json()
+    if(json.updated_user) toastr.success(`Profile Saved`)
+
+    console.log(json.updated_user)
+
 
     //   toast('Profile Saved!!!', "DONE")
     // }else{
@@ -242,15 +263,14 @@ class Account_Profile extends React.Component {
     // console.log('this.props')
     // const user_imgs = ''
     const user_imgs = this.props.user.profile_imgs.map((img, key) => (
+      <div key={key}>{/* Need this div wrapper for styyylees */}
       <img
         className="thumbnail"
-        key={key}
-        onClick={set_main_img(img)}
-        src={`/user_profile_imgs/${img}`}
+        onClick={()=> this.set_main_img(img)}
+        src={`/static/user_profile_imgs/${img}`}
         alt="user profile image"
-      />
+      /></div>
     ));
-    console.log(this.props);
     return (
       <Main_Layout>
         <br />
@@ -278,7 +298,7 @@ class Account_Profile extends React.Component {
                       <label htmlFor="firstname">First Name</label>
                       <div>
                         <input
-                          onChange={()=> this.handle_input(event.target.value, "SET_FIRST_NAME")}
+                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'firstname')}
                           className="form-control"
                           type="text"
                           value={this.props.user.firstname}
@@ -293,9 +313,10 @@ class Account_Profile extends React.Component {
                       <label htmlFor="lastname">Last Name</label>
                       <div>
                         <input
+                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'lastname')}
                           className="form-control"
                           type="text"
-                          v-model=" user.lastname"
+                          value={this.props.user.lastname}
                           name="lastname"
                         />
                         <p className="form-text text-muted">
@@ -337,7 +358,7 @@ class Account_Profile extends React.Component {
                           className="form-control"
                           name="biography"
                           rows="3"
-                          onChange={()=> this.handle_input(event.target.value, "user.biography")}
+                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'biography')}
                           value={this.props.user.biography}
                         >
                           
@@ -358,7 +379,8 @@ class Account_Profile extends React.Component {
                         <input
                           className="form-control"
                           type="url"
-                          v-model=" user.user_youtube_link "
+                          value={this.props.user.user_youtube_link}
+                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'user_youtube_link')}
                           name="user_youtube_link"
                         />
                         <p className="form-text text-muted">
@@ -383,13 +405,17 @@ class Account_Profile extends React.Component {
                           </span>
                         </div>
                         <input
-                          v-model="user.current_address.formatted_address"
+                          value={this.props.user.current_address.formatted_address}
                           id="address_search"
                           type="text"
                           className="form-control"
                           placeholder="Begin typing address"
                           aria-label="Username"
                           aria-describedby="basic-addon1"
+                          onChange={()=> 
+                            this.handle_input(event.target.value,
+                              "UPDATE_USER_CURRENT_ADDRESS")
+                            }
                         />
                       </div>
                     </div>

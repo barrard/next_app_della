@@ -1,41 +1,49 @@
 import React from "react";
+import { withRouter } from "next/router";
+import Link from "next/link";
+
 class Account_Menu extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
   }
   render() {
+    //TODO ake this better with rendering an array?
+    // links=[{path:/account, name:'Account'}] etc....
+    let { pathname } = this.props.router;
+
     return (
       <>
         <ul className="nav nav-tabs hidden-sm-down">
           <li className="nav-item">
-            <a className="nav-link active" href="account">
-              Account
-            </a>
+            <Link href="/account" as="/account">
+              <a className={"nav-link "+(pathname === "/account" ? 'active' : '')}>Account</a>
+            </Link>
           </li>
           <li className="nav-item">
-            <a className="nav-link" href="account-profile">
-              Profile
-            </a>
+            <Link href="/account-profile" as="/account-profile">
+              <a className={"nav-link "+(pathname === "/account-profile" ? 'active' : '')}>Profile</a>
+            </Link>
           </li>
           <li className="nav-item">
-            <a className="nav-link" href="account-balances">
-              Token Balance
-            </a>
+            <Link href="/account-balances" as="/account-balances">
+              <a className={"nav-link "+(pathname === "/account-balances" ? 'active' : '')}>Token Balance</a>
+            </Link>
           </li>
           <li className="nav-item">
-            <a
-              className={!this.props.has_wallet ? "must_create_wallet" : ""}
-              className="nav-link"
-              href="account-wallet"
-            >
-              Wallet
-            </a>
+            <Link href="/account-wallet" as="/account-wallet">
+              <a
+                className={!this.props.has_wallet ? "must_create_wallet" : ""}
+                className={"nav-link "+(pathname === "" ? 'active' : '')}
+              >
+                Wallet
+              </a>
+            </Link>
           </li>
           <li className="nav-item">
-            <a className="nav-link" href="account-notifications">
-              Notifications
-            </a>
+            <Link href="/account-notifications" as="/account-notifications">
+              <a className={"nav-link "+(pathname === "/account-notifications" ? 'active' : '')}>Notifications</a>
+            </Link>
           </li>
         </ul>
 
@@ -57,37 +65,41 @@ class Account_Menu extends React.Component {
             </button>
             <div
               className="dropdown-menu"
-              style={{width: '100%'}}
+              style={{ width: "100%" }}
               aria-labelledby="btnGroupDrop1"
             >
               <li className="nav-item">
-                <a className="nav-link active" href="account">
-                  Account
-                </a>
+                <Link href="/account" as="/account">
+                  <a className={"nav-link "+(pathname === "/account" ? 'active' : '')} href="/account">
+                    Account
+                  </a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link " href="account-profile">
-                  Profile
-                </a>
+                <Link href="/account-profile" as="/account-profile">
+                  <a className={"nav-link "+(pathname === "/account-profile" ? 'active' : '')}>Profile</a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link " href="account-balances">
-                  Token Balance
-                </a>
+                <Link href="/account-balances" as="/account-balances">
+                  <a className={"nav-link "+(pathname === "/account-balances" ? 'active' : '')}>Token Balance</a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a
-                  className={!this.props.has_wallet ? "must_create_wallet" : ""}
-                  className="nav-link"
-                  href="account-wallet"
-                >
-                  Wallet
-                </a>
+                <Link href="/account-wallet" as="/account-wallet">
+                  <a
+                    className={
+                      !this.props.has_wallet ? "must_create_wallet" : ""
+                    }
+                    className={"nav-link "+(pathname === "/account-wallet" ? 'active' : '')}>
+                    Wallet
+                  </a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link " href="account-notifications">
-                  Notifications
-                </a>
+                <Link href="/account-notifications" as="/account-notifications">
+                  <a className={"nav-link "+(pathname === "/account-notifications" ? 'active' : '')}>Notifications</a>
+                </Link>
               </li>
             </div>
           </div>
@@ -96,4 +108,4 @@ class Account_Menu extends React.Component {
     );
   }
 }
-export default Account_Menu;
+export default withRouter(Account_Menu);

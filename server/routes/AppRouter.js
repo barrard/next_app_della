@@ -1,5 +1,7 @@
 const { Router } = require("express");
-const Auth_Controller = require("../controllers/Auth_Controller");
+const Auth_Controller = require("../controllers/Auth_Controller.js");
+const User_Controller = require("../controllers/User_Controller.js");
+
 const passport = require("passport");
 const strats = require("../services/passport");
 const User = require("../controllers/User_Controller.js");
@@ -49,12 +51,17 @@ class AppRouter {
       res.json(data);
     });
 
+
     /* update_user_profile */
-    this.router.post("/update_user_profile", [ensure_authenticated], (req, res) => {
-      res.send({ok:'ok'})
-      // return next_app.render(req, res, "/login", "");
-    });
+    this.router.post("/update_user_profile", [ensure_authenticated], 
+      User_Controller.update_user_profile);
+
+    /* Handle usre profile img uploads */
+    this.router.post("/upload_profile_imgs", [ensure_authenticated], 
+    User_Controller.upload_profile_imgs);
+    
     /* GET LOGIN */
+
     this.router.get("/login", [ensure_not_logged_in], (req, res) => {
       return next_app.render(req, res, "/login", "");
     });
