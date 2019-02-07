@@ -400,9 +400,10 @@ function getOrCreateStore(initialState) {
                     /* On the server we have acces to the req, res, and we can see if user exists */
 
                     if (appContext.ctx.req) {
-                      // logger.log('Guarns for sharns on the server')
+                      logger.log(appContext.router.pathname); // logger.log('Guarns for sharns on the server')
 
                       /* Set the CSRF everytime, from the server */
+
                       reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
                       /* Better yet, set all locals here */
 
@@ -532,7 +533,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 124
+              lineNumber: 126
             },
             __self: this
           }));
@@ -582,16 +583,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 var InitialState = {
   // app_state:{
-  csrf: "",
-  user: {},
-  locals: {} // },
-  //possible add user reducer?
-  // is_window:false,
-  // initial_state:'this is initial'
-  // lastUpdate: 0,
-  // csrf: '',
-  // count: 0
+  csrf: {
+    csrf: ""
+  },
+  user: {
+    user: {}
+  },
+  locals: {
+    locals: {}
+  },
+  crowdsales: {
+    crowdsales: [] // },
+    //possible add user reducer?
+    // is_window:false,
+    // initial_state:'this is initial'
+    // lastUpdate: 0,
+    // csrf: '',
+    // count: 0
 
+  }
 };
 var actionTypes = {
   SET_CSRF: "SET_CSRF",
@@ -602,6 +612,21 @@ var actionTypes = {
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
 
+};
+
+var crowdsale_reducer = function crowdsale_reducer() {
+  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var action = arguments.length > 1 ? arguments[1] : undefined;
+
+  switch (action.type) {
+    case "SET_CROWDSALES":
+      return {
+        crowdsales: action.crowdsales
+      };
+
+    default:
+      return state;
+  }
 };
 
 var user_reducer = function user_reducer() {
@@ -714,6 +739,7 @@ var csrf_reducer = function csrf_reducer() {
 
 
 var resucers = {
+  crowdsales: crowdsale_reducer,
   toastr: react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__["reducer"],
   user: user_reducer,
   csrf: csrf_reducer,

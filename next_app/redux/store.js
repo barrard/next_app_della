@@ -5,9 +5,10 @@ import { reducer as toastrReducer } from "react-redux-toastr";
 
 const InitialState = {
   // app_state:{
-  csrf: "",
-  user: {},
-  locals: {}
+  csrf:{csrf: ""},
+  user:{user: {}},
+  locals:{locals: {} },
+  crowdsales:{crowdsales:[]}
   // },
 
   //possible add user reducer?
@@ -29,6 +30,17 @@ export const actionTypes = {
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
 };
+
+const crowdsale_reducer = (state =[], action) =>{
+  switch (action.type){
+    case "SET_CROWDSALES":
+    return{
+      crowdsales: action.crowdsales
+    }
+    default:
+    return state
+  }
+}
 
 const user_reducer = (state = {}, action) => {
   switch (action.type) {
@@ -135,6 +147,7 @@ const csrf_reducer = (state = "", action) => {
 // }
 
 const resucers = {
+  crowdsales: crowdsale_reducer,
   toastr: toastrReducer,
   user: user_reducer,
   csrf: csrf_reducer,

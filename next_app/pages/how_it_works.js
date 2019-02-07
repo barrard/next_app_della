@@ -12,20 +12,21 @@ class How_It_Works extends React.Component {
   render() {
     return (
       <Landing_Page_Layout>
-        <div class="container-fluid">
-          <div class="bs-docs-section">
-            <div class="row mt-5 mb-5">
-              <div class="col-lg-12">
-                <div class="page-header text-center mb-5">
+        <div className="container-fluid">
+          <div className="bs-docs-section">
+            <div className="row mt-5 mb-5">
+              <div className="col-lg-12">
+                <div className="page-header text-center mb-5">
                   <h1>How it works</h1>
                 </div>
               </div>
             </div>
-            <div class="row mt-5">
-              <div class="col-lg-8 offset-lg-2">
-                <div class="bs-component">
+            <div className="row mt-5">
+              <div className="col-lg-8 offset-lg-2">
+                <div className="bs-component">
+                <h4>Qualify in a matter of minutes</h4>
                   <p>
-                    <h4>Qualify in a matter of minutes</h4> We leverage
+                     We leverage
                     artificial intelligence and machine learning to qualify you.
                     We call this Altruistic Proofs. We believe people are more
                     than their credit score. Altruistic Proofs use ethos,
@@ -37,49 +38,55 @@ class How_It_Works extends React.Component {
                     start the process a month prior to familiarize yourself with
                     the process.
                   </p>
+                  <h4>Skin in the game.</h4>
                   <p>
-                    <h4>Skin in the game.</h4> You will be required to
+                     You will be required to
                     contribute to the purchase. Your down payment can be as
                     little as two month rent payment based on average rent in
                     your selected area. Need help with the down payment we’ve
                     got your back, contact us and we will get you dialed in.
                   </p>
+                  <h4>Ready set let’s roll..</h4>
                   <p>
-                    <h4>Ready set let’s roll..</h4> We will issue Commitment to
+                     We will issue Commitment to
                     Close. This will allow you to purchase the home immediately
                     via an all cash offer, this eliminates any and all financing
                     addendums or hang-ups during the process. We purchase the
                     home with you no need for 3rd party agents or brokers.
                   </p>
+                  <h4>Closing time.</h4>
                   <p>
-                    <h4>Closing time.</h4> Use our buying power to purchase
+                     Use our buying power to purchase
                     making an “all cash offer”. appreciation sharing is a simple
                     form of shared ownership. We buy the home together. You sign
                     a 3-year shared appreciation agreement with a 90-day right
                     to buy out our share. We each contribute to the purchase you
                     have Exclusive Right to Occupy the subject property.{" "}
                   </p>
-
+                  <h4>Moving time!</h4>
                   <p>
-                    <h4>Moving time!</h4> You move in as soon as we record. You
+                     You move in as soon as we record. You
                     maintain the upkeep, and are responsible for property taxes,
                     homeowner’s insurance and HOA fees, in the end the all
                     parties share the home appreciation.
                   </p>
-
-                  <p>
-                    <h4>
+                  <h4>
                       Tokenization of homeownership and shared appreciation
-                    </h4>{" "}
+                    </h4>
+                  <p>
+                    
                     Upon the purchase of your home you will finalize your shared
                     tokenization. The crowd will participate up to your down
                     payment, creating your final shared token.
                   </p>
 
                   <br />
-                  <h3>Homebuyer Journey / Contract Life Cycle</h3>
+                  <hr/>
+                  <h3 className="flex_center">Homebuyer Journey / Contract Life Cycle</h3>
+                  <br />
+                  <h4>Shared appreciation Process</h4>
                   <p>
-                    <h4>Shared appreciation Process</h4> James homebuyer is
+                     James homebuyer is
                     purchasing 5150 Blue Sky street with 20% down contributing
                     to the purchase. Upon his pre-approval he creates a
                     Three-Year Term for a Shared Equity Crowdfund Campaign. The

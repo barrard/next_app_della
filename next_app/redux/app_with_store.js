@@ -26,6 +26,7 @@ export default App => {
   return class AppWithRedux extends React.Component {
     static async getInitialProps(appContext) {
       console.log("getInitialProps app_with_store");
+      
       /* Component, router, ctx */
       // for (let k in appContext) {
         // logger.log('getInitialProps appContect'.green)
@@ -45,6 +46,7 @@ export default App => {
 
       /* On the server we have acces to the req, res, and we can see if user exists */
       if (appContext.ctx.req) {
+        logger.log(appContext.router.pathname)
         // logger.log('Guarns for sharns on the server')
         /* Set the CSRF everytime, from the server */
         reduxStore.dispatch(SET_CSRF(appContext.ctx.res.locals.csrf_token_function()))

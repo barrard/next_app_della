@@ -9,7 +9,7 @@ module.exports = () => {
     '/account-wallet':{page:'/account-wallet'},
     '/account-notifications':{page:'/account-notifications'},
     '/about':{page:'/about'},
-    // '/about':{page:'/about'},
+    '/explore':{page:'/explore'},
     // '/about':{page:'/about'},
     '/faqs':{page:'/faqs'},
     '/how-it-works':{page:'/how_it_works'},
