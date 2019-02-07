@@ -48,29 +48,34 @@ class Landing_Page_Nav extends React.Component {
                   <span className="sr-only">(current)</span>
                 </a>
               </li>
-              <li className="nav-item dropdown">
-                <a
-                  className="nav-link dropdown-toggle"
-                  data-toggle="dropdown"
-                  href="#"
-                  role="button"
-                  aria-haspopup="true"
-                  aria-expanded="false"
-                >
-                  Find Out More!
-                </a>
-                <div className="dropdown-menu">
-                  <a className="nav-link dropdown-item" href="/how_it_works">
+
+              <li className="nav-item">
+
+             <Link href="/how_it_works" as="/how-it-works">
+             <a className="nav-link" >
                     <i className="" /> How It Works
                   </a>
-                  <a className="nav-link dropdown-item" href="/about">
+             </Link>
+                </li>
+                <li className="nav-item">
+
+                  <Link href="/about">
+                  <a className="nav-link" >
                     <i className="" /> About us
                   </a>
-                  <a className="nav-link dropdown-item" href="/faqs">
+                  </Link>
+                  </li>
+
+                  <li className="nav-item">
+
+                  <Link href="/faqs">
+                  <a className="nav-link" >
                     <i className="" /> FAQs
                   </a>
-                </div>
-              </li>
+                  </Link>
+                  </li>
+
+
             </ul>
             <ul className="navbar-nav">
               <li className="nav-item">

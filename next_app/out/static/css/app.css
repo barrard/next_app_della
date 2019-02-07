@@ -1388,3 +1388,7 @@ body {
   opacity: 0.01;
   transition: opacity 300ms ease-in;
 }
+
+.navbar-nav .dropdown-menu{
+  position: absolute;
+}

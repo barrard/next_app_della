@@ -1,9 +1,19 @@
 import React from "react";
+import { connect } from "react-redux";
+
 import Link from "next/link";
 class Main_Nav extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
+
+    this.add_absolute_position_to_dropdown = this.add_absolute_position_to_dropdown.bind(this)
+  }
+
+  add_absolute_position_to_dropdown(){
+    let dropdown = document.querySelector('#user_profile_nav_dropdown')
+    dropdown.classList.toggle('absolute')
+
   }
   render() {
     return (
@@ -20,7 +30,7 @@ class Main_Nav extends React.Component {
           >
             <span className="navbar-toggler-icon" />
           </button>
-          <Link href="landing" as="/">
+          <Link href="/landing" as="/">
             <a className="navbar-brand">
               <img
                 className="nav_bar_logo"
@@ -56,6 +66,43 @@ class Main_Nav extends React.Component {
               </li>
             </ul>
             <ul className="navbar-nav">
+            <ul className="navbar-nav">
+        <li className="nav-item dropdown pr-5" onClick={this.add_absolute_position_to_dropdown}>
+          <a href="#" 
+            className="avatar nav-link dropdown-toggle" 
+            data-toggle="dropdown" href="#" role="button" 
+            aria-haspopup="true"
+            aria-expanded="false">
+
+            {this.props.user.main_profile_img &&
+              <img 
+               
+              src={`/static/user_profile_imgs/${this.props.user.main_profile_img}`} 
+              width="45" className="img-fluid rounded-circle" />}
+
+            {!this.props.user.main_profile_img &&
+            <img 
+              src="/static/img/profile-placeholder.jpg" 
+              width="45" className="img-fluid rounded" />}
+
+
+          </a>
+          <div className="dropdown-menu" id="user_profile_nav_dropdown">
+            <a className="nav-link dropdown-item" href="/account-profile">
+              {this.props.user.firstname}{" "}
+              {this.props.user.lastname}</a>
+            <a className="nav-link dropdown-item" href="/logout"><i className="fa fa-sign-out" aria-hidden="true"></i> Logout</a>
+            <Link href="/account-balances">
+            <a className="nav-link dropdown-item">Token Balance</a>
+            </Link>
+            <Link  href="/account-wallet">
+            <a className="nav-link dropdown-item">Wallet</a>
+            </Link>
+          </div>
+        </li>
+   
+
+      </ul>
             <li className="nav-item">
                 <Link href="/logout">
                 <a
@@ -74,4 +121,10 @@ class Main_Nav extends React.Component {
     );
   }
 }
-export default Main_Nav;
+
+function mapStateToProps(state) {
+  const { user, csrf, locals } = state;
+  return { ...user, ...csrf, ...locals };
+}
+
+export default connect(mapStateToProps)(Main_Nav);

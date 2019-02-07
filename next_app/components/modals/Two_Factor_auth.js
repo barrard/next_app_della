@@ -209,14 +209,17 @@ class Two_Factor_Auth extends React.Component{
                         <label for="Wallet Password">Password</label>
                       </div>
                       <div class='col-sm-4 flex_center'>
-                          <input :className="[!incorrect_wallet_password ? 'is_valid' : 'is_invalid']" type="password" placeholder="Wallet Password" v-model="two_factor_auth.wallet_password">
+                          <input 
+                            className={!incorrect_wallet_password ? 'is_valid' : 'is_invalid'}
+                            type="password" placeholder="Wallet Password" 
+                            value={this.state.two_factor_auth.wallet_password}>
                         </div>
 
                       <div class='col-sm-4 flex_center'>
-                        <button @click="submit_singed_tansaction" 
-                          :disabled ="remaining_balance < 0 || 
+                        <button onClick="submit_singed_tansaction" 
+                          disabled ={remaining_balance < 0 || 
                                       transaction_in_progress  || 
-                                      !two_factor_auth.wallet_password" 
+                                      !two_factor_auth.wallet_password}
                           className="btn btn-sm btn-primary">
                             Submit
                         </button>

@@ -273,11 +273,12 @@ class Account_Profile extends React.Component {
     ));
     return (
       <Main_Layout>
-        <br />
+     
         <div className="container-fluid" id="account_profile_vue">
           <div className="row">
             <div className="col-sm-12">
-              <h1>Settings</h1>
+            <br />
+              <h1>Profile</h1>
               <br />
               <br />
               <Account_Menu 

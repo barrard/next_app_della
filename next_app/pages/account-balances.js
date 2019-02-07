@@ -479,7 +479,7 @@ class Account_Balances extends React.Component {
               <h1>Your Tokens</h1>
               <br />
               <br />
-              <Account_Menu />
+              <Account_Menu has_wallet={this.props.user.has_wallet} />
               <br />
               <br />
             </div>
@@ -527,11 +527,10 @@ class Account_Balances extends React.Component {
                   </div>
                 )}{" "}
                 {/* User has token*/}
-
                 {!this.props.user.tokens.length && (
                   <div className="col-sm-12">You don't have any tokens</div>
-                )}{/* User has NO TOKENS */}
-                
+                )}
+                {/* User has NO TOKENS */}
               </div>
             </div>
             <div class="col-sm-6 overflow-y md_fixed_height">
@@ -577,9 +576,12 @@ class Account_Balances extends React.Component {
                   </div>
                 )}
 
-{!this.props.user.bids_for_tokens.length && (
-                  <div className="col-sm-12">You don't have any bids for tokens</div>
-                )}{/* User has NO BIDS for  TOKENS */}
+                {!this.props.user.bids_for_tokens.length && (
+                  <div className="col-sm-12">
+                    You don't have any bids for tokens
+                  </div>
+                )}
+                {/* User has NO BIDS for  TOKENS */}
               </div>
             </div>
             <div class="col-sm-6 overflow-y md_fixed_height">
@@ -625,8 +627,11 @@ class Account_Balances extends React.Component {
                   </div>
                 )}
                 {!this.props.user.tokens_for_sale.length && (
-                  <div className="col-sm-12">You don't have any tokens for sale</div>
-                )}{/* User has NO BIDS for  TOKENS */}
+                  <div className="col-sm-12">
+                    You don't have any tokens for sale
+                  </div>
+                )}
+                {/* User has NO BIDS for  TOKENS */}
               </div>
             </div>
           </div>

@@ -11,11 +11,15 @@
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/account-balances": [
+    "/faqs": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/account-profile": [
+    "/about": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/how_it_works": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

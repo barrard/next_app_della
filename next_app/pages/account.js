@@ -186,7 +186,7 @@ class Account extends React.Component {
         <div className="row">
           <div className="col-sm-12">
             <br />
-            <h1>Settings</h1>
+            <h1>Account</h1>
             <br />
             <br />
             <Account_Menu has_wallet={this.props.user.has_wallet} />
