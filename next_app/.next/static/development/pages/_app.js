@@ -14497,7 +14497,7 @@ function getOrCreateStore(initialState) {
           var _getInitialProps = _asyncToGenerator(
           /*#__PURE__*/
           _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(appContext) {
-            var reduxStore, locals, user, primary_email, _appContext$ctx, pathname, res, _reduxStore, state, _user, _primary_email, appProps;
+            var reduxStore, locals, user, has_email_token, has_phone_token, _appContext$ctx, pathname, res, _reduxStore, state, _user, appProps;
 
             return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
               while (1) {
@@ -14527,21 +14527,25 @@ function getOrCreateStore(initialState) {
                       // logger.log('Guarns for sharns on the server')
 
                       /* Set the CSRF everytime, from the server */
-                      // reduxStore.dispatch({
-                      //   type: SET_CSRF,
-                      //   csrf: appContext.ctx.res.locals.csrf_token_function()
-                      // });
                       reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
                       /* Better yet, set all locals here */
 
                       locals = appContext.ctx.res.locals;
+                      logger.log({
+                        locals: locals
+                      });
                       reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_LOCALS"])(locals));
 
                       if (appContext.ctx.req.user) {
-                        // logger.log("GOT A USER HERE");
-                        user = appContext.ctx.req.user;
-                        primary_email = user.primary_email; // logger.log({primary_email})
+                        logger.log('appContext.ctx.req.user');
+                        user = appContext.ctx.req.user._doc;
+                        logger.log(user); // for(let k in user)user[k] = user[k]
 
+                        logger.log(appContext.ctx.req.session);
+                        has_email_token = appContext.ctx.req.session.email_token;
+                        has_phone_token = appContext.ctx.req.session.phone_token;
+                        user.has_email_token = has_email_token ? true : false;
+                        user.has_phone_token = has_phone_token ? true : false;
                         reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_USER"])(user));
                       }
                     }
@@ -14549,7 +14553,7 @@ function getOrCreateStore(initialState) {
 
 
                     if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
-                      _context.next = 19;
+                      _context.next = 18;
                       break;
                     }
 
@@ -14558,8 +14562,7 @@ function getOrCreateStore(initialState) {
                     // logger.log(state.user.user)
 
                     _user = state.user; // logger.log("user")
-
-                    _primary_email = _user.primary_email; // logger.log({primary_email})
+                    // logger.log({primary_email})
                     // logger.log("Check for user?");
 
                     console.log({
@@ -14567,7 +14570,7 @@ function getOrCreateStore(initialState) {
                     }); //TODO make thiss a function, and just pass in app,  path?
 
                     if (!Object.keys(_user).length) {
-                      _context.next = 18;
+                      _context.next = 17;
                       break;
                     }
 
@@ -14576,7 +14579,7 @@ function getOrCreateStore(initialState) {
 
                     if (!(pathname == "/login" || pathname == "/landing" || //this is maped p asPath '/'
                     pathname == "/signup")) {
-                      _context.next = 16;
+                      _context.next = 15;
                       break;
                     }
 
@@ -14594,33 +14597,33 @@ function getOrCreateStore(initialState) {
 
                     return _context.abrupt("return", {});
 
-                  case 16:
-                    _context.next = 19;
+                  case 15:
+                    _context.next = 18;
                     break;
 
-                  case 18:
+                  case 17:
                     console.log('NO USER HERE');
 
-                  case 19:
+                  case 18:
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 24;
+                      _context.next = 23;
                       break;
                     }
 
-                    _context.next = 23;
+                    _context.next = 22;
                     return App.getInitialProps(appContext);
 
-                  case 23:
+                  case 22:
                     appProps = _context.sent;
 
-                  case 24:
+                  case 23:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 25:
+                  case 24:
                   case "end":
                     return _context.stop();
                 }
@@ -14653,7 +14656,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 121
+              lineNumber: 124
             },
             __self: this
           }));
@@ -14671,12 +14674,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_USER_PROFILE", function() { return UPDATE_USER_PROFILE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_PROFILE_IMGS", function() { return SET_PROFILE_IMGS; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_FIRST_NAME", function() { return SET_FIRST_NAME; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_CSRF", function() { return SET_CSRF; });
@@ -14700,7 +14704,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 var InitialState = {
   // app_state:{
-  csrf: '',
+  csrf: "",
   user: {},
   locals: {} // },
   //possible add user reducer?
@@ -14712,10 +14716,10 @@ var InitialState = {
 
 };
 var actionTypes = {
-  SET_CSRF: 'SET_CSRF',
-  SET_USER: 'SET_USER',
-  SET_LOCALS: 'SET_LOCALS',
-  SET_FIRST_NAME: 'SET_FIRST_NAME' // IS_WINDOW: 'IS_WINDOW',
+  SET_CSRF: "SET_CSRF",
+  SET_USER: "SET_USER",
+  SET_LOCALS: "SET_LOCALS",
+  SET_FIRST_NAME: "SET_FIRST_NAME" // IS_WINDOW: 'IS_WINDOW',
   // INCREMENT: 'INCREMENT',
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
@@ -14729,19 +14733,37 @@ var user_reducer = function user_reducer() {
   switch (action.type) {
     case "UPDATE_USER_PROFILE":
       console.log(state);
-      console.log('UPDATE_USER_PROFILE');
+      console.log("UPDATE_USER_PROFILE");
       console.log(action); // return state
 
       return _objectSpread({}, state, {
         user: _objectSpread({}, state.user, _defineProperty({}, action.key, action.value))
       });
 
-    case 'SET_PROFILE_IMGS':
+    /* Sets an array of profile imgs */
+
+    case "SET_PROFILE_IMGS":
       return _objectSpread({}, state, {
         user: _objectSpread({}, state.user, {
           profile_imgs: action.img_array
         })
       });
+    // case 'SET_PROFILE_IMGS':
+    // return{...state,
+    //   user:{
+    //     ...state.user,
+    //     primary_email:action.img_array
+    //   }
+    // }
+
+    /* Initialize edit email verification */
+    // case 'SET_PROFILE_IMGS':
+    // return{...state,
+    //   user:{
+    //     ...state.user,
+    //     profile_imgs:action.img_array
+    //   }
+    // }
 
     case "UPDATE_USER_CURRENT_ADDRESS":
       return _objectSpread({}, state, {
@@ -14772,13 +14794,16 @@ var locals_reducer = function locals_reducer() {
         locals: action.locals
       });
 
+    case "UPDATE_LOCALS":
+      return _objectSpread({}, state, _defineProperty({}, action.key, action.value));
+
     default:
       return state;
   }
 };
 
 var csrf_reducer = function csrf_reducer() {
-  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "";
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
@@ -14818,9 +14843,19 @@ var resucers = {
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(resucers); // ACTIONS
 
+var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref) {
+  var key = _ref.key,
+      value = _ref.value;
+  var type = "UPDATE_USER_PROFILE";
+  return dispatch({
+    type: type,
+    key: key,
+    value: value
+  });
+};
 var SET_PROFILE_IMGS = function SET_PROFILE_IMGS(img_array) {
   return function (dispatch) {
-    console.log('SET_PROFILE_IMGS');
+    console.log("SET_PROFILE_IMGS");
     console.log(img_array);
     return dispatch({
       type: "SET_PROFILE_IMGS",
@@ -14830,7 +14865,7 @@ var SET_PROFILE_IMGS = function SET_PROFILE_IMGS(img_array) {
 };
 var SET_FIRST_NAME = function SET_FIRST_NAME(firstname) {
   return function (dispatch) {
-    console.log('firstname ACTION'); // logger.log(firstname)
+    console.log("firstname ACTION"); // logger.log(firstname)
 
     return dispatch({
       type: actionTypes.SET_FIRST_NAME,
@@ -14840,7 +14875,7 @@ var SET_FIRST_NAME = function SET_FIRST_NAME(firstname) {
 };
 var SET_CSRF = function SET_CSRF(csrf) {
   return function (dispatch) {
-    console.log('csrf ACTION'); // logger.log(csrf)
+    console.log("csrf ACTION"); // logger.log(csrf)
 
     return dispatch({
       type: actionTypes.SET_CSRF,
@@ -14850,7 +14885,7 @@ var SET_CSRF = function SET_CSRF(csrf) {
 };
 var SET_USER = function SET_USER(user) {
   return function (dispatch) {
-    console.log('user ACTION'); // logger.log(user.primary_email)
+    console.log("user ACTION"); // logger.log(user.primary_email)
 
     return dispatch({
       type: actionTypes.SET_USER,
@@ -14860,7 +14895,7 @@ var SET_USER = function SET_USER(user) {
 };
 var SET_LOCALS = function SET_LOCALS(locals) {
   return function (dispatch) {
-    console.log('locals ACTION'); // logger.log(locals)
+    console.log("locals ACTION"); // logger.log(locals)
 
     return dispatch({
       type: actionTypes.SET_LOCALS,

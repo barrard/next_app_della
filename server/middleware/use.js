@@ -101,7 +101,7 @@ app.use((req, res, next) => {
 
   
   res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
-  // res.locals.current_eth_price = DATA.get('current_eth_price') || '0'
+  res.locals.current_eth_price = 100 /* DATA.get('current_eth_price') || '0' */
   res.locals.csrf_token_function = req.csrfToken
   res.locals.user = req.user || null;
   res.locals.session_messages = req.session.messages
@@ -112,6 +112,13 @@ app.use((req, res, next) => {
   res.locals.SOCKET_PORT = process.env.SOCKET_PORT
   res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
   res.locals.GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY
+  res.locals.PHONE_TOKEN_LENGTH = process.env.PHONE_TOKEN_LENGTH
+  /* SEE IF USER HAS TOKENS FOR EMAIL/PHONE VERIFICATION */
+  let has_email_token = req.session.has_email_token
+  let has_phone_token = req.session.has_phone_token
+  if(has_email_token)res.locals.has_email_token = true
+  if(has_phone_token)res.locals.has_phone_token = true
+  
 
   req.session.messages = []
   // logger.log(req.session.messages)

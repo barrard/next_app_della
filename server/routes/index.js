@@ -4,6 +4,9 @@ module.exports = () => {
 
     '/campaign':{page:'/campaign'},
     '/signup':{page:'/signup'},
+    '/account':{page:'/account'},
+    '/account-balances':{page:'/account-balances'},
+    // '/login':{page:'/login'},
     // '/login':{page:'/login'},
     '/account-profile':{page:'/account-profile'},
 

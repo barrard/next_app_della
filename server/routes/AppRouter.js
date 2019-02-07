@@ -38,18 +38,26 @@ class AppRouter {
   }
 
   buildRoutes(next_app) {
-    /* TEST ROUTER HANDLER */
-    this.router.get("/fetch_get", (req, res) => {
-      res.send("GOT IT!");
-    });
-    /* TEST ROUTER HANDLER */
-    this.router.get("/json", (req, res) => {
-      const data = {
-        d: 1,
-        l: 2
-      };
-      res.json(data);
-    });
+/* Should split these up to help organize */
+/* All Route/handlers mapped to controllers */
+
+    /* verify_email */
+    this.router.get("/verify_email", [ensure_authenticated], 
+    User_Controller.verify_email);
+
+    /* resend_email_verification */
+    this.router.post("/resend_email_verification", [ensure_authenticated], 
+    User_Controller.resend_email_verification);
+
+    /* verify_phone_token */
+    this.router.post("/verify_phone_token", [ensure_authenticated], 
+      User_Controller.verify_phone_token);
+
+
+    /* update_user_profile */
+    this.router.post("/send_phone_verification", [ensure_authenticated], 
+      User_Controller.send_phone_verification);
+
 
 
     /* update_user_profile */

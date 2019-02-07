@@ -47,20 +47,24 @@ export default App => {
       if (appContext.ctx.req) {
         // logger.log('Guarns for sharns on the server')
         /* Set the CSRF everytime, from the server */
-        // reduxStore.dispatch({
-        //   type: SET_CSRF,
-        //   csrf: appContext.ctx.res.locals.csrf_token_function()
-        // });
         reduxStore.dispatch(SET_CSRF(appContext.ctx.res.locals.csrf_token_function()))
         /* Better yet, set all locals here */
         let locals = appContext.ctx.res.locals;
+        logger.log({locals})
         reduxStore.dispatch(SET_LOCALS(locals));
         if(appContext.ctx.req.user){
-          // logger.log("GOT A USER HERE");
-          let user = appContext.ctx.req.user;
-          let {primary_email} = user
-          // logger.log({primary_email})
+          logger.log('appContext.ctx.req.user')
+          var user = appContext.ctx.req.user._doc;
+          logger.log(user)
+          // for(let k in user)user[k] = user[k]
+          logger.log(appContext.ctx.req.session)
+          let has_email_token = appContext.ctx.req.session.email_token
+          let has_phone_token = appContext.ctx.req.session.phone_token
+          user.has_email_token = has_email_token ? true : false
+          user.has_phone_token = has_phone_token ? true : false
+
           reduxStore.dispatch(SET_USER(user));
+
         }
       }
     /* This could run on server or client, we should always have access to pathane, and redux */
@@ -71,7 +75,6 @@ export default App => {
         // logger.log(state.user.user)
         let {user} = state
         // logger.log("user")
-        const  {primary_email} = user
         // logger.log({primary_email})
         // logger.log("Check for user?");
         console.log({pathname})

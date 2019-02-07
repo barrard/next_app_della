@@ -54,6 +54,7 @@ const user_schema = mongoose.Schema({
   },
   primary_phone:{
     type: String,
+    default:''
     // unique: true,
   },
   phone_numbers:{

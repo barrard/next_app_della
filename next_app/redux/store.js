@@ -1,11 +1,13 @@
-import { createStore, applyMiddleware, combineReducers } from 'redux'
-import { composeWithDevTools } from 'redux-devtools-extension'
-import thunkMiddleware from 'redux-thunk'
-import {reducer as toastrReducer} from 'react-redux-toastr'
+import { createStore, applyMiddleware, combineReducers } from "redux";
+import { composeWithDevTools } from "redux-devtools-extension";
+import thunkMiddleware from "redux-thunk";
+import { reducer as toastrReducer } from "react-redux-toastr";
 
 const InitialState = {
   // app_state:{
-    csrf:'',  user:{ }, locals:{}
+  csrf: "",
+  user: {},
+  locals: {}
   // },
 
   //possible add user reducer?
@@ -15,88 +17,102 @@ const InitialState = {
   // lastUpdate: 0,
   // csrf: '',
   // count: 0
-}
+};
 
 export const actionTypes = {
-  SET_CSRF:'SET_CSRF',
-  SET_USER:'SET_USER',
-  SET_LOCALS:'SET_LOCALS',
-  SET_FIRST_NAME:'SET_FIRST_NAME'
+  SET_CSRF: "SET_CSRF",
+  SET_USER: "SET_USER",
+  SET_LOCALS: "SET_LOCALS",
+  SET_FIRST_NAME: "SET_FIRST_NAME"
   // IS_WINDOW: 'IS_WINDOW',
   // INCREMENT: 'INCREMENT',
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
-}
+};
 
-const user_reducer = (state={}, action)=>{
-  switch(action.type){
+const user_reducer = (state = {}, action) => {
+  switch (action.type) {
     case "UPDATE_USER_PROFILE":
-    console.log(state)
-    console.log('UPDATE_USER_PROFILE')
-    console.log(action)
-    // return state
-      return {...state,
-      user:{
-        ...state.user,
-        [action.key]:action.value
-      }
-    }
-    case 'SET_PROFILE_IMGS':
-    return{...state,
-      user:{
-        ...state.user,
-        profile_imgs:action.img_array
-      }
-
-    }
+      console.log(state);
+      console.log("UPDATE_USER_PROFILE");
+      console.log(action);
+      // return state
+      return {
+        ...state,
+        user: {
+          ...state.user,
+          [action.key]: action.value
+        }
+      };
+    /* Sets an array of profile imgs */
+    case "SET_PROFILE_IMGS":
+      return {
+        ...state,
+        user: {
+          ...state.user,
+          profile_imgs: action.img_array
+        }
+      };
+    // case 'SET_PROFILE_IMGS':
+    // return{...state,
+    //   user:{
+    //     ...state.user,
+    //     primary_email:action.img_array
+    //   }
+    // }
+    /* Initialize edit email verification */
+    // case 'SET_PROFILE_IMGS':
+    // return{...state,
+    //   user:{
+    //     ...state.user,
+    //     profile_imgs:action.img_array
+    //   }
+    // }
 
     case "UPDATE_USER_CURRENT_ADDRESS":
-      return {...state,
-      user:{
-        ...state.user,
-        current_address:{
-        ...state.user.current_address,
-          formatted_address:action.value
-
+      return {
+        ...state,
+        user: {
+          ...state.user,
+          current_address: {
+            ...state.user.current_address,
+            formatted_address: action.value
+          }
         }
-      }
-    }
+      };
 
     case actionTypes.SET_USER:
       return {
         user: action.user
-    }
+      };
 
-    default: return state
-
+    default:
+      return state;
   }
-}
+};
 
-const locals_reducer = (state={}, action) =>{
-  switch(action.type){
+const locals_reducer = (state = {}, action) => {
+  switch (action.type) {
     case "SET_LOCALS":
-      return {...state, 
-        locals:action.locals
-    }
+      return { ...state, locals: action.locals };
+    case "UPDATE_LOCALS":
+      return { ...state, [action.key]: action.value };
 
-    default: return state
-
+    default:
+      return state;
   }
-}
+};
 
-const csrf_reducer = (state='', action) =>{
-  switch(action.type){
+const csrf_reducer = (state = "", action) => {
+  switch (action.type) {
     case "SET_CSRF":
       return {
         csrf: action.csrf
-    }
-    default: return state
-
+      };
+    default:
+      return state;
   }
-}
-
-
-
+};
 
 // REDUCERS
 // const app_reducer = (state={}, action) => {
@@ -114,53 +130,58 @@ const csrf_reducer = (state='', action) =>{
 //         user: action.user
 //       }
 
-    // default: return state
+// default: return state
 //   }
 // }
 
-
-const resucers ={
+const resucers = {
   toastr: toastrReducer,
-  user:user_reducer,
-  csrf:csrf_reducer,
-  locals:locals_reducer
-} 
+  user: user_reducer,
+  csrf: csrf_reducer,
+  locals: locals_reducer
+};
 
-const combined_reducers = combineReducers(resucers)
+const combined_reducers = combineReducers(resucers);
 
 // ACTIONS
-export const SET_PROFILE_IMGS = (img_array) => dispatch => {
-  console.log('SET_PROFILE_IMGS')
-  console.log(img_array)
-  return dispatch({ type: "SET_PROFILE_IMGS", img_array })
-}
-export const SET_FIRST_NAME = (firstname) => dispatch => {
-  console.log('firstname ACTION')
+export const UPDATE_USER_PROFILE = ({ key, value }) => {
+  const type = "UPDATE_USER_PROFILE";
+  return dispatch({ type, key, value });
+};
+export const SET_PROFILE_IMGS = img_array => dispatch => {
+  console.log("SET_PROFILE_IMGS");
+  console.log(img_array);
+  return dispatch({ type: "SET_PROFILE_IMGS", img_array });
+};
+export const SET_FIRST_NAME = firstname => dispatch => {
+  console.log("firstname ACTION");
   // logger.log(firstname)
-  return dispatch({ type: actionTypes.SET_FIRST_NAME, firstname })
-}
-export const SET_CSRF = (csrf) => dispatch => {
-  console.log('csrf ACTION')
+  return dispatch({ type: actionTypes.SET_FIRST_NAME, firstname });
+};
+export const SET_CSRF = csrf => dispatch => {
+  console.log("csrf ACTION");
   // logger.log(csrf)
-  return dispatch({ type: actionTypes.SET_CSRF, csrf })
-}
-export const SET_USER = (user) => dispatch => {
-  console.log('user ACTION')
+  return dispatch({ type: actionTypes.SET_CSRF, csrf });
+};
+export const SET_USER = user => dispatch => {
+  console.log("user ACTION");
   // logger.log(user.primary_email)
-  return dispatch({ type: actionTypes.SET_USER, user })
-}
-export const SET_LOCALS = (locals) => dispatch => {
-  console.log('locals ACTION')
+  return dispatch({ type: actionTypes.SET_USER, user });
+};
+export const SET_LOCALS = locals => dispatch => {
+  console.log("locals ACTION");
   // logger.log(locals)
-  return dispatch({ type: actionTypes.SET_LOCALS, locals })
-}
+  return dispatch({ type: actionTypes.SET_LOCALS, locals });
+};
 export const is_window = () => dispatch => {
   // console.log('is_window? ACTION')
-  return dispatch({ type: actionTypes.IS_WINDOW })
-}
+  return dispatch({ type: actionTypes.IS_WINDOW });
+};
 
-
-
-export function initializeStore (initialState = InitialState) {
-  return createStore(combined_reducers, initialState, composeWithDevTools(applyMiddleware(thunkMiddleware)))
+export function initializeStore(initialState = InitialState) {
+  return createStore(
+    combined_reducers,
+    initialState,
+    composeWithDevTools(applyMiddleware(thunkMiddleware))
+  );
 }

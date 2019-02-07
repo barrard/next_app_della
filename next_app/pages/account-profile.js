@@ -274,8 +274,6 @@ class Account_Profile extends React.Component {
     return (
       <Main_Layout>
         <br />
-        <br />
-        <br />
         <div className="container-fluid" id="account_profile_vue">
           <div className="row">
             <div className="col-sm-12">
@@ -285,8 +283,6 @@ class Account_Profile extends React.Component {
               <Account_Menu 
                 has_wallet={this.props.user.has_wallet}
               />
-
-              <br />
               <br />
               <br />
 

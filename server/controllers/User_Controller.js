@@ -1,5 +1,5 @@
 const bcrypt = require("bcrypt");
-const formidable = require('formidable');
+const formidable = require("formidable");
 
 // const Socket_emitter = require('../socket_server.js').emit_event_to;
 const Socket_emitter = () => {
@@ -9,35 +9,16 @@ const Socket_emitter = () => {
 var mongoose = require("mongoose");
 
 var user_schema = require("../models/user_schema.js");
+const twilio = require("../services/twilio.js");
+const sendgrid = require("../services/sendgrid.js");
 
 const User = user_schema;
 module.exports = User;
 
-User.verify_email = verify_email;
+// User.verify_email = verify_email;
 
 async function verify_email(req, token) {
   try {
-    const verification_tokens = require("./../models/verification_tokens.js");
-    //var makes the email available in the catch block
-    var email = await verification_tokens.get_email_for_token(token);
-    logger.log(email);
-    if (!email) throw "No token found";
-
-    let user = await User.findById(req.user.id);
-    let user_email = user.primary_email;
-
-    if (user_email != email) {
-      logger.log("Update primary email address");
-      user.primary_email = email;
-      user.emails.push(email);
-    }
-    user.email_verifed = true;
-    delete req.session.email_token;
-    await user.save();
-    req.session.messages.push({
-      success: `Your email has been verified ${email}!`
-    });
-    return true;
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
@@ -216,63 +197,206 @@ module.exports.update_deployed_crowdsale = async user_id => {
 //     return (err)
 //   }
 // }
+module.exports.verify_email = async (req, res, next) => {
+  try {
+    logger.log(req.query.token);
+    logger.log(req.session);
+    let verified = req.session.email_token == req.query.token;
+    logger.log(verified);
+    let token = req.query.token;
 
-module.exports.upload_profile_imgs = async (req, res, next)=> {
-  logger.log(req.body)
+    if (verified) {
+      const verification_tokens = require("./../models/verification_tokens.js");
+      //var makes the email available in the catch block
+      var email = await verification_tokens.get_email_for_token(token);
+      logger.log(email);
+      if (!email) throw "No token found";
+
+      let user = await User.findById(req.user.id);
+      let user_email = user.primary_email;
+
+      if (user_email != email) {
+        logger.log("Update primary email address");
+        user.primary_email = email;
+        user.emails.push(email);
+      }
+      user.email_verifed = true;
+      delete req.session.email_token;
+      await user.save();
+      req.session.messages.push({
+        success: `Your email has been verified ${email}!`
+      });
+      return res.redirect("/account");
+    } else {
+      req.session.messages.push({
+        danger: "The email verification failed, please try again"
+      });
+      res.redirect("/account");
+    }
+  } catch (err) {
+    logger.log("err".bgRed);
+    logger.log(err);
+    req.session.messages.push({ danger: err });
+    res.redirect("/account");
+  }
+};
+
+module.exports.resend_email_verification = async (req, res) => {
+  try {
+    const email = req.body.email;
+    logger.log({ email });
+    req.checkBody("email", "Email address is require").notEmpty();
+    req.checkBody("email", "Email address is not valid").isEmail();
+    const errors = await req.validationErrors();
+    if (errors) {
+      logger.log(errors);
+      throw errors[0].msg;
+    }
+    //////////////TODO  Wrap this in a function somewhere ///////////////////////////
+    let token = require("../server-utils.js").generate_token();
+    req.session.email_token = token;
+    let sent = await sendgrid.verify_email(
+      email,
+      req.session.email_token,
+      process.env.VERIFY_EMAIL_URL
+    );
+    //////////////TODO  Wrap this in a function somewhere ///////////////////////////
+    logger.log(`sent : ${sent}`);
+    res.send({ resp: { email } });
+  } catch (err) {
+    logger.log("err".bgRed);
+    logger.log(err);
+    res.send({ err: { err, email } });
+  }
+};
+
+module.exports.verify_phone_token = async (req, res) => {
+  try {
+    logger.log("verify_phone_token");
+    logger.log(req.body);
+    const token = req.body.token;
+    const user_token = req.session.phone_token;
+    if (token !== user_token) throw "Incorrect verification code.";
+    delete req.session.phone_token;
+    let user = await User.findById(req.user.id);
+    user.phone_verified = true;
+    await user.save();
+    delete req.session.phone_token;
+
+    res.send({ resp: { phone: req.user.phone_numbers[0], verified: true } });
+  } catch (err) {
+    logger.log("err".bgRed);
+    logger.log(err);
+    res.send({ err });
+  }
+};
+
+module.exports.send_phone_verification = async (req, res) => {
+  try {
+    //check how many times this user has done this, limit is 5?
+    let phone = req.body.phone;
+    const user_phone = req.user.phone_numbers[0];
+    logger.log({ phone, user_phone });
+
+    const is_number = isNaN(phone);
+    if (phone.length == 11) {
+      phone = phone.split("");
+      phone.shift();
+      phone = phone.join("");
+    }
+    if (phone.length != 10 || is_number) throw "Phone number is invalid";
+    //wait till we have a nice phone number to send incase of error
+    if (!req.session.phone_verification_attempt_count)
+      req.session.phone_verification_attempt_count = 0;
+    let count = req.session.phone_verification_attempt_count;
+    if (count >= 5)
+      throw {
+        message:
+          "Exeeded Phone verification attempts, please contact help@della.one"
+      };
+
+    req.session.phone_verification_attempt_count++;
+
+    if (phone !== user_phone) {
+      logger.log({ phone, user_phone });
+      logger.log("New number??".bgGreen);
+      let user = await User.findById(req.user.id);
+      user.phone_numbers.unshift(phone);
+      await user.save();
+    }
+    let token = require("../server-utils.js").generate_phone_token();
+    logger.log(`${token}`.bgWhite);
+    req.session.phone_token = token;
+
+    await twilio.verify_phone(phone, token);
+
+    res.send({ resp: { phone } });
+  } catch (err) {
+    logger.log(err);
+    logger.log("err".bgRed);
+    //err has message and code
+    const { message, code } = err;
+    res.send({ err: { message, code, phone } });
+  }
+};
+
+module.exports.upload_profile_imgs = async (req, res, next) => {
+  logger.log(req.body);
   const form = new formidable.IncomingForm();
   form.multiples = true;
-  form.uploadDir = __dirname + '/../../next_app/static/user_profile_imgs'
+  form.uploadDir = __dirname + "/../../next_app/static/user_profile_imgs";
 
   // every time a file has been uploaded successfully,
   // rename it to it's orignal name
-  form.on('file', function (field, file) {
-    logger.log('field - ' + field + ' : file - ' + JSON.stringify(file));
-    let ext = file.name
-    const index = ext.lastIndexOf('.')
-    ext = ext.slice(index)
-    logger.log('whats the upload file?')
-    logger.log(file.path)
-    var file_name = file.path.split('/')
-    file_name = file_name[file_name.length - 1]
+  form.on("file", function(field, file) {
+    logger.log("field - " + field + " : file - " + JSON.stringify(file));
+    let ext = file.name;
+    const index = ext.lastIndexOf(".");
+    ext = ext.slice(index);
+    logger.log("whats the upload file?");
+    logger.log(file.path);
+    var file_name = file.path.split("/");
+    file_name = file_name[file_name.length - 1];
 
-    User.findByIdAndUpdate({
-      _id: req.user.id
-    }, {
+    User.findByIdAndUpdate(
+      {
+        _id: req.user.id
+      },
+      {
         main_profile_img: file_name,
         $push: {
           profile_imgs: file_name
-        },
-      }, {
+        }
+      },
+      {
         new: true
-      }, (err, updated_user_profile) => {
-        if (err) throw ('error saving uploaded crowdsale photo')
-        logger.log('Image uploaded')
-        res.send(updated_user_profile.profile_imgs)
-
-      })
-
+      },
+      (err, updated_user_profile) => {
+        if (err) throw "error saving uploaded crowdsale photo";
+        logger.log("Image uploaded");
+        res.send(updated_user_profile.profile_imgs);
+      }
+    );
 
     // resizeThisImage(file.path + ext)//TODO add Jimp
   });
   // log any errors that occur
-  form.on('error', function (err) {
-    logger.log('An error has occured: \n' + err);
+  form.on("error", function(err) {
+    logger.log("An error has occured: \n" + err);
   });
 
   // once all the files have been uploaded, send a response to the client
-  form.on('end', function () {
-    logger.log('end')
-    setTimeout(() => { }, 1000)
-
+  form.on("end", function() {
+    logger.log("end");
+    setTimeout(() => {}, 1000);
   });
 
   // parse the incoming request containing the form data
   form.parse(req);
   // logger.log(form)
-  logger.log(req.file)
-  logger.log(req.files)
-  
-}
+  logger.log(req.file);
+  logger.log(req.files);
+};
 
 module.exports.update_user_profile = async (req, res, next) => {
   try {
@@ -293,12 +417,12 @@ module.exports.update_user_profile = async (req, res, next) => {
       },
       data
     );
-    if(!updated_user)throw "Error updating user information"
+    if (!updated_user) throw "Error updating user information";
     res.send({ updated_user });
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
-    res.send({err})
+    res.send({ err });
   }
 };
 
