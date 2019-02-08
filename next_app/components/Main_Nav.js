@@ -1,5 +1,14 @@
 import React from "react";
 import { connect } from "react-redux";
+import { withRouter } from "next/router";
+
+import {
+  Logout_btn,
+  Profile_Nav_Dropdown,
+  Start_Campaign_Nav_Button,
+  Learn_More_Nav_Dropdown,
+  Marketplace_Explore_Nav_Buttons
+} from "./small_ui_items.js";
 
 import Link from "next/link";
 class Main_Nav extends React.Component {
@@ -7,15 +16,23 @@ class Main_Nav extends React.Component {
     super(props);
     this.state = {};
 
-    this.add_absolute_position_to_dropdown = this.add_absolute_position_to_dropdown.bind(this)
+    this.add_absolute_position_to_dropdown = this.add_absolute_position_to_dropdown.bind(
+      this
+    );
   }
 
-  add_absolute_position_to_dropdown(){
-    let dropdown = document.querySelector('#user_profile_nav_dropdown')
-    dropdown.classList.toggle('absolute')
+  add_absolute_position_to_dropdown() {
+    var dropdown = document.querySelector("#user_profile_nav_dropdown");
+    console.log(dropdown);
+    if (!dropdown) document.querySelector("#learn_more_nav_dropdown");
 
+    console.log(dropdown);
+    return;
+    dropdown.classList.toggle("absolute");
   }
   render() {
+    let { pathname } = this.props.router;
+
     return (
       <nav className="navbar navbar-toggleable-sm navbar-light card fixed-top">
         <div className="container top-nav">
@@ -44,77 +61,29 @@ class Main_Nav extends React.Component {
             className="collapse navbar-collapse container"
             id="main_navigation"
           >
-            <ul className="navbar-nav mr-auto">
-              <li className="nav-item">
-              <Link href="/explore">
-                <a className="nav-link">
-                  <i className="" aria-hidden="true" /> Explore
-                </a>
-                </Link>
-
-              </li>
-
-              <li className="nav-item">
-              <Link href="/marketplace">
-
-                <a className="nav-link">
-                  <i className="" aria-hidden="true" /> Marketplace
-                  <span className="sr-only">(current)</span>
-                </a>
-                </Link>
-
-              </li>
-            </ul>
-            <ul className="navbar-nav">
-            <ul className="navbar-nav">
-        <li className="nav-item dropdown pr-5" onClick={this.add_absolute_position_to_dropdown}>
-          <a href="#" 
-            className="avatar nav-link dropdown-toggle" 
-            data-toggle="dropdown" href="#" role="button" 
-            aria-haspopup="true"
-            aria-expanded="false">
-
-            {this.props.user.main_profile_img &&
-              <img 
-               
-              src={`/static/user_profile_imgs/${this.props.user.main_profile_img}`} 
-              width="45" className="img-fluid rounded-circle" />}
-
-            {!this.props.user.main_profile_img &&
-            <img 
-              src="/static/img/profile-placeholder.jpg" 
-              width="45" className="img-fluid rounded" />}
+            <Marketplace_Explore_Nav_Buttons 
+              pathname={pathname}
+            />
 
 
-          </a>
-          <div className="dropdown-menu" id="user_profile_nav_dropdown">
-            <a className="nav-link dropdown-item" href="/account-profile">
-              {this.props.user.firstname}{" "}
-              {this.props.user.lastname}</a>
-            <a className="nav-link dropdown-item" href="/logout"><i className="fa fa-sign-out" aria-hidden="true"></i> Logout</a>
-            <Link href="/account-balances">
-            <a className="nav-link dropdown-item">Token Balance</a>
-            </Link>
-            <Link  href="/account-wallet">
-            <a className="nav-link dropdown-item">Wallet</a>
-            </Link>
-          </div>
-        </li>
-   
+            {Object.keys(this.props.user).length == 0 && (
+              <>
+                <Learn_More_Nav_Dropdown 
+                pathname={pathname}
+                />
+              </>
+            )}
 
-      </ul>
-            <li className="nav-item">
-                <Link href="/logout">
-                <a
-                  className="nav-link"
-                  // data-toggle="modal"
-                  // data-target=".login-modal-lg"
-                >
-                  <i className="fa fa-sign-out" aria-hidden="true" /> LOGOUT
-                </a>
-                </Link>
-              </li>
-            </ul>
+            {Object.keys(this.props.user).length > 0 && (
+              <ul className="navbar-nav">
+                <Start_Campaign_Nav_Button
+                  pathname={pathname}
+                  user={this.props.user}
+                />
+                <Profile_Nav_Dropdown user={this.props.user} />
+                <Logout_btn />
+              </ul>
+            )}
           </div>
         </div>
       </nav>
@@ -127,4 +96,4 @@ function mapStateToProps(state) {
   return { ...user, ...csrf, ...locals };
 }
 
-export default connect(mapStateToProps)(Main_Nav);
+export default connect(mapStateToProps)(withRouter(Main_Nav));

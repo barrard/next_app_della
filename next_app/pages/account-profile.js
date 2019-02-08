@@ -34,7 +34,7 @@ class Account_Profile extends React.Component {
   static async getInitialProps(appContext) {
     // err, req, res, pathname, query, aspPath
     //asPath, pathname, query, reduxStore
-    console.log(appContext)
+    // console.log(appContext)
     let {reduxStore} = appContext
     console.log("ACCOUNT PROFILE");
     let state = reduxStore.getState()
@@ -278,6 +278,9 @@ class Account_Profile extends React.Component {
           <div className="row">
             <div className="col-sm-12">
             <br />
+            <div className='row hidden-sm-down'>
+                <br />
+              </div>
               <h1>Profile</h1>
               <br />
               <br />

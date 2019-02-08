@@ -4,7 +4,7 @@ const User_Controller = require("../controllers/User_Controller.js");
 
 const passport = require("passport");
 const strats = require("../services/passport");
-const User = require("../controllers/User_Controller.js");
+
 const {
   ensure_not_logged_in,
   ensure_authenticated
@@ -16,7 +16,7 @@ passport.serializeUser(function(user, done) {
 });
 
 passport.deserializeUser(function(id, done) {
-  User.get_user_by_id(id, function(err, user) {
+  User_Controller.get_user_by_id(id, function(err, user) {
     done(err, user);
   });
 });
@@ -57,7 +57,6 @@ class AppRouter {
     /* update_user_profile */
     this.router.post("/send_phone_verification", [ensure_authenticated], 
       User_Controller.send_phone_verification);
-
 
 
     /* update_user_profile */

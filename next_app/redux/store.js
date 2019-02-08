@@ -94,7 +94,9 @@ const user_reducer = (state = {}, action) => {
       };
 
     case actionTypes.SET_USER:
-      return {
+      console.log('Setting user ACTION')
+      console.log(action.user)
+      return {...state,
         user: action.user
       };
 
@@ -146,7 +148,7 @@ const csrf_reducer = (state = "", action) => {
 //   }
 // }
 
-const resucers = {
+const reducers = {
   crowdsales: crowdsale_reducer,
   toastr: toastrReducer,
   user: user_reducer,
@@ -154,7 +156,7 @@ const resucers = {
   locals: locals_reducer
 };
 
-const combined_reducers = combineReducers(resucers);
+const combined_reducers = combineReducers(reducers);
 
 // ACTIONS
 export const UPDATE_USER_PROFILE = ({ key, value }) => {

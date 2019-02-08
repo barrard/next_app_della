@@ -4,7 +4,7 @@ import {toastr} from 'react-redux-toastr'
 import {home_styles} from '../components/utils/index.js'
 
 
-import Landing_Page_Layout from '../layouts/Landing_Page_Layout.js';
+import Main_Layout from '../layouts/Main_Layout.js';
 
 class Explore extends React.Component{
   constructor(props) {
@@ -176,7 +176,7 @@ class Explore extends React.Component{
 
   render(){
     return(
-      <Landing_Page_Layout>
+      <Main_Layout>
 
 
 
@@ -202,10 +202,10 @@ class Explore extends React.Component{
 						</button>
 						<div className="dropdown-menu" style={{width: '100%'}}>
 
-							{ this.state.home_styles.map(style => (
+							{ this.state.home_styles.map((style, key) => (
 								
 							
-							<button 
+							<button key={key}
 							  onClick={()=>this.set_home_style(style)}
 								className={`${this.state.home_style == style ? ' active ' : ' '}` +' dropdown-item button center-text '}
 							//  :href="`#${style}`"
@@ -232,8 +232,8 @@ class Explore extends React.Component{
 							Arrange by
 						</button>
 						<div className="dropdown-menu" style={{width: '100%'}}>
-							{this.state.arrange_by_types.map((type=>
-							<button 
+							{this.state.arrange_by_types.map(((type, key)=>
+							<button key={key}
 								onClick={()=> this.set_arrange_by(type)} 
 								className={`${this.state.arrange_by==type ? ' active ' : ' '} dropdown-item button center-text`}
 								href="#">
@@ -279,7 +279,7 @@ class Explore extends React.Component{
 			<div className="col-md-4 col-sm-6">
 				<h6>Percent funded</h6>
 				<label className="custom-control custom-radio">
-					<input id="radio1" name="radio" type="radio" className="custom-control-input" checked />
+					<input id="radio1" name="radio" type="radio" className="custom-control-input" defaultChecked />
 					<span className="custom-control-indicator"></span>
 					<span className="custom-control-description">All</span>
 				</label>
@@ -306,7 +306,7 @@ class Explore extends React.Component{
 			{/* <!-- <div className="col-md-4 col-sm-6">
 				<h6>Goal type</h6>
 				<label className="custom-control custom-radio">
-  					<input id="radio1" name="radio_goal" type="radio" className="custom-control-input" checked />
+  					<input id="radio1" name="radio_goal" type="radio" className="custom-control-input" defaultChecked />
   					<span className="custom-control-indicator"></span>
   					<span className="custom-control-description">All</span>
 				</label><br />
@@ -324,7 +324,7 @@ class Explore extends React.Component{
 			<div className="col-md-4 col-sm-6">
 				<h6>Location</h6>
 				<label className="custom-control custom-radio">
-					<input id="radio1" name="radio_location" type="radio" className="custom-control-input" checked />
+					<input id="radio1" name="radio_location" type="radio" className="custom-control-input" defaultChecked />
 					<span className="custom-control-indicator"></span>
 					<span className="custom-control-description">Everywhere</span>
 				</label>
@@ -347,7 +347,7 @@ class Explore extends React.Component{
 				<label className="custom-control custom-radio">
 					<input value={this.state.campaign_status_radio_input}
 						onChange={this.handle_status_filter}
-						value="All" type="radio" className="custom-control-input" checked />
+						value="All" type="radio" className="custom-control-input" defaultChecked />
 					<span className="custom-control-indicator"></span>
 					<span className="custom-control-description">All</span>
 				</label>
@@ -541,7 +541,7 @@ class Explore extends React.Component{
 								<div className="col-sm-4 text-center">
 									<br />
 									<a href="/start" className="btn btn-primary btn-lg">Start your fund
-										<i className="fa fa-chevron-right" ariaHidden="true"></i>
+										<i className="fa fa-chevron-right" aria-hidden="true"></i>
 									</a>
 								</div>
 							</div>
@@ -557,7 +557,7 @@ class Explore extends React.Component{
 
 
       
-      </Landing_Page_Layout>
+      </Main_Layout>
     )
   }
 }

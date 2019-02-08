@@ -1,0 +1,593 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import Router from 'next/router'
+
+
+import Main_Layout from '../layouts/Main_Layout.js';
+class Edit_Property extends React.Component{
+  constructor(props) {
+    super(props);
+    this.state={
+      // user: user,
+      // crowdsale:crowdsale,
+
+      save_state:true,
+      window_width: window.innerWidth,
+      // current_eth_price: current_eth_price,
+      gps_message: '',
+      map_marker:null
+    }
+  }
+
+
+  componentDidMount(){
+          //AUTO_SAVE
+          var all_inputs = $('input')
+          all_inputs = [...all_inputs, $('textarea')]
+          all_inputs = [...all_inputs, $('select')]
+          $.each(all_inputs, (index, input)=>{
+            //remove this from the gooogle input box
+            if(input.id !="address_search") this.add_auto_save(index, input)
+          })
+          // $.each(all_selects, (index, input)=>{
+          //   this.add_auto_save(index, input)
+          // })
+                    
+    
+          var map_marker = {};
+          if (this.props.crowdsale.lat && this.props.crowdsale.lng) {
+            map_marker = {
+              lat: this.props.crowdsale.lat, lng: this.props.crowdsale.lng
+            };
+          } else {
+            map_marker = {
+              lat: 37.7875445, lng: -116.44492709999997
+            };
+          }
+          var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 16,
+            center: map_marker,
+            disableDefaultUI: true
+          });
+          this.map_marker = new google.maps.Marker({
+            position: map_marker,
+            map: map,
+            // icon: place.icon
+            // icon: iconBase + 'icon23.png'
+    
+          });
+          const input = document.getElementById('address_search')
+    
+          const autocomplete_options = {
+            types: ['address']
+          }
+          var autocomplete = new google.maps.places.Autocomplete(input, autocomplete_options)
+          autocomplete.addListener('place_changed', () => {
+            // console.log('account_profile_map')
+            var place = autocomplete.getPlace()
+            this.get_place(place, map)
+    
+          })
+    
+    
+    
+     
+    
+  }
+
+
+
+
+  dollar_goal() {
+    return parseInt(this.this.props.crowdsale.dollar_goal).toLocaleString('en-US')
+  }
+  parsed_eth_goal() {
+    return parseInt(this.this.props.crowdsale.dollar_goal).toLocaleString('en-US')
+  }
+  downpayment() {
+    return parseInt(this.this.props.crowdsale.downpayment).toLocaleString('en-US')
+  }
+  photo_count() {
+    return this.this.props.crowdsale.photos.length
+  }
+  // fixed:function(){
+  //   return this.window_width > 580 ? 'fixed_card ' : ' no'
+  // }
+  calculated_amount_tokens() {
+    return (Math.ceil(this.this.props.crowdsale.dollar_goal / DOLLARS_PER_TOKEN))//TODO hard foded price in USD per token
+  }
+  calculated_eth_per_token() {
+    return Math.round((DOLLARS_PER_TOKEN / this.current_eth_price) * 100000) / 100000
+  }
+  calculated_total_eth() {
+    return Math.round((this.calculated_amount_tokens * this.calculated_eth_per_token) * 100000) / 100000
+  }
+  calculated_percent_funded() {
+    return ((this.this.props.crowdsale.downpayment / this.this.props.crowdsale.dollar_goal) * 100).toFixed(2)
+  }
+  calculated_end_of_crowdsale_total_raised_enough() {
+    console.log((this.calculated_total_eth * this.current_eth_price))
+    console.log((this.calculated_total_eth * this.current_eth_price) >= this.this.props.crowdsale.dollar_goal)
+    return ((this.calculated_total_eth * this.current_eth_price) >= this.this.props.crowdsale.dollar_goal)
+  }
+
+
+
+
+  focus_address_search(){
+    console.log('please focus')
+    document.getElementById('address_search').focus()
+  }
+  handle_img_upload(event){
+    console.log('img upload being handled')
+    //append the image immediatly
+    // this.this.props.crowdsale.photos.push(1)
+    handle_img_upload(event.target, '/upload_crowdsale_photos', (photos_array)=>{
+      console.log(photos_array)
+      if(photos_array.img_processing){
+        console.log(photos_array.img_processing)
+        // update the Bootstrap progress bar with the new percentage
+        $('.progress-bar').text(photos_array.img_processing + '% Pre-processing imgs');
+        $('.progress-bar').width(photos_array.img_processing + '%');
+
+        // once the upload reaches 100%, set the progress bar text to done
+        if (photos_array.img_processing > 99) {
+          $('.progress-bar').html('Processing done, Begin uploading');
+        }
+      }else{
+        let first_upladed_img = false
+        if(!this.this.props.crowdsale.photos.length)first_upladed_img=true
+        console.log('phot array')
+        this.this.props.crowdsale.photos = photos_array
+        if(first_upladed_img)this.set_main_img(this.this.props.crowdsale.photos[0])
+      }
+    })
+  }
+  set_main_img(img){
+    console.log('set main img ')
+    console.log(img)
+    this.this.props.crowdsale.main_crowdsale_img = img
+    this.save_state = false
+
+    this.auto_save()
+  }
+  auto_save(){
+    this.save_crowdsale_update()
+  }
+  save_crowdsale_update(){
+    if(this.save_state)return
+    console.log('save_crowdsale_update')
+
+    var data = this.crowdsale
+
+    console.log('data')
+    console.log(data)
+
+    $.post('/save_crowdsale_update', {...data, _csrf:_csrf}, (updated_crowdsale) => {
+      console.log(updated_crowdsale)
+      if(updated_this.props.crowdsale.err)return new Toast('Save failed', Toast.TYPE_ERROR, 3000)
+
+      this.crowdsale = updated_this.props.crowdsale.resp
+      new Toast('Profile saved!', Toast.TYPE_DONE, 3000)
+      this.save_state = true
+
+
+    })
+  }
+  toggle_save_state(){
+      console.log('input')
+      this.save_state = false
+      console.log(this.save_state);
+
+  }
+  handle_auto_save(){
+      console.log('blur');
+      if (!this.save_state) {
+        console.log('SAVE ME');
+        console.log(this.save_state);
+        this.auto_save();
+      }
+
+      if (this.save_state) {
+        console.log(this.save_state);
+        console.log('DONT SAVE ME!!!');
+      }
+    }
+  add_auto_save(index, input) {
+    $(input).on('input', this.toggle_save_state)
+    $(input).on('blur', this.handle_auto_save)
+
+  }
+
+  get_place (place, map) {
+    //get lat lng
+    let lng = place.geometry.location.lng()
+    let lat = place.geometry.location.lat()
+    // console.log({ lat, lng })
+    let map_marker = {
+      lat: lat,
+      lng: lng
+    };
+
+    map.panTo(new google.maps.LatLng(lat, lng));
+    map.setZoom(15);
+
+    // var iconBase = 'https://maps.google.com/mapfiles/kml/pal3/';
+    //clear previous marker if there is one
+    if(this.map_marker)  this.map_marker.setMap(null)
+    //we only want one market at a time
+    this.map_marker = new google.maps.Marker({
+      position: map_marker,
+      map: map,
+      icon: place.icon
+      // icon: iconBase + 'icon23.png'
+    });
+    console.log(place);
+    //get address from the data
+    this.parse_address(place);
+  }
+
+  parse_address(place) {
+    // var street_number, route, locality,region,postal_code,country
+    //google had the address built up in this form, so this is me parsing it
+    place.address_components.forEach((addr_compont) => {
+      let types = addr_compont.types;
+      if (types.indexOf('street_number') != -1) {
+        this.this.props.crowdsale.street_number = addr_compont.short_name;
+      }
+      if (types.indexOf('route') != -1) {
+        this.this.props.crowdsale.route = addr_compont.short_name;
+      }
+      if (types.indexOf('locality') != -1) {
+        this.this.props.crowdsale.locality = addr_compont.short_name;
+      }
+      if (types.indexOf("administrative_area_level_1") != -1) {
+        this.this.props.crowdsale.region = addr_compont.short_name;
+      }
+      if (types.indexOf("postal_code") != -1) {
+        this.this.props.crowdsale.postal_code = addr_compont.short_name;
+      }
+      if (types.indexOf("country") != -1) {
+        this.this.props.crowdsale.country = addr_compont.short_name;
+      }
+    });
+    //then i discovered formatted address
+    this.this.props.crowdsale.formatted_address = place.formatted_address
+    this.this.props.crowdsale.lat = place.geometry.location.lat()
+    this.this.props.crowdsale.lng = place.geometry.location.lng()
+
+    console.log('SAAAAAVVVVEEEEE')
+    get_zillow_data(place.formatted_address, (resp)=>{
+      // console.log('resp from get zilow')
+      // console.log(resp)
+      this.save_state = false
+      this.auto_save()
+      if(resp.error){
+        console.log('err no zillow still save')
+        toast(resp.error, 'ERROR')
+      }else{
+        // console.log('got zillow data, save it')
+        console.log(JSON.parse(resp.resp))
+        // this.crowdsale = resp.updated_crowdsale
+      }
+    })
+  }
+
+
+
+
+  render(){
+    let { pathname } = this.props.router;
+
+    return(
+      <Main_Layout>
+        
+        
+
+
+
+        <br />
+
+<br />
+<br />
+<div className="container">
+  <div className="row">
+
+
+    <div className="col-sm-12">
+<Campaign_Builder_Breadcrumbs
+  pathname={pathname}
+/>
+
+    </div>
+
+
+    <div className="col-sm-8">
+      <h1>Let’s get started.</h1>
+      <p> Upload images, property description, and address.</p>
+
+      {/* <!-- <form enctype="multipart/form-data" method="POST" action="/create_crowdsale"> --> */}
+      <div className="form-group light-blue">
+        <label for="Property Images">Property image</label>
+        <p className="form-text text-muted">
+          Include photos on interior, exterior, and property
+          </p>
+          
+            <div style={{
+              border: '1px dashed #000',
+              background: '#fff', 
+              width: '100%', 
+              display: 'block', 
+              padding: '20px'}}
+              className="text-center">
+              <p className="form-control-static text-center">
+                <strong>Choose an image from your computer</strong>
+              </p>
+          
+        
+            <input className="text-center" onChange={this.handle_img_upload} multiple="multiple" type="file" />
+            <br />
+       
+          <p>At least
+            <strong>1024x576 pixels</strong> 
+            • 16:9 aspect ratio
+          </p>
+          
+  
+        </div>
+        <p className="form-text text-muted">
+          JPEG, PNG, GIF, or BMP • 50MB file limit
+        </p>
+        <div className="progress">
+          <div className="progress-bar" role="progressbar"></div>
+        </div>
+
+      </div>
+      <div className="form-group light-blue">
+        <label for="set main profile pic">Set main photo</label>
+
+        <div v-if="this.props.crowdsale.photos.length" className=" overflow-x">
+
+          <div className="">
+
+              {this.props.this.props.crowdsale.photos.map(img => (
+                <img 
+                  
+                className="thumbnail" 
+                onClick={()=>this.set_main_img(img)} 
+                src={`/crowdsale_photos/${img}`} 
+                alt="Crowdsale Photo"
+              />
+              ))  
+              }
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <div className="form-group light-blue">
+        <label for="gps_coords">Property location</label>
+        <div className="input-group  input-group-lg">
+
+          <div className="input-group-prepend">
+            <span className="input-group-text" id="basic-addon1">
+              <i style="font-size: 30px;" className="fa fa-search pr-1" aria-hidden="true"></i>
+            </span>
+          </div>
+          <input 
+            value={this.props.this.props.crowdsale.formatted_address}
+            id="address_search" 
+            type="text" 
+            className="form-control" 
+            placeholder="Begin typing address" 
+            aria-label="Username" 
+            aria-describedby="basic-addon1"
+            onChange={()=> 
+              this.handle_input(event.target.value,
+                "UPDATE_CAMPAIGN_ADDRESS")
+              }
+          />
+
+
+
+        </div>
+        <div className="light-blue">
+          <div className="campaign_map" id="map"></div>
+        </div>
+
+
+
+      </div>
+
+      <div className="form-group light-blue">
+        <div className='row'>
+          <div className='col-sm-12'>
+            <div v-if="this.props.crowdsale.zillow_data">
+              <div className='row'>
+                <div className='col-sm-6 align_end'>
+                  <h2>${this.props.crowdsale.zillow_data.zestimate}</h2>
+                </div>
+                <div className='col-sm-6 align_start'>
+                  <small>Automated Valuation</small>
+                </div>
+              </div>
+              <div className='row my-2'>
+                <div className='col-sm-12'>
+                  <small>
+                    {this.props.crowdsale.zillow_data.home_style} | {this.props.crowdsale.zillow_data.bedrooms} bd | {this.props.crowdsale.zillow_data.bathrooms} bath |
+                    {this.props.crowdsale.zillow_data.finished_sqft} sqft | built {this.props.crowdsale.zillow_data.year_built} | lot {this.props.crowdsale.zillow_data.lot_size_sqft}sqft
+                  </small>
+                </div>
+              </div>
+              <div className="row mt-4">
+                <div className='col-sm-6'>
+                  <p>Valuatiion High ${this.props.crowdsale.zillow_data.valuation_range_high}</p>
+                  <p>Valuatiion Low ${this.props.crowdsale.zillow_data.valuation_range_low}</p>
+                  <p>Tax Assesment ${this.props.crowdsale.zillow_data.tax_assessment} | {this.props.crowdsale.zillow_data.tax_assessment_year}</p>
+                  <p>Last Sold ${this.props.crowdsale.zillow_data.last_sold_price} | {this.props.crowdsale.zillow_data.last_sold_date}</p>
+                  {!this.props.crowdsale.zillow_data.monthly_value_change &&
+                  <p 
+                     
+                    onClick={this.focus_address_search} 
+                    className="clickable alert alert-info">
+                    <strong>
+                      Please update the address
+                    </strong>
+                  </p>}
+
+                  {this.props.crowdsale.zillow_data.monthly_value_change &&
+                  <p 
+                     
+                    className={`
+                      ${parseInt(this.props.crowdsale.zillow_data.monthly_value_change) > 0 ? 
+                        'alert-success' : 'alert-danger'} 
+                      alert`}
+                   >
+                   30 Day Change ${this.props.crowdsale.zillow_data.monthly_value_change}
+                  </p>}
+
+                </div>
+                <div className='col-sm-6'>
+                  chart
+
+                </div>
+              </div>
+              <div className="absolute bottom right">
+                <small>Last Updated {this.props.crowdsale.zillow_data.last_updated}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="form-group light-blue">
+        <label for="goal">Funding goal ${dollar_goal}</label>
+        <div className="input-group  col-10">
+          $
+          <input 
+            type="text" 
+            className="form-control form-control-lg" 
+            placeholder="The total price on the property" 
+            value={this.props.crowdsale.dollar_goal}
+            aria-describedby="basic-addon2"/>
+
+
+        </div>
+        <p id="passwordHelpBlock" className="form-text text-muted">
+          If your project is successfully funded, the following fees will be collected from your funding total: 5% fee and payment
+          processing fees (between 3% and 5%). Please note we do not withhold VAT. If funding isn’t successful, there are
+          no fees.
+        </p>
+      </div>
+      <div className="form-group light-blue">
+        <label for="downpayment">Downpayment ${downpayment}</label>
+        <div className="input-group  col-10">
+          $
+          <input 
+            type="text" 
+            className="form-control form-control-lg" 
+            placeholder="Your Downpyment" 
+            value={this.props.crowdsale.downpayment}
+            aria-describedby="basic-addon2" />
+        </div>
+        <p id="passwordHelpBlock" className="form-text text-muted">
+          Your downpayment will determin your staring share of the property
+          <span className="text-muted">Your starting share %{this.calculated_percent_funded}</span>
+        </p>
+      </div>
+      <div className="form-group light-blue">
+        <label for="crowdsale_tax_id">Property Tax ID</label>
+        <input 
+          type="text" 
+          className="form-control form-control-lg" 
+          id="crowdsale_tax_id" 
+          value={this.props.crowdsale.tax_id}
+          aria-describedby="tax_id"
+          placeholder="Property Tax ID" 
+          name="crowdsale_tax_id" />
+        <p className="form-text text-muted">
+          In order to properly identify which property you wish to raise funds for, the tax id is require
+        </p>
+      </div>
+      <div className="form-group light-blue">
+        <label for="Legal description">Legal Description</label>
+        <textarea 
+          value={this.props.crowdsale.description} 
+          className="form-control form-control-lg" 
+          placeholder="Legal description of the proerty"
+          rows="3">
+        </textarea>
+        <p className="form-text text-muted">
+          Legal description of the property.
+
+
+        </p>
+      </div>
+
+
+
+      <br />
+      <br />
+      <br />
+
+
+    </div>
+
+
+    <div className="col-sm-4">
+      <div className="row">
+        <div className="col-sm-10 offset-sm-2">
+
+
+          <strong>Preview Property Details</strong>
+          <hr />
+
+          {/* <%- include partials/property_box_vue %> */}
+
+ 
+        </div>
+      </div>
+
+    </div>
+
+    <div className="col-sm-12">
+    <Campaign_Builder_Breadcrumbs />
+
+    </div>
+
+  </div>
+  <br />
+  <br />
+  <br />
+</div>
+
+
+
+{/* //This should be a props
+  // var crowdsale = <%- JSON.stringify(crowdsale) %>
+
+  //on locals
+  // const DOLLARS_PER_TOKEN = <%= DOLLARS_PER_TOKEN %>
+
+ */}
+
+
+
+
+
+      
+      </Main_Layout>
+    )
+  }
+}
+
+
+function mapStateToProps(state) {
+  const { user, csrf, locals } = state;
+  return { ...user, ...csrf, ...locals };
+}
+
+
+export default connect(mapStateToProps)(Edit_Property);

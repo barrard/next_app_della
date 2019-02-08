@@ -1,0 +1,622 @@
+var crowdsale_schema = require("../models/crowdsale_schema.js");
+
+const User_Controller = require('./User_Controller.js')
+
+
+const Crowdsale = module.exports = crowdsale_schema
+
+module.exports.check_id = (_id) => {
+  return new Promise(async function (resolve, reject) {
+    try {
+      if (!_id) reject('no id given')
+      if (_id.startsWith('0x')) {
+        logger.log(`_id startsWith 0X ${_id}`)
+        let crowdsale = await Crowdsale.findOne({ deployed_address:  _id  })
+        logger.log(crowdsale._id)
+        resolve(crowdsale._id)
+      } else {
+        resolve(_id)
+      }
+    } catch (err) {
+      logger.log('ERRR')
+      logger.log('cant find crowdsale with address' + _id)
+      logger.log('This error occurs on request ether transactions..... and is ignored')
+      reject(err)
+    }
+  });
+} 
+
+module.exports.update_purchase_token_for_sale = async (purchase_token_for_sale_data) => {
+  logger.log('purchase_token_for_sale_data'.bgMagenta)
+  logger.log(purchase_token_for_sale_data)
+  const event_seller_index = purchase_token_for_sale_data.seller_index
+  const event_token_index = purchase_token_for_sale_data.token_index
+  const event_token_address = purchase_token_for_sale_data.token_address
+  const event_seller_address = purchase_token_for_sale_data.seller_address
+  const event_token_amount = purchase_token_for_sale_data.token_amount
+  logger.log('purchase_token_for_sale_data'.bgMagenta)
+  logger.log({ event_seller_index, event_token_index, event_token_address, event_seller_address, event_token_amount })
+  try {
+    //decrement seller
+    let crowdsale_update_seller_token_holder = await Crowdsale.findOneAndUpdate({
+      token_address:event_token_address, 'token_holders.purchaser_address':event_seller_address
+    }, {
+      $inc:{
+        'token_holders.$.amount':(event_token_amount*-1)
+      }
+    })
+    if(!crowdsale_update_seller_token_holder) throw 'Cant find crowdsale_update_seller_token_holder'
+    // logger.log(crowdsale_update_seller_token_holder)
+
+    Crowdsale.cancel_tokens_for_sale({    
+      token_address:event_token_address,
+      seller_index:event_seller_index,
+      token_index:event_token_index
+    })
+
+
+    const amount = event_token_amount
+    const purchaser = purchase_token_for_sale_data.buyer_address
+    const crowdsale_address = crowdsale_update_seller_token_holder.deployed_address
+    Crowdsale.add_token_owner({ amount, purchaser, crowdsale_address })
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+    throw err
+  }
+
+
+  //a token offer needs to be removed
+}
+
+async function remove_bid({token_address, bidder_index, token_index}){
+try {
+  const crowdsale_remove_bid = await Crowdsale.findOneAndUpdate({ 
+    token_address: token_address
+   }, {
+     $pull:{bids_for_tokens:{
+       bidder_index:bidder_index,
+       token_index, token_index,
+     }}
+   });
+   if(!crowdsale_remove_bid) throw `Couldnt remove bid from crowdsale thats has token address ${token_address}`
+
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)  
+  }
+}
+
+async function remove_sale({token_address, seller_index, token_index}){
+  try {
+    const crowdsale_remove_sale = await Crowdsale.findOneAndUpdate({ 
+      token_address: token_address
+     }, {
+       $pull:{tokens_for_sale:{
+         seller_index:seller_index,
+         token_index, token_index,
+       }}
+     });
+     if(!crowdsale_remove_sale) throw `Couldnt remove sale from crowdsale thats has token address ${token_address}`
+  
+    } catch (err) {
+      logger.log('err'.bgRed)
+      logger.log(err)  
+    }
+  }
+
+module.exports.cancle_bid_for_tokens = async (event_data) => {
+  const { bidder_address, token_address, token_amount, bidder_index, token_index } = event_data
+  remove_bid({token_address, bidder_index, token_index})
+}
+module.exports.cancel_tokens_for_sale = async (event_data) => {
+  const { seller_address, token_address, token_amount, seller_index, token_index } = event_data
+  remove_sale({token_address, seller_index, token_index})
+
+
+}
+
+module.exports.add_bid_for_tokens_accepted_to_database = async (event_data) => {
+  //crowdsale add tokens to token owner for buyer, and remove seller
+  const { buyer_address, seller_address, token_address, token_amount, seller_index, token_index } = event_data
+  const bidder_index = seller_index
+  remove_bid({token_address, bidder_index, token_index})
+  // const crowdsale_remove_bid = await Crowdsale.findOneAndUpdate({ 
+  //   token_address: token_address
+  //  }, {
+  //    $pull:{bids_for_tokens:{
+  //      seller_index:seller_index,
+  //      token_index, token_index,
+  //    }}
+  //  });
+
+}
+
+
+
+module.exports.add_bid_for_tokens = async (bid_for_tokens_data) => {
+  try {
+    const token_address = bid_for_tokens_data.token_address
+    // const { token_address, token_amount, wei_amount, bidder_address } = tokens_for_sale_data
+    let crowdsale_add_bid = await Crowdsale.findOneAndUpdate({ 
+      token_address: token_address
+    },{
+      $push:{bids_for_tokens:bid_for_tokens_data}
+    })
+    if(!crowdsale_add_bid) throw `couldnt add bid to crowdsael with token address ${token_address}`
+
+     
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+  
+
+}
+
+
+module.exports.add_tokens_for_sale = async(token_for_sale_details) => {
+  const { token_address} = token_for_sale_details
+  logger.log(token_for_sale_details)
+    try {
+      let crowdsale_add_sale = await Crowdsale.findOneAndUpdate({ 
+        token_address
+       }, {
+        $push:{tokens_for_sale:token_for_sale_details}
+
+       })
+       if(!crowdsale_add_sale)throw `couldnt add sale to crowdsale with token adress ${token_address}`
+           
+     
+    } catch (err) {
+      logger.log('err'.bgRed)
+      logger.log(err)
+    }
+
+
+}
+
+module.exports.add_token_owner = async (event_returnValues) => {
+  try {
+  logger.log(event_returnValues)
+  const amount = event_returnValues['amount']
+  const purchaser_address = event_returnValues['purchaser'].toLowerCase()
+  const crowdsale_address = event_returnValues['crowdsale_address'].toLowerCase()
+  // var data = { amount, purchaser_address }
+
+    let updated_crowdsale
+    updated_crowdsale = await Crowdsale.findOneAndUpdate({ 
+      deployed_address: crowdsale_address,
+      'token_holders.purchaser_address' :purchaser_address },{
+        $inc:{'token_holders.$.amount':amount}
+      })
+      if(!updated_crowdsale){
+        logger.log('No crowdsale found!!'.bgRed)
+        logger.log('Try and just add the new token holder object'.bgBlue)
+        let updated_crowdsale = await Crowdsale.findOneAndUpdate({ 
+          deployed_address: crowdsale_address },{
+            $push:{token_holders:{
+              purchaser_address,
+                    amount
+            }}
+          })
+          if(!updated_crowdsale){
+            logger.log('Failed to add Token Holder data!!!'.bgRed)
+          }else{
+            logger.log('Seconds times a charm, added new token holder obj'.bgGreen)
+          }
+
+      }else{
+        logger.log('Success added token holder'.bgGreen)
+      }
+
+  } catch (err) {
+    logger.log('err'.bgRed);
+    logger.log(err)
+    throw err
+  }
+}
+module.exports.remove_zillow_data = async (user_id) => {
+  logger.log('remove zillow data')
+  try {
+    let crowdsale = await Crowdsale.findOne({ user_id: user_id })
+    logger.log('got crowdsale')
+    crowdsale.zillow_data = {
+      zpid: '',
+      zestimate: '',
+      last_updated: '',
+      valuation_range_high: '',
+      valuation_range_low: '',
+      monthly_value_change: '',
+      bathrooms: '',
+      bedrooms: '',
+      finished_sqft: '',
+      last_sold_date: '',
+      last_sold_price: '',
+      lot_size_sqft: '',
+      tax_assessment: '',
+      tax_assessment_year: '',
+      home_style: '',
+      year_built: '',
+    }
+
+
+    let saved_crowdsale = await crowdsale.save()
+    logger.log('zillow data removed')
+  } catch (err) {
+    logger.log('err'.bgRed);
+    logger.log(err)
+    throw err
+
+  }
+
+}
+
+module.exports.add_zillow_data = (user_id, _data, cb) => {
+  logger.log(JSON.parse(_data))
+  let data = JSON.parse(_data)
+  logger.log(data.house_data.zestimate)
+  let house_data = {}
+  if (data.house_data.zestimate) {
+    const zest = data.house_data.zestimate[0]
+    // const zest = data.house_data.zestimate[0]
+
+    const value_change = isNaN(parseInt(zest.valueChange[0]['_'])) ? "N/A" : parseInt(zest.valueChange[0]['_']).toLocaleString();
+    const range_high = isNaN(parseInt(zest.valuationRange[0].high[0]['_'])) ? "N/A" : parseInt(zest.valuationRange[0].high[0]['_']).toLocaleString();
+    const range_low = isNaN(parseInt(zest.valuationRange[0].low[0]['_'])) ? "N/A" : parseInt(zest.valuationRange[0].low[0]['_']).toLocaleString();
+    const zestimate = isNaN(parseInt(zest.amount[0]['_'])) ? "N/A" : parseInt(zest.amount[0]['_']).toLocaleString();
+
+
+
+
+
+    house_data = {
+      ...house_data,
+      zestimate: zestimate,
+      last_updated: zest['last-updated'][0],
+      zpid: data.house_data.zpid[0],
+      valuation_range_high: range_high,
+      valuation_range_low: range_low,
+      monthly_value_change: value_change,
+    }
+  }
+  if (data.house_data.lastSoldDate) {
+    house_data = { ...house_data, last_sold_date: data.house_data.lastSoldDate[0] }
+  }
+  if (data.house_data.lastSoldPrice) {
+    house_data = {
+      ...house_data, last_sold_price: parseInt(data.house_data.lastSoldPrice[0]['_']).toLocaleString()
+    }
+  }
+  if (data.house_data.taxAssessment) {
+    house_data = {
+      ...house_data, tax_assessment_year: data.house_data.taxAssessmentYear[0],
+      tax_assessment: parseInt(data.house_data.taxAssessment[0]).toLocaleString(),
+    }
+  }
+
+  if (data.house_data.yearBuilt) {
+    house_data = {
+      ...house_data, year_built: data.house_data.yearBuilt[0]
+    }
+
+  }
+  if (data.house_data.bathrooms) {
+    house_data = {
+      ...house_data, bathrooms: data.house_data.bathrooms[0],
+    }
+  }
+  if (data.house_data.useCode) {
+    switch (data.house_data.useCode[0]) {
+      case "SingleFamily":
+        data.house_data.useCode[0] = "Single Family"
+        break;
+      case "MultiFamily2To4":
+        data.house_data.useCode[0] = "Multi-family 2-4"
+        break
+      case "MultiFamily5Plus":
+        data.house_data.useCode[0] = "Multi-family 5+"
+        break
+      case "Timeshare":
+        data.house_data.useCode[0] = "Timeshare"
+        break
+      case "VacantResidentialLand":
+        data.house_data.useCode[0] = "Vacant Residential Land"
+        break
+      default:
+        break;
+    }
+    house_data = {
+      ...house_data, home_style: data.house_data.useCode[0],
+    }
+  }
+  if (data.house_data.lotSizeSqFt) {
+    house_data = {
+      ...house_data, lot_size_sqft: parseInt(data.house_data.lotSizeSqFt[0]).toLocaleString(),
+    }
+  }
+  if (data.house_data.finishedSqFt) {
+    house_data = {
+      ...house_data, finished_sqft: parseInt(data.house_data.finishedSqFt[0]).toLocaleString(),
+    }
+  }
+  if (data.house_data.bedrooms) {
+    house_data = {
+      ...house_data, bedrooms: data.house_data.bedrooms[0],
+
+    }
+  }
+
+  logger.log(house_data)
+  Crowdsale.findOneAndUpdate({ user_id: user_id }, {
+    zillow_data: { ...house_data }
+  }, (err, updated_crowdsale) => {
+    cb(err, 'updated_crowdsale')
+  })
+}
+
+module.exports.like = async ({user_id, crowdsale_id})=>{
+  try {
+    logger.log(crowdsale_id)
+    let crowdsale = await Crowdsale.findById((crowdsale_id))
+    if(crowdsale.user_likes.indexOf(user_id) != -1) throw 'User already liked this'
+    let crowdsale_liked = await Crowdsale.findOneAndUpdate({
+      _id:crowdsale_id
+    },{
+      $push:{user_likes:user_id}
+    }, {new:true})
+
+    return crowdsale_liked.user_likes
+  } catch (err) {
+    throw err
+  }
+}
+
+module.exports.get_all_tradeable_crowdsales = (cb) => {
+  Crowdsale.find({ goal_reached: true, isFinalized: true, is_canceled: false }, {
+    token_address: 1, deployed_address: 1, eth_price_at_finalization: 1, eth_price_at_goal_reached: 1,
+    goal: 1, dollar_goal: 1, lat: 1, lng: 1, formatted_address: 1, photos: 1, user_likes: 1,
+    zillow_data: 1, tokens_for_sale: 1, rate: 1, bids_for_tokens: 1
+  }, (err, tradeable_crowdsales) => {
+    // logger.log(cb)
+    // logger.log(tradeable_crowdsales)
+    cb(err, tradeable_crowdsales)
+  })
+}
+module.exports.add_new_update = async (crowdsale_id, update_data) => {
+  logger.log(crowdsale_id)
+  try {
+    let _id = await module.exports.check_id(crowdsale_id)
+    logger.log(_id)
+    let updated_crowdsale = await Crowdsale.findByIdAndUpdate({ _id }, {
+      $push: { updates: update_data }
+    })
+    return ('updated_crowdsale')
+
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+
+}
+
+module.exports.delete_photo = (photo, crowdsale_id, cb) => {
+  Crowdsale.findByIdAndUpdate({ _id: crowdsale_id },
+    { $pull: { photos: photo } },
+    { new: true },
+    (err, _resp) => {
+      logger.log(err)
+      logger.log('resp')
+      let resp = _resp.photos
+      cb({ err, resp })
+    })
+}
+
+module.exports.update_is_deployed = async ({crowdsale_id, crowdsale_address, token_address})=>{
+  try {
+    let crowdsale = await Crowdsale.findByIdAndUpdate(crowdsale_id);
+    crowdsale.deployed_address = crowdsale_address
+    crowdsale.is_deployed = true
+    crowdsale.token_address = token_address
+    await crowdsale.save();
+    return 
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+}
+
+
+// module.exports.update_data_by_id = async (crowdsale_id, crowdsale_data) => {
+//   logger.log('crowdsale.update_data_by_id')
+//   logger.log(crowdsale_data)
+//   try {
+//     let crowdsale_saved = await Crowdsale.findByIdAndUpdate(
+//       { _id: crowdsale_id }, crowdsale_data, { new: true })
+
+//     logger.log('crowdsale_saved')
+//     logger.log(crowdsale_saved)
+//     return (crowdsale_saved)
+//   } catch (err) {
+//     logger.log('err'.bgRed)
+//     logger.log(err)
+//     throw err
+//   }
+
+
+// }
+
+module.exports.update_data = async (crowdsale_data, crowdsale_address) => {
+  logger.log({ crowdsale_address })
+  logger.log(crowdsale_data)
+  try {
+    let crowdsale_saved = await Crowdsale.findOneAndUpdate({ deployed_address: crowdsale_address },
+      crowdsale_data
+      , { new: true })
+
+    logger.log('crowdsale_saved')
+    // logger.log(crowdsale_saved)
+    return (crowdsale_saved)
+  } catch (err) {
+    throw err
+
+  }
+}
+
+module.exports.save_goal_reached_eth_price = async (crowdsale_id, eth_price) => {
+  try {
+    let saved_crowdsale = await Crowdsale.findByIdAndUpdate({ _id: crowdsale_id }, {
+      eth_price_at_goal_reached: eth_price
+    })
+    logger.log('saved_crowdsale')
+  } catch (err) {
+    throw err
+
+  }
+
+}
+module.exports.save_finalization_eth_price = async (crowdsale_id, eth_price) => {
+  try {
+    let saved_crowdsale = await Crowdsale.findByIdAndUpdate({ _id: crowdsale_id }, {
+      eth_price_at_finalization: eth_price, isFinalized:true
+    })
+    logger.log('saved_crowdsale')
+  } catch (err) {
+    throw err
+  }
+}
+
+module.exports.get_homepage_crowdsales = (cb) => {
+  Crowdsale.find({}, {
+    main_crowdsale_img: 1, zillow_data: 1, goal: 1,
+    weiRaised: 1, downpayment: 1, dollar_goal: 1, description: 1, time_user_created: 1,
+    address_line1: 1, user_likes: 1, formatted_address: 1, is_deployed:1, isFinalized:1, is_canceled:1,
+    is_deployed:1, goal_reached:1, hasClosed:1, closingTime:1, openingTime:1
+  }).limit(4).exec((err, four_crowdsales) => {
+    if (err) {
+      logger.log('err'.bgRed);
+      return logger.log(err)
+    } else {
+      cb(null, four_crowdsales)
+    }
+  })
+
+}
+                                                                                    //bug catcher
+module.exports.add_crowdsale_created_to_db = async (event_log, current_block_number, retry_attempt) => {
+  try {
+    logger.log(event_log)//already is the returnedvalues
+  // var event_log = event_log.returnValues
+  const crowdsale_functions = require('../proxy_api_modules/crowdsale_functions.js')
+  const fundraiser_address = event_log.fundraiser_address
+  const crowdsale_address = event_log.crowdsale_address
+  const token_address = event_log.token_address
+  logger.log(' === "Crowdsale_started"'.bgMagenta)
+  logger.log('Need to build the object, from this list of properties'.bgMagenta)
+  var new_crowdsale = {
+    deployed_address: crowdsale_address.toLowerCase(),
+    token_address: token_address.toLowerCase(),
+    owner: fundraiser_address.toLowerCase(),
+    wallet: fundraiser_address.toLowerCase(),
+    last_block_updated: current_block_number,
+    is_deployed: true,
+    block_deployed: current_block_number
+  }// 7 props above, plus below
+  logger.log({ new_crowdsale })
+  //bug catcher
+  var retry_attempt = retry_attempt || 0;
+  const data_array = [
+    'goal',
+    'rate',
+    'weiRaised',
+    'vault',
+    'openingTime',
+    'name',
+    'symbol',
+    'is_canceled',
+    'goal_reached',
+    'hasClosed',
+    'closingTime',
+    'isFinalized',
+    "check_finalization_time_limit_done"// 7 plus ${data_array.length}
+  ]
+  await Promise.all(data_array.map(async (property) => {
+    let value = await crowdsale_functions.get(crowdsale_address, property)
+    if (property == 'vault') value[property] = value[property].toLowerCase()
+    new_crowdsale = { ...new_crowdsale, ...value }
+  }))
+  logger.log('Lets save this obj'.bgMagenta)
+  logger.log(new_crowdsale)
+  //find user with address fundraiser_address
+  let user = await User_Controller.findOneAndUpdate(
+    { public_addresses: { $in: [fundraiser_address.toLowerCase()] } },
+    { crowdsale_deployed: true }, { new: true })
+    if(!user)throw 'No user found for this campaign'
+  // logger.log(user)
+
+  logger.log(user.crowdsale_id)
+  let crowdsale = await Crowdsale.findOneAndUpdate(
+    { _id: user.crowdsale_id },
+    new_crowdsale,
+    { new: true })
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+    if(retry_attempt <= 2 ){
+      module.exports.add_crowdsale_created_to_db(event_log, current_block_number, ++retry_attempt)
+      retry_attempt++
+    }
+
+    
+  }
+}
+
+
+
+module.exports.init_crowdsale = async (req, res, next)=>{
+  logger.log(req.body)
+  const {
+    dollar_goal,
+    downpayment
+  } = req.body
+  const user_id = req.user.id
+  // req.checkBody('home_style', 'Home type is require').notEmpty()
+  req.checkBody('dollar_goal', 'Amount of money needed is require').notEmpty()
+  req.checkBody('downpayment', 'Down payment amount is require').notEmpty()
+  const errors = req.validationErrors()
+  if (errors) {
+    logger.log('errors')
+    res.send({
+      err: errors
+    })
+
+  } else {
+    const new_crowdsale = new Crowdsale({
+      user_id,
+      dollar_goal,
+      downpayment
+    })
+    try {
+      let save_new_crwodale = await new_crowdsale.save()
+      // logger.log(save_new_crwodale)
+      // logger.log('whats happening????????????????/*  */')
+      let updated_user = await User_Controller.updateOne({
+        _id: req.user._id
+      }, {
+          crowdsale_init: true,
+          crowdsale_id: save_new_crwodale.id
+          // public_addresses: body,//body has aray of public address?
+        })
+        // req.session.messages.push({'success':"Crowdsale Initiated"})
+        res.send({
+        resp: 'save_new_crwodale'
+      })
+    } catch (err) {
+      logger.log('err'.bgRed)
+      logger.log(err)
+      res.send({ err })
+    }
+
+  }
+
+}

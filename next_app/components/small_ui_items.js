@@ -1,0 +1,245 @@
+import Link from "next/link";
+import Moment from "react-moment";
+
+export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
+  <ul id="edit_breadcrumb" class="breadcrumb">
+    <li>
+      <Link href="/pre-qualify">
+        <a class={`${pathname == "/pre-qualify" ? ' active ': ''}`}>Pre-Qualify</a>
+      </Link>
+    </li>
+    <li>
+      <Link href="/edit-propery">
+        <a class={`${pathname == "/edit-propery" ? ' active ': ''}`}>Property</a>
+      </Link>
+    </li>
+    <li>
+      <Link href="/edit-story">
+        <a class={`${pathname == "/edit-story" ? ' active ': ''}`}>Story</a>
+      </Link>
+    </li>
+    <li>
+      <Link href="/edit-contract">
+        <a class={`${pathname == "/edit-contract" ? ' active ': ''}`}>Contract</a>
+      </Link>
+    </li>
+    <li class="active">
+      <Link href="/edit-finalize">
+        <a class={`${pathname == "/edit-finalize" ? ' active ': ''}`}>Finalize</a>
+      </Link>
+    </li>
+  </ul>
+);
+
+export const Formatted_Date_Time = props => {
+  var date = props.data || new Date().getTime();
+  return <Moment format={"MM/DD/YY hh:mm:ss a"} date={date} />;
+};
+export const Marketplace_Explore_Nav_Buttons = props => (
+  <ul className="navbar-nav mr-auto">
+    <li
+      className={props.pathname == "/explore" ? "active " : " " + ` nav-item `}
+    >
+      <Link href="/explore">
+        <a className="nav-link">Explore</a>
+      </Link>
+    </li>
+
+    <li
+      className={
+        props.pathname == "/marketplace" ? "active " : " " + ` nav-item`
+      }
+    >
+      <Link href="/marketplace">
+        <a className="nav-link">
+          Marketplace
+          <span className="sr-only">(current)</span>
+        </a>
+      </Link>
+    </li>
+  </ul>
+);
+
+export const Learn_More_Nav_Dropdown = props => (
+  <>
+    <ul className="navbar-nav">
+      <li
+        className="nav-item dropdown pr-5"
+        // onClick={this.add_absolute_position_to_dropdown}
+      >
+        <a
+          href="#"
+          className="nav-link dropdown-toggle"
+          data-toggle="dropdown"
+          href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          Lean More
+        </a>
+
+        <div className="dropdown-menu" id="learn_more_nav_dropdown">
+          <Link href="/how_it_works" as="/how-it-works">
+            <a
+              className={`${
+                props.pathname == "/how_it_works" ? "active " : " "
+              }" nav-link dropdown-item"`}
+            >
+              How It Works
+            </a>
+          </Link>
+
+          <Link href="/about">
+            <a
+              className={`${
+                props.pathname == "/about" ? "active " : " "
+              }" nav-link dropdown-item"`}
+            >
+              About us
+            </a>
+          </Link>
+
+          <Link href="/faqs">
+            <a
+              className={`${
+                props.pathname == "/faqs" ? "active " : " "
+              }" nav-link dropdown-item"`}
+            >
+              FAQs
+            </a>
+          </Link>
+        </div>
+      </li>
+    </ul>
+    <ul className="navbar-nav">
+      <li className="nav-item">
+        <Link href="/login">
+          <a
+            className="nav-link"
+            // data-toggle="modal"
+            // data-target=".login-modal-lg"
+          >
+            <i className="fa fa-sign-in" aria-hidden="true" /> Login
+          </a>
+        </Link>
+      </li>
+      <li className="nav-item">
+        <Link href="/signup">
+          <a
+            className="nav-link"
+
+            // data-toggle="modal"
+            // data-target=".signup-modal-lg"
+          >
+            <i className="fa fa-wpforms" aria-hidden="true" /> Sign up
+          </a>
+        </Link>
+      </li>
+    </ul>
+  </>
+);
+
+export const Start_Campaign_Nav_Button = props => (
+  <>
+    {props.user && !props.user.crowdsale_init && (
+      <li
+        className={props.pathname == "/start" ? " active " : "" + ` nav-item`}
+      >
+        <Link href="/start">
+          <a className="nav-link" href="/start">
+            <i />
+            Start a campaign
+          </a>
+        </Link>
+      </li>
+    )}
+
+    {/* <!-- Pre- Deploy to BlockChain --> */}
+    {props.user && props.user.crowdsale_init && !props.user.crowdsale_deployed && (
+      <li
+        className={`
+      ${props.pathname == "/edit-property" ? " active " : " "} nav-item`}
+      >
+        <Link href="/edit-property">
+          <a className="nav-link">Edit Property</a>
+        </Link>
+      </li>
+    )}
+
+    {/* <!-- Post- Deploy to BlockChain --> */}
+
+    {props.user && props.user.crowdsale_deployed && (
+      <li className="nav-item">
+        <a
+          className={
+            props.pathname == "/edit-manage" ? " active " : " " + ` nav-link `
+          }
+          href="/edit-manage"
+        >
+          Manage Campaign
+        </a>
+      </li>
+    )}
+  </>
+);
+
+export const Logout_btn = props => (
+  <li className="nav-item">
+    <Link href="/logout">
+      <a
+        className="nav-link"
+        // data-toggle="modal"
+        // data-target=".login-modal-lg"
+      >
+        <i className="fa fa-sign-out" aria-hidden="true" /> LOGOUT
+      </a>
+    </Link>
+  </li>
+);
+
+export const Profile_Nav_Dropdown = props => (
+  <ul className="navbar-nav">
+    <li className="nav-item dropdown pr-5">
+      <a
+        href="#"
+        className="avatar nav-link dropdown-toggle"
+        data-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        {props.user.main_profile_img && (
+          <img
+            src={`/static/user_profile_imgs/${props.user.main_profile_img}`}
+            width="45"
+            className="img-fluid rounded-circle"
+          />
+        )}
+
+        {!props.user.main_profile_img && (
+          <img
+            src="/static/img/profile-placeholder.jpg"
+            width="45"
+            className="img-fluid rounded"
+          />
+        )}
+      </a>
+      <div className="dropdown-menu" id="user_profile_nav_dropdown">
+        <a className="nav-link dropdown-item" href="/account-profile">
+          {props.user.firstname} {props.user.lastname}
+        </a>
+        <a className="nav-link dropdown-item" href="/logout">
+          <i className="fa fa-sign-out" aria-hidden="true" /> Logout
+        </a>
+        <Link href="/account-balances">
+          <a className="nav-link dropdown-item">Token Balance</a>
+        </Link>
+        <Link href="/account-wallet">
+          <a className="nav-link dropdown-item">Wallet</a>
+        </Link>
+      </div>
+    </li>
+  </ul>
+);

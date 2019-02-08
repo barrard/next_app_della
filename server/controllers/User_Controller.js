@@ -226,18 +226,23 @@ module.exports.verify_email = async (req, res, next) => {
       req.session.messages.push({
         success: `Your email has been verified ${email}!`
       });
-      return res.redirect("/account");
+      return res.json({
+        success: `Your email has been verified ${email}!`});
     } else {
       req.session.messages.push({
         danger: "The email verification failed, please try again"
       });
-      res.redirect("/account");
+      res.json({error:'There was an error verifying this email address'});
     }
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
     req.session.messages.push({ danger: err });
-    res.redirect("/account");
+    if (err.errmsg && err.errmsg.startsWith('E11000')) return res.json({
+       error:`The email address ${email} is registered to another account`
+    })
+
+    return res.json({error:'There was an error verifying this email address'});
   }
 };
 

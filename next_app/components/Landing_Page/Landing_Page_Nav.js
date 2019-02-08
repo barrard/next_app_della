@@ -1,11 +1,28 @@
 import React from "react";
 import Link from "next/link";
+import { withRouter } from "next/router";
+import {
+  // Logout_btn,
+  // Profile_Nav_Dropdown,
+  // Start_Campaign_Nav_Button,
+  Learn_More_Nav_Dropdown,
+  Marketplace_Explore_Nav_Buttons
+} from "../small_ui_items.js";
+
 class Landing_Page_Nav extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
+    this.add_absolute_position_to_dropdown = this.add_absolute_position_to_dropdown.bind(this)
+
+  }
+  add_absolute_position_to_dropdown() {
+    let dropdown = document.querySelector("#learn_more_nav_dropdown");
+    dropdown.classList.toggle("absolute");
   }
   render() {
+    let { pathname } = this.props.router;
+
     return (
       <nav className="navbar navbar-toggleable-sm navbar-light card fixed-top">
         <div className="container top-nav">
@@ -34,80 +51,17 @@ class Landing_Page_Nav extends React.Component {
             className="collapse navbar-collapse container"
             id="main_navigation"
           >
-            <ul className="navbar-nav mr-auto">
-              <li className="nav-item">
-              
-                <a className="nav-link" href="/explore">
-                  <i className="" aria-hidden="true" /> Explore
-                </a>
-              </li>
+          <Marketplace_Explore_Nav_Buttons />
 
-              <li className="nav-item">
-                <a className="nav-link" href="/marketplace">
-                  <i className="" aria-hidden="true" /> Marketplace
-                  <span className="sr-only">(current)</span>
-                </a>
-              </li>
-
-              <li className="nav-item">
-
-             <Link href="/how_it_works" as="/how-it-works">
-             <a className="nav-link" >
-                    <i className="" /> How It Works
-                  </a>
-             </Link>
-                </li>
-                <li className="nav-item">
-
-                  <Link href="/about">
-                  <a className="nav-link" >
-                    <i className="" /> About us
-                  </a>
-                  </Link>
-                  </li>
-
-                  <li className="nav-item">
-
-                  <Link href="/faqs">
-                  <a className="nav-link" >
-                    <i className="" /> FAQs
-                  </a>
-                  </Link>
-                  </li>
+            <Learn_More_Nav_Dropdown 
+                pathname={pathname}
+                />
 
 
-            </ul>
-            <ul className="navbar-nav">
-              <li className="nav-item">
-                <Link href="/login">
-                <a
-                  className="nav-link"
-                  // data-toggle="modal"
-                  // data-target=".login-modal-lg"
-                >
-                  <i className="fa fa-sign-in" aria-hidden="true" /> Login
-                </a>
-                </Link>
-              </li>
-              <li className="nav-item">
-              <Link href="/signup">
-
-                <a
-                  className="nav-link"
-                  
-                  // data-toggle="modal"
-                  // data-target=".signup-modal-lg"
-                >
-                  <i className="fa fa-wpforms" aria-hidden="true" /> Sign up
-                </a>
-                </Link>
-
-              </li>
-            </ul>
           </div>
         </div>
       </nav>
     );
   }
 }
-export default Landing_Page_Nav;
+export default withRouter(Landing_Page_Nav);

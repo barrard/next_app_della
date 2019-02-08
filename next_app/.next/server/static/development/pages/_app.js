@@ -415,7 +415,7 @@ function getOrCreateStore(initialState) {
 
                       if (appContext.ctx.req.user) {
                         logger.log('appContext.ctx.req.user');
-                        user = appContext.ctx.req.user._doc;
+                        user = appContext.ctx.req.user;
                         logger.log(user); // for(let k in user)user[k] = user[k]
 
                         logger.log(appContext.ctx.req.session);
@@ -430,7 +430,7 @@ function getOrCreateStore(initialState) {
 
 
                     if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
-                      _context.next = 18;
+                      _context.next = 21;
                       break;
                     }
 
@@ -438,7 +438,8 @@ function getOrCreateStore(initialState) {
                     state = _reduxStore.getState(); // logger.log({state})
                     // logger.log(state.user.user)
 
-                    _user = state.user; // logger.log("user")
+                    _user = state.user; // logger.log(user.user)
+                    // logger.log({user})
                     // logger.log({primary_email})
                     // logger.log("Check for user?");
 
@@ -446,17 +447,18 @@ function getOrCreateStore(initialState) {
                       pathname: pathname
                     }); //TODO make thiss a function, and just pass in app,  path?
 
-                    if (!Object.keys(_user).length) {
-                      _context.next = 17;
+                    if (!Object.keys(_user.user).length) {
+                      _context.next = 19;
                       break;
                     }
 
                     //if we have a logged in user, lets send them to the user-account
+                    console.log('WE GOT A USER HERE');
+                    console.log(_user.user);
                     console.log("user");
 
-                    if (!(pathname == "/login" || pathname == "/landing" || //this is maped p asPath '/'
-                    pathname == "/signup")) {
-                      _context.next = 15;
+                    if (!(pathname == "/login" || pathname == "/signup" || pathname == "/landing")) {
+                      _context.next = 17;
                       break;
                     }
 
@@ -474,33 +476,49 @@ function getOrCreateStore(initialState) {
 
                     return _context.abrupt("return", {});
 
-                  case 15:
-                    _context.next = 18;
+                  case 17:
+                    _context.next = 21;
                     break;
 
-                  case 17:
-                    console.log('NO USER HERE');
+                  case 19:
+                    console.log('NO USER HERE'); // //paths a non-user can ONLY go?
 
-                  case 18:
+                    if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
+                      console.log({
+                        pathname: pathname
+                      });
+
+                      if (res) {
+                        res.writeHead(302, {
+                          Location: '/login'
+                        });
+                        res.end();
+                      } else {
+                        next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/login');
+                      } // return {}
+
+                    }
+
+                  case 21:
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 23;
+                      _context.next = 26;
                       break;
                     }
 
-                    _context.next = 22;
+                    _context.next = 25;
                     return App.getInitialProps(appContext);
 
-                  case 22:
+                  case 25:
                     appProps = _context.sent;
 
-                  case 23:
+                  case 26:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 24:
+                  case 27:
                   case "end":
                     return _context.stop();
                 }
@@ -533,7 +551,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 126
+              lineNumber: 150
             },
             __self: this
           }));
@@ -678,9 +696,11 @@ var user_reducer = function user_reducer() {
       });
 
     case actionTypes.SET_USER:
-      return {
+      console.log('Setting user ACTION');
+      console.log(action.user);
+      return _objectSpread({}, state, {
         user: action.user
-      };
+      });
 
     default:
       return state;
@@ -738,14 +758,14 @@ var csrf_reducer = function csrf_reducer() {
 // }
 
 
-var resucers = {
+var reducers = {
   crowdsales: crowdsale_reducer,
   toastr: react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__["reducer"],
   user: user_reducer,
   csrf: csrf_reducer,
   locals: locals_reducer
 };
-var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(resucers); // ACTIONS
+var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(reducers); // ACTIONS
 
 var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref) {
   var key = _ref.key,

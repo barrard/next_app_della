@@ -56,7 +56,7 @@ export default App => {
         reduxStore.dispatch(SET_LOCALS(locals));
         if(appContext.ctx.req.user){
           logger.log('appContext.ctx.req.user')
-          var user = appContext.ctx.req.user._doc;
+          var user = appContext.ctx.req.user;
           logger.log(user)
           // for(let k in user)user[k] = user[k]
           logger.log(appContext.ctx.req.session)
@@ -76,16 +76,20 @@ export default App => {
         // logger.log({state})
         // logger.log(state.user.user)
         let {user} = state
-        // logger.log("user")
+        // logger.log(user.user)
+        // logger.log({user})
         // logger.log({primary_email})
         // logger.log("Check for user?");
         console.log({pathname})
         //TODO make thiss a function, and just pass in app,  path?
-        if (Object.keys(user).length)  {//if we have a logged in user, lets send them to the user-account
+
+        if (Object.keys(user.user).length)  {//if we have a logged in user, lets send them to the user-account
+          console.log('WE GOT A USER HERE')
+          console.log(user.user)
           console.log("user");
           if (pathname == "/login"  ||
-              pathname == "/landing"||//this is maped p asPath '/'
-              pathname == "/signup" 
+              pathname == "/signup" ||
+              pathname == "/landing"
               ) {//routes to avoid when active user 
             console.log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
             if (res) {
@@ -101,6 +105,26 @@ export default App => {
           }
         }else{
           console.log('NO USER HERE')
+          // //paths a non-user can ONLY go?
+          if(pathname != "/login" &&
+          pathname != "/signup" &&
+          pathname != "/landing" &&
+          pathname != "/explore" &&
+          pathname != "/about" &&
+          pathname != "/faqs" &&
+          pathname != "/how_it_works"){
+            console.log({pathname})
+            if (res) {
+              res.writeHead(302, {
+                Location: '/login'
+              })
+              res.end()
+            } else {
+              Router.push('/login')
+            }
+            // return {}
+
+          }  
         }
       }
 

@@ -113,9 +113,8 @@ module.exports = {
   
    ensure_not_logged_in(req, res, next){
      logger.log('IS THIS USER ALREADY LOCGED IN??')
-     logger.log(req.user == null)
-     logger.log(req.user)
-    if(req.user) return res.redirect('/account-profile')
+     logger.log(!req.isAuthenticated ? true : false)
+    if(!req.isAuthenticated) return res.redirect('/account-profile')
     next()
   },
   

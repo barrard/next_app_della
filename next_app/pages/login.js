@@ -26,7 +26,7 @@ class Login extends React.Component {
   
   static async getInitialProps(app) {
     console.log('LOGIN PAGE GET INITIAL PROPS????')
-    console.log(app)
+    // console.log(app)
 
     return {}
   }

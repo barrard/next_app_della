@@ -1,0 +1,153 @@
+import React from "react";
+import { connect } from "react-redux";
+import {Formatted_Date_Time} from "../components/small_ui_items.js"
+import Router from 'next/router'
+import {toastr} from 'react-redux-toastr'
+import Link from 'next/link'
+import Main_Layout from "../layouts/Main_Layout.js";
+class Start_Campaign extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      dollar_goal: "",
+      downpayment: ""
+    };
+    this.init_new_crowdsale = this.init_new_crowdsale.bind(this)
+  }
+
+  static async getInitialProps(app){
+    console.log(app)
+    let {reduxStore} = app
+    let state = reduxStore.getState()
+    var {user} =  state;//Hacky shit from bad store setup?
+    var {user} = user;
+    /* The user cannot have already started a crowdsale, check crowdsale_init */
+    let {crowdsale_init} = user
+    toastr.success('You have already started a Crowdsale.')
+    if(crowdsale_init)Router.push('/edit-property')
+    
+    console.log(state)
+    console.log(user)
+    // if(!this.props.user)
+    return {}
+  }
+
+  parsed_dollar_goal() {
+    var val = parseInt(this.state.dollar_goal).toLocaleString("en-US");
+    if (val == "NaN") val = 0;
+    return val;
+  }
+  parsed_downpayment() {
+    var val = parseInt(this.state.downpayment).toLocaleString("en-US");
+    if (val == "NaN") val = 0;
+
+    return val;
+  }
+
+  init_new_crowdsale() {
+    start_spinner("Creating New Campaign");
+
+    $.post(
+      "/crowdsale/init_crowdsale",
+      {
+        dollar_goal: this.state.dollar_goal,
+        downpayment: this.state.downpayment,
+        _csrf: this.props.csrf
+      },
+      resp => {
+        if (resp.err) {
+          stop_spinner();
+
+          console.log("errrrors init crowdsale");
+          resp.err.forEach(err => {
+            toastr.error(err.msg)
+          });
+        } else if (resp.resp) {
+          console.log("success init crowdsale");
+          toastr.success('Initialized Crowdsale')
+          toastr.success('Redirecting to Edit Campaign Page')
+
+          setTimeout(() => {
+            Router.push('/edit-property');
+          }, 3000);
+        }
+      }
+    );
+  }
+
+  render() {
+    return (
+      <Main_Layout>
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-sm-4 offset-sm-4">
+            <br />
+    <div className='row hidden-sm-down'>
+                <br />
+              </div>
+              <h1>Start a Shared Equity campaign</h1>
+              <Link href={'/start'}> START</Link>
+
+              <br />
+              <br />
+              <div className="form-group">
+                <label htmlFor="dollar_goal">
+                  How much money would you like to raise?: <br />
+                  ${this.parsed_dollar_goal()}.00
+                </label>
+                <input
+                  type="number"
+                  className="form-control form-control-lg"
+                  value={this.state.dollar_goal}
+                  onChange={() =>
+                    this.setState({ dollar_goal: event.target.value })
+                  }
+                  aria-describedby="dollar goal"
+                  placeholder="500000"
+                />
+                <p>
+                  Current dollar value of Etherium:
+                  <span>${this.props.locals.current_eth_price}</span> @
+                  <span id="eth_price_timestamp">
+                    <Formatted_Date_Time />
+                  </span>
+                </p>
+              </div>
+              <div className="form-group">
+                <label htmlFor="downpayment">
+                  How much do you have for a downpayment <br />
+                   ${this.parsed_downpayment()}.00
+                </label>
+                <input
+                  type="number"
+                  className="form-control form-control-lg"
+                  value={this.state.downpayment}
+                  onChange={() =>
+                    this.setState({ downpayment: event.target.value })
+                  }
+                  aria-describedby="downpayment"
+                  placeholder="100000 "
+                />
+                <p id="passwordHelpBlock" className="form-text text-muted" />
+              </div>
+
+              <button onClick={this.init_new_crowdsale} className="btn btn-primary">
+                Create a crowdsale
+              </button>
+            </div>
+          </div>
+          <br />
+          <br />
+          <br />
+        </div>
+      </Main_Layout>
+    );
+  }
+}
+
+function mapStateToProps(state) {
+  const { user, csrf, locals } = state;
+  return { ...user, ...csrf, ...locals };
+}
+
+export default connect(mapStateToProps)(Start_Campaign);

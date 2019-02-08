@@ -312,6 +312,9 @@ class Account_Wallet extends React.Component{
 
     <div className="col-sm-12">
     <br />
+    <div className='row hidden-sm-down'>
+                <br />
+              </div>
       <h1>Wallet</h1>
       <br />
       <br />
