@@ -14553,96 +14553,81 @@ function getOrCreateStore(initialState) {
                     /* This could run on server or client, we should always have access to pathane, and redux */
 
 
-                    if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
-                      _context.next = 21;
-                      break;
-                    }
+                    if (appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore) {
+                      _appContext$ctx = appContext.ctx, pathname = _appContext$ctx.pathname, res = _appContext$ctx.res, _reduxStore = _appContext$ctx.reduxStore;
+                      state = _reduxStore.getState(); // logger.log({state})
+                      // logger.log(state.user.user)
 
-                    _appContext$ctx = appContext.ctx, pathname = _appContext$ctx.pathname, res = _appContext$ctx.res, _reduxStore = _appContext$ctx.reduxStore;
-                    state = _reduxStore.getState(); // logger.log({state})
-                    // logger.log(state.user.user)
+                      _user = state.user; // logger.log(user.user)
+                      // logger.log({user})
+                      // logger.log({primary_email})
+                      // logger.log("Check for user?");
 
-                    _user = state.user; // logger.log(user.user)
-                    // logger.log({user})
-                    // logger.log({primary_email})
-                    // logger.log("Check for user?");
-
-                    console.log({
-                      pathname: pathname
-                    }); //TODO make thiss a function, and just pass in app,  path?
-
-                    if (!Object.keys(_user.user).length) {
-                      _context.next = 19;
-                      break;
-                    }
-
-                    //if we have a logged in user, lets send them to the user-account
-                    console.log('WE GOT A USER HERE');
-                    console.log(_user.user);
-                    console.log("user");
-
-                    if (!(pathname == "/login" || pathname == "/signup" || pathname == "/landing")) {
-                      _context.next = 17;
-                      break;
-                    }
-
-                    //routes to avoid when active user 
-                    console.log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
-
-                    if (res) {
-                      res.writeHead(302, {
-                        Location: '/account-profile'
-                      });
-                      res.end();
-                    } else {
-                      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/account-profile');
-                    }
-
-                    return _context.abrupt("return", {});
-
-                  case 17:
-                    _context.next = 21;
-                    break;
-
-                  case 19:
-                    console.log('NO USER HERE'); // //paths a non-user can ONLY go?
-
-                    if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
                       console.log({
                         pathname: pathname
-                      });
+                      }); //TODO make thiss a function, and just pass in app,  path?
 
-                      if (res) {
-                        res.writeHead(302, {
-                          Location: '/login'
-                        });
-                        res.end();
+                      if (Object.keys(_user.user).length) {
+                        //if we have a logged in user, lets send them to the user-account
+                        console.log('WE GOT A USER HERE'); // console.log(user.user)
+
+                        console.log("user");
+
+                        if (pathname == "/login" || pathname == "/signup" || pathname == "/landing") {
+                          //routes to avoid when active user 
+                          console.log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
+
+                          if (res) {
+                            res.writeHead(302, {
+                              Location: '/account-profile'
+                            });
+                            res.end();
+                          } else {
+                            next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/account-profile');
+                          } // return {}
+                          // Router.push('/account-profile')
+
+                        }
                       } else {
-                        next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/login');
-                      } // return {}
+                        logger.log('NO USER HERE'); // //paths a non-user can ONLY go?
 
+                        if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
+                          console.log({
+                            pathname: pathname
+                          });
+
+                          if (res) {
+                            res.writeHead(302, {
+                              Location: '/login'
+                            });
+                            res.end();
+                          } else {
+                            next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/login');
+                          } // return {}
+
+                        }
+                      }
                     }
 
-                  case 21:
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 26;
+                      _context.next = 10;
                       break;
                     }
 
-                    _context.next = 25;
+                    _context.next = 9;
                     return App.getInitialProps(appContext);
 
-                  case 25:
+                  case 9:
                     appProps = _context.sent;
 
-                  case 26:
+                  case 10:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 27:
+                  case 11:
                   case "end":
                     return _context.stop();
                 }
@@ -14733,15 +14718,16 @@ var InitialState = {
     locals: {}
   },
   crowdsales: {
-    crowdsales: [] // },
-    //possible add user reducer?
-    // is_window:false,
-    // initial_state:'this is initial'
-    // lastUpdate: 0,
-    // csrf: '',
-    // count: 0
+    user_crowdsale: {},
+    crowdsales: []
+  } // },
+  //possible add user reducer?
+  // is_window:false,
+  // initial_state:'this is initial'
+  // lastUpdate: 0,
+  // csrf: '',
+  // count: 0
 
-  }
 };
 var actionTypes = {
   SET_CSRF: "SET_CSRF",
@@ -14760,9 +14746,14 @@ var crowdsale_reducer = function crowdsale_reducer() {
 
   switch (action.type) {
     case "SET_CROWDSALES":
-      return {
+      return _objectSpread({}, state, {
         crowdsales: action.crowdsales
-      };
+      });
+
+    case "SET_CROWDSALE":
+      return _objectSpread({}, state, {
+        user_crowdsale: action.User_crowdsale
+      });
 
     default:
       return state;

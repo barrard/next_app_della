@@ -1,7 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Router from 'next/router'
-
+import { withRouter } from "next/router";
+import {Campaign_Builder_Breadcrumbs} from '../components/small_ui_items.js'
+import {Property_Edit_Box} from '../components/utils/Property_Edit_Box.js'
 
 import Main_Layout from '../layouts/Main_Layout.js';
 class Edit_Property extends React.Component{
@@ -12,7 +13,7 @@ class Edit_Property extends React.Component{
       // crowdsale:crowdsale,
 
       save_state:true,
-      window_width: window.innerWidth,
+      window_width: '',
       // current_eth_price: current_eth_price,
       gps_message: '',
       map_marker:null
@@ -21,6 +22,7 @@ class Edit_Property extends React.Component{
 
 
   componentDidMount(){
+      this.setState({window_width:window.innerWidth})
           //AUTO_SAVE
           var all_inputs = $('input')
           all_inputs = [...all_inputs, $('textarea')]
@@ -35,9 +37,9 @@ class Edit_Property extends React.Component{
                     
     
           var map_marker = {};
-          if (this.props.crowdsale.lat && this.props.crowdsale.lng) {
+          if (this.props.user_crowdsale.lat && this.props.user_crowdsale.lng) {
             map_marker = {
-              lat: this.props.crowdsale.lat, lng: this.props.crowdsale.lng
+              lat: this.props.user_crowdsale.lat, lng: this.props.user_crowdsale.lng
             };
           } else {
             map_marker = {
@@ -79,36 +81,36 @@ class Edit_Property extends React.Component{
 
 
   dollar_goal() {
-    return parseInt(this.this.props.crowdsale.dollar_goal).toLocaleString('en-US')
+    return parseInt(this.props.user_crowdsale.dollar_goal).toLocaleString('en-US')
   }
   parsed_eth_goal() {
-    return parseInt(this.this.props.crowdsale.dollar_goal).toLocaleString('en-US')
+    return parseInt(this.props.user_crowdsale.dollar_goal).toLocaleString('en-US')
   }
   downpayment() {
-    return parseInt(this.this.props.crowdsale.downpayment).toLocaleString('en-US')
+    return parseInt(this.props.user_crowdsale.downpayment).toLocaleString('en-US')
   }
   photo_count() {
-    return this.this.props.crowdsale.photos.length
+    return this.props.user_crowdsale.photos.length
   }
   // fixed:function(){
   //   return this.window_width > 580 ? 'fixed_card ' : ' no'
   // }
   calculated_amount_tokens() {
-    return (Math.ceil(this.this.props.crowdsale.dollar_goal / DOLLARS_PER_TOKEN))//TODO hard foded price in USD per token
+    return (Math.ceil(this.props.user_crowdsale.dollar_goal / DOLLARS_PER_TOKEN))//TODO hard foded price in USD per token
   }
   calculated_eth_per_token() {
-    return Math.round((DOLLARS_PER_TOKEN / this.current_eth_price) * 100000) / 100000
+    return Math.round((DOLLARS_PER_TOKEN / this.props.locals.current_eth_price) * 100000) / 100000
   }
   calculated_total_eth() {
     return Math.round((this.calculated_amount_tokens * this.calculated_eth_per_token) * 100000) / 100000
   }
   calculated_percent_funded() {
-    return ((this.this.props.crowdsale.downpayment / this.this.props.crowdsale.dollar_goal) * 100).toFixed(2)
+    return ((this.props.user_crowdsale.downpayment / this.props.user_crowdsale.dollar_goal) * 100).toFixed(2)
   }
   calculated_end_of_crowdsale_total_raised_enough() {
-    console.log((this.calculated_total_eth * this.current_eth_price))
-    console.log((this.calculated_total_eth * this.current_eth_price) >= this.this.props.crowdsale.dollar_goal)
-    return ((this.calculated_total_eth * this.current_eth_price) >= this.this.props.crowdsale.dollar_goal)
+    console.log((this.calculated_total_eth * this.props.locals.current_eth_price))
+    console.log((this.calculated_total_eth * this.props.locals.current_eth_price) >= this.props.user_crowdsale.dollar_goal)
+    return ((this.calculated_total_eth * this.props.locals.current_eth_price) >= this.props.user_crowdsale.dollar_goal)
   }
 
 
@@ -121,7 +123,7 @@ class Edit_Property extends React.Component{
   handle_img_upload(event){
     console.log('img upload being handled')
     //append the image immediatly
-    // this.this.props.crowdsale.photos.push(1)
+    // this.props.user_crowdsale.photos.push(1)
     handle_img_upload(event.target, '/upload_crowdsale_photos', (photos_array)=>{
       console.log(photos_array)
       if(photos_array.img_processing){
@@ -136,17 +138,17 @@ class Edit_Property extends React.Component{
         }
       }else{
         let first_upladed_img = false
-        if(!this.this.props.crowdsale.photos.length)first_upladed_img=true
+        if(!this.props.user_crowdsale.photos.length)first_upladed_img=true
         console.log('phot array')
-        this.this.props.crowdsale.photos = photos_array
-        if(first_upladed_img)this.set_main_img(this.this.props.crowdsale.photos[0])
+        this.props.user_crowdsale.photos = photos_array
+        if(first_upladed_img)this.set_main_img(this.props.user_crowdsale.photos[0])
       }
     })
   }
   set_main_img(img){
     console.log('set main img ')
     console.log(img)
-    this.this.props.crowdsale.main_crowdsale_img = img
+    this.props.user_crowdsale.main_crowdsale_img = img
     this.save_state = false
 
     this.auto_save()
@@ -165,9 +167,9 @@ class Edit_Property extends React.Component{
 
     $.post('/save_crowdsale_update', {...data, _csrf:_csrf}, (updated_crowdsale) => {
       console.log(updated_crowdsale)
-      if(updated_this.props.crowdsale.err)return new Toast('Save failed', Toast.TYPE_ERROR, 3000)
+      if(updated_this.props.user_crowdsale.err)return new Toast('Save failed', Toast.TYPE_ERROR, 3000)
 
-      this.crowdsale = updated_this.props.crowdsale.resp
+      this.crowdsale = updated_this.props.user_crowdsale.resp
       new Toast('Profile saved!', Toast.TYPE_DONE, 3000)
       this.save_state = true
 
@@ -233,28 +235,28 @@ class Edit_Property extends React.Component{
     place.address_components.forEach((addr_compont) => {
       let types = addr_compont.types;
       if (types.indexOf('street_number') != -1) {
-        this.this.props.crowdsale.street_number = addr_compont.short_name;
+        this.props.user_crowdsale.street_number = addr_compont.short_name;
       }
       if (types.indexOf('route') != -1) {
-        this.this.props.crowdsale.route = addr_compont.short_name;
+        this.props.user_crowdsale.route = addr_compont.short_name;
       }
       if (types.indexOf('locality') != -1) {
-        this.this.props.crowdsale.locality = addr_compont.short_name;
+        this.props.user_crowdsale.locality = addr_compont.short_name;
       }
       if (types.indexOf("administrative_area_level_1") != -1) {
-        this.this.props.crowdsale.region = addr_compont.short_name;
+        this.props.user_crowdsale.region = addr_compont.short_name;
       }
       if (types.indexOf("postal_code") != -1) {
-        this.this.props.crowdsale.postal_code = addr_compont.short_name;
+        this.props.user_crowdsale.postal_code = addr_compont.short_name;
       }
       if (types.indexOf("country") != -1) {
-        this.this.props.crowdsale.country = addr_compont.short_name;
+        this.props.user_crowdsale.country = addr_compont.short_name;
       }
     });
     //then i discovered formatted address
-    this.this.props.crowdsale.formatted_address = place.formatted_address
-    this.this.props.crowdsale.lat = place.geometry.location.lat()
-    this.this.props.crowdsale.lng = place.geometry.location.lng()
+    this.props.user_crowdsale.formatted_address = place.formatted_address
+    this.props.user_crowdsale.lat = place.geometry.location.lat()
+    this.props.user_crowdsale.lng = place.geometry.location.lng()
 
     console.log('SAAAAAVVVVEEEEE')
     get_zillow_data(place.formatted_address, (resp)=>{
@@ -277,7 +279,9 @@ class Edit_Property extends React.Component{
 
 
   render(){
-    let { pathname } = this.props.router;
+    const {pathname} = this.props.router
+    console.log({pathname})
+    console.log({pathname})
 
     return(
       <Main_Layout>
@@ -308,7 +312,7 @@ class Edit_Property extends React.Component{
 
       {/* <!-- <form enctype="multipart/form-data" method="POST" action="/create_crowdsale"> --> */}
       <div className="form-group light-blue">
-        <label for="Property Images">Property image</label>
+        <label htmlFor="Property Images">Property image</label>
         <p className="form-text text-muted">
           Include photos on interior, exterior, and property
           </p>
@@ -344,13 +348,14 @@ class Edit_Property extends React.Component{
 
       </div>
       <div className="form-group light-blue">
-        <label for="set main profile pic">Set main photo</label>
+        <label htmlFor="set main profile pic">Set main photo</label>
 
-        <div v-if="this.props.crowdsale.photos.length" className=" overflow-x">
+        {this.props.user_crowdsale.photos && this.props.user_crowdsale.photos.length > 0 &&
+        <div className=" overflow-x">
 
           <div className="">
 
-              {this.props.this.props.crowdsale.photos.map(img => (
+              {this.props.user_crowdsale.photos.map(img => (
                 <img 
                   
                 className="thumbnail" 
@@ -362,22 +367,22 @@ class Edit_Property extends React.Component{
               }
 
           </div>
-        </div>
+        </div>}
 
       </div>
 
 
       <div className="form-group light-blue">
-        <label for="gps_coords">Property location</label>
+        <label htmlFor="gps_coords">Property location</label>
         <div className="input-group  input-group-lg">
 
           <div className="input-group-prepend">
             <span className="input-group-text" id="basic-addon1">
-              <i style="font-size: 30px;" className="fa fa-search pr-1" aria-hidden="true"></i>
+              <i style={{fontSize: '30px'}} className="fa fa-search pr-1" aria-hidden="true"></i>
             </span>
           </div>
           <input 
-            value={this.props.this.props.crowdsale.formatted_address}
+            value={this.props.user_crowdsale.formatted_address}
             id="address_search" 
             type="text" 
             className="form-control" 
@@ -404,10 +409,11 @@ class Edit_Property extends React.Component{
       <div className="form-group light-blue">
         <div className='row'>
           <div className='col-sm-12'>
-            <div v-if="this.props.crowdsale.zillow_data">
+            {this.props.user_crowdsale.zillow_data &&
+            <div>
               <div className='row'>
                 <div className='col-sm-6 align_end'>
-                  <h2>${this.props.crowdsale.zillow_data.zestimate}</h2>
+                  <h2>${this.props.user_crowdsale.zillow_data.zestimate}</h2>
                 </div>
                 <div className='col-sm-6 align_start'>
                   <small>Automated Valuation</small>
@@ -416,18 +422,18 @@ class Edit_Property extends React.Component{
               <div className='row my-2'>
                 <div className='col-sm-12'>
                   <small>
-                    {this.props.crowdsale.zillow_data.home_style} | {this.props.crowdsale.zillow_data.bedrooms} bd | {this.props.crowdsale.zillow_data.bathrooms} bath |
-                    {this.props.crowdsale.zillow_data.finished_sqft} sqft | built {this.props.crowdsale.zillow_data.year_built} | lot {this.props.crowdsale.zillow_data.lot_size_sqft}sqft
+                    {this.props.user_crowdsale.zillow_data.home_style} | {this.props.user_crowdsale.zillow_data.bedrooms} bd | {this.props.user_crowdsale.zillow_data.bathrooms} bath |
+                    {this.props.user_crowdsale.zillow_data.finished_sqft} sqft | built {this.props.user_crowdsale.zillow_data.year_built} | lot {this.props.user_crowdsale.zillow_data.lot_size_sqft}sqft
                   </small>
                 </div>
               </div>
               <div className="row mt-4">
                 <div className='col-sm-6'>
-                  <p>Valuatiion High ${this.props.crowdsale.zillow_data.valuation_range_high}</p>
-                  <p>Valuatiion Low ${this.props.crowdsale.zillow_data.valuation_range_low}</p>
-                  <p>Tax Assesment ${this.props.crowdsale.zillow_data.tax_assessment} | {this.props.crowdsale.zillow_data.tax_assessment_year}</p>
-                  <p>Last Sold ${this.props.crowdsale.zillow_data.last_sold_price} | {this.props.crowdsale.zillow_data.last_sold_date}</p>
-                  {!this.props.crowdsale.zillow_data.monthly_value_change &&
+                  <p>Valuatiion High ${this.props.user_crowdsale.zillow_data.valuation_range_high}</p>
+                  <p>Valuatiion Low ${this.props.user_crowdsale.zillow_data.valuation_range_low}</p>
+                  <p>Tax Assesment ${this.props.user_crowdsale.zillow_data.tax_assessment} | {this.props.user_crowdsale.zillow_data.tax_assessment_year}</p>
+                  <p>Last Sold ${this.props.user_crowdsale.zillow_data.last_sold_price} | {this.props.user_crowdsale.zillow_data.last_sold_date}</p>
+                  {!this.props.user_crowdsale.zillow_data.monthly_value_change &&
                   <p 
                      
                     onClick={this.focus_address_search} 
@@ -437,15 +443,15 @@ class Edit_Property extends React.Component{
                     </strong>
                   </p>}
 
-                  {this.props.crowdsale.zillow_data.monthly_value_change &&
+                  {this.props.user_crowdsale.zillow_data.monthly_value_change &&
                   <p 
                      
                     className={`
-                      ${parseInt(this.props.crowdsale.zillow_data.monthly_value_change) > 0 ? 
+                      ${parseInt(this.props.user_crowdsale.zillow_data.monthly_value_change) > 0 ? 
                         'alert-success' : 'alert-danger'} 
                       alert`}
                    >
-                   30 Day Change ${this.props.crowdsale.zillow_data.monthly_value_change}
+                   30 Day Change ${this.props.user_crowdsale.zillow_data.monthly_value_change}
                   </p>}
 
                 </div>
@@ -455,22 +461,23 @@ class Edit_Property extends React.Component{
                 </div>
               </div>
               <div className="absolute bottom right">
-                <small>Last Updated {this.props.crowdsale.zillow_data.last_updated}</small>
+                <small>Last Updated {this.props.user_crowdsale.zillow_data.last_updated}</small>
               </div>
-            </div>
+            </div>}
+
           </div>
         </div>
       </div>
 
       <div className="form-group light-blue">
-        <label for="goal">Funding goal ${dollar_goal}</label>
+        <label htmlFor="goal">Funding goal ${`this.dollar_goal`}</label>
         <div className="input-group  col-10">
           $
           <input 
             type="text" 
             className="form-control form-control-lg" 
             placeholder="The total price on the property" 
-            value={this.props.crowdsale.dollar_goal}
+            value={this.props.user_crowdsale.dollar_goal}
             aria-describedby="basic-addon2"/>
 
 
@@ -482,28 +489,28 @@ class Edit_Property extends React.Component{
         </p>
       </div>
       <div className="form-group light-blue">
-        <label for="downpayment">Downpayment ${downpayment}</label>
+        <label htmlFor="downpayment">Downpayment ${`downpayment`}</label>
         <div className="input-group  col-10">
           $
           <input 
             type="text" 
             className="form-control form-control-lg" 
             placeholder="Your Downpyment" 
-            value={this.props.crowdsale.downpayment}
+            value={this.props.user_crowdsale.downpayment}
             aria-describedby="basic-addon2" />
         </div>
         <p id="passwordHelpBlock" className="form-text text-muted">
           Your downpayment will determin your staring share of the property
-          <span className="text-muted">Your starting share %{this.calculated_percent_funded}</span>
+          <span className="text-muted">Your starting share %{this.calculated_percent_funded()}</span>
         </p>
       </div>
       <div className="form-group light-blue">
-        <label for="crowdsale_tax_id">Property Tax ID</label>
+        <label htmlFor="crowdsale_tax_id">Property Tax ID</label>
         <input 
           type="text" 
           className="form-control form-control-lg" 
           id="crowdsale_tax_id" 
-          value={this.props.crowdsale.tax_id}
+          value={this.props.user_crowdsale.tax_id}
           aria-describedby="tax_id"
           placeholder="Property Tax ID" 
           name="crowdsale_tax_id" />
@@ -512,9 +519,9 @@ class Edit_Property extends React.Component{
         </p>
       </div>
       <div className="form-group light-blue">
-        <label for="Legal description">Legal Description</label>
+        <label htmlFor="Legal description">Legal Description</label>
         <textarea 
-          value={this.props.crowdsale.description} 
+          value={this.props.user_crowdsale.description} 
           className="form-control form-control-lg" 
           placeholder="Legal description of the proerty"
           rows="3">
@@ -543,6 +550,11 @@ class Edit_Property extends React.Component{
 
           <strong>Preview Property Details</strong>
           <hr />
+          <Property_Edit_Box
+            crowdsale={this.props.user_crowdsale}
+            current_eth_price={this.props.locals.current_eth_price}
+            DOLLARS_PER_TOKEN={this.props.locals.DOLLARS_PER_TOKEN}
+          />
 
           {/* <%- include partials/property_box_vue %> */}
 
@@ -553,7 +565,9 @@ class Edit_Property extends React.Component{
     </div>
 
     <div className="col-sm-12">
-    <Campaign_Builder_Breadcrumbs />
+    <Campaign_Builder_Breadcrumbs 
+      pathname={pathname}
+    />
 
     </div>
 
@@ -585,9 +599,13 @@ class Edit_Property extends React.Component{
 
 
 function mapStateToProps(state) {
-  const { user, csrf, locals } = state;
-  return { ...user, ...csrf, ...locals };
+  const { user, csrf, locals, crowdsales } = state;
+  return { ...user, ...csrf, ...locals, ...crowdsales };
 }
 
 
-export default connect(mapStateToProps)(Edit_Property);
+export default connect(
+    mapStateToProps)(
+      withRouter(
+        Edit_Property)
+      );

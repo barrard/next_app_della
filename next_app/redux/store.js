@@ -8,7 +8,11 @@ const InitialState = {
   csrf:{csrf: ""},
   user:{user: {}},
   locals:{locals: {} },
-  crowdsales:{crowdsales:[]}
+  crowdsales:{
+    user_crowdsale:{},
+    crowdsales:[]
+  },
+  
   // },
 
   //possible add user reducer?
@@ -34,8 +38,12 @@ export const actionTypes = {
 const crowdsale_reducer = (state =[], action) =>{
   switch (action.type){
     case "SET_CROWDSALES":
-    return{
+    return{...state,
       crowdsales: action.crowdsales
+    }
+    case "SET_CROWDSALE":
+    return{...state,
+      user_crowdsale: action.User_crowdsale
     }
     default:
     return state

@@ -2,30 +2,30 @@ import Link from "next/link";
 import Moment from "react-moment";
 
 export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
-  <ul id="edit_breadcrumb" class="breadcrumb">
+  <ul id="edit_breadcrumb" className="breadcrumb">
     <li>
       <Link href="/pre-qualify">
-        <a class={`${pathname == "/pre-qualify" ? ' active ': ''}`}>Pre-Qualify</a>
+        <a className={`${pathname == "/pre-qualify" ? ' active ': ''}`}>Pre-Qualify</a>
       </Link>
     </li>
     <li>
-      <Link href="/edit-propery">
-        <a class={`${pathname == "/edit-propery" ? ' active ': ''}`}>Property</a>
+      <Link href="/edit-property">
+        <a className={`${pathname == "/edit-property" ? ' active ': ''}`}>Property</a>
       </Link>
     </li>
     <li>
       <Link href="/edit-story">
-        <a class={`${pathname == "/edit-story" ? ' active ': ''}`}>Story</a>
+        <a className={`${pathname == "/edit-story" ? ' active ': ''}`}>Story</a>
       </Link>
     </li>
     <li>
       <Link href="/edit-contract">
-        <a class={`${pathname == "/edit-contract" ? ' active ': ''}`}>Contract</a>
+        <a className={`${pathname == "/edit-contract" ? ' active ': ''}`}>Contract</a>
       </Link>
     </li>
-    <li class="active">
+    <li className="active">
       <Link href="/edit-finalize">
-        <a class={`${pathname == "/edit-finalize" ? ' active ': ''}`}>Finalize</a>
+        <a className={`${pathname == "/edit-finalize" ? ' active ': ''}`}>Finalize</a>
       </Link>
     </li>
   </ul>

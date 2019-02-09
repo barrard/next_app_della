@@ -85,7 +85,7 @@ export default App => {
 
         if (Object.keys(user.user).length)  {//if we have a logged in user, lets send them to the user-account
           console.log('WE GOT A USER HERE')
-          console.log(user.user)
+          // console.log(user.user)
           console.log("user");
           if (pathname == "/login"  ||
               pathname == "/signup" ||
@@ -100,11 +100,11 @@ export default App => {
             } else {
               Router.push('/account-profile')
             }
-            return {}
+            // return {}
             // Router.push('/account-profile')
           }
         }else{
-          console.log('NO USER HERE')
+          logger.log('NO USER HERE')
           // //paths a non-user can ONLY go?
           if(pathname != "/login" &&
           pathname != "/signup" &&
