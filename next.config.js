@@ -1,12 +1,17 @@
-const withSass = require('@zeit/next-sass')
+const withSass = require("@zeit/next-sass");
 
+module.exports =
+  /* withSass({ */
 
-
-
-module.exports = /* withSass({ */
-
-{  
-  useFileSystemPublicRoutes: false,
-  // srcDir: 'next_app/'
-}
+  {
+    webpack: function(config) {
+      // config.plugins = config.plugins.filter(
+      //   (plugin) => (plugin.constructor.name !== 'UglifyJsPlugin')
+      // )
+      // config.externals.push("fs");
+      return config;
+    },
+    useFileSystemPublicRoutes: false
+    // srcDir: 'next_app/'
+  };
 // })

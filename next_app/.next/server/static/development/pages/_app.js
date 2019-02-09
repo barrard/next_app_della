@@ -305,7 +305,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! next/router */ "next/router");
 /* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _store_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./store.js */ "./redux/store.js");
+/* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./store */ "./redux/store.js");
+/* harmony import */ var isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! isomorphic-fetch */ "isomorphic-fetch");
+/* harmony import */ var isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4__);
 
 var _jsxFileName = "/home/dave/code/nextjs/next_app_della/next_app/redux/app_with_store.js";
 
@@ -337,12 +339,12 @@ function _inherits(subClass, superClass) { if (typeof superClass !== "function" 
 
 function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
 
-
-
+// import dotenv from 'dotenv';
 
  // import { actionTypes } from "../redux/store";
 
- // const { SET_CSRF, SET_USER, SET_LOCALS } = actionTypes;
+
+ // dotenv.config();
 
 var isServer = typeof window === "undefined";
 var __NEXT_REDUX_STORE__ = "__NEXT_REDUX_STORE__";
@@ -350,12 +352,12 @@ var __NEXT_REDUX_STORE__ = "__NEXT_REDUX_STORE__";
 function getOrCreateStore(initialState) {
   // Always make a new store if server, otherwise state is shared between requests
   if (isServer) {
-    return Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["initializeStore"])(initialState);
+    return Object(_store__WEBPACK_IMPORTED_MODULE_3__["initializeStore"])(initialState);
   } // Create store if unavailable on the client and set it on the window object
 
 
   if (!window[__NEXT_REDUX_STORE__]) {
-    window[__NEXT_REDUX_STORE__] = Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["initializeStore"])(initialState);
+    window[__NEXT_REDUX_STORE__] = Object(_store__WEBPACK_IMPORTED_MODULE_3__["initializeStore"])(initialState);
   }
 
   return window[__NEXT_REDUX_STORE__];
@@ -373,23 +375,28 @@ function getOrCreateStore(initialState) {
           var _getInitialProps = _asyncToGenerator(
           /*#__PURE__*/
           _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(appContext) {
-            var reduxStore, locals, user, has_email_token, has_phone_token, _appContext$ctx, pathname, res, _reduxStore, state, _user, appProps;
+            var log, reduxStore, locals, user, has_email_token, has_phone_token, _appContext$ctx, pathname, res, _reduxStore, state, _user, _user2, crowdsale_id, crowdsale, user_crowdsale, appProps;
 
             return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
               while (1) {
                 switch (_context.prev = _context.next) {
                   case 0:
-                    console.log("getInitialProps app_with_store");
+                    log = function _ref(msg) {
+                      var isServer = appContext.ctx.req ? true : false;
+                      if (isServer) logger.log(msg);else console.log(msg);
+                    };
+
+                    log("getInitialProps app_with_store");
                     /* Component, router, ctx */
                     // for (let k in appContext) {
-                    // logger.log('getInitialProps appContect'.green)
-                    // logger.log(k)
+                    // log('getInitialProps appContect'.green)
+                    // log(k)
                     // }
 
                     /* err, req, res, pathname, query, aspPath */
                     // for(let k in appContext.ctx){
-                    // logger.log('appContext.ctx'.yellow)
-                    // logger.log(k)
+                    // log('appContext.ctx'.yellow)
+                    // log(k)
                     // }
                     // Get or Create the store with `undefined` as initialState
                     // This allows you to set a custom default initialState
@@ -400,110 +407,163 @@ function getOrCreateStore(initialState) {
                     /* On the server we have acces to the req, res, and we can see if user exists */
 
                     if (appContext.ctx.req) {
-                      logger.log(appContext.router.pathname); // logger.log('Guarns for sharns on the server')
+                      // log(appContext.router.pathname);
+                      // log('Guarns for sharns on the server')
 
                       /* Set the CSRF everytime, from the server */
-
-                      reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
+                      reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
                       /* Better yet, set all locals here */
 
-                      locals = appContext.ctx.res.locals;
-                      logger.log({
-                        locals: locals
-                      });
-                      reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_LOCALS"])(locals));
+                      locals = appContext.ctx.res.locals; // log({ locals });
+
+                      reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_LOCALS"])(locals));
 
                       if (appContext.ctx.req.user) {
-                        logger.log('appContext.ctx.req.user');
-                        user = appContext.ctx.req.user;
-                        logger.log(user); // for(let k in user)user[k] = user[k]
+                        // log("appContext.ctx.req.user");
+                        user = appContext.ctx.req.user; // log(user);
+                        // log(appContext.ctx.req.session);
 
-                        logger.log(appContext.ctx.req.session);
+                        /* For account-profile page */
+
                         has_email_token = appContext.ctx.req.session.email_token;
                         has_phone_token = appContext.ctx.req.session.phone_token;
                         user.has_email_token = has_email_token ? true : false;
                         user.has_phone_token = has_phone_token ? true : false;
-                        reduxStore.dispatch(Object(_store_js__WEBPACK_IMPORTED_MODULE_3__["SET_USER"])(user));
+                        reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_USER"])(user));
                       }
                     }
                     /* This could run on server or client, we should always have access to pathane, and redux */
 
 
-                    if (appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore) {
-                      _appContext$ctx = appContext.ctx, pathname = _appContext$ctx.pathname, res = _appContext$ctx.res, _reduxStore = _appContext$ctx.reduxStore;
-                      state = _reduxStore.getState(); // logger.log({state})
-                      // logger.log(state.user.user)
-
-                      _user = state.user; // logger.log(user.user)
-                      // logger.log({user})
-                      // logger.log({primary_email})
-                      // logger.log("Check for user?");
-
-                      console.log({
-                        pathname: pathname
-                      }); //TODO make thiss a function, and just pass in app,  path?
-
-                      if (Object.keys(_user.user).length) {
-                        //if we have a logged in user, lets send them to the user-account
-                        console.log('WE GOT A USER HERE'); // console.log(user.user)
-
-                        console.log("user");
-
-                        if (pathname == "/login" || pathname == "/signup" || pathname == "/landing") {
-                          //routes to avoid when active user 
-                          console.log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
-
-                          if (res) {
-                            res.writeHead(302, {
-                              Location: '/account-profile'
-                            });
-                            res.end();
-                          } else {
-                            next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/account-profile');
-                          } // return {}
-                          // Router.push('/account-profile')
-
-                        }
-                      } else {
-                        logger.log('NO USER HERE'); // //paths a non-user can ONLY go?
-
-                        if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
-                          console.log({
-                            pathname: pathname
-                          });
-
-                          if (res) {
-                            res.writeHead(302, {
-                              Location: '/login'
-                            });
-                            res.end();
-                          } else {
-                            next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/login');
-                          } // return {}
-
-                        }
-                      }
-                    }
-
-                    appProps = {};
-
-                    if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 10;
+                    if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
+                      _context.next = 40;
                       break;
                     }
 
-                    _context.next = 9;
+                    _appContext$ctx = appContext.ctx, pathname = _appContext$ctx.pathname, res = _appContext$ctx.res, _reduxStore = _appContext$ctx.reduxStore;
+                    state = _reduxStore.getState();
+                    log({
+                      state: state
+                    });
+                    log(state.user);
+                    user = state.user;
+                    _user = user, user = _user.user;
+                    log(user.user); // log({user})
+                    // log({primary_email})
+                    // log("Check for user?");
+
+                    log({
+                      pathname: pathname
+                    }); //TODO make thiss a function, and just pass in app,  path?
+
+                    if (!(user && Object.keys(user).length)) {
+                      _context.next = 38;
+                      break;
+                    }
+
+                    //if we have a logged in user, lets send them to the user-account
+                    log("WE GOT A USER HERE"); // log(user.user)
+
+                    log("user");
+                    /* If a user is logged in, lets not confiuse them with un-necessary pages */
+
+                    if (!(pathname == "/login" || pathname == "/signup" || pathname == "/landing")) {
+                      _context.next = 22;
+                      break;
+                    }
+
+                    //routes to avoid when active user
+                    log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
+
+                    if (res) {
+                      /* If were on the server side */
+                      res.writeHead(302, {
+                        Location: "/account-profile"
+                      });
+                      res.end();
+                    } else {
+                      /* If were on the client side */
+                      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push("/account-profile");
+                    }
+
+                    _context.next = 36;
+                    break;
+
+                  case 22:
+                    /* got a user, on the correct page */
+
+                    /* Maybe also check for the user_crowdsale */
+                    _user2 = user, crowdsale_id = _user2.crowdsale_id;
+
+                    if (!crowdsale_id) {
+                      _context.next = 36;
+                      break;
+                    }
+
+                    log("GET IT~~~~");
+                    log("".concat(process.env.DATA_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id));
+                    _context.next = 28;
+                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              http://192.168.0.86:3000/crowdsale/fetch_user_crowdsale/".concat(crowdsale_id, "\n              "));
+
+                  case 28:
+                    crowdsale = _context.sent;
+                    _context.next = 31;
+                    return crowdsale.json();
+
+                  case 31:
+                    user_crowdsale = _context.sent;
+                    log(user_crowdsale);
+                    /* SET_CROWDSALE in store!!! */
+
+                    _reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_USER_CROWDSALE"])(user_crowdsale));
+
+                    _context.next = 36;
+                    break;
+
+                  case 36:
+                    _context.next = 40;
+                    break;
+
+                  case 38:
+                    log("NO USER HERE"); // //paths a non-user can ONLY go?
+
+                    if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
+                      log({
+                        pathname: pathname
+                      });
+
+                      if (res) {
+                        res.writeHead(302, {
+                          Location: "/login"
+                        });
+                        res.end();
+                      } else {
+                        next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push("/login");
+                      } // return {}
+
+                    }
+
+                  case 40:
+                    if (appContext.ctx.res) logger.log(reduxStore.getState());else log(reduxStore.getState());
+                    appProps = {};
+
+                    if (!(typeof App.getInitialProps === "function")) {
+                      _context.next = 46;
+                      break;
+                    }
+
+                    _context.next = 45;
                     return App.getInitialProps(appContext);
 
-                  case 9:
+                  case 45:
                     appProps = _context.sent;
 
-                  case 10:
+                  case 46:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 11:
+                  case 47:
                   case "end":
                     return _context.stop();
                 }
@@ -536,7 +596,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 150
+              lineNumber: 188
             },
             __self: this
           }));
@@ -554,12 +614,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_USER_CROWDSALE", function() { return SET_USER_CROWDSALE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_USER_PROFILE", function() { return UPDATE_USER_PROFILE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_PROFILE_IMGS", function() { return SET_PROFILE_IMGS; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_FIRST_NAME", function() { return SET_FIRST_NAME; });
@@ -586,15 +647,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 var InitialState = {
   // app_state:{
-  csrf: {
-    csrf: ""
-  },
-  user: {
-    user: {}
-  },
-  locals: {
-    locals: {}
-  },
+  csrf: '',
+  user: {},
+  locals: {},
   crowdsales: {
     user_crowdsale: {},
     crowdsales: []
@@ -623,14 +678,26 @@ var crowdsale_reducer = function crowdsale_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    case "UPDATE_CROWDSALE":
+      console.log(state);
+      console.log("UPDATE_CROWDSALE");
+      console.log(action); // return state
+
+      return _objectSpread({}, state, {
+        user_crowdsale: _objectSpread({}, state.user_crowdsale, _defineProperty({}, action.key, action.value))
+      });
+
     case "SET_CROWDSALES":
       return _objectSpread({}, state, {
         crowdsales: action.crowdsales
       });
 
-    case "SET_CROWDSALE":
+    case "SET_USER_CROWDSALE":
+      console.log('SET_USER_CROWDSALE');
+      console.log(action);
+      console.log(state);
       return _objectSpread({}, state, {
-        user_crowdsale: action.User_crowdsale
+        user_crowdsale: action.user_crowdsale
       });
 
     default:
@@ -758,15 +825,26 @@ var reducers = {
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(reducers); // ACTIONS
 
+var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
+  return function (dispatch) {
+    var type = "SET_USER_CROWDSALE";
+    return dispatch({
+      type: type,
+      user_crowdsale: user_crowdsale
+    });
+  };
+};
 var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref) {
   var key = _ref.key,
       value = _ref.value;
-  var type = "UPDATE_USER_PROFILE";
-  return dispatch({
-    type: type,
-    key: key,
-    value: value
-  });
+  return function (dispatch) {
+    var type = "UPDATE_USER_PROFILE";
+    return dispatch({
+      type: type,
+      key: key,
+      value: value
+    });
+  };
 };
 var SET_PROFILE_IMGS = function SET_PROFILE_IMGS(img_array) {
   return function (dispatch) {
@@ -780,7 +858,7 @@ var SET_PROFILE_IMGS = function SET_PROFILE_IMGS(img_array) {
 };
 var SET_FIRST_NAME = function SET_FIRST_NAME(firstname) {
   return function (dispatch) {
-    console.log("firstname ACTION"); // logger.log(firstname)
+    console.log("firstname ACTION"); // console.log(firstname)
 
     return dispatch({
       type: actionTypes.SET_FIRST_NAME,
@@ -853,6 +931,17 @@ module.exports = __webpack_require__(/*! ./pages/_app.js */"./pages/_app.js");
 /***/ (function(module, exports) {
 
 module.exports = require("@babel/runtime/regenerator");
+
+/***/ }),
+
+/***/ "isomorphic-fetch":
+/*!***********************************!*\
+  !*** external "isomorphic-fetch" ***!
+  \***********************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+module.exports = require("isomorphic-fetch");
 
 /***/ }),
 

@@ -2,12 +2,12 @@ import Document, { Head, Main, NextScript } from 'next/document'
 import Google_Tag_Manager from "../components/Google_Tag_Manager.js";
 
 export default class MyDocument extends Document {
-  static async getInitialProps (ctx) {
-    console.log("getInitialProps _document")
+  // static async getInitialProps (ctx) {
+  //   console.log("getInitialProps _document")
 
-    const initialProps = await Document.getInitialProps(ctx)
-    return { ...initialProps }
-  }
+  //   const initialProps = await Document.getInitialProps(ctx)
+  //   return { ...initialProps }
+  // }
 
   render () {
     return (

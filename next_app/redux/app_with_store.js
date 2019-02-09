@@ -1,11 +1,10 @@
+// import dotenv from 'dotenv';
 import React from "react";
-import Router from 'next/router'
-import {set_csrf} from './store.js'
-import { initializeStore } from "./store";
+import Router from "next/router";
 // import { actionTypes } from "../redux/store";
-import {SET_USER,SET_CSRF, SET_LOCALS} from './store';
-// const { SET_CSRF, SET_USER, SET_LOCALS } = actionTypes;
-
+import { initializeStore, SET_USER, SET_CSRF, SET_LOCALS, SET_USER_CROWDSALE } from "./store";
+import fetch from "isomorphic-fetch";
+// dotenv.config();
 const isServer = typeof window === "undefined";
 const __NEXT_REDUX_STORE__ = "__NEXT_REDUX_STORE__";
 
@@ -25,17 +24,24 @@ function getOrCreateStore(initialState) {
 export default App => {
   return class AppWithRedux extends React.Component {
     static async getInitialProps(appContext) {
-      console.log("getInitialProps app_with_store");
-      
+      function log(msg) {
+        const isServer = appContext.ctx.req ? true : false;
+        if(isServer) logger.log(msg)
+        else console.log(msg)
+
+        
+      }
+      log("getInitialProps app_with_store");
+
       /* Component, router, ctx */
       // for (let k in appContext) {
-        // logger.log('getInitialProps appContect'.green)
-        // logger.log(k)
+      // log('getInitialProps appContect'.green)
+      // log(k)
       // }
       /* err, req, res, pathname, query, aspPath */
       // for(let k in appContext.ctx){
-          // logger.log('appContext.ctx'.yellow)
-          // logger.log(k)
+      // log('appContext.ctx'.yellow)
+      // log(k)
       // }
       // Get or Create the store with `undefined` as initialState
       // This allows you to set a custom default initialState
@@ -46,89 +52,121 @@ export default App => {
 
       /* On the server we have acces to the req, res, and we can see if user exists */
       if (appContext.ctx.req) {
-        logger.log(appContext.router.pathname)
-        // logger.log('Guarns for sharns on the server')
+        // log(appContext.router.pathname);
+        // log('Guarns for sharns on the server')
         /* Set the CSRF everytime, from the server */
-        reduxStore.dispatch(SET_CSRF(appContext.ctx.res.locals.csrf_token_function()))
+        reduxStore.dispatch(
+          SET_CSRF(appContext.ctx.res.locals.csrf_token_function())
+        );
         /* Better yet, set all locals here */
         let locals = appContext.ctx.res.locals;
-        logger.log({locals})
+        // log({ locals });
         reduxStore.dispatch(SET_LOCALS(locals));
-        if(appContext.ctx.req.user){
-          logger.log('appContext.ctx.req.user')
+        if (appContext.ctx.req.user) {
+          // log("appContext.ctx.req.user");
           var user = appContext.ctx.req.user;
-          logger.log(user)
-          // for(let k in user)user[k] = user[k]
-          logger.log(appContext.ctx.req.session)
-          let has_email_token = appContext.ctx.req.session.email_token
-          let has_phone_token = appContext.ctx.req.session.phone_token
-          user.has_email_token = has_email_token ? true : false
-          user.has_phone_token = has_phone_token ? true : false
+          // log(user);
+          // log(appContext.ctx.req.session);
+          /* For account-profile page */
+          let has_email_token = appContext.ctx.req.session.email_token;
+          let has_phone_token = appContext.ctx.req.session.phone_token;
+          user.has_email_token = has_email_token ? true : false;
+          user.has_phone_token = has_phone_token ? true : false;
 
           reduxStore.dispatch(SET_USER(user));
-
         }
       }
-    /* This could run on server or client, we should always have access to pathane, and redux */
-      if (appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore) {
-        let {pathname, res, reduxStore} = appContext.ctx;
+      /* This could run on server or client, we should always have access to pathane, and redux */
+      if (
+        appContext.ctx &&
+        appContext.ctx.pathname &&
+        appContext.ctx.reduxStore
+      ) {
+        let { pathname, res, reduxStore } = appContext.ctx;
         let state = reduxStore.getState();
-        // logger.log({state})
-        // logger.log(state.user.user)
-        let {user} = state
-        // logger.log(user.user)
-        // logger.log({user})
-        // logger.log({primary_email})
-        // logger.log("Check for user?");
-        console.log({pathname})
+        log({state})
+        log(state.user)
+        var { user } = state;
+        var { user } = user;
+        log(user.user)
+        // log({user})
+        // log({primary_email})
+        // log("Check for user?");
+        log({ pathname });
+
         //TODO make thiss a function, and just pass in app,  path?
-
-        if (Object.keys(user.user).length)  {//if we have a logged in user, lets send them to the user-account
-          console.log('WE GOT A USER HERE')
-          // console.log(user.user)
-          console.log("user");
-          if (pathname == "/login"  ||
-              pathname == "/signup" ||
-              pathname == "/landing"
-              ) {//routes to avoid when active user 
-            console.log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
+        if (user && Object.keys(user).length) {
+          //if we have a logged in user, lets send them to the user-account
+          log("WE GOT A USER HERE");
+          // log(user.user)
+          log("user");
+          /* If a user is logged in, lets not confiuse them with un-necessary pages */
+          if (
+            pathname == "/login" ||
+            pathname == "/signup" ||
+            pathname == "/landing"
+          ) {
+            //routes to avoid when active user
+            log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
             if (res) {
+              /* If were on the server side */
               res.writeHead(302, {
-                Location: '/account-profile'
-              })
-              res.end()
+                Location: "/account-profile"
+              });
+              res.end();
             } else {
-              Router.push('/account-profile')
+              /* If were on the client side */
+              Router.push("/account-profile");
             }
-            // return {}
-            // Router.push('/account-profile')
+          } else {
+            /* got a user, on the correct page */
+            /* Maybe also check for the user_crowdsale */
+            let { crowdsale_id } = user;
+            if (crowdsale_id) {
+              log("GET IT~~~~");
+              log(`${process.env.DATA_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
+              let crowdsale = await fetch(`
+              http://192.168.0.86:3000/crowdsale/fetch_user_crowdsale/${crowdsale_id}
+              `)
+              let user_crowdsale = await crowdsale.json()
+              log(user_crowdsale)
+              /* SET_CROWDSALE in store!!! */
+              reduxStore.dispatch(SET_USER_CROWDSALE(user_crowdsale));
+
+         
+            } else {
+              /* user doesnt have a corwdsale to include in initial store */
+            }
           }
-        }else{
-          logger.log('NO USER HERE')
+        } else {
+          log("NO USER HERE");
           // //paths a non-user can ONLY go?
-          if(pathname != "/login" &&
-          pathname != "/signup" &&
-          pathname != "/landing" &&
-          pathname != "/explore" &&
-          pathname != "/about" &&
-          pathname != "/faqs" &&
-          pathname != "/how_it_works"){
-            console.log({pathname})
+          if (
+            pathname != "/login" &&
+            pathname != "/signup" &&
+            pathname != "/landing" &&
+            pathname != "/explore" &&
+            pathname != "/about" &&
+            pathname != "/faqs" &&
+            pathname != "/how_it_works"
+          ) {
+            log({ pathname });
             if (res) {
               res.writeHead(302, {
-                Location: '/login'
-              })
-              res.end()
+                Location: "/login"
+              });
+              res.end();
             } else {
-              Router.push('/login')
+              Router.push("/login");
             }
             // return {}
-
-          }  
+          }
         }
+
+
       }
-
-
+      if(appContext.ctx.res)logger.log(reduxStore.getState())
+      else log(reduxStore.getState())
 
       let appProps = {};
       if (typeof App.getInitialProps === "function") {

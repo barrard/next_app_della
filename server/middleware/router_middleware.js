@@ -1,3 +1,4 @@
+const User = require('../controllers/User_Controller.js')
 module.exports = {
    ensure_crowdsale_owner(req, res, next) {
     const crowdsale_id = req.user.crowdsale_id

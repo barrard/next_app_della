@@ -5,9 +5,9 @@ import { reducer as toastrReducer } from "react-redux-toastr";
 
 const InitialState = {
   // app_state:{
-  csrf:{csrf: ""},
-  user:{user: {}},
-  locals:{locals: {} },
+  csrf:'',
+  user: {},
+  locals: {} ,
   crowdsales:{
     user_crowdsale:{},
     crowdsales:[]
@@ -37,13 +37,28 @@ export const actionTypes = {
 
 const crowdsale_reducer = (state =[], action) =>{
   switch (action.type){
+    case "UPDATE_CROWDSALE":
+    console.log(state);
+    console.log("UPDATE_CROWDSALE");
+    console.log(action);
+    // return state
+    return {
+      ...state,
+      user_crowdsale: {
+        ...state.user_crowdsale,
+        [action.key]: action.value
+      }
+    };
     case "SET_CROWDSALES":
     return{...state,
       crowdsales: action.crowdsales
     }
-    case "SET_CROWDSALE":
+    case "SET_USER_CROWDSALE":
+    console.log('SET_USER_CROWDSALE')
+    console.log(action)
+    console.log(state)
     return{...state,
-      user_crowdsale: action.User_crowdsale
+      user_crowdsale: action.user_crowdsale
     }
     default:
     return state
@@ -167,7 +182,11 @@ const reducers = {
 const combined_reducers = combineReducers(reducers);
 
 // ACTIONS
-export const UPDATE_USER_PROFILE = ({ key, value }) => {
+export const SET_USER_CROWDSALE = (user_crowdsale ) => dispatch => {
+  const type = "SET_USER_CROWDSALE";
+  return dispatch({ type, user_crowdsale });
+};
+export const UPDATE_USER_PROFILE = ({ key, value }) => dispatch => {
   const type = "UPDATE_USER_PROFILE";
   return dispatch({ type, key, value });
 };
@@ -178,7 +197,7 @@ export const SET_PROFILE_IMGS = img_array => dispatch => {
 };
 export const SET_FIRST_NAME = firstname => dispatch => {
   console.log("firstname ACTION");
-  // logger.log(firstname)
+  // console.log(firstname)
   return dispatch({ type: actionTypes.SET_FIRST_NAME, firstname });
 };
 export const SET_CSRF = csrf => dispatch => {
