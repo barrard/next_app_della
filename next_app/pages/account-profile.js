@@ -242,6 +242,7 @@ class Account_Profile extends React.Component {
         user_youtube_link: this.props.user.user_youtube_link
       })
     });
+    
     let json = await resp.json()
     if(json.updated_user) toastr.success(`Profile Saved`)
 

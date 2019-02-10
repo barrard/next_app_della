@@ -32,19 +32,6 @@ function clear_storage() {
 
 }
 
-async function get_zillow_data(formatted_address) {
-  var split_address = formatted_address.split(',')
-  var address = encodeURIComponent(split_address[0])
-  var city = split_address[1]
-  var state_zip = split_address[2]
-  var city_state_zip = encodeURIComponent([city, state_zip].join(' '))
-
-  console.log({ address, city_state_zip })
-  const API_SERVER = 'http://localhost:3000'
-  // console.log(`address=${address}&citystatezip=${city_state_zip}`)
-  let resp = $.get(`${API_SERVER}/crowdsale/get_house_data/${address}/${city_state_zip}`)
-  return resp
-}
 
 
 

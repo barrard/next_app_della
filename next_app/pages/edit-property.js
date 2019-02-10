@@ -98,6 +98,7 @@ class Edit_Property extends React.Component {
     autocomplete.addListener("place_changed", () => {
       // console.log('account_profile_map')
       var place = autocomplete.getPlace();
+      console.log(place)
       this.get_place(place, map);
     });
   }
@@ -272,7 +273,7 @@ class Edit_Property extends React.Component {
     $(input).on("blur", this.handle_auto_save);
   }
 
-  get_place(place, map) {
+  async get_place(place, map) {
     //get lat lng
     let lng = place.geometry.location.lng();
     let lat = place.geometry.location.lat();
@@ -281,6 +282,7 @@ class Edit_Property extends React.Component {
       lat: lat,
       lng: lng
     };
+    console.log(map_marker)
 
     map.panTo(new google.maps.LatLng(lat, lng));
     map.setZoom(15);
@@ -288,7 +290,7 @@ class Edit_Property extends React.Component {
     // var iconBase = 'https://maps.google.com/mapfiles/kml/pal3/';
     //clear previous marker if there is one
     if (this.map_marker) this.map_marker.setMap(null);
-    //we only want one market at a time
+    //we only want one marker at a time
     this.map_marker = new google.maps.Marker({
       position: map_marker,
       map: map,
@@ -297,59 +299,77 @@ class Edit_Property extends React.Component {
     });
     console.log(place);
     //get address from the data
-    this.parse_address(place);
-  }
-
-  async parse_address(place) {
-    // var street_number, route, locality,region,postal_code,country
-    //google had the address built up in this form, so this is me parsing it
-    place.address_components.forEach(addr_compont => {
-      let types = addr_compont.types;
-      if (types.indexOf("street_number") != -1) {
-        /* street number */
-        this.props.user_crowdsale.street_number = addr_compont.short_name;
-      }
-      if (types.indexOf("route") != -1) {
-        /* route */
-        this.props.user_crowdsale.route = addr_compont.short_name;
-      }
-      /* locality */
-      if (types.indexOf("locality") != -1) {
-        this.props.user_crowdsale.locality = addr_compont.short_name;
-      }
-      if (types.indexOf("administrative_area_level_1") != -1) {
-        this.props.user_crowdsale.region = addr_compont.short_name;
-      }
-      if (types.indexOf("postal_code") != -1) {
-        this.props.user_crowdsale.postal_code = addr_compont.short_name;
-      }
-      if (types.indexOf("country") != -1) {
-        this.props.user_crowdsale.country = addr_compont.short_name;
-      }
+    // this.parse_address(place);
+    /* Send this to the server? */
+    let resp = await $.post('/crowdsale/lookup_address', {
+      place:JSON.stringify(place), _csrf:this.props.csrf
     });
-    //then i discovered formatted address
-    this.props.user_crowdsale.formatted_address = place.formatted_address;
-    this.props.user_crowdsale.lat = place.geometry.location.lat();
-    this.props.user_crowdsale.lng = place.geometry.location.lng();
-
-    console.log("SAAAAAVVVVEEEEE");
-    let resp = await get_zillow_data(place.formatted_address);
-
-    // console.log('resp from get zilow')
-    // console.log(resp)
-    this.save_state = false;
-    this.auto_save();
-    if (resp.error) {
-      console.log("err no zillow still save");
+    console.log(resp)
+    if(resp.error){
       toastr.error(resp.error);
-    } else {
-      toastr.success("Found Property Data");
-      console.log(resp);
-      /* dispatch event */
-      this.props.dispatch(SET_USER_CROWDSALE(resp.resp));
+      this.props.dispatch(
+        SET_USER_CROWDSALE(resp.removed_zillow_data)
+      );
+      return
 
     }
+    if(resp.updated_crowdsale){
+      toastr.success("Found Property Data");
+      /* dispatch event */
+      this.props.dispatch(SET_USER_CROWDSALE(resp.updated_crowdsale));
+    }
   }
+
+  // async parse_address(place) {
+  //   // var street_number, route, locality,region,postal_code,country
+  //   //google had the address built up in this form, so this is me parsing it
+  //   place.address_components.forEach(addr_compont => {
+  //     let types = addr_compont.types;
+  //     if (types.indexOf("street_number") != -1) {
+  //       /* street number */
+  //       this.props.user_crowdsale.street_number = addr_compont.short_name;
+  //     }
+  //     if (types.indexOf("route") != -1) {
+  //       /* route */
+  //       this.props.user_crowdsale.route = addr_compont.short_name;
+  //     }
+  //     /* locality */
+  //     if (types.indexOf("locality") != -1) {
+  //       this.props.user_crowdsale.locality = addr_compont.short_name;
+  //     }
+  //     if (types.indexOf("administrative_area_level_1") != -1) {
+  //       this.props.user_crowdsale.region = addr_compont.short_name;
+  //     }
+  //     if (types.indexOf("postal_code") != -1) {
+  //       this.props.user_crowdsale.postal_code = addr_compont.short_name;
+  //     }
+  //     if (types.indexOf("country") != -1) {
+  //       this.props.user_crowdsale.country = addr_compont.short_name;
+  //     }
+  //   });
+  //   //then i discovered formatted address
+  //   this.props.user_crowdsale.formatted_address = place.formatted_address;
+  //   this.props.user_crowdsale.lat = place.geometry.location.lat();
+  //   this.props.user_crowdsale.lng = place.geometry.location.lng();
+
+  //   console.log("SAAAAAVVVVEEEEE");
+  //   let resp = await get_zillow_data(place.formatted_address);
+
+  //   // console.log('resp from get zilow')
+  //   // console.log(resp)
+  //   this.save_state = false;
+  //   this.auto_save();
+  //   if (resp.error) {
+  //     console.log("err no zillow still save");
+  //     toastr.error(resp.error);
+  //   } else {
+  //     toastr.success("Found Property Data");
+  //     console.log(resp);
+  //     /* dispatch event */
+  //     this.props.dispatch(SET_USER_CROWDSALE(resp.resp));
+
+  //   }
+  // }
 
   render() {
     console.log(this.props);

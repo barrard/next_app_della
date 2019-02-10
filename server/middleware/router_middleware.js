@@ -10,7 +10,7 @@ module.exports = {
         logger.log('ensure_crowdsale_owner'.bgYellow)
         return next()
       } else {
-        res.redirect('/')
+        res.json({error:'You can\'t update information for a campaign that isnt yours'})
       }
   
     })

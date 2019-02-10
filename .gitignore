@@ -1,6 +1,6 @@
 node_modules
 .env
-next_app/.next
+next_app/.next/*
 
 .env_*
 next_app/static/crowdsale_uploads/*

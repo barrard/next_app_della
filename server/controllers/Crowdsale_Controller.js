@@ -291,6 +291,7 @@ module.exports.remove_zillow_data = async user_id => {
 
     let saved_crowdsale = await crowdsale.save();
     logger.log("zillow data removed");
+    return saved_crowdsale
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
@@ -298,28 +299,107 @@ module.exports.remove_zillow_data = async user_id => {
   }
 };
 
-module.exports.get_house_data = async (req, res, next) => {
+module.exports.get_zillow_data = async(formatted_address)=> {
+    var split_address = formatted_address.split(',')
+    var address = encodeURIComponent(split_address[0])
+    var city = split_address[1]
+    var state_zip = split_address[2]
+    var city_state_zip = encodeURIComponent([city, state_zip].join(' '))
+  
+    logger.log({ address, city_state_zip })
+    const API_SERVER = 'http://localhost:3000'
+    // console.log(`address=${address}&citystatezip=${city_state_zip}`)
+    // let resp = rp(`${API_SERVER}/crowdsale/get_house_data/${address}/${city_state_zip}`)
+    let resp = await module.exports.get_house_data({address,city_state_zip})
+    // if(resp.error)throw error
+    return resp
+  
+  
+}
+
+module.exports.lookup_address = async (req, res, next)=>{
+  const place = JSON.parse(req.body.place)
+  logger.log(place)
+    // var street_number, route, locality,region,postal_code,country
+    //google had the address built up in this form, so this is me parsing it
+    /* Moved from client, get the campaign from DB< and update */
+    const crowdsale_id = req.user.crowdsale_id
+    logger.log({crowdsale_id})
+    let user_crowdsale = await Crowdsale.findById(crowdsale_id)
+    logger.log(user_crowdsale)
+    place.address_components.forEach(addr_compont => {
+      let types = addr_compont.types;
+      if (types.indexOf("street_number") != -1) {
+        /* street number */
+        user_crowdsale.street_number = addr_compont.short_name;
+      }
+      if (types.indexOf("route") != -1) {
+        /* route */
+        user_crowdsale.route = addr_compont.short_name;
+      }
+      /* locality */
+      if (types.indexOf("locality") != -1) {
+        user_crowdsale.locality = addr_compont.short_name;
+      }
+      if (types.indexOf("administrative_area_level_1") != -1) {
+        user_crowdsale.region = addr_compont.short_name;
+      }
+      if (types.indexOf("postal_code") != -1) {
+        user_crowdsale.postal_code = addr_compont.short_name;
+      }
+      if (types.indexOf("country") != -1) {
+        user_crowdsale.country = addr_compont.short_name;
+      }
+    });
+    //then i discovered formatted address
+    user_crowdsale.formatted_address = place.formatted_address;
+    user_crowdsale.lat = place.geometry.location.lat;
+    user_crowdsale.lng = place.geometry.location.lng;
+
+    logger.log("SAAAAAVVVVEEEEE");
+    await user_crowdsale.save()
+    let resp = await module.exports.get_zillow_data(place.formatted_address);
+
+    logger.log('resp from get zilow')
+    logger.log(resp)
+    // this.save_state = false;
+    // this.auto_save();
+    if (resp.error || !resp.house_data) {
+      logger.log("err no zillow still save");
+      let removed_zillow_data = await Crowdsale.remove_zillow_data(req.user.id);
+      res.json({error:'No data found for this address', removed_zillow_data})
+    } else if(resp.house_data) {
+      let updated_crowdsale = await module.exports.add_zillow_data(req.user._id, resp.house_data)
+      res.json({updated_crowdsale})
+
+
+    }
+  
+}
+
+module.exports.get_house_data = async ({address,city_state_zip}) => {
   try {
-    const address = encodeURIComponent(req.params.address);
-    const city_state_zip = encodeURIComponent(req.params.city_state_zip);
+
     logger.log({
       address,
       city_state_zip
     });
 
+    
     url = `${HOUSE_DATA_SERVER}/zillow/${address}/${city_state_zip}`;
     logger.log(url);
 
-    let body = await rp.get(url);
+    let house_data = await rp.get(url);
+    logger.log(house_data)
 
-    if (!body) throw "no body";
+    if (!house_data) throw "no body";
     logger.log("Zillow data returned");
-    logger.log(JSON.parse(body));
+    logger.log(JSON.parse(house_data));
 
-    let updated_crowdsale = await Crowdsale.add_zillow_data(req.user.id, body);
-    // , (err, ) => {
-    if (!updated_crowdsale) throw err;
-    res.send({ resp: updated_crowdsale });
+    // let updated_crowdsale = await Crowdsale.add_zillow_data(req.user.id, body);
+    // // , (err, ) => {
+    // if (!updated_crowdsale) throw err;
+    return ({ house_data });
 
     // res_send(res, {...updated_crowdsale, zillow:body})
     // res_send(res, { resp:'zillow data saved' })
@@ -329,8 +409,7 @@ module.exports.get_house_data = async (req, res, next) => {
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
-    Crowdsale.remove_zillow_data(req.user.id);
-    res.send({
+    return({
       error: "No house data found"
     });
   }
