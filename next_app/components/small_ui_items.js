@@ -1,31 +1,91 @@
 import Link from "next/link";
 import Moment from "react-moment";
 
+export const My_Story_Preview = ({ crowdsale }) => {
+  const {
+    crowdsale_youtube_link,
+    parsed_youtube_link,
+    written_story,
+    risk_factors
+  } = crowdsale;
+  return (
+    <div className="card">
+      {!crowdsale_youtube_link && (
+        <>
+          <img src="/static/img/youtube_pic.png" className="img-fluid hidden-xs-down" />
+          <img src="/static/img/youtube_pic.png" className="img-fluid hidden-sm-up" />
+        </>
+      )}
+
+      {crowdsale_youtube_link && (
+        <>
+          <iframe
+            className="img-fluid hidden-xs-down"
+            src={parsed_youtube_link}
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          />
+          <iframe
+            className="img-fluid hidden-sm-up"
+            src={parsed_youtube_link}
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          />
+        </>
+      )}
+
+      <div className="card-block" className="pb-1" 
+        style={{position: 'relative'}}>
+        <p className="desc keep-whitespace">
+          <strong>Story: </strong>
+          {written_story}
+        </p>
+        <p className="desc keep-whitespace">
+          <strong>Risk Factors: </strong>
+          {risk_factors}
+        </p>
+      </div>
+    </div>
+  );
+};
+
 export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
   <ul id="edit_breadcrumb" className="breadcrumb">
     <li>
       <Link href="/pre-qualify">
-        <a className={`${pathname == "/pre-qualify" ? ' active ': ''}`}>Pre-Qualify</a>
+        <a className={`${pathname == "/pre-qualify" ? " active " : ""}`}>
+          Pre-Qualify
+        </a>
       </Link>
     </li>
     <li>
       <Link href="/edit-property">
-        <a className={`${pathname == "/edit-property" ? ' active ': ''}`}>Property</a>
+        <a className={`${pathname == "/edit-property" ? " active " : ""}`}>
+          Property
+        </a>
       </Link>
     </li>
     <li>
-      <Link href="/edit-story">
-        <a className={`${pathname == "/edit-story" ? ' active ': ''}`}>Story</a>
+      <Link href="/user_campaign_story" as="/user-campaign-story">
+        <a className={`${pathname == "/user_campaign_story" ? " active " : ""}`}>
+          Story
+        </a>
       </Link>
     </li>
     <li>
       <Link href="/edit-contract">
-        <a className={`${pathname == "/edit-contract" ? ' active ': ''}`}>Contract</a>
+        <a className={`${pathname == "/edit-contract" ? " active " : ""}`}>
+          Contract
+        </a>
       </Link>
     </li>
     <li className="active">
       <Link href="/edit-finalize">
-        <a className={`${pathname == "/edit-finalize" ? ' active ': ''}`}>Finalize</a>
+        <a className={`${pathname == "/edit-finalize" ? " active " : ""}`}>
+          Finalize
+        </a>
       </Link>
     </li>
   </ul>

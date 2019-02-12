@@ -35,7 +35,7 @@ export const actionTypes = {
   // RESET: 'RESET'
 };
 
-const crowdsale_reducer = (state =[], action) =>{
+const crowdsale_reducer = (state ={}, action) =>{
   switch (action.type){
     case "UPDATE_CROWDSALE":
     console.log(state);

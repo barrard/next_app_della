@@ -38,7 +38,7 @@ class Account_Profile extends React.Component {
     let {reduxStore} = appContext
     console.log("ACCOUNT PROFILE");
     let state = reduxStore.getState()
-    console.log({state})
+    // console.log({state})
 
     return {};
   }

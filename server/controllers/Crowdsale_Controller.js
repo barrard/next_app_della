@@ -641,23 +641,7 @@ module.exports.update_is_deployed = async ({
   }
 };
 
-// module.exports.update_data_by_id = async (crowdsale_id, crowdsale_data) => {
-//   logger.log('crowdsale.update_data_by_id')
-//   logger.log(crowdsale_data)
-//   try {
-//     let crowdsale_saved = await Crowdsale.findByIdAndUpdate(
-//       { _id: crowdsale_id }, crowdsale_data, { new: true })
 
-//     logger.log('crowdsale_saved')
-//     logger.log(crowdsale_saved)
-//     return (crowdsale_saved)
-//   } catch (err) {
-//     logger.log('err'.bgRed)
-//     logger.log(err)
-//     throw err
-//   }
-
-// }
 
 module.exports.update_data = async (crowdsale_data, crowdsale_address) => {
   logger.log({ crowdsale_address });
@@ -967,3 +951,34 @@ module.exports.init_crowdsale = async (req, res, next) => {
     }
   }
 };
+
+module.exports.save_my_story_update = async (req, res, next)=>{
+  try {
+    // logger.log(req.body)
+    logger.log('save_my_story_update')
+    // delete req.body._csrf
+    const {parsed_youtube_link,
+      risk_factors,
+      written_story} = req.body;
+    // logger.log(req.user.crowdsale_id)
+    let saved_crowdsale= await Crowdsale.findByIdAndUpdate({
+      _id: req.user.crowdsale_id
+    }, {parsed_youtube_link,
+      risk_factors,
+      written_story}, {
+        new: true
+      })
+      if(!saved_crowdsale)throw "Error saving Campaign update"
+      res.send({ resp: saved_crowdsale })
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+
+    logger.log(err);
+    res.send({ err: 'err updating crowdsale data' })
+  }
+
+
+     
+  
+}

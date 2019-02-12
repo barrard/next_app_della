@@ -26,8 +26,8 @@ export default App => {
     static async getInitialProps(appContext) {
       function log(msg) {
         const isServer = appContext.ctx.req ? true : false;
-        if(isServer) logger.log(msg)
-        else console.log(msg)
+        if(isServer) return logger.log(msg)
+        else return console.log(msg)
 
         
       }
@@ -62,6 +62,8 @@ export default App => {
         let locals = appContext.ctx.res.locals;
         // log({ locals });
         reduxStore.dispatch(SET_LOCALS(locals));
+        logger.log('fuck this')
+
         if (appContext.ctx.req.user) {
           // log("appContext.ctx.req.user");
           var user = appContext.ctx.req.user;
@@ -87,7 +89,8 @@ export default App => {
         log({state})
         log(state.user)
         var { user } = state;
-        var { user } = user;
+        if(user.user)  var { user } = user;
+
         log(user.user)
         // log({user})
         // log({primary_email})
@@ -126,7 +129,7 @@ export default App => {
               log("GET IT~~~~");
               log(`${process.env.DATA_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
               let crowdsale = await fetch(`
-              http://192.168.0.86:3000/crowdsale/fetch_user_crowdsale/${crowdsale_id}
+              http://192.168.0.12:3000/crowdsale/fetch_user_crowdsale/${crowdsale_id}
               `)
               let user_crowdsale = await crowdsale.json()
               log(user_crowdsale)

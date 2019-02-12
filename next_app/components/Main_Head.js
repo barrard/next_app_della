@@ -68,7 +68,7 @@ class Main_Head extends React.Component{
    <title>Della</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css" />
 
-   <link rel="stylesheet" href="https://unpkg.com/toaster-js/default.css" />
+   {/* <link rel="stylesheet" href="https://unpkg.com/toaster-js/default.css" /> */}
 
    {/* <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
      crossOrigin="anonymous" /> */}

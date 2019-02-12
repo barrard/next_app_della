@@ -383,7 +383,7 @@ function getOrCreateStore(initialState) {
                   case 0:
                     log = function _ref(msg) {
                       var isServer = appContext.ctx.req ? true : false;
-                      if (isServer) logger.log(msg);else console.log(msg);
+                      if (isServer) return logger.log(msg);else return console.log(msg);
                     };
 
                     log("getInitialProps app_with_store");
@@ -417,6 +417,7 @@ function getOrCreateStore(initialState) {
                       locals = appContext.ctx.res.locals; // log({ locals });
 
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_LOCALS"])(locals));
+                      logger.log('fuck this');
 
                       if (appContext.ctx.req.user) {
                         // log("appContext.ctx.req.user");
@@ -447,7 +448,7 @@ function getOrCreateStore(initialState) {
                     });
                     log(state.user);
                     user = state.user;
-                    _user = user, user = _user.user;
+                    if (user.user) _user = user, user = _user.user;
                     log(user.user); // log({user})
                     // log({primary_email})
                     // log("Check for user?");
@@ -503,7 +504,7 @@ function getOrCreateStore(initialState) {
                     log("GET IT~~~~");
                     log("".concat(process.env.DATA_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id));
                     _context.next = 28;
-                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              http://192.168.0.86:3000/crowdsale/fetch_user_crowdsale/".concat(crowdsale_id, "\n              "));
+                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              http://192.168.0.12:3000/crowdsale/fetch_user_crowdsale/".concat(crowdsale_id, "\n              "));
 
                   case 28:
                     crowdsale = _context.sent;
@@ -596,7 +597,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 188
+              lineNumber: 191
             },
             __self: this
           }));
@@ -674,7 +675,7 @@ var actionTypes = {
 };
 
 var crowdsale_reducer = function crowdsale_reducer() {
-  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {

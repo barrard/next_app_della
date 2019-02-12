@@ -306,14 +306,6 @@ function (_Document) {
         },
         __self: this
       }), react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement("script", {
-        type: "text/javascript",
-        src: "https://unpkg.com/toaster-js/umd.js",
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 31
-        },
-        __self: this
-      }), react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement("script", {
         src: "https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.4/socket.io.js",
         __source: {
           fileName: _jsxFileName,
