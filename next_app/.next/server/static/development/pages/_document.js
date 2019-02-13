@@ -256,6 +256,13 @@ function (_Document) {
         },
         __self: this
       }), react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement("script", {
+        src: "https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment.min.js",
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 30
+        },
+        __self: this
+      }), react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement("script", {
         src: "/static/vendor/jquery/jquery.min.js",
         __source: {
           fileName: _jsxFileName,

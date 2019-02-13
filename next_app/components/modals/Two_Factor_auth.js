@@ -8,6 +8,9 @@ class Two_Factor_Auth extends React.Component {
     super(props);
     this.state = {
       verifying_wallet_password: false
+
+
+
     };
   }
 
@@ -85,12 +88,23 @@ class Two_Factor_Auth extends React.Component {
     return val;
   } // For two factor auth modal
 
+
+  //for two factor auth modal
+  submit_singed_tansaction() {
+    hide_modal('two_factor_auth_modal')
+    console.log('SEND IT!')
+    console.log(this.props.two_factor_auth.fn_data)
+    let fn = this.props.two_factor_auth.fn_data.fn
+    let args = this.props.two_factor_auth.fn_data.args
+    fn(...args)
+  }//for two factor auth modal
+
   render() {
     return (
       <div
         className="modal fade"
         id="two_factor_auth_modal"
-        tabindex="-1"
+        tabIndex="-1"
         role="dialog"
         aria-labelledby="two_factor_auth_modal"
         aria-hidden="true"
@@ -147,8 +161,8 @@ class Two_Factor_Auth extends React.Component {
                         <small>
                           {this.props.two_factor_auth.transaction_type}
                         </small>
-                        <div class="row flex_center">
-                          <div class="col-sm-6 ">
+                        <div className="row flex_center">
+                          <div className="col-sm-6 ">
                             <hr />
                           </div>
                         </div>
@@ -158,22 +172,22 @@ class Two_Factor_Auth extends React.Component {
                         </div>
 
                         <div>
-                          <div class="row">
-                            <div class="col-sm-6">
+                          <div className="row">
+                            <div className="col-sm-6">
                               <hr />
                             </div>
-                            <div class="col-sm-6">
+                            <div className="col-sm-6">
                               <hr />
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-6 flex_center">
+                          <div className="row">
+                            <div className="col-sm-6 flex_center">
                               Avg. Gas Price (Gwei)
                             </div>
                           </div>
 
-                          <div class="row">
-                            <div class="col-sm-6 flex_center">
+                          <div className="row">
+                            <div className="col-sm-6 flex_center">
                               <input
                                 className="gas_price_input"
                                 step="0.1"
@@ -189,9 +203,9 @@ class Two_Factor_Auth extends React.Component {
                                 }
                               />
                             </div>
-                            <div class="col-sm-6">
-                              <div class="row">
-                                <div class="col-sm-12 flex_center">
+                            <div className="col-sm-6">
+                              <div className="row">
+                                <div className="col-sm-12 flex_center">
                                   <small>
                                     Data provided by
                                     <a
@@ -206,62 +220,62 @@ class Two_Factor_Auth extends React.Component {
                             </div>
                           </div>
                         </div>
-                        <div class="row">
-                          <div class="col-sm-6">
+                        <div className="row">
+                          <div className="col-sm-6">
                             <hr />
                           </div>
-                          <div class="col-sm-6">
+                          <div className="col-sm-6">
                             <hr />
                           </div>
                         </div>
 
                         <div className="container">
                           <div className="row">
-                            <div class="col-sm-7 flex_center">
+                            <div className="col-sm-7 flex_center">
                               Total gas required.
                             </div>
-                            <div class="flex_center col-sm-4">
+                            <div className="flex_center col-sm-4">
                               {this.props.two_factor_auth.gas_estimate +
                                 this.props.two_factor_auth
                                   .second_transaction_gas_estimate}
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="flex_center col-sm-7">
+                          <div className="row">
+                            <div className="flex_center col-sm-7">
                               Transaction Fee ETH @
                               {this.props.two_factor_auth.gas_price} GWei:
                             </div>
-                            <div class="flex_center col-sm-4">
-                              {eth_transaction_cost}
+                            <div className="flex_center col-sm-4">
+                              {this.props.two_factor_auth.eth_transaction_cost}
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="flex_center col-sm-7">
+                          <div className="row">
+                            <div className="flex_center col-sm-7">
                               Transaction Fee USD
                             </div>
-                            <div class="col-sm-4 flex_center">
+                            <div className="col-sm-4 flex_center">
                               ${this.dollar_transaction_cost()}
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-12">
+                          <div className="row">
+                            <div className="col-sm-12">
                               <hr />
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-4 flex_center">To:</div>
+                          <div className="row">
+                            <div className="col-sm-4 flex_center">To:</div>
                             <div
-                              class="col-sm-4 flex_center"
+                              className="col-sm-4 flex_center"
                               title={this.props.two_factor_auth.to}
                             >
                               <Short_Address
                                 address={this.props.two_factor_auth.to}
                               />
                             </div>
-                            <div class="col-sm-4 flex_center">
+                            <div className="col-sm-4 flex_center">
                               <span>
                                 <button
-                                  onclick="copy('to_address')"
+                                  onClick={()=>this.copy('to_address')}
                                   className="btn btn-sm"
                                 >
                                   COPY
@@ -272,10 +286,10 @@ class Two_Factor_Auth extends React.Component {
                               </p>
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-4 flex_center">From:</div>
+                          <div className="row">
+                            <div className="col-sm-4 flex_center">From:</div>
                             <div
-                              class="col-sm-4 flex_center"
+                              className="col-sm-4 flex_center"
                               title={this.props.two_factor_auth.from}
                             >
                               <Short_Address
@@ -288,10 +302,10 @@ class Two_Factor_Auth extends React.Component {
                                 {this.props.two_factor_auth.from}
                               </p>
                             </div>
-                            <div class="col-sm-4 flex_center">
+                            <div className="col-sm-4 flex_center">
                               <span>
                                 <button
-                                  onclick="copy('from_address')"
+                                  onClick={()=>this.copy('from_address')}
                                   className="btn btn-sm"
                                 >
                                   COPY
@@ -299,54 +313,54 @@ class Two_Factor_Auth extends React.Component {
                               </span>
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-4 flex_center">Value Sent</div>
-                            <div class="col-sm-4 flex_center">
+                          <div className="row">
+                            <div className="col-sm-4 flex_center">Value Sent</div>
+                            <div className="col-sm-4 flex_center">
                               Trasaction Fee
                             </div>
-                            <div class="col-sm-4 flex_center">Total</div>
+                            <div className="col-sm-4 flex_center">Total</div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-4 flex_center">
-                              {value_ether}
+                          <div className="row">
+                            <div className="col-sm-4 flex_center">
+                              {this.props.two_factor_auth.value_ether}
                             </div>
-                            <div class="col-sm-4 flex_center">
-                              {eth_transaction_cost}
+                            <div className="col-sm-4 flex_center">
+                              {this.props.two_factor_auth.eth_transaction_cost}
                             </div>
-                            <div class="col-sm-4 flex_center">
-                              {total_transaction_cost}
+                            <div className="col-sm-4 flex_center">
+                              {this.props.two_factor_auth.total_transaction_cost}
                             </div>
                           </div>
 
-                          <div class="row">
-                            <div class="col-sm-6 flex_center">
-                              <label for="Current Balace">Current Balace</label>
+                          <div className="row">
+                            <div className="col-sm-6 flex_center">
+                              <label htmlFor="Current Balace">Current Balace</label>
                             </div>
-                            <div class="col-sm-6 flex_center">
+                            <div className="col-sm-6 flex_center">
                               Balance remaining
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-6 flex_center">{balance}</div>
+                          <div className="row">
+                            <div className="col-sm-6 flex_center">{this.state.balance}</div>
                             <div
                               className={`${
-                                this.remaining_balance < 0 ? "alert-danger" : ""
+                                this.props.two_factor_auth.remaining_balance < 0 ? "alert-danger" : ""
                               } col-sm-6 flex_center`}
                             >
-                              {this.remaining_balance}
+                              {this.props.two_factor_auth.remaining_balance}
                             </div>
                           </div>
 
-                          <div class="row">
-                            <div class="col-sm-12">
+                          <div className="row">
+                            <div className="col-sm-12">
                               <hr />
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-sm-4 flex_center">
-                              <label for="Wallet Password">Password</label>
+                          <div className="row">
+                            <div className="col-sm-4 flex_center">
+                              <label htmlFor="Wallet Password">Password</label>
                             </div>
-                            <div class="col-sm-4 flex_center">
+                            <div className="col-sm-4 flex_center">
                               <input
                                 className={
                                   !this.state.incorrect_wallet_password
@@ -369,12 +383,12 @@ class Two_Factor_Auth extends React.Component {
                               />
                             </div>
 
-                            <div class="col-sm-4 flex_center">
+                            <div className="col-sm-4 flex_center">
                               <button
-                                onClick="submit_singed_tansaction"
+                                onClick={this.submit_singed_tansaction}
                                 disabled={
-                                  this.remaining_balance < 0 ||
-                                  transaction_in_progress ||
+                                  this.props.two_factor_auth.remaining_balance < 0 ||
+                                  this.props.two_factor_auth.transaction_in_progress ||
                                   !this.props.two_factor_auth.wallet_password
                                 }
                                 className="btn btn-sm btn-primary"
@@ -385,8 +399,8 @@ class Two_Factor_Auth extends React.Component {
                           </div>
                           {/* <transition name="slide-fade"> */}
                           {this.state.verifying_wallet_password && (
-                            <div class="row" key="verifying_wallet_password">
-                              <div class="col-sm-12 flex_center">
+                            <div className="row" key="verifying_wallet_password">
+                              <div className="col-sm-12 flex_center">
                                 <small className="alert-link">
                                   Verifying Password...
                                 </small>
@@ -395,10 +409,10 @@ class Two_Factor_Auth extends React.Component {
                           )}
                           {!this.state.verifying_wallet_password && (
                             <div
-                              class="row"
+                              className="row"
                               key="not_verifying_wallet_password"
                             >
-                              <div class="col-sm-6 flex_center">
+                              <div className="col-sm-6 flex_center">
                                 <small className="alert-link">
                                   <a href="#recover_wallet_password">
                                     Forgot your password?
@@ -410,9 +424,9 @@ class Two_Factor_Auth extends React.Component {
                               {this.state.incorrect_wallet_password && (
                                 <div
                                   key="incorrect_wallet_password"
-                                  class="col-sm-6"
+                                  className="col-sm-6"
                                 >
-                                  <small class="text-danger">
+                                  <small className="text-danger">
                                     Incorrect wallet password
                                   </small>
                                 </div>

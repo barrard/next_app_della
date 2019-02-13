@@ -253,7 +253,7 @@ function handle_img_upload(_csrf, input, url, cb) {
 
 }
 
-function ajax_delete_photo(photo, url, cb) {
+function ajax_delete_photo(photo, _csrf, url, cb) {
   $.post(url,
     { photo: photo, _csrf: _csrf },
     (resp) => {
@@ -473,33 +473,14 @@ function enable_ui(el) {
 function toEth(wei_amount) {
   return web3.fromWei(wei_amount, 'ether')
 }
+
 function copy (el_id) {
   console.log(el_id)
   var el = document.querySelector(`#${el_id}`)
   var resp = selectElementContents(el)
   console.log(resp)
 }
-function selectElementContents(el) {
-  var range = document.createRange();
-  range.selectNodeContents(el);
-  var sel = window.getSelection();
-  sel.removeAllRanges();
-  sel.addRange(range);
-  try {
-    // Now that we've selected the anchor text, execute the copy command  
-    var successful = document.execCommand('copy');
-    var msg = successful ? 'successful' : 'unsuccessful';
-    toast(`Address is saved in clipboard`);
-    return (null, msg)
-  } catch (err) {
-    toast('Oops, unable to copy', "ERROR");
-    return ('err')
-  }
 
-  // Remove the selections - NOTE: Should use
-  // removeRange(range) when it is supported  
-  window.getSelection().removeAllRanges();
-}
 
 function new_formated_date() {
   return moment(new Date().getTime()).format('MM/DD/YY hh:mm:ss a')

@@ -1,12 +1,45 @@
 import Link from "next/link";
 import Moment from "react-moment";
+import { toastr } from "react-redux-toastr";
 
-export const Short_Address = ({address})=>{
-    if (!address) return 'Not Available'
-    const start = address.slice(0, 6)
-    const end = address.slice(-6)
-    return `${start}...${end}`
-} 
+export const Click_To_Copy = ({ el_id }) => {
+  function copy (el_id) {
+    console.log(el_id)
+    var el = document.querySelector(`#${el_id}`)
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try {
+      // Now that we've selected the anchor text, execute the copy command  
+      var successful = document.execCommand('copy');
+      var msg = successful ? 'successful' : 'unsuccessful';
+      toastr.info(`Address is saved in clipboard`);
+      return (null, msg)
+    } catch (err) {
+      toastr.error('Oops, unable to copy');
+      return ('err')
+    }
+  
+    // Remove the selections - NOTE: Should use
+    // removeRange(range) when it is supported  
+    window.getSelection().removeAllRanges();
+  }
+  
+  return (
+    <button onClick={() => copy(`${el_id}`)} className="btn btn-sm">
+      COPY
+    </button>
+  );
+};
+
+export const Short_Address = ({ address }) => {
+  if (!address) return "Not Available";
+  const start = address.slice(0, 6);
+  const end = address.slice(-6);
+  return `${start}...${end}`;
+};
 
 export const My_Story_Preview = ({ crowdsale }) => {
   const {
@@ -19,8 +52,14 @@ export const My_Story_Preview = ({ crowdsale }) => {
     <div className="card">
       {!crowdsale_youtube_link && (
         <>
-          <img src="/static/img/youtube_pic.png" className="img-fluid hidden-xs-down" />
-          <img src="/static/img/youtube_pic.png" className="img-fluid hidden-sm-up" />
+          <img
+            src="/static/img/youtube_pic.png"
+            className="img-fluid hidden-xs-down"
+          />
+          <img
+            src="/static/img/youtube_pic.png"
+            className="img-fluid hidden-sm-up"
+          />
         </>
       )}
 
@@ -43,8 +82,11 @@ export const My_Story_Preview = ({ crowdsale }) => {
         </>
       )}
 
-      <div className="card-block" className="pb-1" 
-        style={{position: 'relative'}}>
+      <div
+        className="card-block"
+        className="pb-1"
+        style={{ position: "relative" }}
+      >
         <p className="desc keep-whitespace">
           <strong>Story: </strong>
           {written_story}
@@ -76,7 +118,9 @@ export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
     </li>
     <li>
       <Link href="/user_campaign_story" as="/user-campaign-story">
-        <a className={`${pathname == "/user_campaign_story" ? " active " : ""}`}>
+        <a
+          className={`${pathname == "/user_campaign_story" ? " active " : ""}`}
+        >
           Story
         </a>
       </Link>

@@ -609,19 +609,31 @@ module.exports.add_new_update = async (crowdsale_id, update_data) => {
   }
 };
 
-module.exports.delete_photo = (photo, crowdsale_id, cb) => {
-  Crowdsale.findByIdAndUpdate(
+module.exports.delete_crowdsale_photo = async (req, res, next)=>{
+  try {
+    const photo = req.body.photo
+  logger.log(`delete this photo ${photo}`)
+  const crowdsale_id = req.user.crowdsale_id
+  let {photos} = await Crowdsale.findByIdAndUpdate(
     { _id: crowdsale_id },
     { $pull: { photos: photo } },
-    { new: true },
-    (err, _resp) => {
-      logger.log(err);
-      logger.log("resp");
-      let resp = _resp.photos;
-      cb({ err, resp });
-    }
+    { new: true });
+  if(!photos)throw 'Error deleting photo'
+  res.json([photos])
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+    res.json({error:err})
+  }
+
+    
+
+
   );
-};
+  
+}
+
+
 
 module.exports.update_is_deployed = async ({
   crowdsale_id,

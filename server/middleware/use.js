@@ -102,7 +102,7 @@ app.use((req, res, next) => {
 
   
   res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
-  res.locals.current_eth_price = 100 /* DATA.get('current_eth_price') || '0' */
+  res.locals.CURRENT_ETH_PRICE = 100 /* DATA.get('current_eth_price') || '0' */
   res.locals.csrf_token_function = req.csrfToken
   res.locals.user = req.user || null;
   res.locals.session_messages = req.session.messages

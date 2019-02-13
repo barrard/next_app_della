@@ -4,16 +4,39 @@ import thunkMiddleware from "redux-thunk";
 import { reducer as toastrReducer } from "react-redux-toastr";
 
 const InitialState = {
-  two_factor_auth:{},
-  
-  csrf:'',
-  user: {},
-  locals: {} ,
-  crowdsales:{
-    user_crowdsale:{},
-    crowdsales:[]
+  two_factor_auth: {
+    //two_factor_auth
+    current_eth_price:'',
+    balance: 0, //if not already present....
+    transaction_processing: false,
+    verifying_wallet_password: false,
+    incorrect_wallet_password: false,
+    two_factor_auth: {
+      second_transaction_gas_estimate: 0,
+
+      user_id: "",
+      gas_estimate: 21000,
+      wallet_password: "",
+      gas_price: 8,
+      median_time: 30,
+      transaction_type: "",
+      to: "",
+      from: "",
+      value: 0,
+      fn_data: {
+        fn: "",
+        args: []
+      }
+    }
   },
-  
+
+  csrf: "",
+  user: {},
+  locals: {},
+  crowdsales: {
+    user_crowdsale: {},
+    crowdsales: []
+  }
 };
 
 export const actionTypes = {
@@ -27,47 +50,43 @@ export const actionTypes = {
   // RESET: 'RESET'
 };
 
-const two_factor_auth_reducer = (state={}, action)=>{
-  switch (action.type){
-    case "":
-    return {
-      ...state, 
-      [action.key]:action.value
-    }
-    default:
-    return state
-  }
-}
-
-const crowdsale_reducer = (state ={}, action) =>{
-  switch (action.type){
-    case "UPDATE_CROWDSALE":
-    console.log(state);
-    console.log("UPDATE_CROWDSALE");
-    console.log(action);
-    // return state
-    return {
-      ...state,
-      user_crowdsale: {
-        ...state.user_crowdsale,
+const two_factor_auth_reducer = (state = {}, action) => {
+  switch (action.type) {
+    case "UPDATE_TWO_FACTOR_AUTH":
+      return {
+        ...state,
         [action.key]: action.value
-      }
-    };
-    case "SET_CROWDSALES":
-    return{...state,
-      crowdsales: action.crowdsales
-    }
-    case "SET_USER_CROWDSALE":
-    console.log('SET_USER_CROWDSALE')
-    console.log(action)
-    console.log(state)
-    return{...state,
-      user_crowdsale: action.user_crowdsale
-    }
+      };
     default:
-    return state
+      return state;
   }
-}
+};
+
+const crowdsale_reducer = (state = {}, action) => {
+  switch (action.type) {
+    case "UPDATE_CROWDSALE":
+      console.log(state);
+      console.log("UPDATE_CROWDSALE");
+      console.log(action);
+      // return state
+      return {
+        ...state,
+        user_crowdsale: {
+          ...state.user_crowdsale,
+          [action.key]: action.value
+        }
+      };
+    case "SET_CROWDSALES":
+      return { ...state, crowdsales: action.crowdsales };
+    case "SET_USER_CROWDSALE":
+      console.log("SET_USER_CROWDSALE");
+      console.log(action);
+      console.log(state);
+      return { ...state, user_crowdsale: action.user_crowdsale };
+    default:
+      return state;
+  }
+};
 
 const user_reducer = (state = {}, action) => {
   switch (action.type) {
@@ -121,11 +140,9 @@ const user_reducer = (state = {}, action) => {
       };
 
     case actionTypes.SET_USER:
-      console.log('Setting user ACTION')
-      console.log(action.user)
-      return {...state,
-        user: action.user
-      };
+      console.log("Setting user ACTION");
+      console.log(action.user);
+      return { ...state, user: action.user };
 
     default:
       return state;
@@ -176,7 +193,7 @@ const csrf_reducer = (state = "", action) => {
 // }
 
 const reducers = {
-  two_factor_auth:two_factor_auth_reducer,
+  two_factor_auth: two_factor_auth_reducer,
   crowdsales: crowdsale_reducer,
   toastr: toastrReducer,
   user: user_reducer,
@@ -187,10 +204,11 @@ const reducers = {
 const combined_reducers = combineReducers(reducers);
 
 // ACTIONS
-export const UPDATE_TWO_FACTOR_AUTH = ({key, value}) => dispatch =>{
-  return dispatch({type, key, value})
-}
-export const SET_USER_CROWDSALE = (user_crowdsale ) => dispatch => {
+export const UPDATE_TWO_FACTOR_AUTH = ({ key, value }) => dispatch => {
+  const type = "UPDATE_TWO_FACTOR_AUTH";
+  return dispatch({ type, key, value });
+};
+export const SET_USER_CROWDSALE = user_crowdsale => dispatch => {
   const type = "SET_USER_CROWDSALE";
   return dispatch({ type, user_crowdsale });
 };

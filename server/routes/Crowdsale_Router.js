@@ -19,6 +19,13 @@ class Crowdsale_Router {
 
   buildRoutes(next_app) {
 
+
+    /* delete_crowdsale_photo */
+    this.crowdsale_router.post('/delete_crowdsale_photo', [
+      ensure_authenticated, 
+      ensure_crowdsale_owner
+    ], Crowdsale_Controller.delete_crowdsale_photo)
+
     /* save_my_story campaign data */
         this.crowdsale_router.post('/save_my_story_update', [
           ensure_authenticated, 

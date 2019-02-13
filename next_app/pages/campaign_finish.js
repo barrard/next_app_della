@@ -12,7 +12,7 @@ import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 import Transaction_Popup from "../components/forms/Transaction_Popup.js";
 import Router from 'next/router'
 
-class Contracts extends React.Component {
+class Campaign_Finish extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -39,28 +39,27 @@ class Contracts extends React.Component {
 
   componentDidMount() {
     this.get_balance();
-    socket.on("notification", data => {
-      console.log("EDIT-FINALIZE NOTIFICATION");
-      console.log(data);
-      if (data.data.transaction_type == "Agree to terms")
-        this.props.user.signed_terms_and_agreement = true;
-      if (data.data.transaction_type == "Fundraiser Approved")
-        this.props.user.is_approved = true;
-      if (data.data.transaction_type == "Create Crowdsale") {
-        console.log("reload??");
-        start_spinner("Waiting for Campaign Deployed Event....");
-        // setTimeout(() => {
-        //   location.reload()
-        // }, 6000);
-      }
-      if (data.data.transaction_type == "Crowdsale_Started_Event") {
-        location.reload();
-      }
-    });
+
+    // socket.on("notification", data => {
+    //   console.log("EDIT-FINALIZE NOTIFICATION");
+    //   console.log(data);
+    //   if (data.data.transaction_type == "Agree to terms")
+    //     this.props.user.signed_terms_and_agreement = true;
+    //   if (data.data.transaction_type == "Fundraiser Approved")
+    //     this.props.user.is_approved = true;
+    //   if (data.data.transaction_type == "Create Crowdsale") {
+    //     console.log("reload??");
+    //     start_spinner("Waiting for Campaign Deployed Event....");
+
+    //   }
+    //   if (data.data.transaction_type == "Crowdsale_Started_Event") {
+    //     location.reload();
+    //   }
+    // });
 
     if (this.props.user_crowdsale.is_deployed) {
       console.log("IT DEPLOYED");
-      redir_to("/edit-manage");
+      Router.push("/campaign-manage");
     }
 
     const pdf_options = {
@@ -127,7 +126,7 @@ class Contracts extends React.Component {
 
     $.post(
       "/agree_to_terms",
-      { name: user_signature, _csrf: _csrf, two_factor_auth },
+      { name: user_signature, _csrf: this.props.csrf, two_factor_auth },
       resp => {
         console.log(resp);
         stop_spinner();
@@ -141,16 +140,16 @@ class Contracts extends React.Component {
           this.props.two_factor_auth.gas_estimate = 0;
           this.props.two_factor_auth.wallet_password = "";
           console.log("show it?");
-          toast("Error trying to sign Terms and Agreement", "ERROR");
+          toastr.error("Error trying to sign Terms and Agreement");
           show_modal("two_factor_auth_modal");
-          toast(resp.err, "ERROR");
+          toastr.error(resp.err);
         }
 
         if (!resp.err && resp.resp) {
           if (resp.resp.incorrect_wallet_password) {
             this.incorrect_wallet_password = true;
             show_two_factor_auth_modal();
-            return toast("Incorrect Password", "ERROR");
+            return toastr.error("Incorrect Password");
           }
 
           if (resp.resp.two_factor_auth) {
@@ -187,7 +186,7 @@ class Contracts extends React.Component {
             this.props.two_factor_auth.transaction_type = "";
             hide_modal("two_factor_auth_modal");
             dynamic_message("warning", "Transaction Processing......");
-            return toast("Transaction processing.....", "INFO");
+            return toastr.info("Transaction processing.....");
           }
         }
       }
@@ -206,7 +205,7 @@ class Contracts extends React.Component {
 
   deploy_campaign(e) {
     if (this.transaction_sent) {
-      toast("One transaction at a time", "WARN");
+      toastr.warning("One transaction at a time");
       return;
     }
     this.transaction_sent = true;
@@ -241,8 +240,8 @@ class Contracts extends React.Component {
         if (resp.err) {
           console.log(resp.err);
           $(btn).prop("disabled", false);
-          toast("Error trying to deploy campaign", "ERROR");
-          toast(resp.err, "ERROR");
+          toastr.error("Error trying to deploy campaign");
+          toastr.error(resp.err);
           if (
             resp.err ==
             "Returned error: insufficient funds for gas * price + value"
@@ -299,7 +298,7 @@ class Contracts extends React.Component {
             hide_modal("two_factor_auth_modal");
 
             // }, 0);
-            return toast("Transaction processing.....", "INFO");
+            return toastr.info("Transaction processing.....");
           }
         }
 
@@ -335,13 +334,13 @@ class Contracts extends React.Component {
   }
   calculated_end_of_crowdsale_total() {
     console.log(
-      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE
+      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE
     );
     console.log(
-      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE >=
+      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
         this.props.user_crowdsale.dollar_goal
     );
-    return this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE;
+    return this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE;
   }
   calculated_eth_for_downpayment() {
     return (
@@ -351,7 +350,7 @@ class Contracts extends React.Component {
   }
   calculated_tokens_for_downpayment() {
     return Math.floor(
-      this.calculated_eth_for_downpayment / this.calculated_eth_per_token
+      this.calculated_eth_for_downpayment() / this.calculated_eth_per_token()
     );
   }
   render() {
@@ -360,14 +359,14 @@ class Contracts extends React.Component {
     return (
       <Main_Layout>
         <div>
-          <Transaction_Popup
+          {/* <Transaction_Popup
             show_pw_input="show_pw_input"
             gas_estimate={this.props.two_factor_auth.gas_estimate}
             transaction_type={this.props.two_factor_auth.transaction_type}
             on_gas_price_changed={this.on_gas_price_changed}
             on_gas_estimate_changed={this.on_gas_estimate_changed}
             handle_submit={this.handle_submit}
-          />
+          /> */}
 
           <br />
           <br />
@@ -434,7 +433,7 @@ class Contracts extends React.Component {
             </div>
             <div className="col text-center">
               <p className="mt-0 mb-0">
-                Estimated total raised ({this.calculated_total_eth()} ETH X $
+                Estimated total USD when complete ({this.calculated_total_eth()} ETH x $
                 {this.props.locals.CURRENT_ETH_PRICE} USD/ETH)
               </p>
               <h6 className="mt-0 mb-0">
@@ -470,7 +469,7 @@ class Contracts extends React.Component {
               <h6 className="mt-0 mb-0">
                 <strong>
                   {" "}
-                  {parseInt(this.calculated_eth_for_downpayment).toLocaleString(
+                  {parseInt(this.calculated_eth_for_downpayment()).toLocaleString(
                     "en-US"
                   )}{" "}
                   ETH
@@ -481,25 +480,25 @@ class Contracts extends React.Component {
             <div className="col text-center">
               <p className="mt-0 mb-0">
                 Tokens for downpayment (
-                {`${this.calculated_eth_for_downpayment} / ${this.calculated_eth_per_token} USD/ETH)`}
+                {`${this.calculated_eth_for_downpayment()} / ${this.calculated_eth_per_token()} USD/ETH)`}
               </p>
               <h6 className="mt-0 mb-0">
                 <strong>
                   {" "}
-                  {this.calculated_tokens_for_downpayment.toLocaleString()} Tokens
+                  {this.calculated_tokens_for_downpayment().toLocaleString()} Tokens
                 </strong>
               </h6>
             </div>
 
             <div className="col text-center">
               <p className="mt-0 mb-0">
-                ETH to start Campaign ({this.calculated_tokens_for_downpayment}{" "}
+                ETH to start Campaign ({this.calculated_tokens_for_downpayment()}{" "}
                 Tokens X {this.calculated_eth_per_token()} ETH/Token)
               </p>
               <h6 className="mt-0 mb-0">
                 <strong>
                   {" "}
-                  {this.calculated_tokens_for_downpayment *
+                  {this.calculated_tokens_for_downpayment() *
                     this.calculated_eth_per_token()}{" "}
                   ETH
                 </strong>
@@ -691,4 +690,4 @@ function mapStateToProps(state) {
   return { ...user, ...csrf, ...locals, ...crowdsales, ...two_factor_auth };
 }
 
-export default connect(mapStateToProps)(withRouter(Contracts));
+export default connect(mapStateToProps)(withRouter(Campaign_Finish));

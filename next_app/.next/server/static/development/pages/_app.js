@@ -648,8 +648,32 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 
 var InitialState = {
-  two_factor_auth: {},
-  csrf: '',
+  two_factor_auth: {
+    //two_factor_auth
+    current_eth_price: '',
+    balance: 0,
+    //if not already present....
+    transaction_processing: false,
+    verifying_wallet_password: false,
+    incorrect_wallet_password: false,
+    two_factor_auth: {
+      second_transaction_gas_estimate: 0,
+      user_id: "",
+      gas_estimate: 21000,
+      wallet_password: "",
+      gas_price: 8,
+      median_time: 30,
+      transaction_type: "",
+      to: "",
+      from: "",
+      value: 0,
+      fn_data: {
+        fn: "",
+        args: []
+      }
+    }
+  },
+  csrf: "",
   user: {},
   locals: {},
   crowdsales: {
@@ -673,7 +697,7 @@ var two_factor_auth_reducer = function two_factor_auth_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
-    case "":
+    case "UPDATE_TWO_FACTOR_AUTH":
       return _objectSpread({}, state, _defineProperty({}, action.key, action.value));
 
     default:
@@ -701,7 +725,7 @@ var crowdsale_reducer = function crowdsale_reducer() {
       });
 
     case "SET_USER_CROWDSALE":
-      console.log('SET_USER_CROWDSALE');
+      console.log("SET_USER_CROWDSALE");
       console.log(action);
       console.log(state);
       return _objectSpread({}, state, {
@@ -762,7 +786,7 @@ var user_reducer = function user_reducer() {
       });
 
     case actionTypes.SET_USER:
-      console.log('Setting user ACTION');
+      console.log("Setting user ACTION");
       console.log(action.user);
       return _objectSpread({}, state, {
         user: action.user
@@ -838,6 +862,7 @@ var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref) {
   var key = _ref.key,
       value = _ref.value;
   return function (dispatch) {
+    var type = "UPDATE_TWO_FACTOR_AUTH";
     return dispatch({
       type: type,
       key: key,
