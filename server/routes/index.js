@@ -14,8 +14,8 @@ module.exports = () => {
     '/how-it-works':{page:'/how_it_works'},
     '/faqs':{page:'/faqs'},
 
-    // '/about':{page:'/about'},
-    // '/about':{page:'/about'},
+    '/campaign-contract':{page:'/campaign_contract'},
+    '/campaign-finish':{page:'/campaign_finish'},
     '/start':{page:'/start'},
     '/signup':{page:'/signup'},
     '/user-campaign-story':{page:'/user_campaign_story'},

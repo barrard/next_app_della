@@ -4,7 +4,8 @@ import thunkMiddleware from "redux-thunk";
 import { reducer as toastrReducer } from "react-redux-toastr";
 
 const InitialState = {
-  // app_state:{
+  two_factor_auth:{},
+  
   csrf:'',
   user: {},
   locals: {} ,
@@ -13,15 +14,6 @@ const InitialState = {
     crowdsales:[]
   },
   
-  // },
-
-  //possible add user reducer?
-  // is_window:false,
-  // initial_state:'this is initial'
-
-  // lastUpdate: 0,
-  // csrf: '',
-  // count: 0
 };
 
 export const actionTypes = {
@@ -34,6 +26,18 @@ export const actionTypes = {
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
 };
+
+const two_factor_auth_reducer = (state={}, action)=>{
+  switch (action.type){
+    case "":
+    return {
+      ...state, 
+      [action.key]:action.value
+    }
+    default:
+    return state
+  }
+}
 
 const crowdsale_reducer = (state ={}, action) =>{
   switch (action.type){
@@ -172,6 +176,7 @@ const csrf_reducer = (state = "", action) => {
 // }
 
 const reducers = {
+  two_factor_auth:two_factor_auth_reducer,
   crowdsales: crowdsale_reducer,
   toastr: toastrReducer,
   user: user_reducer,
@@ -182,6 +187,9 @@ const reducers = {
 const combined_reducers = combineReducers(reducers);
 
 // ACTIONS
+export const UPDATE_TWO_FACTOR_AUTH = ({key, value}) => dispatch =>{
+  return dispatch({type, key, value})
+}
 export const SET_USER_CROWDSALE = (user_crowdsale ) => dispatch => {
   const type = "SET_USER_CROWDSALE";
   return dispatch({ type, user_crowdsale });

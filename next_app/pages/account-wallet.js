@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 
 import Main_Layout from '../layouts/Main_Layout.js';
 import Account_Menu from "../components/user/Account_Menu.js";
-
+import {Formatted_Date_Time} from '../components/small_ui_items.js'
 class Account_Wallet extends React.Component{
   constructor(props) {
     super(props);
@@ -522,7 +522,7 @@ class Account_Wallet extends React.Component{
                               <p>You have {this.state.transactions.length} transactions</p>
                           </div>
                           <div className='col-sm-6 flex_center'>
-                              <p className="float_right">Current time -  <strong>{this.new_formated_date()}</strong></p>
+                              <p className="float_right">Current time -  <strong><Formatted_Date_Time /></strong></p>
                           </div>
                         </div>
                         <div className='row alert'>

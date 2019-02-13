@@ -147,7 +147,7 @@ class Contracts extends React.Component {
             <div className="col-sm-8">
               <h1>Here you can share your story with investors.</h1>
 
-              <form>
+            
                 <div className="form-group light-blue">
                   <div className="form-group row">
                     <label
@@ -236,7 +236,6 @@ class Contracts extends React.Component {
                     </div>
                   </div>
                 </div>
-              </form>
             </div>
 
             <div className="col-sm-4">

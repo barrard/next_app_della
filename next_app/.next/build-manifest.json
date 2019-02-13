@@ -11,15 +11,7 @@
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/user_campaign_story": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/edit-property": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/explore": [
+    "/campaign_finish": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

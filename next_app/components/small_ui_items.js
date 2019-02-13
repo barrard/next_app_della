@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Moment from "react-moment";
 
+export const Short_Address = ({address})=>{
+    if (!address) return 'Not Available'
+    const start = address.slice(0, 6)
+    const end = address.slice(-6)
+    return `${start}...${end}`
+} 
+
 export const My_Story_Preview = ({ crowdsale }) => {
   const {
     crowdsale_youtube_link,
@@ -22,16 +29,16 @@ export const My_Story_Preview = ({ crowdsale }) => {
           <iframe
             className="img-fluid hidden-xs-down"
             src={parsed_youtube_link}
-            frameborder="0"
+            frameBorder="0"
             allow="autoplay; encrypted-media"
-            allowfullscreen
+            allowFullScreen
           />
           <iframe
             className="img-fluid hidden-sm-up"
             src={parsed_youtube_link}
-            frameborder="0"
+            frameBorder="0"
             allow="autoplay; encrypted-media"
-            allowfullscreen
+            allowFullScreen
           />
         </>
       )}
@@ -75,16 +82,16 @@ export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
       </Link>
     </li>
     <li>
-      <Link href="/edit-contract">
-        <a className={`${pathname == "/edit-contract" ? " active " : ""}`}>
+      <Link href="/campaign_contract" as="campaign-contract">
+        <a className={`${pathname == "/campaign_contract" ? " active " : ""}`}>
           Contract
         </a>
       </Link>
     </li>
     <li className="active">
-      <Link href="/edit-finalize">
-        <a className={`${pathname == "/edit-finalize" ? " active " : ""}`}>
-          Finalize
+      <Link href="/campaign-finish">
+        <a className={`${pathname == "/campaign_finish" ? " active " : ""}`}>
+          Finish
         </a>
       </Link>
     </li>

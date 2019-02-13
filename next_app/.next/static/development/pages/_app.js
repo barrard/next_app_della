@@ -15486,12 +15486,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_TWO_FACTOR_AUTH", function() { return UPDATE_TWO_FACTOR_AUTH; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_USER_CROWDSALE", function() { return SET_USER_CROWDSALE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_USER_PROFILE", function() { return UPDATE_USER_PROFILE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_PROFILE_IMGS", function() { return SET_PROFILE_IMGS; });
@@ -15516,21 +15517,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 
 var InitialState = {
-  // app_state:{
+  two_factor_auth: {},
   csrf: '',
   user: {},
   locals: {},
   crowdsales: {
     user_crowdsale: {},
     crowdsales: []
-  } // },
-  //possible add user reducer?
-  // is_window:false,
-  // initial_state:'this is initial'
-  // lastUpdate: 0,
-  // csrf: '',
-  // count: 0
-
+  }
 };
 var actionTypes = {
   SET_CSRF: "SET_CSRF",
@@ -15541,6 +15535,19 @@ var actionTypes = {
   // DECREMENT: 'DECREMENT',
   // RESET: 'RESET'
 
+};
+
+var two_factor_auth_reducer = function two_factor_auth_reducer() {
+  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  var action = arguments.length > 1 ? arguments[1] : undefined;
+
+  switch (action.type) {
+    case "":
+      return _objectSpread({}, state, _defineProperty({}, action.key, action.value));
+
+    default:
+      return state;
+  }
 };
 
 var crowdsale_reducer = function crowdsale_reducer() {
@@ -15687,6 +15694,7 @@ var csrf_reducer = function csrf_reducer() {
 
 
 var reducers = {
+  two_factor_auth: two_factor_auth_reducer,
   crowdsales: crowdsale_reducer,
   toastr: react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__["reducer"],
   user: user_reducer,
@@ -15695,6 +15703,17 @@ var reducers = {
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(reducers); // ACTIONS
 
+var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref) {
+  var key = _ref.key,
+      value = _ref.value;
+  return function (dispatch) {
+    return dispatch({
+      type: type,
+      key: key,
+      value: value
+    });
+  };
+};
 var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
   return function (dispatch) {
     var type = "SET_USER_CROWDSALE";
@@ -15704,9 +15723,9 @@ var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
     });
   };
 };
-var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref) {
-  var key = _ref.key,
-      value = _ref.value;
+var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref2) {
+  var key = _ref2.key,
+      value = _ref2.value;
   return function (dispatch) {
     var type = "UPDATE_USER_PROFILE";
     return dispatch({
