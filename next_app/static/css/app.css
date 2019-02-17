@@ -18,6 +18,10 @@
   src: url('../fonts/artysignature.otf');
 }
 
+#learn_more_nav_dropdown{
+  position: absolute !important;
+}
+
 .sc-btn {
   display: inline-block;
   position: relative;

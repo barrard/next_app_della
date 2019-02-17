@@ -13,13 +13,9 @@ class Landing_Page_Nav extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
-    this.add_absolute_position_to_dropdown = this.add_absolute_position_to_dropdown.bind(this)
 
   }
-  add_absolute_position_to_dropdown() {
-    let dropdown = document.querySelector("#learn_more_nav_dropdown");
-    dropdown.classList.toggle("absolute");
-  }
+
   render() {
     let { pathname } = this.props.router;
 

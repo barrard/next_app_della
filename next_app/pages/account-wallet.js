@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import Main_Layout from '../layouts/Main_Layout.js';
 import Account_Menu from "../components/user/Account_Menu.js";
 import {Formatted_Date_Time} from '../components/small_ui_items.js'
+// import Web3_Client from '../components/web3/Web3_Client.js'
+
 class Account_Wallet extends React.Component{
   constructor(props) {
     super(props);
@@ -16,27 +18,8 @@ class Account_Wallet extends React.Component{
       pw: '',
       pw2: '',
       random_text: '',
-      parsed_transactions: [],
-      //two_factor_auth
-      current_eth_price:this.props.locals.current_eth_price,
-      transaction_processing: false,
-      verifying_wallet_password: false,
-      incorrect_wallet_password: false,
-      two_factor_auth: {
-        user_id:'',
-        gas_estimate: 21000,
-        wallet_password: '',
-        gas_price: 8,
-        median_time: 30,
-        transaction_type: '',
-        to: '',
-        from: '',
-        value: 0,
-        fn_data: {
-          fn: '',
-          args: []
-        }
-      },
+      current_eth_price:this.props.locals.CURRENT_ETH_PRICE,
+
     }
     this.create_wallet = this.create_wallet.bind(this);
     this.send_ether = this.send_ether.bind(this)
@@ -44,18 +27,30 @@ class Account_Wallet extends React.Component{
   }
 
   static async getInitialProps(){
-    console.log('KISS MY getInitialProps')
+
+
     // const transactions = <%- JSON.stringify(transactions) %>
     return {}
 
   }
+  
   componentDidMount(){
+    console.log(this.props.web3)
+    console.log(this.props.web3)
+    console.log(this.props.web3)
+    console.log(this.props.web3)
+    setTimeout(() => {
+      
+      console.log(this.props.web3)
+    }, 1000);
           //TWO FACTOR AUTH
-			if(this.props.user)this.state.two_factor_auth.user_id = this.props.user._id
+    
+			// if(this.props.user)this.state.two_factor_auth.user_id = this.props.user._id
 
       console.log(this.props.user.has_wallet)
       console.log('created')
       this.get_balance()
+
       // this.transactions.forEach((transaction, index) => {
       //   // var tx = JSON.parse(transaction)
       //   var logs = tx.logs
@@ -81,36 +76,36 @@ class Account_Wallet extends React.Component{
 
 
       //TWO FACTOR AUTH
-      transaction_in_progress(){
-				if(user){return user.transaction_in_progress}
-			}
-      remaining_balance() {
-        return this.balance - this.total_transaction_cost
-      }
-      value_ether() {
-        return toEth(this.state.two_factor_auth.value)
-      }
-      total_transaction_cost() {
-        return parseFloat(parseFloat(this.value_ether) + parseFloat(this.eth_transaction_cost)).toFixed(6)
-      }
-      eth_transaction_cost() {                             //this number is Gwei, 1 million wei
-        return toEth(this.state.two_factor_auth.gas_estimate * (this.state.two_factor_auth.gas_price * 1000000000))
-      }
-      dollar_transaction_cost() {
-        let val = (this.eth_transaction_cost * this.current_eth_price).toFixed(6)
-        return val
-      }//TWO FACTOR AUTH
+      // transaction_in_progress(){
+			// 	if(user){return user.transaction_in_progress}
+			// }
+      // remaining_balance() {
+      //   return this.state.balance - this.total_transaction_cost
+      // }
+      // value_ether() {
+      //   return toEth(this.state.two_factor_auth.value)
+      // }
+      // total_transaction_cost() {
+      //   return parseFloat(parseFloat(this.value_ether) + parseFloat(this.eth_transaction_cost)).toFixed(6)
+      // }
+      // eth_transaction_cost() {                             //this number is Gwei, 1 million wei
+      //   return toEth(this.state.two_factor_auth.gas_estimate * (this.state.two_factor_auth.gas_price * 1000000000))
+      // }
+      // dollar_transaction_cost() {
+      //   let val = (this.eth_transaction_cost * this.current_eth_price).toFixed(6)
+      //   return val
+      // }//TWO FACTOR AUTH
 
 
 
 
       get_balance () {
-        this.balance = 'Aquiring balance'
+        this.state.balance = 'Aquiring balance'
         get_eth_balance(this.props.user.public_addresses[0], (resp) => {
           if (resp.err) {
             this.current_balance = 'Error gettign eth balance'
           } else {
-            this.balance = resp.resp.balance
+            this.state.balance = resp.resp.balance
           }
         })
       }
@@ -608,8 +603,8 @@ class Account_Wallet extends React.Component{
 
 
 function mapStateToProps(state) {
-  const { user, csrf, locals } = state;
-  return { ...user, ...csrf, ...locals };
+  const { user, csrf, locals, web3 } = state;
+  return { ...user, ...csrf, ...locals, web3 };
 }
 
 

@@ -1,4 +1,6 @@
 import React from "react";
+import { connect } from "react-redux";
+
 import { withRouter } from "next/router";
 import Link from "next/link";
 
@@ -8,6 +10,7 @@ class Account_Menu extends React.Component {
     this.state = {};
   }
   render() {
+    console.log('ACCOUNT ENU')
     //TODO ake this better with rendering an array?
     // links=[{path:/account, name:'Account'}] etc....
     let { pathname } = this.props.router;
@@ -53,10 +56,11 @@ class Account_Menu extends React.Component {
           <li className="nav-item">
             <Link href="/account-wallet" as="/account-wallet">
               <a
-                className={!this.props.has_wallet ? "must_create_wallet" : ""}
-                className={
-                  "nav-link " + (pathname === "/account-wallet" ? "active" : "")
-                }
+                className={`
+                ${!this.props.user.has_wallet ? " must_create_wallet " : ""} 
+                ${pathname === "/account-wallet" ? "active" : ""} nav-link`}
+
+                
               >
                 Wallet
               </a>
@@ -167,4 +171,9 @@ class Account_Menu extends React.Component {
     );
   }
 }
-export default withRouter(Account_Menu);
+function mapStateToProps(state) {
+  const { user, csrf, locals } = state;
+  return { ...user, ...csrf, ...locals };
+}
+export default connect(mapStateToProps)(withRouter(Account_Menu));
+

@@ -3,14 +3,23 @@ export const Property_Edit_Box = ({
   current_eth_price,
   DOLLARS_PER_TOKEN
 }) => {
+  console.log({
+    crowdsale, current_eth_price, DOLLARS_PER_TOKEN
+  })
   function photo_count() {
     return crowdsale.photos.length;
   }
+
+  console.log((photo_count() || crowdsale.main_crowdsale_img) ? true : false)
+
+  console.log((!photo_count() && !crowdsale.main_crowdsale_img) ? true : false)
 
   function calculated_amount_tokens() {
     return Math.ceil(crowdsale.dollar_goal / DOLLARS_PER_TOKEN); //TODO hard foded price in USD per token
   }
   function calculated_eth_per_token() {
+    console.log({DOLLARS_PER_TOKEN, current_eth_price})
+    console.log(Math.round((DOLLARS_PER_TOKEN / current_eth_price) * 100000) / 100000)
     return (
       Math.round((DOLLARS_PER_TOKEN / current_eth_price) * 100000) / 100000
     );
@@ -26,7 +35,7 @@ export const Property_Edit_Box = ({
   }
   return (
     <div className="card">
-      {(photo_count || crowdsale.main_crowdsale_img) && (
+      {(photo_count() || crowdsale.main_crowdsale_img) && (
           <div className="text-center">
             <img
               src={`/static/crowdsale_photos/${crowdsale.main_crowdsale_img}`}
@@ -34,7 +43,7 @@ export const Property_Edit_Box = ({
             />
           </div>
         )}
-      {(!photo_count && !crowdsale.main_crowdsale_img) && (
+      {(!photo_count() && !crowdsale.main_crowdsale_img) && (
         <div className="text-center">
           <span className="">
             <strong>Upload some images</strong>

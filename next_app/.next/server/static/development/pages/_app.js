@@ -369,13 +369,18 @@ function getOrCreateStore(initialState) {
     function (_React$Component) {
       _inherits(AppWithRedux, _React$Component);
 
-      _createClass(AppWithRedux, null, [{
+      _createClass(AppWithRedux, [{
+        key: "componentDidMount",
+        value: function componentDidMount() {
+          console.log('APP WITH STORR DID MOUINT');
+        }
+      }], [{
         key: "getInitialProps",
         value: function () {
           var _getInitialProps = _asyncToGenerator(
           /*#__PURE__*/
           _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(appContext) {
-            var log, reduxStore, locals, user, has_email_token, has_phone_token, _appContext$ctx, pathname, res, _reduxStore, state, _user, _user2, crowdsale_id, crowdsale, user_crowdsale, appProps;
+            var log, reduxStore, locals, user, has_email_token, has_phone_token, _appContext$ctx, pathname, res, _reduxStore, state, _user, _user2, crowdsale_id, API_SERVER, crowdsale, user_crowdsale, appProps;
 
             return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
               while (1) {
@@ -437,7 +442,7 @@ function getOrCreateStore(initialState) {
 
 
                     if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
-                      _context.next = 40;
+                      _context.next = 41;
                       break;
                     }
 
@@ -458,7 +463,7 @@ function getOrCreateStore(initialState) {
                     }); //TODO make thiss a function, and just pass in app,  path?
 
                     if (!(user && Object.keys(user).length)) {
-                      _context.next = 38;
+                      _context.next = 39;
                       break;
                     }
 
@@ -487,7 +492,7 @@ function getOrCreateStore(initialState) {
                       next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push("/account-profile");
                     }
 
-                    _context.next = 36;
+                    _context.next = 37;
                     break;
 
                   case 22:
@@ -497,35 +502,36 @@ function getOrCreateStore(initialState) {
                     _user2 = user, crowdsale_id = _user2.crowdsale_id;
 
                     if (!crowdsale_id) {
-                      _context.next = 36;
+                      _context.next = 37;
                       break;
                     }
 
                     log("GET IT~~~~");
-                    log("".concat(process.env.DATA_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id));
-                    _context.next = 28;
-                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              http://192.168.0.12:3000/crowdsale/fetch_user_crowdsale/".concat(crowdsale_id, "\n              "));
+                    API_SERVER = 'http://localhost:3000';
+                    log("".concat(API_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id));
+                    _context.next = 29;
+                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              ".concat(API_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id, "\n              "));
 
-                  case 28:
+                  case 29:
                     crowdsale = _context.sent;
-                    _context.next = 31;
+                    _context.next = 32;
                     return crowdsale.json();
 
-                  case 31:
+                  case 32:
                     user_crowdsale = _context.sent;
                     log(user_crowdsale);
                     /* SET_CROWDSALE in store!!! */
 
                     _reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_USER_CROWDSALE"])(user_crowdsale));
 
-                    _context.next = 36;
+                    _context.next = 37;
                     break;
 
-                  case 36:
-                    _context.next = 40;
+                  case 37:
+                    _context.next = 41;
                     break;
 
-                  case 38:
+                  case 39:
                     log("NO USER HERE"); // //paths a non-user can ONLY go?
 
                     if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
@@ -544,27 +550,27 @@ function getOrCreateStore(initialState) {
 
                     }
 
-                  case 40:
+                  case 41:
                     if (appContext.ctx.res) logger.log(reduxStore.getState());else log(reduxStore.getState());
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 46;
+                      _context.next = 47;
                       break;
                     }
 
-                    _context.next = 45;
+                    _context.next = 46;
                     return App.getInitialProps(appContext);
 
-                  case 45:
+                  case 46:
                     appProps = _context.sent;
 
-                  case 46:
+                  case 47:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 47:
+                  case 48:
                   case "end":
                     return _context.stop();
                 }
@@ -597,7 +603,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 191
+              lineNumber: 196
             },
             __self: this
           }));
@@ -639,9 +645,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var redux_thunk__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(redux_thunk__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-redux-toastr */ "react-redux-toastr");
 /* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _web3_reducers_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./web3_reducers.js */ "./redux/web3_reducers.js");
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 
 
 
@@ -854,7 +862,8 @@ var reducers = {
   toastr: react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__["reducer"],
   user: user_reducer,
   csrf: csrf_reducer,
-  locals: locals_reducer
+  locals: locals_reducer,
+  web3: _web3_reducers_js__WEBPACK_IMPORTED_MODULE_4__["default"]
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(reducers); // ACTIONS
 
@@ -953,6 +962,174 @@ function initializeStore() {
   var initialState = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : InitialState;
   return Object(redux__WEBPACK_IMPORTED_MODULE_0__["createStore"])(combined_reducers, initialState, Object(redux_devtools_extension__WEBPACK_IMPORTED_MODULE_1__["composeWithDevTools"])(Object(redux__WEBPACK_IMPORTED_MODULE_0__["applyMiddleware"])(redux_thunk__WEBPACK_IMPORTED_MODULE_2___default.a)));
 }
+
+/***/ }),
+
+/***/ "./redux/web3_reducers.js":
+/*!********************************!*\
+  !*** ./redux/web3_reducers.js ***!
+  \********************************/
+/*! exports provided: WEB3_CONNECTED, WEB3_DISCONNECTED, USER_BALANCE, get_balance, web3Connect, web3Connected, web3Disconnected, actions, default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "WEB3_CONNECTED", function() { return WEB3_CONNECTED; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "WEB3_DISCONNECTED", function() { return WEB3_DISCONNECTED; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "USER_BALANCE", function() { return USER_BALANCE; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "get_balance", function() { return get_balance; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Connect", function() { return web3Connect; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Connected", function() { return web3Connected; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Disconnected", function() { return web3Disconnected; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actions", function() { return actions; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return crowdsale_reducer; });
+/* harmony import */ var web3__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! web3 */ "web3");
+/* harmony import */ var web3__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(web3__WEBPACK_IMPORTED_MODULE_0__);
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+// ------------------------------------
+// Constants
+// ------------------------------------
+ // import truffleConfig from '../../truffle.js'
+// ------------------------------------
+// Constants
+// ------------------------------------
+
+var WEB3_CONNECTED = 'WEB3_CONNECTED';
+var WEB3_DISCONNECTED = 'WEB3_DISCONNECTED';
+var USER_BALANCE = 'USER_BALANCE'; // ------------------------------------
+// Actions
+// ------------------------------------
+
+var get_balance = function get_balance(web3) {
+  return function (dispatch) {
+    dispatch({
+      type: USER_BALANCE,
+      balance: 100
+    });
+  };
+};
+var web3Connect = function web3Connect() {
+  return function (dispatch) {
+    console.log('web3connect');
+    /*eslint-disable */
+    // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
+
+    var web3Location = "".concat("ws://localhost", ":", '8545'); // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
+
+    if (typeof web3 !== 'undefined') {
+      console.log('this.state.web3 is enabled');
+
+      var _web = new web3__WEBPACK_IMPORTED_MODULE_0___default.a(web3__WEBPACK_IMPORTED_MODULE_0___default.a.givenProvider);
+
+      console.log(_web);
+      var provider = _web.currentProvider.host === "metamask" ? "metamast" : "Other";
+      dispatch(get_balance(_web));
+      dispatch({
+        type: WEB3_CONNECTED,
+        payload: {
+          web3: _web,
+          provider: provider,
+          isConnected: true
+        }
+      });
+    } else {
+      console.log('Connect to own web3 provider');
+      dispatch({
+        type: WEB3_CONNECTED,
+        payload: {
+          web3: new web3__WEBPACK_IMPORTED_MODULE_0___default.a(new web3__WEBPACK_IMPORTED_MODULE_0___default.a.providers.HttpProvider(web3Location)),
+          provider: "HTTP",
+          isConnected: true
+        }
+      });
+    }
+  };
+};
+function web3Connected(_ref) {
+  var web3 = _ref.web3,
+      isConnected = _ref.isConnected;
+  return {
+    type: WEB3_CONNECTED,
+    payload: {
+      web3: web3,
+      isConnected: isConnected
+    }
+  };
+}
+function web3Disconnected() {
+  return {
+    type: WEB3_DISCONNECTED,
+    payload: {
+      web3: null,
+      isConnected: false
+    }
+  };
+}
+var actions = {
+  web3Connect: web3Connect,
+  web3Connected: web3Connected,
+  web3Disconnected: web3Disconnected // ------------------------------------
+  // Action Handlers
+  // ------------------------------------
+  // const ACTION_HANDLERS = {
+  //   [WEB3_CONNECTED]: (state, action) => {
+  //     console.log('ACTION HANDLER!!')
+  //     console.log(state)
+  //     return action.payload
+  //   },
+  //   [WEB3_DISCONNECTED]: (state, action) => {
+  //     return action.payload
+  //   }
+  // }
+  // ------------------------------------
+  // Reducer
+  // ------------------------------------
+
+};
+var initialState = {
+  isConnected: false,
+  balance: 'Loading...',
+  account_address: '',
+  transactions: [],
+  events: {}
+};
+function crowdsale_reducer() {
+  var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+  var action = arguments.length > 1 ? arguments[1] : undefined;
+
+  switch (action.type) {
+    case "USER_BALANCE":
+      console.log('USER_BALANCE');
+      return _objectSpread({}, state, {
+        balance: action.balance
+      });
+
+    case "WEB3_CONNECTED":
+      console.log(state);
+      console.log("WEB3_CONNECTED");
+      console.log(action); // return state
+
+      return _objectSpread({}, state, {
+        isConnected: true,
+        web3: action.payload.web3,
+        provider: action.payload.provider
+      });
+    // case "SET_CROWDSALES":
+    //   return { ...state, crowdsales: action.crowdsales };
+    // case "SET_USER_CROWDSALE":
+    //   console.log("SET_USER_CROWDSALE");
+    //   console.log(action);
+    //   console.log(state);
+    //   return { ...state, user_crowdsale: action.user_crowdsale };
+
+    default:
+      return state;
+  }
+}
+;
 
 /***/ }),
 
@@ -1086,6 +1263,17 @@ module.exports = require("redux-devtools-extension");
 /***/ (function(module, exports) {
 
 module.exports = require("redux-thunk");
+
+/***/ }),
+
+/***/ "web3":
+/*!***********************!*\
+  !*** external "web3" ***!
+  \***********************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+module.exports = require("web3");
 
 /***/ })
 

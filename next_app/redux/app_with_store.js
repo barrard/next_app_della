@@ -127,9 +127,10 @@ export default App => {
             let { crowdsale_id } = user;
             if (crowdsale_id) {
               log("GET IT~~~~");
-              log(`${process.env.DATA_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
+              const API_SERVER = 'http://localhost:3000'
+              log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
               let crowdsale = await fetch(`
-              http://192.168.0.12:3000/crowdsale/fetch_user_crowdsale/${crowdsale_id}
+              ${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}
               `)
               let user_crowdsale = await crowdsale.json()
               log(user_crowdsale)
@@ -180,6 +181,10 @@ export default App => {
         ...appProps,
         initialReduxState: reduxStore.getState()
       };
+    }
+
+    componentDidMount(){
+      console.log('APP WITH STORR DID MOUINT')
     }
 
     constructor(props) {

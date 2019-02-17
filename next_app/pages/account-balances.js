@@ -464,7 +464,7 @@ class Account_Balances extends React.Component {
   }
   dollar_transaction_cost() {
     let val = (
-      this.eth_transaction_cost * this.props.locals.current_eth_price
+      this.eth_transaction_cost * this.props.locals.CURRENT_ETH_PRICE
     ).toFixed(6);
     return val;
   } // For two factor auth modal
@@ -488,8 +488,8 @@ class Account_Balances extends React.Component {
             </div>
           </div>
           <div className="row">
-            <div class="col-sm-6 overflow-y md_fixed_height">
-              <div class="row">
+            <div className="col-sm-6 overflow-y md_fixed_height">
+              <div className="row">
                 <h2>Your Tokens</h2>
                 {this.props.user.tokens.length > 0 && (
                   <div className="col-sm-12">
@@ -536,8 +536,8 @@ class Account_Balances extends React.Component {
                 {/* User has NO TOKENS */}
               </div>
             </div>
-            <div class="col-sm-6 overflow-y md_fixed_height">
-              <div class="row">
+            <div className="col-sm-6 overflow-y md_fixed_height">
+              <div className="row">
                 <h2>Your Bids</h2>
                 {this.props.user.bids_for_tokens.length > 0 && (
                   <div className="col-sm-12">
@@ -587,8 +587,8 @@ class Account_Balances extends React.Component {
                 {/* User has NO BIDS for  TOKENS */}
               </div>
             </div>
-            <div class="col-sm-6 overflow-y md_fixed_height">
-              <div class="row">
+            <div className="col-sm-6 overflow-y md_fixed_height">
+              <div className="row">
                 <h2>Your Tokens For Sale</h2>
                 {this.props.user.tokens_for_sale.length > 0 && (
                   <div className="col-sm-12">

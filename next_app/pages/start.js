@@ -16,20 +16,25 @@ class Start_Campaign extends React.Component {
   }
 
   static async getInitialProps(app){
-    console.log(app)
-    let {reduxStore} = app
-    let state = reduxStore.getState()
-    var {user} =  state;//Hacky shit from bad store setup?
-    var {user} = user;
+
     /* The user cannot have already started a crowdsale, check crowdsale_init */
-    let {crowdsale_init} = user
-    toastr.success('You have already started a Crowdsale.')
-    if(crowdsale_init)Router.push('/edit-property')
-    
-    console.log(state)
-    console.log(user)
+
     // if(!this.props.user)
     return {}
+  }
+
+  componentDidMount(){
+
+    var {user} =  this.props;//Hacky shit from bad store setup?
+    // var {user} = user;
+    let {crowdsale_init} = user
+    if(crowdsale_init)Router.push('/campaign-property')
+    
+    console.log(user)
+    if(user.crowdsale_init){
+      toastr.success('You have already started a Crowdsale.')
+      Router.push("/campaign-property")
+    }
   }
 
   parsed_dollar_goal() {
@@ -68,7 +73,7 @@ class Start_Campaign extends React.Component {
           toastr.success('Redirecting to Edit Campaign Page')
 
           setTimeout(() => {
-            Router.push('/edit-property');
+            Router.push('/campaign_property');
           }, 3000);
         }
       }
@@ -107,7 +112,7 @@ class Start_Campaign extends React.Component {
                 />
                 <p>
                   Current dollar value of Etherium:
-                  <span>${this.props.locals.current_eth_price}</span> @
+                  <span>${this.props.locals.CURRENT_ETH_PRICE}</span> @
                   <span id="eth_price_timestamp">
                     <Formatted_Date_Time />
                   </span>

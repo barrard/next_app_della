@@ -75,32 +75,34 @@ class Edit_Property extends React.Component {
         lng: -116.44492709999997
       };
     }
-    var map = new google.maps.Map(document.getElementById("map"), {
-      zoom: 16,
-      center: map_marker,
-      disableDefaultUI: true
-    });
-    this.map_marker = new google.maps.Marker({
-      position: map_marker,
-      map: map
-      // icon: place.icon
-      // icon: iconBase + 'icon23.png'
-    });
-    const input = document.getElementById("address_search");
-
-    const autocomplete_options = {
-      types: ["address"]
-    };
-    var autocomplete = new google.maps.places.Autocomplete(
-      input,
-      autocomplete_options
-    );
-    autocomplete.addListener("place_changed", () => {
-      // console.log('account_profile_map')
-      var place = autocomplete.getPlace();
-      console.log(place)
-      this.get_place(place, map);
-    });
+    if(typeof google !== "undefined"){
+      var map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 16,
+        center: map_marker,
+        disableDefaultUI: true
+      });
+      this.map_marker = new google.maps.Marker({
+        position: map_marker,
+        map: map
+        // icon: place.icon
+        // icon: iconBase + 'icon23.png'
+      });
+      const input = document.getElementById("address_search");
+  
+      const autocomplete_options = {
+        types: ["address"]
+      };
+      var autocomplete = new google.maps.places.Autocomplete(
+        input,
+        autocomplete_options
+      );
+      autocomplete.addListener("place_changed", () => {
+        // console.log('account_profile_map')
+        var place = autocomplete.getPlace();
+        console.log(place)
+        this.get_place(place, map);
+      });
+    }
   }
 
   handle_input(value, type, key) {
@@ -136,7 +138,7 @@ class Edit_Property extends React.Component {
   calculated_eth_per_token() {
     return (
       Math.round(
-        (DOLLARS_PER_TOKEN / this.props.locals.current_eth_price) * 100000
+        (DOLLARS_PER_TOKEN / this.props.locals.CURRENT_ETH_PRICE) * 100000
       ) / 100000
     );
   }
@@ -156,14 +158,14 @@ class Edit_Property extends React.Component {
   }
   calculated_end_of_crowdsale_total_raised_enough() {
     console.log(
-      this.calculated_total_eth * this.props.locals.current_eth_price
+      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE
     );
     console.log(
-      this.calculated_total_eth * this.props.locals.current_eth_price >=
+      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE >=
         this.props.user_crowdsale.dollar_goal
     );
     return (
-      this.calculated_total_eth * this.props.locals.current_eth_price >=
+      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE >=
       this.props.user_crowdsale.dollar_goal
     );
   }
@@ -569,6 +571,12 @@ class Edit_Property extends React.Component {
                     className="form-control form-control-lg"
                     placeholder="The total price on the property"
                     value={this.props.user_crowdsale.dollar_goal}
+                    onChange={() =>
+                      this.handle_input(
+                        event.target.value,
+                        "UPDATE_CROWDSALE",
+                        "formatted_address"
+                      )}
                     aria-describedby="basic-addon2"
                   />
                 </div>
@@ -590,6 +598,12 @@ class Edit_Property extends React.Component {
                     className="form-control form-control-lg"
                     placeholder="Your Downpyment"
                     value={this.props.user_crowdsale.downpayment}
+                    onChange={() =>
+                      this.handle_input(
+                        event.target.value,
+                        "UPDATE_CROWDSALE",
+                        "formatted_address"
+                      )}
                     aria-describedby="basic-addon2"
                   />
                 </div>
@@ -608,6 +622,12 @@ class Edit_Property extends React.Component {
                   className="form-control form-control-lg"
                   id="crowdsale_tax_id"
                   value={this.props.user_crowdsale.tax_id}
+                  onChange={() =>
+                    this.handle_input(
+                      event.target.value,
+                      "UPDATE_CROWDSALE",
+                      "tax_id"
+                    )}
                   aria-describedby="tax_id"
                   placeholder="Property Tax ID"
                   name="crowdsale_tax_id"
@@ -621,6 +641,12 @@ class Edit_Property extends React.Component {
                 <label htmlFor="Legal description">Legal Description</label>
                 <textarea
                   value={this.props.user_crowdsale.description}
+                  onChange={() =>
+                    this.handle_input(
+                      event.target.value,
+                      "UPDATE_CROWDSALE",
+                      "description"
+                    )}
                   className="form-control form-control-lg"
                   placeholder="Legal description of the proerty"
                   rows="3"
@@ -642,7 +668,7 @@ class Edit_Property extends React.Component {
                   <hr />
                   <Property_Edit_Box
                     crowdsale={this.props.user_crowdsale}
-                    current_eth_price={this.props.locals.current_eth_price}
+                    current_eth_price={this.props.locals.CURRENT_ETH_PRICE}
                     DOLLARS_PER_TOKEN={this.props.locals.DOLLARS_PER_TOKEN}
                   />
 

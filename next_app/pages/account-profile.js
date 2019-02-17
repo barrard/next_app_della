@@ -8,6 +8,7 @@ import Account_Menu from "../components/user/Account_Menu.js";
 import Profile_Img from "../components/user/Profile_Img.js";
 import {SET_FIRST_NAME, SET_PROFILE_IMGS} from '../redux/store.js'
 
+
 class Account_Profile extends React.Component {
   constructor(props) {
     super(props);
@@ -69,33 +70,36 @@ class Account_Profile extends React.Component {
         lng: -116.44492709999997
       };
     }
-    var map = new google.maps.Map(
-      document.getElementById("account_profile_map"),
-      {
-        zoom: 16,
-        center: map_marker,
-        disableDefaultUI: true
-      }
-    );
-    var map1_marker = new google.maps.Marker({
-      position: map_marker,
-      map: map
-      // icon: place.icon
-      // icon: iconBase + 'icon23.png'
-    });
-    const input = document.getElementById("address_search");
-    const autocomplete_options = {
-      types: ["address"]
-    };
-    var autocomplete = new google.maps.places.Autocomplete(
-      input,
-      autocomplete_options
-    );
-    autocomplete.addListener("place_changed", () => {
-      // console.log('account_profile_map')
-      var place = autocomplete.getPlace();
-      this.get_place(place, map);
-    });
+
+if(typeof google !== 'undefined'){//make sure google is loaded
+  var map = new google.maps.Map(
+    document.getElementById("account_profile_map"),
+    {
+      zoom: 16,
+      center: map_marker,
+      disableDefaultUI: true
+    }
+  );
+  var map1_marker = new google.maps.Marker({
+    position: map_marker,
+    map: map
+    // icon: place.icon
+    // icon: iconBase + 'icon23.png'
+  });
+  const input = document.getElementById("address_search");
+  const autocomplete_options = {
+    types: ["address"]
+  };
+  var autocomplete = new google.maps.places.Autocomplete(
+    input,
+    autocomplete_options
+  );
+  autocomplete.addListener("place_changed", () => {
+    // console.log('account_profile_map')
+    var place = autocomplete.getPlace();
+    this.get_place(place, map);
+  });
+}
 
     console.log("Account profiles");
     const all_inputs = document.querySelectorAll("input");

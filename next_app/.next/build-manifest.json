@@ -10,6 +10,30 @@
     "/_error": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
+    ],
+    "/account-wallet": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/account-notifications": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/account": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/marketplace": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/landing": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/account-profile": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ]
   }
 }

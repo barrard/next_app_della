@@ -353,6 +353,8 @@ class CAmpaign_Manage extends React.Component {
       <Main_Layout>
         {/* <link rel="stylesheet" href="/vendor/treant-js-master/Treant.css"> */}
         <div className="container-fluid">
+        <br/>
+        <br/>
           <div className="row">
             <div className="col-sm-12 center-text">
               <h1>Manage Camapaign</h1>
@@ -603,7 +605,7 @@ class CAmpaign_Manage extends React.Component {
                       this.state.update_text_active && (
                         <small
                           className={`${
-                            !this.state.update_text_long_enough()
+                            !this.update_text_long_enough()
                               ? " green_glow "
                               : " red_glow "
                           }

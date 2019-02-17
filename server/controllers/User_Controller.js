@@ -17,16 +17,16 @@ module.exports = User;
 
 // User.verify_email = verify_email;
 
-async function verify_email(req, token) {
-  try {
-  } catch (err) {
-    logger.log("err".bgRed);
-    logger.log(err);
-    if (err.errmsg && err.errmsg.startsWith("E11000"))
-      throw `The email address ${email} is registered to another account`;
-    throw err;
-  }
-}
+// async function verify_email(req, token) {
+//   try {
+//   } catch (err) {
+//     logger.log("err".bgRed);
+//     logger.log(err);
+//     if (err.errmsg && err.errmsg.startsWith("E11000"))
+//       throw `The email address ${email} is registered to another account`;
+//     throw err;
+//   }
+// }
 
 module.exports.start_transaction_in_progress = async user_address => {
   try {
@@ -226,8 +226,9 @@ module.exports.verify_email = async (req, res, next) => {
       req.session.messages.push({
         success: `Your email has been verified ${email}!`
       });
-      return res.json({
-        success: `Your email has been verified ${email}!`});
+      res.redirect('/account')
+      // return res.json({
+      //   success: `Your email has been verified ${email}!`});
     } else {
       req.session.messages.push({
         danger: "The email verification failed, please try again"

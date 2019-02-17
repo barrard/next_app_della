@@ -2,7 +2,7 @@ import { createStore, applyMiddleware, combineReducers } from "redux";
 import { composeWithDevTools } from "redux-devtools-extension";
 import thunkMiddleware from "redux-thunk";
 import { reducer as toastrReducer } from "react-redux-toastr";
-
+import web3_reducer from "./web3_reducers.js"
 const InitialState = {
   two_factor_auth: {
     //two_factor_auth
@@ -198,7 +198,8 @@ const reducers = {
   toastr: toastrReducer,
   user: user_reducer,
   csrf: csrf_reducer,
-  locals: locals_reducer
+  locals: locals_reducer,
+  web3:web3_reducer
 };
 
 const combined_reducers = combineReducers(reducers);

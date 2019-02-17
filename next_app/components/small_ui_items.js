@@ -103,23 +103,23 @@ export const My_Story_Preview = ({ crowdsale }) => {
 export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
   <ul id="edit_breadcrumb" className="breadcrumb">
     <li>
-      <Link href="/pre-qualify">
-        <a className={`${pathname == "/pre-qualify" ? " active " : ""}`}>
+      <Link href="/pre_qualify" as="/pre-qualify">
+        <a className={`${pathname == "/pre_qualify" ? " active " : ""}`}>
           Pre-Qualify
         </a>
       </Link>
     </li>
     <li>
-      <Link href="/edit-property">
-        <a className={`${pathname == "/edit-property" ? " active " : ""}`}>
+      <Link href="/campaign_property" as="/campaign-property">
+        <a className={`${pathname == "/campaign_property" ? " active " : ""}`}>
           Property
         </a>
       </Link>
     </li>
     <li>
-      <Link href="/user_campaign_story" as="/user-campaign-story">
+      <Link href="/campaign_story" as="/campaign-story">
         <a
-          className={`${pathname == "/user_campaign_story" ? " active " : ""}`}
+          className={`${pathname == "/campaign_story" ? " active " : ""}`}
         >
           Story
         </a>
@@ -146,6 +146,7 @@ export const Formatted_Date_Time = props => {
   var date = props.data || new Date().getTime();
   return <Moment format={"MM/DD/YY hh:mm:ss a"} date={date} />;
 };
+
 export const Marketplace_Explore_Nav_Buttons = props => (
   <ul className="navbar-nav mr-auto">
     <li
@@ -176,7 +177,6 @@ export const Learn_More_Nav_Dropdown = props => (
     <ul className="navbar-nav">
       <li
         className="nav-item dropdown pr-5"
-        // onClick={this.add_absolute_position_to_dropdown}
       >
         <a
           href="#"
@@ -270,9 +270,9 @@ export const Start_Campaign_Nav_Button = props => (
     {props.user && props.user.crowdsale_init && !props.user.crowdsale_deployed && (
       <li
         className={`
-      ${props.pathname == "/edit-property" ? " active " : " "} nav-item`}
+      ${props.pathname == "/campaign-property" ? " active " : " "} nav-item`}
       >
-        <Link href="/edit-property">
+        <Link href="/campaign_property" as="campaign-property">
           <a className="nav-link">Edit Property</a>
         </Link>
       </li>
@@ -310,7 +310,7 @@ export const Logout_btn = props => (
 );
 
 export const Profile_Nav_Dropdown = props => (
-  <ul className="navbar-nav">
+  <ul className="">
     <li className="nav-item dropdown pr-5">
       <a
         href="#"
@@ -337,7 +337,7 @@ export const Profile_Nav_Dropdown = props => (
           />
         )}
       </a>
-      <div className="dropdown-menu" id="user_profile_nav_dropdown">
+      <div className="dropdown-menu absolute" id="user_profile_nav_dropdown">
         <a className="nav-link dropdown-item" href="/account-profile">
           {props.user.firstname} {props.user.lastname}
         </a>

@@ -1,5 +1,5 @@
 //add web3 globally
-web3 = new Web3()
+// web3 = new Web3()
 
 //add scroll into view for all input fields.....
 $(document).ready(() => {

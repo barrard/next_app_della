@@ -30,6 +30,8 @@ class Campaign_Finish extends React.Component {
       verifying_wallet_password: false,
       incorrect_wallet_password: false
     };
+    this.handle_input = this.handle_input.bind(this);
+
   }
 
   static async getInitialProps() {
@@ -353,6 +355,12 @@ class Campaign_Finish extends React.Component {
       this.calculated_eth_for_downpayment() / this.calculated_eth_per_token()
     );
   }
+
+  handle_input(value, type, key) {
+    console.log({ value, type, key });
+    this.props.dispatch({ type, value, key });
+
+  }
   render() {
     const { pathname } = this.props.router;
 
@@ -640,6 +648,9 @@ class Campaign_Finish extends React.Component {
                       <input
                         id="user_signature"
                         value={this.state.user_signature}
+                        onChange={() => this.setState({
+                          user_signature:event.target.value
+                        })}
                         disabled={this.state.has_not_read_user_agreement}
                         type="text"
                       />

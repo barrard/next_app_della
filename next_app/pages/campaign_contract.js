@@ -19,7 +19,7 @@ class Contracts extends React.Component {
         <br />
         <br />
         <br />
-        <div className="container-fluid">
+        <div className="container">
           <div className="row">
             <div className="col-sm-12">
               <Campaign_Builder_Breadcrumbs pathname={pathname} />

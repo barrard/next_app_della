@@ -625,11 +625,6 @@ module.exports.delete_crowdsale_photo = async (req, res, next)=>{
     logger.log(err)
     res.json({error:err})
   }
-
-    
-
-
-  );
   
 }
 
