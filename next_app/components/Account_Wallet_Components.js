@@ -1,0 +1,208 @@
+// import {Transition} from 'react-transition-group';
+import { Fade_Up } from "../components/transitions/Slide_Transition.js";
+
+export const Connect_Metamask = ({ reset, status }) => {
+  console.log("CONNECT METTMASK");
+  if (!window.ethereum) {
+    alert("Not found");
+    return <div>NOT FOUND</div>;
+  } else {
+    <div>{status || "requesting...."}</div>;
+  }
+};
+export const Create_in_browser_wallet = ({
+  pw,
+  pw2,
+  random_text,
+  wallet_password,
+  wallet_name,
+  onChange,
+  create_wallet,
+  browser_wallet,
+  load_wallet,
+  load_wallet_btn_txt
+}) => {
+  
+  return (
+    <>
+      <div className="row justify-content-center">
+      
+        {browser_wallet && (
+          <div className="col-md-6 form-group">
+            <div className="row justify-content-center">
+            <h2>Looks like this browser already has a wallet</h2>
+              <h3>Load an existing wallet</h3>
+            </div>
+            
+            <label htmlFor="wallet password">Wallet Password</label>
+
+            <input
+              className="form-control form-control-lg"
+              type="password"
+              onChange={() => onChange({ wallet_password: event.target.value })}
+              // onChange={() =>
+              //   this.setState({ pw: event.target.value })
+              // }
+              value={wallet_password}
+              placeholder="Please enter your wallet password"
+            />
+            <div className='row justify-content-center'>
+            <button 
+              className="btn btn-primary"
+              onClick={load_wallet}
+            >
+              {load_wallet_btn_txt}
+            </button>
+            </div>
+          </div>
+        )}
+
+        {!browser_wallet && (
+            <div className="col-sm-6">
+              <div className="row justify-content-center">
+                <h3>Create a New Wallet</h3>
+              </div>
+              <div className="row justify-content-center">
+                {/* <label htmlFor="Wallet Name">Wallet Name</label>
+
+            <input
+              className="form-control form-control-lg"
+              type="test"
+              onChange={() => onChange({ wallet_name: event.target.value })}
+              // onChange={() =>
+              //   this.setState({ pw: event.target.value })
+              // }
+              value={wallet_name}
+              placeholder="Dave's wallet"
+            /> */}
+              </div>
+              <div className="row justify-content-center">
+                <div className="form-group col-md-6 ">
+                  <label htmlFor="random_text">
+                    Add random text to create more entropy for a more secure
+                    wallet
+                  </label>
+
+                  <textarea
+                    value={random_text}
+                    onChange={() =>
+                      onChange({ random_text: event.target.value })
+                    }
+                    placeholder="add random text to create more entropy for your new wallet. See BIP39 "
+                    className="form-control form-control-lg"
+                    name="rndom_text"
+                    id=""
+                    cols="30"
+                    rows="5"
+                  />
+                </div>
+
+                <div className="col-md-6 form-group">
+                  <label htmlFor="pw">Password</label>
+
+                  <input
+                    className="form-control form-control-lg"
+                    type="password"
+                    name="pw"
+                    onChange={() => onChange({ pw: event.target.value })}
+                    // onChange={() =>
+                    //   this.setState({ pw: event.target.value })
+                    // }
+                    value={pw}
+                    placeholder="please dont forget your password"
+                  />
+                  <br />
+                  <label htmlFor="pw2">Confirm Password</label>
+
+                  <input
+                    onChange={() => onChange({ pw2: event.target.value })}
+                    className="form-control form-control-lg"
+                    type="password"
+                    name="pw2"
+                    value={pw2}
+                    placeholder="please dont forget your password"
+                  />
+                </div>
+              </div>
+              <div className="row justify-content-center">
+              <br />
+              <br />
+              <button onClick={create_wallet} className="btn btn-primary">
+                Create a Wallet
+              </button>
+              <br />
+            </div>
+            </div>
+           
+        )}
+      </div>
+    </>
+  );
+};
+
+export const Wallet_Options = ({
+  show_metamask,
+  show_browser_wallet,
+  show_opera,
+  reset,
+  select
+}) => (
+  <>
+    <div className="col-sm-12">
+      <div className="row justify-content-center">
+        <Fade_Up show={!show_metamask || !show_browser_wallet || !show_opera}>
+          {(!show_metamask || !show_browser_wallet || !show_opera) && (
+            <button onClick={reset} type="button" className="btn btn-link">
+              BACK
+            </button>
+          )}
+        </Fade_Up>
+      </div>
+    </div>
+
+    <div className="col-sm-12">
+      <div className="row justify-content-center">
+        {/* Show metamask transition */}
+
+          {/* <Fade_Up keyy="metamask" show={show_metamask}> */}
+        {show_metamask &&
+        <div className="col-sm-3">
+            <img
+              onClick={() => select("show_metamask")}
+              src="../static/img/metamask.png"
+              alt=""
+              className="img-thumbnail"
+            />
+        </div>}
+          {/* </Fade_Up> */}
+
+        {/* Show browser allet transition */}
+
+          {/* <Fade_Up keyy="browser wallet" show={show_browser_wallet}> */}
+        {show_browser_wallet &&
+        <div className="col-sm-3">
+            <img
+              onClick={() => select("show_browser_wallet")}
+              src="../static/img/browser-wallet.png"
+              alt=""
+              className="img-thumbnail"
+            />
+        </div>}
+          {/* </Fade_Up> */}
+        {/* Show opera transition */}
+          {/* <Fade_Up keyy="opera" show={show_opera}> */}
+        {show_opera &&
+        <div className="col-sm-3">
+            <img
+              onClick={() => select("show_opera")}
+              src="../static/img/opera-logo.png"
+              alt=""
+              className="img-thumbnail"
+            />
+        </div>}
+          {/* </Fade_Up> */}
+      </div>
+    </div>
+  </>
+);
+// export default Create_in_browser_wallet

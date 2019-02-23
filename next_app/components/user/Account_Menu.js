@@ -57,7 +57,7 @@ class Account_Menu extends React.Component {
             <Link href="/account-wallet" as="/account-wallet">
               <a
                 className={`
-                ${!this.props.user.has_wallet ? " must_create_wallet " : ""} 
+                ${!this.props.web3.has_wallet ? " must_create_wallet " : ""} 
                 ${pathname === "/account-wallet" ? "active" : ""} nav-link`}
 
                 
@@ -172,8 +172,8 @@ class Account_Menu extends React.Component {
   }
 }
 function mapStateToProps(state) {
-  const { user, csrf, locals } = state;
-  return { ...user, ...csrf, ...locals };
+  const { user, csrf, locals, web3 } = state;
+  return { ...user, ...csrf, ...locals, web3 };
 }
 export default connect(mapStateToProps)(withRouter(Account_Menu));
 

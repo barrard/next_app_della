@@ -90,6 +90,14 @@ const crowdsale_reducer = (state = {}, action) => {
 
 const user_reducer = (state = {}, action) => {
   switch (action.type) {
+    case "ADD_PUBLIC_ACCOUNT_ADDRESS":
+      return{
+        ...state,
+        user:{
+          ...state.user,
+          wallet_address:action.new_account
+        }
+      }
     case "UPDATE_USER_PROFILE":
       console.log(state);
       console.log("UPDATE_USER_PROFILE");

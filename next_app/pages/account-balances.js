@@ -4,7 +4,7 @@ import { connect } from "react-redux";
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
 import { UPDATE_USER_PROFILE } from "../redux/store.js";
-
+import { get_balance } from "../redux/web3_reducers.js";
 class Account_Balances extends React.Component {
   constructor(props) {
     super(props);
@@ -105,20 +105,22 @@ class Account_Balances extends React.Component {
     /*     //TODO set up sockets later */
     /*     //TODO set up sockets later */
 
-    get_eth_balance(this.props.user.public_addresses[0], eth_balance => {
-      if (eth_balance.err) {
-        UPDATE_USER_PROFILE({
-          key: "balance",
-          value: "Error gettign eth balance"
-        });
-      } else {
-        UPDATE_USER_PROFILE({
-          key: "balance",
-          value: eth_balance.resp.balance
-        });
-      }
-      console.log(eth_balance);
-    });
+
+
+    //   eth_balance => {
+    //   if (eth_balance.err) {
+    //     UPDATE_USER_PROFILE({
+    //       key: "balance",
+    //       value: "Error gettign eth balance"
+    //     });
+    //   } else {
+    //     UPDATE_USER_PROFILE({
+    //       key: "balance",
+    //       value: eth_balance.resp.balance
+    //     });
+    //   }
+    //   console.log(eth_balance);
+    // });
   }
 
   submit_singed_tansaction() {
@@ -476,7 +478,7 @@ class Account_Balances extends React.Component {
           <div className="row">
             <div className="col-sm-12">
               <br />
-              <div className='row hidden-sm-down'>
+              <div className="row hidden-sm-down">
                 <br />
               </div>
               <h1>Your Tokens</h1>
