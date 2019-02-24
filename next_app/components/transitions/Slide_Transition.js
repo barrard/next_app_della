@@ -34,7 +34,7 @@ export const Fade_Left = ({ show, children, key }) => {
   };
   return (
     <Transition
-      // mountOnEnter={true}
+      mountOnEnter={true}
       // appear
       unmountOnExit
       key={key} 

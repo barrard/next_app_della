@@ -21,6 +21,10 @@
 #learn_more_nav_dropdown{
   position: absolute !important;
 }
+#user_profile_nav_dropdown{
+  position: absolute !important;
+
+}
 
 .sc-btn {
   display: inline-block;

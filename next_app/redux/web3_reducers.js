@@ -20,20 +20,25 @@ export const STOP_LOADING = "STOP_LOADING";
 // Actions
 // ------------------------------------
 
-export const get_balance = async (web3, account_address) => {
-  try {
-    let balance = await web3.eth.getBalance(account_address);
-
-    return dispatch => {
+export const get_eth_balance = (web3, account_address) => {
+  return async dispatch => {
+    try {
+      console.log(web3);
+      console.log(account_address);
+      let balance = await web3.eth.getBalance(account_address);
+      console.log({balance})
+      console.log({balance})
+      console.log({balance})
+      console.log({balance})
       dispatch({
         type: USER_BALANCE,
         balance
       });
-    };
-  } catch (err) {
-    logger.log("err".bgRed);
-    logger.log(err);
-  }
+    } catch (err) {
+      console.log("err".bgRed);
+      console.log(err);
+    }
+  };
 };
 
 export const get_account = web3 => {
@@ -49,7 +54,7 @@ export const web3Connect = () => {
   return dispatch => {
     console.log("web3connect");
     // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
-    let web3Location = `${`ws://localhost`}:${"8545"}`;
+    let web3Location = `${`http://localhost`}:${"8545"}`;
 
     // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
     /* Use Metamask */
@@ -59,7 +64,6 @@ export const web3Connect = () => {
       console.log(web3);
       const provider =
         web3.currentProvider.host === "metamask" ? "metamast" : "Other";
-      dispatch(get_balance(web3));
 
       dispatch({
         type: WEB3_CONNECTED,
@@ -85,10 +89,6 @@ export const web3Connect = () => {
   };
 };
 
-export const get_eth_balance = () => {
-  return dispatch => {};
-};
-
 export function web3Connected({ web3, isConnected }) {
   return {
     type: WEB3_CONNECTED,
@@ -109,15 +109,16 @@ export function web3Disconnected() {
   };
 }
 
-export function loading({flag, message}) {
-  console.log(new Date().getTime())
+export function loading({ flag, message }) {
+  console.log(new Date().getTime());
   return {
     type: LOADING,
-    flag, message
+    flag,
+    message
   };
 }
 export function stop_loading() {
-  console.log(new Date().getTime())
+  console.log(new Date().getTime());
 
   return {
     type: STOP_LOADING
@@ -126,10 +127,12 @@ export function stop_loading() {
 
 export function set_has_wallet({ has_wallet, wallet }) {
   console.log({ has_wallet, wallet });
+  const account_address = [wallet[0].address]
+
   return {
     type: SET_HAS_WALLET,
     has_wallet,
-    wallet
+    wallet, account_address
   };
 }
 
@@ -167,7 +170,7 @@ const initialState = {
   isConnected: false,
   has_wallet: false,
   balance: "Loading...",
-  account_address: "",
+  account_address: [],
   transactions: [],
   events: {},
   browser_wallet: false,
@@ -175,7 +178,7 @@ const initialState = {
   loading: false,
   loading_message: "loading..."
 };
-export default function crowdsale_reducer(state = initialState, action) {
+export default function web3_reducer(state = initialState, action) {
   switch (action.type) {
     case "USER_BALANCE":
       console.log("USER_BALANCE");
@@ -184,44 +187,42 @@ export default function crowdsale_reducer(state = initialState, action) {
         balance: action.balance
       };
     case LOADING:
-    console.log("LOADING")
-    console.log("LOADING")
-    console.log("LOADING")
-    console.log("LOADING")
+      console.log("LOADING");
+      console.log("LOADING");
+
+      
       const { flag, message } = action;
-      console.log({ flag, message })
+      console.log({ flag, message });
       return {
         ...state,
         loading: flag,
         loading_message: message
       };
     case STOP_LOADING:
-    console.log('STOP LOADING')
-    console.log('STOP LOADING')
-    console.log('STOP LOADING')
-    console.log('STOP LOADING')
-    console.log('STOP LOADING')
+      console.log("STOP LOADING");
+
+      
       return {
         ...state,
         loading: false,
         loading_message: "Loading..."
       };
     case "WEB3_CONNECTED":
-      console.log(state);
+      const {web3, provider} = action.payload
       console.log("WEB3_CONNECTED");
-      console.log(action);
-      // return state
+
       return {
         ...state,
         isConnected: true,
-        web3: action.payload.web3,
-        provider: action.payload.provider
+        web3: web3,
+        provider: provider
       };
     case SET_HAS_WALLET:
-      console.log(action);
-      console.log(action);
-      console.log(action);
-      return { ...state, has_wallet: action.has_wallet, wallet: action.wallet };
+      const {has_wallet, account_address, wallet} = action
+      return { ...state, 
+        has_wallet: has_wallet, 
+        wallet: wallet, account_address:[account_address] 
+      };
     case SET_HAS_BROWSER_WALLET:
       return { ...state, browser_wallet: action.has_browser_wallet };
 

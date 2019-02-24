@@ -75,14 +75,14 @@ class Main_Nav extends React.Component {
             )}
 
             {this.props.user && Object.keys(this.props.user).length > 0 && (
-              <ul className="navbar-nav">
+              <>
                 <Start_Campaign_Nav_Button
                   pathname={pathname}
                   user={this.props.user}
                 />
                 <Profile_Nav_Dropdown user={this.props.user} />
-                <Logout_btn />
-              </ul>
+                {/* <Logout_btn /> */}
+                </>
             )}
           </div>
         </div>

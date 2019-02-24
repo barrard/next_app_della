@@ -10,6 +10,118 @@ export const Connect_Metamask = ({ reset, status }) => {
     <div>{status || "requesting...."}</div>;
   }
 };
+
+export const Wallet_Balance_Details = ({
+  web3,
+  handle_input,
+  eth_val,
+  send_ether,
+  eth_recipient
+}) => {
+  return (
+    <div key="has_wallet">
+      EDIT WALLET
+      <div className="row">
+        <div className="col-sm-12">
+          <table className="table mt-5">
+            <thead className="thead-inverse">
+              <tr>
+                <th className="center-text">#</th>
+                <th className="center-text">Account</th>
+                <th className="center-text">ETH Balance</th>
+                <th className="center-text">Shared Equity Tokens</th>
+                <th className="center-text">View account details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {web3.account_address.map((address, index) => (
+                <tr key={index}>
+                  <td className="center-text">{index}</td>
+                  <td className="center-text">{address}</td>
+                  <td className="center-text" data-account_balance={address}>
+                    {web3.balance}
+                  </td>
+                  <td className="center-text">0</td>
+                  <td className="center-text">
+                    <button
+                      data-toggle="modal"
+                      data-target=".transactions-modal-lg"
+                      className="btn clickable"
+                      type="button"
+                      className="btn btn-info"
+                    >
+                      View Transactions
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {/* <!-- <button type="button" className="btn btn-primary" v-on:click="request_test_ether">Request Test Ether</button> --> */}
+          <br />
+          <br />
+          <div className="row">
+            <div className="col-12">
+              <table>
+                <tbody>
+                  <tr>
+                    <td> Value:</td>
+                    <td>
+                      <input
+                        onChange={
+                          () => handle_input("eth_val", event.target.value)
+                          // this.setState({
+                          //   eth_val: event.target.value
+                          // })
+                        }
+                        value={eth_val}
+                        id="ether_val_input"
+                        type="number"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td> To:</td>
+                    <td>
+                      <input
+                        name="eth_recipient"
+                        type="text"
+                        value={eth_recipient}
+                        onChange={
+                          () =>
+                            handle_input("eth_recipient", event.target.value)
+
+                          // this.setState({
+                          //   eth_recipient: event.target.value
+                          // })
+                        }
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <br />
+              <br />
+
+              <br />
+              <br />
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={send_ether}
+              >
+                Send Ether
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const Create_in_browser_wallet = ({
   pw,
   pw2,
@@ -22,18 +134,16 @@ export const Create_in_browser_wallet = ({
   load_wallet,
   load_wallet_btn_txt
 }) => {
-  
   return (
     <>
       <div className="row justify-content-center">
-      
         {browser_wallet && (
           <div className="col-md-6 form-group">
             <div className="row justify-content-center">
-            <h2>Looks like this browser already has a wallet</h2>
+              <h2>Looks like this browser already has a wallet</h2>
               <h3>Load an existing wallet</h3>
             </div>
-            
+
             <label htmlFor="wallet password">Wallet Password</label>
 
             <input
@@ -46,24 +156,21 @@ export const Create_in_browser_wallet = ({
               value={wallet_password}
               placeholder="Please enter your wallet password"
             />
-            <div className='row justify-content-center'>
-            <button 
-              className="btn btn-primary"
-              onClick={load_wallet}
-            >
-              {load_wallet_btn_txt}
-            </button>
+            <div className="row justify-content-center">
+              <button className="btn btn-primary" onClick={load_wallet}>
+                {load_wallet_btn_txt}
+              </button>
             </div>
           </div>
         )}
 
         {!browser_wallet && (
-            <div className="col-sm-6">
-              <div className="row justify-content-center">
-                <h3>Create a New Wallet</h3>
-              </div>
-              <div className="row justify-content-center">
-                {/* <label htmlFor="Wallet Name">Wallet Name</label>
+          <div className="col-sm-6">
+            <div className="row justify-content-center">
+              <h3>Create a New Wallet</h3>
+            </div>
+            <div className="row justify-content-center">
+              {/* <label htmlFor="Wallet Name">Wallet Name</label>
 
             <input
               className="form-control form-control-lg"
@@ -75,56 +182,54 @@ export const Create_in_browser_wallet = ({
               value={wallet_name}
               placeholder="Dave's wallet"
             /> */}
+            </div>
+            <div className="row justify-content-center">
+              <div className="form-group col-md-6 ">
+                <label htmlFor="random_text">
+                  Add random text to create more entropy for a more secure
+                  wallet
+                </label>
+
+                <textarea
+                  value={random_text}
+                  onChange={() => onChange({ random_text: event.target.value })}
+                  placeholder="add random text to create more entropy for your new wallet. See BIP39 "
+                  className="form-control form-control-lg"
+                  name="rndom_text"
+                  id=""
+                  cols="30"
+                  rows="5"
+                />
               </div>
-              <div className="row justify-content-center">
-                <div className="form-group col-md-6 ">
-                  <label htmlFor="random_text">
-                    Add random text to create more entropy for a more secure
-                    wallet
-                  </label>
 
-                  <textarea
-                    value={random_text}
-                    onChange={() =>
-                      onChange({ random_text: event.target.value })
-                    }
-                    placeholder="add random text to create more entropy for your new wallet. See BIP39 "
-                    className="form-control form-control-lg"
-                    name="rndom_text"
-                    id=""
-                    cols="30"
-                    rows="5"
-                  />
-                </div>
+              <div className="col-md-6 form-group">
+                <label htmlFor="pw">Password</label>
 
-                <div className="col-md-6 form-group">
-                  <label htmlFor="pw">Password</label>
+                <input
+                  className="form-control form-control-lg"
+                  type="password"
+                  name="pw"
+                  onChange={() => onChange({ pw: event.target.value })}
+                  // onChange={() =>
+                  //   this.setState({ pw: event.target.value })
+                  // }
+                  value={pw}
+                  placeholder="please dont forget your password"
+                />
+                <br />
+                <label htmlFor="pw2">Confirm Password</label>
 
-                  <input
-                    className="form-control form-control-lg"
-                    type="password"
-                    name="pw"
-                    onChange={() => onChange({ pw: event.target.value })}
-                    // onChange={() =>
-                    //   this.setState({ pw: event.target.value })
-                    // }
-                    value={pw}
-                    placeholder="please dont forget your password"
-                  />
-                  <br />
-                  <label htmlFor="pw2">Confirm Password</label>
-
-                  <input
-                    onChange={() => onChange({ pw2: event.target.value })}
-                    className="form-control form-control-lg"
-                    type="password"
-                    name="pw2"
-                    value={pw2}
-                    placeholder="please dont forget your password"
-                  />
-                </div>
+                <input
+                  onChange={() => onChange({ pw2: event.target.value })}
+                  className="form-control form-control-lg"
+                  type="password"
+                  name="pw2"
+                  value={pw2}
+                  placeholder="please dont forget your password"
+                />
               </div>
-              <div className="row justify-content-center">
+            </div>
+            <div className="row justify-content-center">
               <br />
               <br />
               <button onClick={create_wallet} className="btn btn-primary">
@@ -132,8 +237,7 @@ export const Create_in_browser_wallet = ({
               </button>
               <br />
             </div>
-            </div>
-           
+          </div>
         )}
       </div>
     </>
@@ -164,43 +268,46 @@ export const Wallet_Options = ({
       <div className="row justify-content-center">
         {/* Show metamask transition */}
 
-          {/* <Fade_Up keyy="metamask" show={show_metamask}> */}
-        {show_metamask &&
-        <div className="col-sm-3">
+        {/* <Fade_Up keyy="metamask" show={show_metamask}> */}
+        {show_metamask && (
+          <div className="col-sm-3">
             <img
               onClick={() => select("show_metamask")}
               src="../static/img/metamask.png"
               alt=""
               className="img-thumbnail"
             />
-        </div>}
-          {/* </Fade_Up> */}
+          </div>
+        )}
+        {/* </Fade_Up> */}
 
         {/* Show browser allet transition */}
 
-          {/* <Fade_Up keyy="browser wallet" show={show_browser_wallet}> */}
-        {show_browser_wallet &&
-        <div className="col-sm-3">
+        {/* <Fade_Up keyy="browser wallet" show={show_browser_wallet}> */}
+        {show_browser_wallet && (
+          <div className="col-sm-3">
             <img
               onClick={() => select("show_browser_wallet")}
               src="../static/img/browser-wallet.png"
               alt=""
               className="img-thumbnail"
             />
-        </div>}
-          {/* </Fade_Up> */}
+          </div>
+        )}
+        {/* </Fade_Up> */}
         {/* Show opera transition */}
-          {/* <Fade_Up keyy="opera" show={show_opera}> */}
-        {show_opera &&
-        <div className="col-sm-3">
+        {/* <Fade_Up keyy="opera" show={show_opera}> */}
+        {show_opera && (
+          <div className="col-sm-3">
             <img
               onClick={() => select("show_opera")}
               src="../static/img/opera-logo.png"
               alt=""
               className="img-thumbnail"
             />
-        </div>}
-          {/* </Fade_Up> */}
+          </div>
+        )}
+        {/* </Fade_Up> */}
       </div>
     </div>
   </>

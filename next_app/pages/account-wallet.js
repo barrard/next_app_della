@@ -5,17 +5,22 @@ import { toastr } from "react-redux-toastr";
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
 import { Formatted_Date_Time } from "../components/small_ui_items.js";
+import Transaction_View_Modal from '../components/modals/Transaction_View_Modal.js'
 import {
   Create_in_browser_wallet,
   Wallet_Options,
-  Connect_Metamask
+  Connect_Metamask,
+  Wallet_Balance_Details
 } from "../components/Account_Wallet_Components.js";
 import { Fade_Left } from "../components/transitions/Slide_Transition.js";
 import {
   set_has_wallet,
   set_has_browser_wallet,
-  loading_wallet,loading,
-  stop_loading
+  loading,
+  stop_loading,
+  
+  get_eth_balance
+
 } from '../redux/web3_reducers.js'
 // import Web3_Client from '../components/web3/Web3_Client.js'
 
@@ -33,7 +38,7 @@ class Account_Wallet extends React.Component {
       connect_metamask_wallet: false,
       connect_opera_wallet: false,
       transactions: [] /* transactions.reverse() */,
-      balance: "Aquiring Balance....",
+      // balance: "Aquiring Balance....",
       main_account: this.props.user.public_addresses[0],
       eth_recipient: "0x763D9dD7401266BCEAB676a57935606808083a58",
       eth_val: 0.001,
@@ -46,9 +51,8 @@ class Account_Wallet extends React.Component {
     this.reset_wallet_options = this.reset_wallet_options.bind(this);
     this.create_wallet = this.create_wallet.bind(this);
     this.send_ether = this.send_ether.bind(this);
-    this.get_balance = this.get_balance.bind(this);
     this.load_wallet = this.load_wallet.bind(this);
-    this.handle_create_wallet_input = this.handle_create_wallet_input.bind(
+    this.handle_input = this.handle_input.bind(
       this
     );
   }
@@ -127,17 +131,6 @@ class Account_Wallet extends React.Component {
   //   let val = (this.eth_transaction_cost * this.current_eth_price).toFixed(6)
   //   return val
   // }//TWO FACTOR AUTH
-
-  get_balance() {
-    this.state.balance = "Aquiring balance";
-    get_eth_balance(this.props.user.public_addresses[0], resp => {
-      if (resp.err) {
-        this.current_balance = "Error gettign eth balance";
-      } else {
-        this.state.balance = resp.resp.balance;
-      }
-    });
-  }
 
   submit_singed_tansaction() {
     hide_two_factor_auth_modal();
@@ -275,7 +268,6 @@ class Account_Wallet extends React.Component {
         }
 
         // client_side_resp_handling_toast(resp)
-        this.get_balance();
 
         //TODO parse resp function, look for error, or success?
       }
@@ -333,6 +325,12 @@ class Account_Wallet extends React.Component {
           wallet
         })
       )
+        this.props.dispatch(
+          get_eth_balance(
+            this.props.web3.web3,
+            this.props.web3.wallet[0].address
+          )
+        )
       toastr.success("Wallet loaded sucesfully!")
     } catch (err) {
       this.setState({load_wallet_btn_txt:"Load Wallet"})
@@ -418,7 +416,7 @@ class Account_Wallet extends React.Component {
     });
   }
 
-  handle_create_wallet_input(obj) {
+  handle_input(obj) {
     for (let key in obj) {
       this.setState({
         [key]: obj[key]
@@ -480,7 +478,7 @@ class Account_Wallet extends React.Component {
                             pw={this.state.pw}
                             pw2={this.state.pw2}
                             random_text={this.state.random_text}
-                            onChange={this.handle_create_wallet_input}
+                            onChange={this.handle_input}
                             create_wallet={this.create_wallet}
                             wallet_password={this.wallet_password}
                             load_wallet={this.load_wallet}
@@ -503,114 +501,16 @@ class Account_Wallet extends React.Component {
                   <Fade_Left
                   show={this.props.web3.has_wallet}>
                   
+                  
                   {/* TRANSITION FADE HAS WALLET */}
                   {/* {this.props.web3.has_wallet && ( */}
-                    <div key="has_wallet">
-                    EDIT WALLET
-                      <div className="row">
-                        <div className="col-sm-12">
-                          <table className="table mt-5">
-                            <thead className="thead-inverse">
-                              <tr>
-                                <th className="center-text">#</th>
-                                <th className="center-text">Account</th>
-                                <th className="center-text">ETH Balance</th>
-                                <th className="center-text">
-                                  Shared Equity Tokens
-                                </th>
-                                <th className="center-text">
-                                  View account details
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {this.props.user.public_addresses.map(
-                                (address, index) => (
-                                  <tr key={index}>
-                                    <td className="center-text">{index}</td>
-                                    <td className="center-text">{address}</td>
-                                    <td
-                                      className="center-text"
-                                      data-account_balance={address}
-                                    >
-                                      {balance}
-                                    </td>
-                                    <td className="center-text">0</td>
-                                    <td className="center-text">
-                                      <button
-                                        data-toggle="modal"
-                                        data-target=".transactions-modal-lg"
-                                        className="btn clickable"
-                                        type="button"
-                                        className="btn btn-info"
-                                      >
-                                        View Transactions
-                                      </button>
-                                    </td>
-                                  </tr>
-                                )
-                              )}
-                            </tbody>
-                          </table>
-                          {/* <!-- <button type="button" className="btn btn-primary" v-on:click="request_test_ether">Request Test Ether</button> --> */}
-                          <br />
-                          <br />
-                          <div className="row">
-                            <div className="col-12">
-                              <table>
-                              <tbody>
-                                <tr>
-                                  <td> Value:</td>
-                                  <td>
-                                    <input
-                                      onChange={() =>
-                                        this.setState({
-                                          eth_val: event.target.value
-                                        })
-                                      }
-                                      value={this.state.eth_val}
-                                      id="ether_val_input"
-                                      type="number"
-                                    />
-                                  </td>
-                                </tr>
-                                <tr>
-                                  <td> To:</td>
-                                  <td>
-                                    <input
-                                      name="eth_recipient"
-                                      type="text"
-                                      value={this.state.eth_recipient}
-                                      onChange={() =>
-                                        this.setState({
-                                          eth_recipient: event.target.value
-                                        })
-                                      }
-                                    />
-                                  </td>
-                                </tr>
-                                </tbody>
-                              </table>
-
-                              <br />
-                              <br />
-
-                              <br />
-                              <br />
-
-                              <button
-                                type="button"
-                                className="btn btn-primary"
-                                onClick={this.send_ether}
-                              >
-                                Send Ether
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                
+                    <Wallet_Balance_Details 
+                      eth_val={this.state.eth_val}
+                      eth_recipient={this.state.eth_recipient}
+                      send_ether={this.send_ether}
+                      web3={this.props.web3}
+                      handle_input={this.handle_input}
+                    />
                   </Fade_Left>
 
                   {/* </transition> */}
@@ -622,146 +522,9 @@ class Account_Wallet extends React.Component {
           <br />
           <br />
 
-          <div
-            className="modal fade transactions-modal-lg"
-            tabIndex="-1"
-            data-backdrop="static"
-            role="dialog"
-            aria-labelledby="myLargeModalLabel"
-            aria-hidden="true"
-          >
-            <div className="modal-dialog modal-lg">
-              <div
-                className="modal-content"
-                style={{ background: "transparent", border: "none" }}
-              >
-                <div className="modal-body">
-                  <div className="row">
-                    <div className="col-sm-12">
-                      <div className="row">
-                        <div className="col-md-11 col-sm-12">
-                          <h4 style={{ color: "#fff", fontWeight: "100" }}>
-                            All Transactions
-                          </h4>
-                          <a
-                            href="#"
-                            data-dismiss="modal"
-                            style={{ position: "absolute", top: 0, right: 0 }}
-                          >
-                            <i
-                              className="icon-close icons"
-                              aria-hidden="true"
-                              style={{ color: "#fff", fontSize: "26px" }}
-                            />
-                          </a>
-                          <div
-                            className="card mt-3"
-                            style={{ background: "#fff", padding: "10px" }}
-                          >
-                            <div className="col-sm-12">
-                              {!this.state.transactions.length < 1 && (
-                                <div>You don't have any transactions</div>
-                              )}
-                              {this.state.transactions.length > 0 && (
-                                <div>
-                                  <div className="row">
-                                    <div className="col-sm-6 flex_center">
-                                      <p>
-                                        You have{" "}
-                                        {this.state.transactions.length}{" "}
-                                        transactions
-                                      </p>
-                                    </div>
-                                    <div className="col-sm-6 flex_center">
-                                      <p className="float_right">
-                                        Current time -{" "}
-                                        <strong>
-                                          <Formatted_Date_Time />
-                                        </strong>
-                                      </p>
-                                    </div>
-                                  </div>
-                                  <div className="row alert">
-                                    <div className="col-sm-1 flex_center">
-                                      <strong>Count</strong>
-                                    </div>
-                                    <div className="col-sm-4 flex_center">
-                                      <strong>Type</strong>
-                                    </div>
-                                    <div className="col-sm-2 flex_center">
-                                      <strong>Value</strong>
-                                    </div>
-                                    <div className="col-sm-2 flex_center">
-                                      <strong>To</strong>
-                                    </div>
-                                  </div>
-                                  {this.state.transactions.map(
-                                    (tx_data, index) => (
-                                      <div
-                                        className={
-                                          index % 2 == 0
-                                            ? "even"
-                                            : "odd" + " alert alert-dark "
-                                        }
-                                      >
-                                        <p
-                                          className="hidden-off-screen"
-                                          id={`to_transaction_` + index}
-                                        >
-                                          {tx_data.to}
-                                        </p>
-                                        <div className="row relative">
-                                          <small className="absolute neg_top right">
-                                            {this.format_date(
-                                              tx_data.timestamp
-                                            )}
-                                          </small>
-                                          <div className="col-sm-1 flex_center">
-                                            <p>
-                                              #
-                                              {this.state.transactions.length -
-                                                index}
-                                            </p>
-                                            {!tx_data.on_receipt && (
-                                              <p>Pending....</p>
-                                            )}
-                                          </div>
-                                          <div className="col-sm-4 flex_center">
-                                            {tx_data.transaction_type}
-                                          </div>
-                                          <div className="col-sm-2 flex_center">
-                                            {toEth(tx_data.value)} Eth
-                                          </div>
-                                          <div
-                                            className="col-sm-2 clickable"
-                                            onClick={copy(
-                                              "to_transaction_" + index
-                                            )}
-                                            title={tx_data.to}
-                                          >
-                                            {short_address(tx_data.to)}
-                                          </div>
-                                          {/* <!-- <div className='col-sm-10'>
-                            <span v-htmlFor="event in tx_data.events" v-bind:className="['badge', 'm-1', 'bg-cornflowerblue', 'btn-like ']">{{event}}</span>
+        <Transaction_View_Modal 
 
-                    </div> --> */}
-                                        </div>
-                                      </div>
-                                    )
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* End of transactions  modal */}
+        />
 
           {/* <% include partials/two_factor_auth.ejs%> */}
         </div>

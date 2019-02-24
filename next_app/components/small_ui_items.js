@@ -165,7 +165,6 @@ export const Marketplace_Explore_Nav_Buttons = props => (
       <Link href="/marketplace">
         <a className="nav-link">
           Marketplace
-          <span className="sr-only">(current)</span>
         </a>
       </Link>
     </li>
@@ -252,14 +251,14 @@ export const Learn_More_Nav_Dropdown = props => (
 );
 
 export const Start_Campaign_Nav_Button = props => (
-  <>
+  <ul className="navbar-nav">
+
     {props.user && !props.user.crowdsale_init && (
       <li
         className={props.pathname == "/start" ? " active " : "" + ` nav-item`}
       >
         <Link href="/start">
           <a className="nav-link" href="/start">
-            <i />
             Start a campaign
           </a>
         </Link>
@@ -270,7 +269,7 @@ export const Start_Campaign_Nav_Button = props => (
     {props.user && props.user.crowdsale_init && !props.user.crowdsale_deployed && (
       <li
         className={`
-      ${props.pathname == "/campaign-property" ? " active " : " "} nav-item`}
+      ${props.pathname == "/campaign_property" ? " active " : " "} nav-item`}
       >
         <Link href="/campaign_property" as="campaign-property">
           <a className="nav-link">Edit Property</a>
@@ -292,7 +291,7 @@ export const Start_Campaign_Nav_Button = props => (
         </a>
       </li>
     )}
-  </>
+    </ul>
 );
 
 export const Logout_btn = props => (
@@ -310,7 +309,7 @@ export const Logout_btn = props => (
 );
 
 export const Profile_Nav_Dropdown = props => (
-  <ul className="">
+  <ul className="navbar-nav">
     <li className="nav-item dropdown pr-5">
       <a
         href="#"
@@ -337,7 +336,7 @@ export const Profile_Nav_Dropdown = props => (
           />
         )}
       </a>
-      <div className="dropdown-menu absolute" id="user_profile_nav_dropdown">
+      <div className="dropdown-menu" id="user_profile_nav_dropdown">
         <a className="nav-link dropdown-item" href="/account-profile">
           {props.user.firstname} {props.user.lastname}
         </a>
