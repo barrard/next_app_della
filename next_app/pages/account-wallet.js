@@ -6,11 +6,13 @@ import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
 import { Formatted_Date_Time } from "../components/small_ui_items.js";
 import Transaction_View_Modal from '../components/modals/Transaction_View_Modal.js'
+import Add_Account_Modal from '../components/modals/Add_Account_Modal.js'
 import {
   Create_in_browser_wallet,
   Wallet_Options,
   Connect_Metamask,
-  Wallet_Balance_Details
+  Wallet_Balance_Details,
+  Edit_Wallet_Buttons
 } from "../components/Account_Wallet_Components.js";
 import { Fade_Left } from "../components/transitions/Slide_Transition.js";
 import {
@@ -19,7 +21,8 @@ import {
   loading,
   stop_loading,
   
-  get_eth_balance
+  get_eth_balance,
+  // add_private_key_to_wallet
 
 } from '../redux/web3_reducers.js'
 // import Web3_Client from '../components/web3/Web3_Client.js'
@@ -27,7 +30,8 @@ import {
 class Account_Wallet extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {
+    this.state = { 
+      add_private_key:'0x4b14f880f2d2ec07b9eadd2641ec1843fbbaf636be6df0cf1cab280918cd616c',
       load_wallet_btn_txt:"Load Wallet",
       browser_wallet_in_storage: false,
       wallet_password: null,
@@ -47,6 +51,8 @@ class Account_Wallet extends React.Component {
       random_text: this.generate_random_text(),
       current_eth_price: this.props.locals.CURRENT_ETH_PRICE
     };
+    this.reset_wallet = this.reset_wallet.bind(this)
+    this.add_private_key_to_wallet = this.add_private_key_to_wallet.bind(this)
     this.set_wallet_option = this.set_wallet_option.bind(this);
     this.reset_wallet_options = this.reset_wallet_options.bind(this);
     this.create_wallet = this.create_wallet.bind(this);
@@ -386,6 +392,29 @@ class Account_Wallet extends React.Component {
     // console.log(ecrypted_wallet)
 
   }
+  reset_wallet(){
+    console.log('reset_wallet')
+  }
+
+  add_private_key_to_wallet(){
+    console.log('add_private_key_to_wallet')
+    /* open some modal to type in private key */
+    console.log(this.state.add_private_key)
+    const add_account_modal = document.getElementById('add_account_key_modal')
+    add_account_modal.classList.add('show')
+    const {web3} = this.props.web3
+    const {add_private_key} = this.state
+    let account_obj;
+    try {
+      account_obj = web3.eth.accounts.wallet.add(add_private_key);
+    } catch (err) {
+      console.log('err'.bgRed)
+      console.log(err)
+      toastr.error('Could not add account, please check the private key is valid')
+    }
+    console.log(account_obj)
+    // this.props.dispatch(add_private_key_to_wallet({web3, add_private_key}))
+  }
 
   set_wallet_option(option) {
     console.log("SET WALLET FUNCTIONS");
@@ -436,6 +465,10 @@ class Account_Wallet extends React.Component {
                 <br />
               </div>
               <h1>Wallet</h1>
+              <Edit_Wallet_Buttons
+                reset_wallet={this.reset_wallet}
+                add_private_key_to_wallet={this.add_private_key_to_wallet}
+              />
               <br />
               <br />
               <Account_Menu has_wallet={this.props.web3.has_wallet} />
@@ -521,6 +554,12 @@ class Account_Wallet extends React.Component {
           <br />
           <br />
           <br />
+
+        <Add_Account_Modal 
+          add_account={this.add_private_key_to_wallet}
+          handle_input={this.handle_input}
+          add_private_key={this.state.add_private_key}
+        />
 
         <Transaction_View_Modal 
 

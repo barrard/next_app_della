@@ -11,6 +11,27 @@ export const Connect_Metamask = ({ reset, status }) => {
   }
 };
 
+export const Edit_Wallet_Buttons = ({
+  reset_wallet,
+  add_private_key_to_wallet
+}) => {
+  return (
+    <>
+      <button
+        onClick={add_private_key_to_wallet}
+        type="button"
+        class="btn btn-success"
+        data-toggle="modal" data-target="#add_account_key_modal"
+      >
+        Add Account
+      </button>
+      <button onClick={reset_wallet} type="button" class="btn btn-danger">
+        Reset
+      </button>
+    </>
+  );
+};
+
 export const Wallet_Balance_Details = ({
   web3,
   handle_input,
@@ -20,7 +41,6 @@ export const Wallet_Balance_Details = ({
 }) => {
   return (
     <div key="has_wallet">
-      EDIT WALLET
       <div className="row">
         <div className="col-sm-12">
           <table className="table mt-5">

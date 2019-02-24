@@ -15,7 +15,7 @@ export const SET_HAS_WALLET = "SET_HAS_WALLET";
 export const SET_HAS_BROWSER_WALLET = "SET_HAS_BROWSER_WALLET";
 export const LOADING = "LOADING";
 export const STOP_LOADING = "STOP_LOADING";
-
+// export const ADD_PRIVATE_KEY_TO_WALLET= 'ADD_PRIVATE_KEY_TO_WALLET';
 // ------------------------------------
 // Actions
 // ------------------------------------
@@ -42,6 +42,8 @@ export const get_eth_balance = (web3, account_address) => {
 };
 
 export const get_account = web3 => {
+  console.log('GET ACCOUNT ACTION')
+  console.log('get_account')
   return dispatch => {
     dispatch({
       type: USER_ACCOUNT,
@@ -49,6 +51,19 @@ export const get_account = web3 => {
     });
   };
 };
+
+// export const add_private_key_to_wallet = ({web3, add_private_key}) =>{
+//   return dispatch =>{
+//     const account_obj = web3.eth.accounts.wallet.add(add_private_key);
+//     if(!account_obj){
+//       console.log('Adding account didnt work')
+//     }
+//     console.log(account_obj)
+//     // dispatch({
+
+//     // })
+//   }
+// }
 
 export const web3Connect = () => {
   return dispatch => {
@@ -88,6 +103,13 @@ export const web3Connect = () => {
     }
   };
 };
+
+// export function add_private_key_to_wallet(web3){
+//   return {
+//     type:ADD_PRIVATE_KEY_TO_WALLET,
+//     private_key
+//   }
+// }
 
 export function web3Connected({ web3, isConnected }) {
   return {
@@ -180,6 +202,10 @@ const initialState = {
 };
 export default function web3_reducer(state = initialState, action) {
   switch (action.type) {
+    // case ADD_PRIVATE_KEY_TO_WALLET:
+    //   return {
+        
+    //   }
     case "USER_BALANCE":
       console.log("USER_BALANCE");
       return {

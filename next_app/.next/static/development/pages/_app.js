@@ -77677,7 +77677,8 @@ var USER_ACCOUNT = "USER_ACCOUNT";
 var SET_HAS_WALLET = "SET_HAS_WALLET";
 var SET_HAS_BROWSER_WALLET = "SET_HAS_BROWSER_WALLET";
 var LOADING = "LOADING";
-var STOP_LOADING = "STOP_LOADING"; // ------------------------------------
+var STOP_LOADING = "STOP_LOADING"; // export const ADD_PRIVATE_KEY_TO_WALLET= 'ADD_PRIVATE_KEY_TO_WALLET';
+// ------------------------------------
 // Actions
 // ------------------------------------
 
@@ -77741,13 +77742,26 @@ var get_eth_balance = function get_eth_balance(web3, account_address) {
   );
 };
 var get_account = function get_account(web3) {
+  console.log('GET ACCOUNT ACTION');
+  console.log('get_account');
   return function (dispatch) {
     dispatch({
       type: USER_ACCOUNT,
       account: web3.eth.accounts[0]
     });
   };
-};
+}; // export const add_private_key_to_wallet = ({web3, add_private_key}) =>{
+//   return dispatch =>{
+//     const account_obj = web3.eth.accounts.wallet.add(add_private_key);
+//     if(!account_obj){
+//       console.log('Adding account didnt work')
+//     }
+//     console.log(account_obj)
+//     // dispatch({
+//     // })
+//   }
+// }
+
 var web3Connect = function web3Connect() {
   return function (dispatch) {
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
@@ -77784,7 +77798,13 @@ var web3Connect = function web3Connect() {
       });
     }
   };
-};
+}; // export function add_private_key_to_wallet(web3){
+//   return {
+//     type:ADD_PRIVATE_KEY_TO_WALLET,
+//     private_key
+//   }
+// }
+
 function web3Connected(_ref2) {
   var web3 = _ref2.web3,
       isConnected = _ref2.isConnected;
@@ -77880,6 +77900,9 @@ function web3_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    // case ADD_PRIVATE_KEY_TO_WALLET:
+    //   return {
+    //   }
     case "USER_BALANCE":
       console.log("USER_BALANCE");
       return _objectSpread({}, state, {
