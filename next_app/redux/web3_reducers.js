@@ -15,35 +15,50 @@ export const SET_HAS_WALLET = "SET_HAS_WALLET";
 export const SET_HAS_BROWSER_WALLET = "SET_HAS_BROWSER_WALLET";
 export const LOADING = "LOADING";
 export const STOP_LOADING = "STOP_LOADING";
-// export const ADD_PRIVATE_KEY_TO_WALLET= 'ADD_PRIVATE_KEY_TO_WALLET';
+export const ADD_PRIVATE_KEY_TO_WALLET= 'ADD_PRIVATE_KEY_TO_WALLET';
 // ------------------------------------
 // Actions
 // ------------------------------------
 
-export const get_eth_balance = (web3, account_address) => {
+/* Just get the users balance per address */
+export const get_user_balance = (web3, account_address, account_index) =>{
   return async dispatch => {
     try {
-      console.log(web3);
-      console.log(account_address);
-      let balance = await web3.eth.getBalance(account_address);
-      console.log({balance})
-      console.log({balance})
-      console.log({balance})
-      console.log({balance})
+      console.log(web3)
+      console.log({account_index})
+      const balance = await get_eth_balance(web3, account_address)
       dispatch({
         type: USER_BALANCE,
-        balance
+        balance, account_index
       });
     } catch (err) {
-      console.log("err".bgRed);
-      console.log(err);
+      console.log('err')
+      console.log(err)
     }
-  };
+  }
+}
+
+/* internal function to get balance of address */
+export const get_eth_balance = async (web3, account_address) => {
+  console.log('WWWWTTTFFF')
+    try {
+      console.log(web3);
+      let balance = await web3.eth.getBalance(account_address);
+      console.log({ account_address });
+      console.log({ balance });
+      return balance
+    
+
+    } catch (err) {
+      console.log("err");
+      console.log(err);
+      throw err
+    }
 };
 
 export const get_account = web3 => {
-  console.log('GET ACCOUNT ACTION')
-  console.log('get_account')
+  console.log("GET ACCOUNT ACTION");
+  console.log("get_account");
   return dispatch => {
     dispatch({
       type: USER_ACCOUNT,
@@ -52,18 +67,20 @@ export const get_account = web3 => {
   };
 };
 
-// export const add_private_key_to_wallet = ({web3, add_private_key}) =>{
-//   return dispatch =>{
-//     const account_obj = web3.eth.accounts.wallet.add(add_private_key);
-//     if(!account_obj){
-//       console.log('Adding account didnt work')
-//     }
-//     console.log(account_obj)
-//     // dispatch({
-
-//     // })
-//   }
-// }
+export const add_private_key_to_wallet = ({web3, add_private_key}) =>{
+  console.log(add_private_key)
+  return dispatch =>{
+    const account_obj = web3.eth.accounts.wallet.add(add_private_key);
+    if(!account_obj){
+      console.log('Adding account didnt work')
+    }
+    console.log(account_obj)
+    // dispatch({
+    //     type:ADD_PRIVATE_KEY_TO_WALLET,
+    //     private_key
+    // })
+  }
+}
 
 export const web3Connect = () => {
   return dispatch => {
@@ -101,15 +118,13 @@ export const web3Connect = () => {
         }
       });
     }
+
+
+
   };
 };
 
-// export function add_private_key_to_wallet(web3){
-//   return {
-//     type:ADD_PRIVATE_KEY_TO_WALLET,
-//     private_key
-//   }
-// }
+
 
 export function web3Connected({ web3, isConnected }) {
   return {
@@ -149,19 +164,20 @@ export function stop_loading() {
 
 export function set_has_wallet({ has_wallet, wallet }) {
   console.log({ has_wallet, wallet });
-  const account_address = [wallet[0].address]
+  const account_address = [wallet[0].address];
 
   return {
     type: SET_HAS_WALLET,
     has_wallet,
-    wallet, account_address
+    wallet,
+    account_address
   };
 }
 
-export function set_has_browser_wallet(has_browser_wallet) {
+export function set_has_browser_wallet(has_browser_wallet, address) {
   return {
     type: SET_HAS_BROWSER_WALLET,
-    has_browser_wallet
+    has_browser_wallet, address
   };
 }
 
@@ -191,8 +207,9 @@ export const actions = {
 const initialState = {
   isConnected: false,
   has_wallet: false,
-  balance: "Loading...",
-  account_address: [],
+  selected_account:0,
+  balances: ["Loading..."],
+  account_addresses: [],
   transactions: [],
   events: {},
   browser_wallet: false,
@@ -204,19 +221,23 @@ export default function web3_reducer(state = initialState, action) {
   switch (action.type) {
     // case ADD_PRIVATE_KEY_TO_WALLET:
     //   return {
-        
+
     //   }
     case "USER_BALANCE":
       console.log("USER_BALANCE");
+      console.log({action})
+      const {account_index, balance} = action
+      var balances = [...state.balances]
+      balances[account_index] = balance
+      console.log(balances)
       return {
         ...state,
-        balance: action.balance
+        balances
       };
     case LOADING:
       console.log("LOADING");
       console.log("LOADING");
 
-      
       const { flag, message } = action;
       console.log({ flag, message });
       return {
@@ -227,14 +248,13 @@ export default function web3_reducer(state = initialState, action) {
     case STOP_LOADING:
       console.log("STOP LOADING");
 
-      
       return {
         ...state,
         loading: false,
         loading_message: "Loading..."
       };
     case "WEB3_CONNECTED":
-      const {web3, provider} = action.payload
+      const { web3, provider } = action.payload;
       console.log("WEB3_CONNECTED");
 
       return {
@@ -244,13 +264,21 @@ export default function web3_reducer(state = initialState, action) {
         provider: provider
       };
     case SET_HAS_WALLET:
-      const {has_wallet, account_address, wallet} = action
-      return { ...state, 
-        has_wallet: has_wallet, 
-        wallet: wallet, account_address:[account_address] 
+      const { has_wallet, account_address, wallet } = action;
+      return {
+        ...state,
+        has_wallet: has_wallet,
+        wallet: wallet,
+        account_addresses: [account_address]
       };
     case SET_HAS_BROWSER_WALLET:
-      return { ...state, browser_wallet: action.has_browser_wallet };
+      var {has_browser_wallet, address} = action
+      console.log((has_browser_wallet, address))
+      return { ...state, 
+        browser_wallet: has_browser_wallet, 
+        account_addresses:[address],
+        has_wallet:true
+      };
 
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");

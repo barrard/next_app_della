@@ -2,7 +2,7 @@ const Add_Account_Modal = ({ add_account, handle_input, add_private_key }) => (
   <div
     className="modal fade"
     id="add_account_key_modal"
-    tabindex="-1"
+    tabIndex="-1"
     role="dialog"
   >
     <div className="modal-dialog" role="document">

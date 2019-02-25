@@ -13,19 +13,40 @@ export const Connect_Metamask = ({ reset, status }) => {
 
 export const Edit_Wallet_Buttons = ({
   reset_wallet,
-  add_private_key_to_wallet
+  add_private_key_to_wallet,
+  set_matamask,
+  unlock_wallet
 }) => {
   return (
     <>
       <button
-        onClick={add_private_key_to_wallet}
+        onClick={set_matamask}
         type="button"
-        class="btn btn-success"
-        data-toggle="modal" data-target="#add_account_key_modal"
+        className="btn btn-warning"
+        // data-toggle="modal"
+        // data-target="#add_account_key_modal"
+      >
+        Metamask
+      </button>
+      <button
+        onClick={unlock_wallet}
+        type="button"
+        className="btn btn-success"
+        data-toggle="modal"
+        data-target="#unlock_wallet_modal"
+      >
+        Unlock Browser Wallet
+      </button>
+      <button
+        type="button"
+        className="btn btn-primary"
+        data-toggle="modal"
+        data-target="#add_account_key_modal"
       >
         Add Account
       </button>
-      <button onClick={reset_wallet} type="button" class="btn btn-danger">
+
+      <button onClick={reset_wallet} type="button" className="btn btn-danger">
         Reset
       </button>
     </>
@@ -54,12 +75,12 @@ export const Wallet_Balance_Details = ({
               </tr>
             </thead>
             <tbody>
-              {web3.account_address.map((address, index) => (
+              {web3.account_addresses.map((address, index) => (
                 <tr key={index}>
                   <td className="center-text">{index}</td>
                   <td className="center-text">{address}</td>
                   <td className="center-text" data-account_balance={address}>
-                    {web3.balance}
+                    {web3.balances[index]}
                   </td>
                   <td className="center-text">0</td>
                   <td className="center-text">

@@ -31,3 +31,20 @@ export const agreement_types = [
   'no buy-back'
 
 ]
+
+
+export function retry(time, fn){
+
+  var try_again = setTimeout(() => {
+
+    try {
+      const ran = fn()
+      if (ran) clearInterval(try_again)
+    } catch (err) {
+      console.log(err)
+      console.log('Try again?')
+    }
+    
+  }, time);
+
+}

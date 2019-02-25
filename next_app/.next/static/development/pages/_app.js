@@ -77624,7 +77624,7 @@ function initializeStore() {
 /*!********************************!*\
   !*** ./redux/web3_reducers.js ***!
   \********************************/
-/*! exports provided: WEB3_CONNECTED, WEB3_DISCONNECTED, USER_BALANCE, USER_ACCOUNT, SET_HAS_WALLET, SET_HAS_BROWSER_WALLET, LOADING, STOP_LOADING, get_eth_balance, get_account, web3Connect, web3Connected, web3Disconnected, loading, stop_loading, set_has_wallet, set_has_browser_wallet, actions, default */
+/*! exports provided: WEB3_CONNECTED, WEB3_DISCONNECTED, USER_BALANCE, USER_ACCOUNT, SET_HAS_WALLET, SET_HAS_BROWSER_WALLET, LOADING, STOP_LOADING, ADD_PRIVATE_KEY_TO_WALLET, get_user_balance, get_eth_balance, get_account, add_private_key_to_wallet, web3Connect, web3Connected, web3Disconnected, loading, stop_loading, set_has_wallet, set_has_browser_wallet, actions, default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -77637,8 +77637,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_HAS_BROWSER_WALLET", function() { return SET_HAS_BROWSER_WALLET; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "LOADING", function() { return LOADING; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "STOP_LOADING", function() { return STOP_LOADING; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ADD_PRIVATE_KEY_TO_WALLET", function() { return ADD_PRIVATE_KEY_TO_WALLET; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "get_user_balance", function() { return get_user_balance; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "get_eth_balance", function() { return get_eth_balance; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "get_account", function() { return get_account; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "add_private_key_to_wallet", function() { return add_private_key_to_wallet; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Connect", function() { return web3Connect; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Connected", function() { return web3Connected; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Disconnected", function() { return web3Disconnected; });
@@ -77657,6 +77660,14 @@ __webpack_require__.r(__webpack_exports__);
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance"); }
+
+function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.prototype.toString.call(iter) === "[object Arguments]") return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = new Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } }
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
@@ -77677,12 +77688,14 @@ var USER_ACCOUNT = "USER_ACCOUNT";
 var SET_HAS_WALLET = "SET_HAS_WALLET";
 var SET_HAS_BROWSER_WALLET = "SET_HAS_BROWSER_WALLET";
 var LOADING = "LOADING";
-var STOP_LOADING = "STOP_LOADING"; // export const ADD_PRIVATE_KEY_TO_WALLET= 'ADD_PRIVATE_KEY_TO_WALLET';
-// ------------------------------------
+var STOP_LOADING = "STOP_LOADING";
+var ADD_PRIVATE_KEY_TO_WALLET = 'ADD_PRIVATE_KEY_TO_WALLET'; // ------------------------------------
 // Actions
 // ------------------------------------
 
-var get_eth_balance = function get_eth_balance(web3, account_address) {
+/* Just get the users balance per address */
+
+var get_user_balance = function get_user_balance(web3, account_address, account_index) {
   return (
     /*#__PURE__*/
     function () {
@@ -77696,43 +77709,34 @@ var get_eth_balance = function get_eth_balance(web3, account_address) {
               case 0:
                 _context.prev = 0;
                 console.log(web3);
-                console.log(account_address);
+                console.log({
+                  account_index: account_index
+                });
                 _context.next = 5;
-                return web3.eth.getBalance(account_address);
+                return get_eth_balance(web3, account_address);
 
               case 5:
                 balance = _context.sent;
-                console.log({
-                  balance: balance
-                });
-                console.log({
-                  balance: balance
-                });
-                console.log({
-                  balance: balance
-                });
-                console.log({
-                  balance: balance
-                });
                 dispatch({
                   type: USER_BALANCE,
-                  balance: balance
+                  balance: balance,
+                  account_index: account_index
                 });
-                _context.next = 17;
+                _context.next = 13;
                 break;
 
-              case 13:
-                _context.prev = 13;
+              case 9:
+                _context.prev = 9;
                 _context.t0 = _context["catch"](0);
-                console.log("err".bgRed);
+                console.log('err');
                 console.log(_context.t0);
 
-              case 17:
+              case 13:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, this, [[0, 13]]);
+        }, _callee, this, [[0, 9]]);
       }));
 
       return function (_x) {
@@ -77741,27 +77745,81 @@ var get_eth_balance = function get_eth_balance(web3, account_address) {
     }()
   );
 };
+/* internal function to get balance of address */
+
+var get_eth_balance =
+/*#__PURE__*/
+function () {
+  var _ref2 = _asyncToGenerator(
+  /*#__PURE__*/
+  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2(web3, account_address) {
+    var balance;
+    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            console.log('WWWWTTTFFF');
+            _context2.prev = 1;
+            console.log(web3);
+            _context2.next = 5;
+            return web3.eth.getBalance(account_address);
+
+          case 5:
+            balance = _context2.sent;
+            console.log({
+              account_address: account_address
+            });
+            console.log({
+              balance: balance
+            });
+            return _context2.abrupt("return", balance);
+
+          case 11:
+            _context2.prev = 11;
+            _context2.t0 = _context2["catch"](1);
+            console.log("err");
+            console.log(_context2.t0);
+            throw _context2.t0;
+
+          case 16:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2, this, [[1, 11]]);
+  }));
+
+  return function get_eth_balance(_x2, _x3) {
+    return _ref2.apply(this, arguments);
+  };
+}();
 var get_account = function get_account(web3) {
-  console.log('GET ACCOUNT ACTION');
-  console.log('get_account');
+  console.log("GET ACCOUNT ACTION");
+  console.log("get_account");
   return function (dispatch) {
     dispatch({
       type: USER_ACCOUNT,
       account: web3.eth.accounts[0]
     });
   };
-}; // export const add_private_key_to_wallet = ({web3, add_private_key}) =>{
-//   return dispatch =>{
-//     const account_obj = web3.eth.accounts.wallet.add(add_private_key);
-//     if(!account_obj){
-//       console.log('Adding account didnt work')
-//     }
-//     console.log(account_obj)
-//     // dispatch({
-//     // })
-//   }
-// }
+};
+var add_private_key_to_wallet = function add_private_key_to_wallet(_ref3) {
+  var web3 = _ref3.web3,
+      add_private_key = _ref3.add_private_key;
+  console.log(add_private_key);
+  return function (dispatch) {
+    var account_obj = web3.eth.accounts.wallet.add(add_private_key);
 
+    if (!account_obj) {
+      console.log('Adding account didnt work');
+    }
+
+    console.log(account_obj); // dispatch({
+    //     type:ADD_PRIVATE_KEY_TO_WALLET,
+    //     private_key
+    // })
+  };
+};
 var web3Connect = function web3Connect() {
   return function (dispatch) {
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
@@ -77798,16 +77856,10 @@ var web3Connect = function web3Connect() {
       });
     }
   };
-}; // export function add_private_key_to_wallet(web3){
-//   return {
-//     type:ADD_PRIVATE_KEY_TO_WALLET,
-//     private_key
-//   }
-// }
-
-function web3Connected(_ref2) {
-  var web3 = _ref2.web3,
-      isConnected = _ref2.isConnected;
+};
+function web3Connected(_ref4) {
+  var web3 = _ref4.web3,
+      isConnected = _ref4.isConnected;
   return {
     type: WEB3_CONNECTED,
     payload: {
@@ -77825,9 +77877,9 @@ function web3Disconnected() {
     }
   };
 }
-function loading(_ref3) {
-  var flag = _ref3.flag,
-      message = _ref3.message;
+function loading(_ref5) {
+  var flag = _ref5.flag,
+      message = _ref5.message;
   console.log(new Date().getTime());
   return {
     type: LOADING,
@@ -77841,9 +77893,9 @@ function stop_loading() {
     type: STOP_LOADING
   };
 }
-function set_has_wallet(_ref4) {
-  var has_wallet = _ref4.has_wallet,
-      wallet = _ref4.wallet;
+function set_has_wallet(_ref6) {
+  var has_wallet = _ref6.has_wallet,
+      wallet = _ref6.wallet;
   console.log({
     has_wallet: has_wallet,
     wallet: wallet
@@ -77856,10 +77908,11 @@ function set_has_wallet(_ref4) {
     account_address: account_address
   };
 }
-function set_has_browser_wallet(has_browser_wallet) {
+function set_has_browser_wallet(has_browser_wallet, address) {
   return {
     type: SET_HAS_BROWSER_WALLET,
-    has_browser_wallet: has_browser_wallet
+    has_browser_wallet: has_browser_wallet,
+    address: address
   };
 }
 var actions = {
@@ -77886,8 +77939,9 @@ var actions = {
 var initialState = {
   isConnected: false,
   has_wallet: false,
-  balance: "Loading...",
-  account_address: [],
+  selected_account: 0,
+  balances: ["Loading..."],
+  account_addresses: [],
   transactions: [],
   events: {},
   browser_wallet: false,
@@ -77905,8 +77959,18 @@ function web3_reducer() {
     //   }
     case "USER_BALANCE":
       console.log("USER_BALANCE");
+      console.log({
+        action: action
+      });
+      var account_index = action.account_index,
+          balance = action.balance;
+
+      var balances = _toConsumableArray(state.balances);
+
+      balances[account_index] = balance;
+      console.log(balances);
       return _objectSpread({}, state, {
-        balance: action.balance
+        balances: balances
       });
 
     case LOADING:
@@ -77948,12 +78012,17 @@ function web3_reducer() {
       return _objectSpread({}, state, {
         has_wallet: has_wallet,
         wallet: wallet,
-        account_address: [account_address]
+        account_addresses: [account_address]
       });
 
     case SET_HAS_BROWSER_WALLET:
+      var has_browser_wallet = action.has_browser_wallet,
+          address = action.address;
+      console.log((has_browser_wallet, address));
       return _objectSpread({}, state, {
-        browser_wallet: action.has_browser_wallet
+        browser_wallet: has_browser_wallet,
+        account_addresses: [address],
+        has_wallet: true
       });
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");
