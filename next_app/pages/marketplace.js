@@ -877,7 +877,7 @@ class Contracts extends React.Component {
                           >
                             Token Amount
                           </label>
-                          <div class="col-sm-12">
+                          <div className="col-sm-12">
                             <input
                               id="total_token_bid_input"
                               className="form-control form-control-sm"
@@ -897,7 +897,7 @@ class Contracts extends React.Component {
                           >
                             Total Ether
                           </label>
-                          <div class="col-sm-12">
+                          <div className="col-sm-12">
                             <input
                               id="total_ether_bid_input"
                               className="form-control form-control-sm"
@@ -924,7 +924,7 @@ class Contracts extends React.Component {
                       </div>
                     </div>
                   </div>
-                  <div class="Name">{this.state.bids_for_tokens_markup}</div>
+                  <div className="Name">{this.state.bids_for_tokens_markup}</div>
                 </div>
                 <div className="modal-footer">
                   {/* <!-- <button type="button" className="btn btn-primary">Save changes</button> --> */}

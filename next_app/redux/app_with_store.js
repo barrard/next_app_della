@@ -125,7 +125,8 @@ export default App => {
             /* got a user, on the correct page */
             /* Maybe also check for the user_crowdsale */
             let { crowdsale_id } = user;
-            if (crowdsale_id) {
+            const {user_crowdsale} = state.crowdsales
+            if (crowdsale_id && !Object.keys(user_crowdsale).length) {
               log("GET IT~~~~");
               const API_SERVER = 'http://localhost:3000'
               log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)

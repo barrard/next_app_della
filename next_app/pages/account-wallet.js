@@ -8,7 +8,7 @@ import { Formatted_Date_Time } from "../components/small_ui_items.js";
 import Transaction_View_Modal from "../components/modals/Transaction_View_Modal.js";
 import Add_Account_Modal from "../components/modals/Add_Account_Modal.js";
 import Unlock_Browsar_Wallet_Modal from "../components/modals/Unlock_Browsar_Wallet_Modal.js";
-import {retry} from '../components/utils/index.js'
+import { retry } from "../components/utils/index.js";
 import {
   Create_in_browser_wallet,
   Wallet_Options,
@@ -22,9 +22,12 @@ import {
   set_has_browser_wallet,
   loading,
   stop_loading,
-  get_user_balance
-
-  // add_private_key_to_wallet
+  get_user_balance,
+  set_account_addresses,
+  add_new_account_address,
+  set_metamask_wallet,
+  set_selected_account,
+  get_all_account_balances
 } from "../redux/web3_reducers.js";
 // import Web3_Client from '../components/web3/Web3_Client.js'
 
@@ -33,7 +36,7 @@ class Account_Wallet extends React.Component {
     super(props);
     this.state = {
       add_private_key:
-        "0x17efced6de2813418c8c2d64b0bc3a95fe63e4057bbd26bf87f80f90ad4cfebf",
+        "0x799d84ec5202a51765a5dff672d68caaee5c82e211166705a066215cd2b5233e",
       load_wallet_btn_txt: "Load Wallet",
       browser_wallet_in_storage: false,
       wallet_password: null,
@@ -44,7 +47,7 @@ class Account_Wallet extends React.Component {
       connect_metamask_wallet: false,
       connect_opera_wallet: false,
       transactions: [] /* transactions.reverse() */,
-      main_account: this.props.user.public_addresses[0],
+      // main_account: this.props.user.public_addresses[0],
       eth_recipient: "0x763D9dD7401266BCEAB676a57935606808083a58",
       eth_val: 0.001,
       pw: "1",
@@ -52,10 +55,15 @@ class Account_Wallet extends React.Component {
       random_text: this.generate_random_text(),
       current_eth_price: this.props.locals.CURRENT_ETH_PRICE
     };
+    this.get_all_addresses_and_balances = this.get_all_addresses_and_balances.bind(
+      this
+    );
+    this.set_selected_account = this.set_selected_account.bind(this);
     this.set_metamask_wallet = this.set_metamask_wallet.bind(this);
     this.set_unlock_browser_wallet = this.set_unlock_browser_wallet.bind(this);
     this.unlock_account = this.unlock_account.bind(this);
     this.reset_wallet = this.reset_wallet.bind(this);
+    this.test_wallet = this.test_wallet.bind(this);
     this.add_private_key_to_wallet = this.add_private_key_to_wallet.bind(this);
     this.set_wallet_option = this.set_wallet_option.bind(this);
     this.reset_wallet_options = this.reset_wallet_options.bind(this);
@@ -72,38 +80,43 @@ class Account_Wallet extends React.Component {
 
   componentDidMount() {
     var browser_wallet = localStorage.getItem("web3js_wallet");
-    if (browser_wallet == "[]") browser_wallet = false; //this empty array is still an empty wallet
-    browser_wallet = JSON.parse(browser_wallet);
-    if (browser_wallet.length == 0) browser_wallet = false;
-    /* Grab first address in wallet, TODO possibly have main address variable */
-    const address = `0x${browser_wallet[0].address}`; //need "0x" yet not supplied..
-    if (!address) browser_wallet = false;
+    // if (browser_wallet == "[]") browser_wallet = false; //this empty array is still an empty wallet
+    try {
+      browser_wallet = JSON.parse(browser_wallet);
+    } catch (err) {
+      /* Whatever is in local storange isn't a proper wallet */
+      browser_wallet = false;
+    }
 
+    if (!Array.isArray(browser_wallet) || browser_wallet.length == 0)
+      browser_wallet = false;
+    // const {has_wallet} = this.props.web3
+
+    /* This should just be set once */
+    /*once we know we have a wallet */
+    /* We can just update balances */
     if (browser_wallet) {
-      this.setState({ browser_wallet_in_storage: true });
+      console.log("Has browser wallet but not has wallet?");
+      /* Grab first address in wallet, TODO possibly have main address variable */
+      // const address = `0x${browser_wallet[0].address}`; //need "0x" yet not supplied..
+      // if (!address) browser_wallet = false;
+      // this.setState({ browser_wallet_in_storage: true });
       console.log(this.props);
-      console.log(address);
-      this.props.dispatch(set_has_browser_wallet(true, address));
+      // console.log(address);
+      this.props.dispatch(set_has_browser_wallet(true));
+      this.get_all_addresses_and_balances();
 
-      // const { web3 } = this.props.web3;
-      // if (!web3) {
-        retry(1000, ()=>{
-
+      retry(1000, () => {
         const { web3 } = this.props.web3;
-          if(!web3) throw 'try again'
-        this.props.dispatch(get_user_balance(web3, address, 0));
-        return true
-        })
-      // }else{
-      //   /* if we have web3 then just SEND IT */
-      //   this.props.dispatch(get_user_balance(web3, address));
-      // }
-
-      // const has_wallet = false
-      // const wallet = web3.
-      // this.props.dispatch(
-      //   set_has_wallet({has_wallet})
-      // )
+        console.log(web3);
+        if (!web3) throw "try again";
+        const { addresses } = this.props.web3;
+        addresses.forEach((address, index) => {
+          this.props.dispatch(get_user_balance(web3, address, index));
+        });
+        return true;
+      });
+      /* Else, has_wallet is true, just get balances */
     }
     if (this.props.web3.isConnected) console.log(this.props.web3);
 
@@ -322,6 +335,15 @@ class Account_Wallet extends React.Component {
     return text;
   }
 
+  set_selected_account(address, index){
+    console.log(address, index)
+    this.props.dispatch(
+      set_selected_account(address)
+    )
+    toastr.info(`${address} address selected`)
+    
+  }
+
   async load_wallet() {
     const { wallet_password } = this.state;
     if (!wallet_password) return toastr.error("Please type in a password");
@@ -343,8 +365,7 @@ class Account_Wallet extends React.Component {
       /* Has wallet state, we have the account address, and wallet? */
       this.props.dispatch(
         set_has_wallet({
-          has_wallet: true,
-          wallet
+          wallet, has_wallet:true
         })
       );
       /* Get Ether balance for address */
@@ -359,7 +380,7 @@ class Account_Wallet extends React.Component {
       this.setState({ load_wallet_btn_txt: "Load Wallet" });
 
       this.props.dispatch(stop_loading());
-      console.log("err".bgRed);
+      console.log("err");
       console.log(err);
       toastr.error("Incorrect Password / No address found");
     }
@@ -392,10 +413,16 @@ class Account_Wallet extends React.Component {
     }
     const { web3 } = this.props.web3;
 
+    /* web3 api create wallet web3.eth.account */
+    /* web3.eth.accounts.wallet.create(account#, random text) */
     const wallet = web3.eth.accounts.wallet.create(1, random_text);
+    console.log({ wallet });
     const has_wallet = web3.eth.accounts.wallet.save(pw);
+    // const has_wallet = true
     console.log(has_wallet);
     if (has_wallet) {
+      this.get_all_addresses_and_balances();
+
       this.props.dispatch(
         set_has_wallet({
           has_wallet,
@@ -406,12 +433,37 @@ class Account_Wallet extends React.Component {
     // const ecrypted_wallet = new_wallet.encrypt(pw)
     // console.log(ecrypted_wallet)
   }
+  get_all_addresses_and_balances() {
+    retry(1000, () => {
+      const { web3 } = this.props.web3;
+      console.log(web3);
+      if (!web3) throw "try again";
+      const account_addresses = [];
+      const web3js_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
+      web3js_wallet.forEach((account, index) => {
+        const address = `0x${account.address}`;
+        account_addresses.push(address);
+        console.log({account_addresses})
+        this.props.dispatch(get_user_balance(web3, address, index));
+      });
+      /* Add the addresses  */
+      console.log({account_addresses})
+      this.props.dispatch(set_account_addresses(account_addresses));
+    });
+    return true;
+  }
+  test_wallet() {
+    console.log("reset_wallet");
+    const web3_wallet = this.props.web3.web3.eth.accounts.wallet;
+    const browser_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
+    console.log({ browser_wallet, web3_wallet });
+  }
   reset_wallet() {
     console.log("reset_wallet");
-    console.log(this.props.web3);
-    const browser_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
-    console.log({ browser_wallet });
-    console.log(this.props.web3.wallet)
+    // console.log(this.props.web3);
+    const { web3 } = this.props.web3;
+    const cleared_wallet = web3.eth.accounts.wallet.clear();
+    console.log({ cleared_wallet });
   }
 
   add_private_key_to_wallet() {
@@ -425,13 +477,18 @@ class Account_Wallet extends React.Component {
     let account_obj;
     try {
       account_obj = web3.eth.accounts.wallet.add(add_private_key);
-
+      let saved_wallet = web3.eth.accounts.wallet.save("1");
+      // console.log({saved_wallet})
       console.log(account_obj);
-      const {address} = account_obj
-      toastr.success(`Added ${address} to your wallet`)
-      // this.props.dispatch(add_private_key_to_wallet({web3, add_private_key}))
+      const { address } = account_obj;
+      toastr.success(`Added ${address} to your wallet`);
+      this.props.dispatch(
+        add_new_account_address({
+          address
+        })
+      );
     } catch (err) {
-      console.log("err".bgRed);
+      console.log("err");
       console.log(err);
       toastr.error(
         "Could not add account, please check the private key is valid"
@@ -475,8 +532,21 @@ class Account_Wallet extends React.Component {
       });
     }
   }
-  set_metamask_wallet() {
+  async set_metamask_wallet() {
     console.log("set_metamask_wallet");
+    try {
+      const accounts = await ethereum.enable();
+      const {web3} = this.props.web3;
+      this.props.dispatch(
+        set_metamask_wallet(web3, accounts[0])
+      )
+      // get_all_account_balances(web3, account_addresses)
+
+    } catch (err) {
+      console.log('err')
+      console.log(err)
+      toastr.error('Failed to enable Metamask')
+    }
   }
   set_unlock_browser_wallet() {
     console.log("set_unlock_browser_wallet");
@@ -503,6 +573,7 @@ class Account_Wallet extends React.Component {
                 set_matamask={this.set_metamask_wallet}
                 unlock_wallet={this.set_unlock_browser_wallet}
                 reset_wallet={this.reset_wallet}
+                test_wallet={this.test_wallet}
                 add_private_key_to_wallet={this.add_private_key_to_wallet}
               />
               <br />
@@ -566,6 +637,8 @@ class Account_Wallet extends React.Component {
                     {/* TRANSITION FADE HAS WALLET */}
                     {/* {this.props.web3.has_wallet && ( */}
                     <Wallet_Balance_Details
+                    selected_account={this.props.web3.selected_account}
+                      set_selected_account={this.set_selected_account}
                       eth_val={this.state.eth_val}
                       eth_recipient={this.state.eth_recipient}
                       send_ether={this.send_ether}

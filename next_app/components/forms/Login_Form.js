@@ -118,15 +118,12 @@ class Login_Form extends React.Component {
           </div>
         </form>
         <p>{this.props.go}</p>
-        {/*  <div class='container'> */}
         <div className="col-sm-12 center-text">
           <h3>Other login options</h3>
         </div>
         <Social_Buttons />
 
-        {/*  <a href="#" className="social-button" id="facebook-connect"> <span className="hidden-sm-down pl-3">Connect with Facebook</span></a> */}
-
-        {/*  </div> */}
+   
       </div>
     );
   }

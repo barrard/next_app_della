@@ -73,15 +73,15 @@ app.use(express_validator(
 app.use((req, res, next) => {
   if (req.user) {
     if(req.user.transaction_in_progress) req.session.messages.push({
-      warning:`Transaction in progress.....  <a class='alert-link' href='/account-wallet'>VIEW</a>`
+      warning:`Transaction in progress.....  <a className='alert-link' href='/account-wallet'>VIEW</a>`
     })
     if (!req.user.email_verifed && req.path != '/account') req.session.messages.push({
       warning: `
-    Please verify your Email address - ${req.user.primary_email} <a class='alert-link' href='/account'>HERE</a>`
+    Please verify your Email address - ${req.user.primary_email} <a className='alert-link' href='/account'>HERE</a>`
     })
     if (!req.user.phone_verified && req.path != '/account') req.session.messages.push({
       info: `
-    Please verify your Phone Number <a class='alert-link' href='/account'>HERE</a>`})
+    Please verify your Phone Number <a className='alert-link' href='/account'>HERE</a>`})
 
   }
   next()
