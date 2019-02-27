@@ -35,10 +35,10 @@ export const agreement_types = [
 
 export function retry(time, fn){
 
-  var try_again = setTimeout(() => {
+  var try_again = setTimeout(async () => {
 
     try {
-      const ran = fn()
+      const ran = await fn()
       if (ran) clearInterval(try_again)
     } catch (err) {
       console.log(err)

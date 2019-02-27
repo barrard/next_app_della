@@ -16,7 +16,7 @@ export const SET_HAS_BROWSER_WALLET = "SET_HAS_BROWSER_WALLET";
 export const LOADING = "LOADING";
 export const STOP_LOADING = "STOP_LOADING";
 export const ADD_NEW_ACCOUNT_ADDRESS = "ADD_NEW_ACCOUNT_ADDRESS";
-export const SET_ACCOUNT_ADDRESSES = "SET_ACCOUNT_ADDRESSES";
+export const SET_ACCOUNTS_DATA = "SET_ACCOUNTS_DATA";
 export const SET_METAMASK_WALLET = "SET_METAMASK_WALLET";
 export const SET_SELECTED_ACCOUNT = "SET_SELECTED_ACCOUNT";
 // ------------------------------------
@@ -81,9 +81,10 @@ export const get_account = web3 => {
   };
 };
 
-export const add_new_account_address = ({ address }) => {
+export const add_new_account_address = ({ web3, address }) => {
   console.log({ address });
-  return dispatch => {
+  return async dispatch => {
+    await get_eth_balance(web3, address)
     dispatch({
       type: ADD_NEW_ACCOUNT_ADDRESS,
       address
@@ -130,10 +131,11 @@ export const web3Connect = () => {
   };
 };
 
-export function set_account_addresses(account_addresses) {
+export function set_accounts_data(accounts_data) {
+  console.log('set_accounts_data')
   return {
-    type: SET_ACCOUNT_ADDRESSES,
-    account_addresses
+    type: SET_ACCOUNTS_DATA,
+    accounts_data
   };
 }
 
@@ -241,13 +243,14 @@ const initialState = {
   isConnected: false,
   has_wallet: false,
   selected_account: "",
-  balances: [0],
+  // balances: [0],
   accounts_set: false, //flag to run only once sett accounts
-  account_addresses: [],
+  accounts_data: [],
   transactions: [],
   events: {},
   metamask_wallet: false,
-  browser_wallet: false,
+  browser_wallet_unlocked: false,
+  has_browser_wallet:false,
   wallet: null,
   loading: false,
   loading_message: "loading..."
@@ -255,11 +258,13 @@ const initialState = {
 export default function web3_reducer(state = initialState, action) {
   switch (action.type) {
     case ADD_NEW_ACCOUNT_ADDRESS:
-      const account_addresses = [...state.account_addresses];
-      account_addresses.push(action.address);
+    var {address, balance} = action
+      const accounts_data = [...state.accounts_data];
+      const new_account_obj = {balance, address}
+      accounts_data.push(new_account_obj);
       return {
         ...state,
-        account_addresses
+        accounts_data
       };
     case SET_SELECTED_ACCOUNT:
       console.log(action);
@@ -267,14 +272,14 @@ export default function web3_reducer(state = initialState, action) {
         ...state,
         selected_account: action.selected_account
       };
-    case SET_ACCOUNT_ADDRESSES:
-      if (state.accounts_set) return;
-      var { account_addresses } = action;
-      var accounts = [...state.account_addresses, ...account_addresses];
+    case SET_ACCOUNTS_DATA:
+      // if (state.accounts_set) return;
+      var { accounts_data } = action;
+      // var accounts = [...state.accounts_data, ...accounts_data];
       return {
         ...state,
         accounts_set: true, //flag to prevent re-running
-        account_addresses: accounts
+        accounts_data
       };
     case SET_METAMASK_WALLET:
       const { account } = action;
@@ -329,16 +334,18 @@ export default function web3_reducer(state = initialState, action) {
         provider
       };
     case SET_HAS_WALLET:
-      const { has_wallet, wallet } = action;
+      const { has_wallet, wallet, browser_wallet_unlocked } = action;
       return {
         ...state,
         has_wallet: has_wallet,
-        wallet: wallet
+        wallet: wallet, browser_wallet_unlocked
       };
     case SET_HAS_BROWSER_WALLET:
-      var { has_browser_wallet } = action;
-      console.log(has_browser_wallet);
-      return { ...state, browser_wallet: has_browser_wallet, has_wallet: true };
+      var { browser_wallet_unlocked } = action;
+      console.log(browser_wallet_unlocked);
+      return { ...state, 
+        browser_wallet_unloacked: browser_wallet_unlocked, 
+        has_wallet: true };
 
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");

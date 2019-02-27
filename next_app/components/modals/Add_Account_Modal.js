@@ -1,4 +1,10 @@
-const Add_Account_Modal = ({ add_account, handle_input, add_private_key }) => (
+const Add_Account_Modal = ({
+  browser_wallet_unlocked,
+  add_account,
+  handle_input,
+  add_private_key,
+  wallet_password
+}) => (
   <div
     className="modal fade"
     id="add_account_key_modal"
@@ -19,7 +25,7 @@ const Add_Account_Modal = ({ add_account, handle_input, add_private_key }) => (
           </button>
         </div>
         <div className="modal-body">
-          <div className="form-group">
+        <div className="form-group">
             <label>Account Private Key</label>
             <input
               onChange={() =>
@@ -34,9 +40,26 @@ const Add_Account_Modal = ({ add_account, handle_input, add_private_key }) => (
               Please keep your private key in a safe place
             </small>
           </div>
+          {!browser_wallet_unlocked &&
+          <div className="form-group">
+            <label>Browser Wallet Password</label>
+            <input
+              onChange={() =>
+                handle_input({ wallet_password: event.target.value })
+              }
+              value={wallet_password}
+              type="password"
+              className="form-control"
+              placeholder="Browser Wallet Password"
+            />
+            <small className="form-text text-muted">
+              You must unlock your browser wallet to add new accounts
+            </small>
+          </div>}
         </div>
         <div className="modal-footer">
           <button
+            disabled={(!browser_wallet_unlocked && !wallet_password)}
             onClick={add_account}
             data-dismiss="modal"
             className="btn btn-primary"

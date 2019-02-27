@@ -524,19 +524,19 @@ function hide_two_factor_auth_modal() {
     }, 0);
 }
 
-function get_eth_balance(address, cb) {
-  console.log(address)
-  $.get(`/eth_balance/${address}`,
-    // accounts:this.user.public_addresses[0]//sending an array to keep the loop function on the server incase later i want to loop over more accoutns
-    (resp) => {
-      console.log('main account balance')
-      cb(resp)
-      // console.log(resp[0])
-      // const balance_obj= resp[0]
+// function get_eth_balance(address, cb) {
+//   console.log(address)
+//   $.get(`/eth_balance/${address}`,
+//     // accounts:this.user.public_addresses[0]//sending an array to keep the loop function on the server incase later i want to loop over more accoutns
+//     (resp) => {
+//       console.log('main account balance')
+//       cb(resp)
+//       // console.log(resp[0])
+//       // const balance_obj= resp[0]
 
-    })
+//     })
 
-}
+// }
 
 const event_hashes = {
   '0x13607bf9d2dd20e1f3a7daf47ab12856f8aad65e6ae7e2c75ace3d0c424a40e8': 'Closed',

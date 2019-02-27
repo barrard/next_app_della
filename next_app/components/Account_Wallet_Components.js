@@ -14,7 +14,7 @@ export const Connect_Metamask = ({ reset, status }) => {
 export const Edit_Wallet_Buttons = ({
   test_wallet,
   reset_wallet,
-  add_private_key_to_wallet,
+  // add_private_key_to_wallet,
   set_matamask,
   unlock_wallet
 }) => {
@@ -66,7 +66,7 @@ export const Wallet_Balance_Details = ({
   set_selected_account,
   selected_account
 }) => {
-  const to_eth = (wei)=> web3.web3.utils.fromWei(wei, 'ether')
+  // const to_eth = (wei)=> web3.web3.utils.fromWei(wei, 'ether')
   return (
     <div key="has_wallet">
       <div className="row">
@@ -82,15 +82,15 @@ export const Wallet_Balance_Details = ({
               </tr>
             </thead>
             <tbody>
-              {web3.account_addresses.map((address, index) => (
-                <tr key={index} className={`${selected_account == address 
+              {web3.accounts_data.map((account_data, index) => (
+                <tr key={index} className={`${selected_account == account_data.address 
                   ? ' table-active ' : ' '} clickable`}
-                  onClick={()=>set_selected_account(address, index)}
+                  onClick={()=>set_selected_account(account_data.address, index)}
                 >
                   <td className="center-text">{index}</td>
-                  <td className="center-text">{address}</td>
-                  <td className="center-text" data-account_balance={address}>
-                    {web3.balances[index]}
+                  <td className="center-text">{account_data.address}</td>
+                  <td className="center-text" data-account_balance={account_data.address}>
+                    {account_data.balance}
                   </td>
                   <td className="center-text">0</td>
                   <td className="center-text">
