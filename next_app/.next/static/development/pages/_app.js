@@ -77974,44 +77974,37 @@ function stop_loading() {
     type: STOP_LOADING
   };
 }
-var set_metamask_wallet = function set_metamask_wallet(web3, account) {
+var set_metamask_wallet = function set_metamask_wallet(web3, address) {
   return (
     /*#__PURE__*/
     function () {
       var _ref8 = _asyncToGenerator(
       /*#__PURE__*/
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5(dispatch) {
-        var balance;
+        var balance, metamask_account_data;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
                 _context5.next = 2;
-                return get_eth_balance(web3, account);
+                return get_eth_balance(web3, address);
 
               case 2:
                 balance = _context5.sent;
                 console.log({
                   balance: balance
                 });
-                console.log({
-                  balance: balance
-                });
-                console.log({
-                  balance: balance
-                });
-                console.log({
-                  balance: balance
-                });
-                console.log({
-                  balance: balance
-                });
-                return _context5.abrupt("return", {
+                metamask_account_data = {
+                  address: address,
+                  balance: balance,
+                  type: 'METAMASK'
+                };
+                dispatch({
                   type: SET_METAMASK_WALLET,
-                  account: account
+                  metamask_account_data: metamask_account_data
                 });
 
-              case 9:
+              case 6:
               case "end":
                 return _context5.stop();
             }
@@ -78075,14 +78068,14 @@ var actions = {
 var initialState = {
   isConnected: false,
   has_wallet: false,
-  selected_account: "",
+  selected_account: '',
   // balances: [0],
   accounts_set: false,
   //flag to run only once sett accounts
   accounts_data: [],
   transactions: [],
   events: {},
-  metamask_wallet: false,
+  has_metamask_wallet: false,
   browser_wallet_unlocked: false,
   has_browser_wallet: false,
   wallet: null,
@@ -78108,7 +78101,9 @@ function web3_reducer() {
       _accounts_data.push(new_account_obj);
 
       return _objectSpread({}, state, {
-        accounts_data: _accounts_data
+        accounts_data: _accounts_data,
+        browser_wallet_unlocked: true //flag to only load the browser wallet once
+
       });
 
     case SET_SELECTED_ACCOUNT:
@@ -78124,22 +78119,19 @@ function web3_reducer() {
       return _objectSpread({}, state, {
         accounts_set: true,
         //flag to prevent re-running
-        accounts_data: _accounts_data
+        accounts_data: _accounts_data,
+        selected_account: _accounts_data[0].address
       });
 
     case SET_METAMASK_WALLET:
-      var account = action.account;
-      console.log(state);
-      console.log(state.account_addresses);
-      console.log(account);
+      var metamask_account_data = action.metamask_account_data;
 
-      var _addresses = _toConsumableArray(state.account_addresses);
+      var new_accounts_data = _toConsumableArray(state.accounts_data);
 
-      _addresses.push(account);
-
+      new_accounts_data.push(metamask_account_data);
       return _objectSpread({}, state, {
-        metamask_wallet: true,
-        account_addresses: _addresses
+        has_metamask_wallet: true,
+        accounts_data: new_accounts_data
       });
 
     case "USER_BALANCE":

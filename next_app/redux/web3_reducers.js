@@ -175,18 +175,19 @@ export function stop_loading() {
   };
 }
 
-export const set_metamask_wallet = (web3, account)=> {
+export const set_metamask_wallet = (web3, address)=> {
   return async dispatch => {
-    const balance = await get_eth_balance(web3, account);
+    const balance = await get_eth_balance(web3, address);
     console.log({balance})
-    console.log({balance})
-    console.log({balance})
-    console.log({balance})
-    console.log({balance})
-    return {
+    const metamask_account_data = {
+      address, balance, 
+      type:'METAMASK'
+    }
+
+    dispatch({
       type: SET_METAMASK_WALLET,
-      account
-    };
+      metamask_account_data
+    });
   }
 }
 
@@ -242,13 +243,13 @@ export const actions = {
 const initialState = {
   isConnected: false,
   has_wallet: false,
-  selected_account: "",
+  selected_account: '',
   // balances: [0],
   accounts_set: false, //flag to run only once sett accounts
   accounts_data: [],
   transactions: [],
   events: {},
-  metamask_wallet: false,
+  has_metamask_wallet: false,
   browser_wallet_unlocked: false,
   has_browser_wallet:false,
   wallet: null,
@@ -264,7 +265,8 @@ export default function web3_reducer(state = initialState, action) {
       accounts_data.push(new_account_obj);
       return {
         ...state,
-        accounts_data
+        accounts_data,
+        browser_wallet_unlocked:true//flag to only load the browser wallet once
       };
     case SET_SELECTED_ACCOUNT:
       console.log(action);
@@ -279,19 +281,17 @@ export default function web3_reducer(state = initialState, action) {
       return {
         ...state,
         accounts_set: true, //flag to prevent re-running
-        accounts_data
+        accounts_data,
+        selected_account:accounts_data[0].address
       };
     case SET_METAMASK_WALLET:
-      const { account } = action;
-      console.log(state)
-      console.log(state.account_addresses)
-      console.log(account);
-      var _addresses = [...state.account_addresses];
-      _addresses.push(account)
+      const { metamask_account_data } = action;
+      var new_accounts_data = [...state.accounts_data];
+      new_accounts_data.push(metamask_account_data)
       return {
         ...state,
-        metamask_wallet: true,
-        account_addresses:_addresses
+        has_metamask_wallet: true,
+        accounts_data:new_accounts_data
       };
     case "USER_BALANCE":
       console.log("USER_BALANCE");

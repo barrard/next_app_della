@@ -120,7 +120,7 @@ export const Wallet_Balance_Details = ({
                     <td>
                       <input
                         onChange={
-                          () => handle_input("eth_val", event.target.value)
+                          () => handle_input( {eth_val:event.target.value})
                           // this.setState({
                           //   eth_val: event.target.value
                           // })
@@ -140,7 +140,7 @@ export const Wallet_Balance_Details = ({
                         value={eth_recipient}
                         onChange={
                           () =>
-                            handle_input("eth_recipient", event.target.value)
+                            handle_input({eth_recipient : event.target.value})
 
                           // this.setState({
                           //   eth_recipient: event.target.value

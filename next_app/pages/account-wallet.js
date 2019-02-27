@@ -37,10 +37,10 @@ class Account_Wallet extends React.Component {
     super(props);
     this.state = {
       add_private_key:
-        "0x799d84ec5202a51765a5dff672d68caaee5c82e211166705a066215cd2b5233e",
+        "0x38389bcec9beda5392e238004b9e9e218e3da7a66961dd5e79130410f4e55595",
       load_wallet_btn_txt: "Load Wallet",
       browser_wallet_in_storage: false,
-      wallet_password: '',
+      wallet_password: "",
       show_metamask: false,
       show_browser_wallet: true,
       show_opera: false,
@@ -49,8 +49,10 @@ class Account_Wallet extends React.Component {
       connect_opera_wallet: false,
       transactions: [] /* transactions.reverse() */,
       // main_account: this.props.user.public_addresses[0],
-      eth_recipient: "0x763D9dD7401266BCEAB676a57935606808083a58",
-      eth_val: 0.001,
+
+      eth_recipient: "0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6",
+      // eth_recipient: "0x763D9dD7401266BCEAB676a57935606808083a58",
+      eth_val: 0.1,
       pw: "1",
       pw2: "1",
       random_text: this.generate_random_text(),
@@ -210,107 +212,134 @@ class Account_Wallet extends React.Component {
   //   var resp = selectElementContents(el)
   //   console.log(resp)
   // },
-  send_ether(e) {
+  async send_ether(e) {
     console.log("SEND ETH!!!!!!!!!!!!!!");
     console.log(e);
     console.log("RUN IT");
     console.log("DONE IT");
-
+    const { web3, selected_account } = this.props.web3;
+    const { eth_recipient, eth_val } = this.state;
     //disable UI to prevent double sending
     var btn = e.target;
-    $(btn).prop("disabled", true);
+    // $(btn).prop("disabled", true);
     $("#ether_val_input").prop("disabled", true);
-    const to = this.eth_recipient;
-    const val = web3.toWei(this.eth_val, "ether");
+    const tx_data = {
+      from:selected_account,
+      to: eth_recipient,
+      value: web3.utils.toWei(eth_val.toString(), "ether"),
+      // data: ""
+    };
+    // nonce, //default is web3.eth.getTransactionCount().
+    // chainId, // default will use web3.eth.net.getId().
+    // to, //The recevier of the transaction, can be empty when deploying a contract.
+    // data, //The call data of the transaction, can be empty for simple value transfers.
+    // value, //The value of the transaction in wei.
+    // gasPrice //default web3.eth.getGasPrice
+
+    // const gas = await web3.eth.estimateGas(tx_data );
+    // console.log({gas})
+    // tx_data.gas=gas
+    // const gasPrice = 100
+    // const chainId = await web3.eth.net.getId();
+    // tx_data.gasPrice = await web3.eth.getGasPrice()
+    // tx_data.nonce = await web3.eth.getTransactionCount(selected_account);
+    // tx_data.chainId = chainId
+    // console.log(tx_data)
+    const privKey = '0x0ce3fd542fb43ea8ae1f00b31a8b26c7c451d1e88f0dcdb132b33ef53081b7cc'
+    // const signed_tx = await web3.eth.accounts.signTransaction(
+    //   tx_data, privKey
+    // );
+    // console.log(signed_tx)
+    console.log(tx_data)
+    const reciept = await web3.eth.sendTransaction(tx_data)
+    console.log({reciept})
+    // const tx_receipt = await web3.eth.sendSignedTransaction()
 
     //two factor auth modal
-    var two_factor_auth = JSON.stringify(this.state.two_factor_auth);
-    //after we have the info, the user needs to enter a password / verify authority
-    if (this.state.two_factor_auth.wallet_password)
-      this.verifying_wallet_password = true;
-    this.props.user.transaction_in_progress = true;
-    if (this.state.two_factor_auth.wallet_password)
-      start_spinner("Verifying password");
-    else start_spinner();
-    //two factor auth modal
+    // var two_factor_auth = JSON.stringify(this.state.two_factor_auth);
+    // //after we have the info, the user needs to enter a password / verify authority
+    // if (this.state.two_factor_auth.wallet_password)
+    //   this.verifying_wallet_password = true;
+    // this.props.user.transaction_in_progress = true;
+    // if (this.state.two_factor_auth.wallet_password)
+    //   start_spinner("Verifying password");
+    // else start_spinner();
+    // //two factor auth modal
 
-    $.post(
-      "/send_eth_to",
-      {
-        to,
-        val,
-        _csrf: this.props.csrf,
-        two_factor_auth
-      },
-      resp => {
-        this.props.user.transaction_in_progress = false;
-        stop_spinner();
-        console.log("send_ether ajax response");
-        console.log(resp);
-        $(btn).prop("disabled", false);
-        $("#ether_val_input").prop("disabled", false);
-        this.props.user.transaction_in_progress = false; //two factor auth
-        this.verifying_wallet_password = false; //two factor auth
+    // $.post(
+    //   "/send_eth_to",
+    //   {
+    //     to,
+    //     val,
+    //     _csrf: this.props.csrf,
+    //     two_factor_auth
+    //   },
+    //   resp => {
+    //     this.props.user.transaction_in_progress = false;
+    //     stop_spinner();
+    //     console.log("send_ether ajax response");
+    //     console.log(resp);
+    //     $(btn).prop("disabled", false);
+    //     $("#ether_val_input").prop("disabled", false);
+    //     this.props.user.transaction_in_progress = false; //two factor auth
+    //     this.verifying_wallet_password = false; //two factor auth
 
-        if (resp.err) {
-          console.log("show it?");
-          this.props.user.transaction_in_progress = false;
-          this.state.two_factor_auth.gas_estimate = 0;
-          this.state.two_factor_auth.wallet_password = "";
-          show_modal("two_factor_auth_modal");
-          toast(resp.err, "ERROR");
-        }
+    //     if (resp.err) {
+    //       console.log("show it?");
+    //       this.props.user.transaction_in_progress = false;
+    //       this.state.two_factor_auth.gas_estimate = 0;
+    //       this.state.two_factor_auth.wallet_password = "";
+    //       show_modal("two_factor_auth_modal");
+    //       toast(resp.err, "ERROR");
+    //     }
 
-        if (!resp.err && resp.resp) {
-          if (resp.resp.incorrect_wallet_password) {
-            this.incorrect_wallet_password = true;
-            show_two_factor_auth_modal();
-            return toast("Incorrect Password", "ERROR");
-          }
+    //     if (!resp.err && resp.resp) {
+    //       if (resp.resp.incorrect_wallet_password) {
+    //         this.incorrect_wallet_password = true;
+    //         show_two_factor_auth_modal();
+    //         return toast("Incorrect Password", "ERROR");
+    //       }
 
-          if (resp.resp.two_factor_auth) {
-            console.log("Got gas estimate");
-            start_spinner("Looking up average Gas price...");
-            this.state.two_factor_auth.gas_estimate =
-              resp.resp.two_factor_auth.gas_estimate;
-            this.state.two_factor_auth.to = resp.resp.two_factor_auth.to;
-            this.state.two_factor_auth.from = resp.resp.two_factor_auth.from;
-            this.state.two_factor_auth.value = resp.resp.two_factor_auth.value;
-            // this.state.two_factor_auth.transaction_type = "Send Ether"
-            this.state.two_factor_auth.fn_data = {
-              fn: this.send_ether,
-              args: [e]
-            };
-            start_spinner("getting average gas price");
-            setTimeout(async () => {
-              const { median_price, median_time } = await gas_station_data();
-              this.state.two_factor_auth.gas_price = median_price;
-              this.state.two_factor_auth.median_time = median_time;
-              stop_spinner();
-              show_modal("two_factor_auth_modal");
-            }, 0);
-          } else if (resp.resp.transaction_processing) {
-            //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
-            //reset two_factor_auth credentials
-            this.state.two_factor_auth.gas_estimate = undefined;
-            this.state.two_factor_auth.wallet_password = undefined;
-            this.state.two_factor_auth.to = undefined;
-            this.state.two_factor_auth.from = undefined;
-            this.state.two_factor_auth.value = undefined;
-            this.state.two_factor_auth.transaction_type = "";
-            hide_modal("two_factor_auth_modal");
+    //       if (resp.resp.two_factor_auth) {
+    //         console.log("Got gas estimate");
+    //         start_spinner("Looking up average Gas price...");
+    //         this.state.two_factor_auth.gas_estimate =
+    //           resp.resp.two_factor_auth.gas_estimate;
+    //         this.state.two_factor_auth.to = resp.resp.two_factor_auth.to;
+    //         this.state.two_factor_auth.from = resp.resp.two_factor_auth.from;
+    //         this.state.two_factor_auth.value = resp.resp.two_factor_auth.value;
+    //         // this.state.two_factor_auth.transaction_type = "Send Ether"
+    //         this.state.two_factor_auth.fn_data = {
+    //           fn: this.send_ether,
+    //           args: [e]
+    //         };
+    //         start_spinner("getting average gas price");
+    //         setTimeout(async () => {
+    //           const { median_price, median_time } = await gas_station_data();
+    //           this.state.two_factor_auth.gas_price = median_price;
+    //           this.state.two_factor_auth.median_time = median_time;
+    //           stop_spinner();
+    //           show_modal("two_factor_auth_modal");
+    //         }, 0);
+    //       } else if (resp.resp.transaction_processing) {
+    //         //Password was matched, and we will notify via sockets when done!
+    //         this.props.user.transaction_in_progress = true;
+    //         //reset two_factor_auth credentials
+    //         this.state.two_factor_auth.gas_estimate = undefined;
+    //         this.state.two_factor_auth.wallet_password = undefined;
+    //         this.state.two_factor_auth.to = undefined;
+    //         this.state.two_factor_auth.from = undefined;
+    //         this.state.two_factor_auth.value = undefined;
+    //         this.state.two_factor_auth.transaction_type = "";
+    //         hide_modal("two_factor_auth_modal");
 
-            dynamic_message("warning", "Transaction Processing......");
-            return toast("Transaction processing.....", "INFO");
-          }
-        }
+    //         dynamic_message("warning", "Transaction Processing......");
+    //         return toast("Transaction processing.....", "INFO");
+    //       }
+    //     }
 
-        // client_side_resp_handling_toast(resp)
-
-        //TODO parse resp function, look for error, or success?
-      }
-    );
+    //   }
+    // );
   }
   add_invalid_to_input(input_names) {
     input_names.forEach(input_name => {
@@ -368,7 +397,7 @@ class Account_Wallet extends React.Component {
         })
       );
       /* Get Ether balance for address */
-      this.get_all_addresses_and_balances()
+      this.get_all_addresses_and_balances();
       // this.props.dispatch(
       //   get_user_balance(
       //     this.props.web3.web3,
@@ -480,9 +509,8 @@ class Account_Wallet extends React.Component {
     const { add_private_key, wallet_pasword } = this.state;
     let account_obj;
     try {
-      if(!browser_wallet_unlocked){
-        this.load_wallet()
-
+      if (!browser_wallet_unlocked) {
+        this.load_wallet();
       }
       account_obj = web3.eth.accounts.wallet.add(add_private_key);
       let saved_wallet = web3.eth.accounts.wallet.save("1");
@@ -545,7 +573,8 @@ class Account_Wallet extends React.Component {
     console.log("set_metamask_wallet");
     try {
       const accounts = await ethereum.enable();
-      const { web3 } = this.props.web3;
+      const { web3, has_metamask_wallet } = this.props.web3;
+      if (has_metamask_wallet) throw "Already has_metamask_wallet";
       this.props.dispatch(set_metamask_wallet(web3, accounts[0]));
       // get_all_account_balances(web3, account_addresses)
     } catch (err) {
@@ -620,7 +649,7 @@ class Account_Wallet extends React.Component {
                             pw={this.state.pw}
                             pw2={this.state.pw2}
                             random_text={this.state.random_text}
-                            onChange={this.handle_input}
+                            handle_input={this.handle_input}
                             create_wallet={this.create_wallet}
                             wallet_password={this.wallet_password}
                             load_wallet={this.load_wallet}
@@ -663,7 +692,7 @@ class Account_Wallet extends React.Component {
           <br />
 
           <Add_Account_Modal
-          wallet_password={this.state.wallet_password}
+            wallet_password={this.state.wallet_password}
             browser_wallet_unlocked={this.props.web3.browser_wallet_unlocked}
             add_account={this.add_private_key_to_wallet}
             handle_input={this.handle_input}
