@@ -28,6 +28,20 @@ module.exports = User;
 //   }
 // }
 
+module.exports.IP_checker = async (req, res, next) =>{
+  try {
+    const {ip, user} = req
+    const {id} = user
+    const saved_ip = await User.findByIdAndUpdate(id, {ip}, {new:true})
+    if(!saved_ip)throw 'Error saving the IP'
+    res.send({saved_ip, ip, id})
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+    res.send({err})
+  }
+}
+
 module.exports.start_transaction_in_progress = async user_address => {
   try {
     // logger.log(`setting transaction in progress for ${user_address} `)

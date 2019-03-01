@@ -1,6 +1,13 @@
 // import {Transition} from 'react-transition-group';
 import { Fade_Up } from "../components/transitions/Slide_Transition.js";
 
+const Type_Badge = ({ type }) => {
+  var color;
+  if (type == "BROWSER") color = "primary";
+  if (type == "METAMASK") color = "warning";
+  return <span className={`badge badge-${color}`}>{type}</span>;
+};
+
 export const Connect_Metamask = ({ reset, status }) => {
   console.log("CONNECT METTMASK");
   if (!window.ethereum) {
@@ -16,7 +23,8 @@ export const Edit_Wallet_Buttons = ({
   reset_wallet,
   // add_private_key_to_wallet,
   set_matamask,
-  unlock_wallet
+  unlock_wallet,
+  unlock_account
 }) => {
   return (
     <>
@@ -53,6 +61,13 @@ export const Edit_Wallet_Buttons = ({
       <button onClick={test_wallet} type="button" className="btn btn-danger">
         TEST
       </button>
+      <button
+        onClick={unlock_account}
+        type="button"
+        className="btn btn-primary"
+      >
+        unlock
+      </button>
     </>
   );
 };
@@ -64,9 +79,9 @@ export const Wallet_Balance_Details = ({
   send_ether,
   eth_recipient,
   set_selected_account,
-  selected_account
+  selected_account,
+  remove_account
 }) => {
-  // const to_eth = (wei)=> web3.web3.utils.fromWei(wei, 'ether')
   return (
     <div key="has_wallet">
       <div className="row">
@@ -75,33 +90,78 @@ export const Wallet_Balance_Details = ({
             <thead className="thead-inverse">
               <tr>
                 <th className="center-text">#</th>
+                <th className="center-text">Type</th>
                 <th className="center-text">Account</th>
                 <th className="center-text">ETH Balance</th>
                 <th className="center-text">Shared Equity Tokens</th>
+                {/* <th className="center-text">Actions</th> */}
                 <th className="center-text">View account details</th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
               {web3.accounts_data.map((account_data, index) => (
-                <tr key={index} className={`${selected_account == account_data.address 
-                  ? ' table-active ' : ' '} clickable`}
-                  onClick={()=>set_selected_account(account_data.address, index)}
+                <tr
+                  key={index}
+                  className={`${
+                    selected_account == account_data.address
+                      ? " table-active "
+                      : " "
+                  }`}
                 >
                   <td className="center-text">{index}</td>
+                  <td className="center-text">
+                    <div className="row justify-content-center">
+                      <div className="col-sm-6">
+                        <Type_Badge type={account_data.type} />
+                      </div>
+                      <div className="col-sm-6">
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-info"
+                          onClick={() => set_selected_account(account_data)}
+                        >
+                          USE
+                        </button>
+                      </div>
+                    </div>
+                  </td>
                   <td className="center-text">{account_data.address}</td>
-                  <td className="center-text" data-account_balance={account_data.address}>
+                  <td
+                    className="center-text"
+                    data-account_balance={account_data.address}
+                  >
                     {account_data.balance}
                   </td>
                   <td className="center-text">0</td>
+                  {/* <td className="center-text">
+        
+                  </td> */}
                   <td className="center-text">
+                    <div className="row justify-content-center">
+                      <div className="col-sm-6">
+                        <button
+                          data-toggle="modal"
+                          data-target=".transactions-modal-lg"
+                          className="btn clickable"
+                          type="button"
+                          className="btn btn-sm btn-info"
+                        >
+                          View Transactions
+                        </button>
+                      </div>
+                      <div className="col-sm-6" />
+                    </div>
+                  </td>
+                  <td>
+                    {" "}
                     <button
-                      data-toggle="modal"
-                      data-target=".transactions-modal-lg"
                       className="btn clickable"
                       type="button"
-                      className="btn btn-info"
+                      className="btn btn-sm btn-danger"
+                      onClick={() => remove_account(account_data.address)}
                     >
-                      View Transactions
+                      X
                     </button>
                   </td>
                 </tr>
@@ -120,7 +180,7 @@ export const Wallet_Balance_Details = ({
                     <td>
                       <input
                         onChange={
-                          () => handle_input( {eth_val:event.target.value})
+                          () => handle_input({ eth_val: event.target.value })
                           // this.setState({
                           //   eth_val: event.target.value
                           // })
@@ -140,7 +200,7 @@ export const Wallet_Balance_Details = ({
                         value={eth_recipient}
                         onChange={
                           () =>
-                            handle_input({eth_recipient : event.target.value})
+                            handle_input({ eth_recipient: event.target.value })
 
                           // this.setState({
                           //   eth_recipient: event.target.value

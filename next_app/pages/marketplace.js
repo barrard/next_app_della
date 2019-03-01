@@ -128,16 +128,7 @@ class Contracts extends React.Component {
     //TODO FINISH SOCKETS LATER
 
     //get data
-    if (this.props.user) {
-      get_eth_balance(this.props.user.public_addresses[0], eth_balance => {
-        if (eth_balance.err) {
-          this.balance = "Error gettign eth balance";
-        } else {
-          this.balance = eth_balance.resp.balance;
-        }
-        console.log(eth_balance);
-      });
-    }
+
     console.log("created");
     this.state.current_crowdsale_selected = this.props.crowdsales[0];
   }

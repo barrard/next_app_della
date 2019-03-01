@@ -2,6 +2,12 @@ import Link from "next/link";
 import Moment from "react-moment";
 import { toastr } from "react-redux-toastr";
 
+export const To_Eth = ({wei, web3})=> {
+  console.log(web3)
+  // return(web3.utils.fromWei(wei, 'ether'))
+  return(10)
+}
+
 export const Click_To_Copy = ({ el_id }) => {
   function copy (el_id) {
     console.log(el_id)
@@ -126,14 +132,14 @@ export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
       </Link>
     </li>
     <li>
-      <Link href="/campaign_contract" as="campaign-contract">
+      <Link href="/campaign_contract" as="/campaign-contract">
         <a className={`${pathname == "/campaign_contract" ? " active " : ""}`}>
           Contract
         </a>
       </Link>
     </li>
     <li className="active">
-      <Link href="/campaign-finish">
+      <Link href="/campaign_finish" as="/campaign-finish">
         <a className={`${pathname == "/campaign_finish" ? " active " : ""}`}>
           Finish
         </a>

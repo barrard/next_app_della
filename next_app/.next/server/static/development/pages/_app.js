@@ -124,6 +124,74 @@ next_router__WEBPACK_IMPORTED_MODULE_0___default.a.events.on('routeChangeError',
 
 /***/ }),
 
+/***/ "./components/utils/index.js":
+/*!***********************************!*\
+  !*** ./components/utils/index.js ***!
+  \***********************************/
+/*! exports provided: categories, home_styles, agreement_types, retry */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "categories", function() { return categories; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "home_styles", function() { return home_styles; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "agreement_types", function() { return agreement_types; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "retry", function() { return retry; });
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "@babel/runtime/regenerator");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//categories
+var categories = ['completed', 'active', 'cancled', 'started', 'seeking support']; //home styles
+
+var home_styles = ['New Construction', 'Older Home', "Duplex", // 'City',
+// 'State',//search filters
+// 'Zip',
+'Single Family', 'Condominium', 'Townhome', 'Multi Family', 'Other']; //Shared equity agreement types
+
+var agreement_types = ['long term', 'short term', 'force by-back', 'no buy-back'];
+function retry(time, fn) {
+  var try_again = setTimeout(
+  /*#__PURE__*/
+  _asyncToGenerator(
+  /*#__PURE__*/
+  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+    var ran;
+    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            _context.prev = 0;
+            _context.next = 3;
+            return fn();
+
+          case 3:
+            ran = _context.sent;
+            if (ran) clearInterval(try_again);
+            _context.next = 11;
+            break;
+
+          case 7:
+            _context.prev = 7;
+            _context.t0 = _context["catch"](0);
+            console.log(_context.t0);
+            console.log('Try again?');
+
+          case 11:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee, this, [[0, 7]]);
+  })), time);
+}
+
+/***/ }),
+
 /***/ "./pages/_app.js":
 /*!***********************!*\
   !*** ./pages/_app.js ***!
@@ -391,7 +459,8 @@ function getOrCreateStore(initialState) {
                       if (isServer) return logger.log(msg);else return console.log(msg);
                     };
 
-                    log("getInitialProps app_with_store");
+                    // log("getInitialProps app_with_store");
+
                     /* Component, router, ctx */
                     // for (let k in appContext) {
                     // log('getInitialProps appContect'.green)
@@ -405,7 +474,6 @@ function getOrCreateStore(initialState) {
                     // }
                     // Get or Create the store with `undefined` as initialState
                     // This allows you to set a custom default initialState
-
                     reduxStore = getOrCreateStore(); // Provide the store to getInitialProps of pages
 
                     appContext.ctx.reduxStore = reduxStore;
@@ -442,45 +510,34 @@ function getOrCreateStore(initialState) {
 
 
                     if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
-                      _context.next = 42;
+                      _context.next = 31;
                       break;
                     }
 
                     _appContext$ctx = appContext.ctx, pathname = _appContext$ctx.pathname, res = _appContext$ctx.res, _reduxStore = _appContext$ctx.reduxStore;
-                    state = _reduxStore.getState();
-                    log({
-                      state: state
-                    });
-                    log(state.user);
+                    state = _reduxStore.getState(); // log({state})
+                    // log(state.user)
+
                     user = state.user;
-                    if (user.user) _user = user, user = _user.user;
-                    log(user.user); // log({user})
+                    if (user.user) _user = user, user = _user.user; // log(user.user)
+                    // log({user})
                     // log({primary_email})
                     // log("Check for user?");
-
-                    log({
-                      pathname: pathname
-                    }); //TODO make thiss a function, and just pass in app,  path?
+                    // log({ pathname });
+                    //TODO make thiss a function, and just pass in app,  path?
 
                     if (!(user && Object.keys(user).length)) {
-                      _context.next = 40;
+                      _context.next = 29;
                       break;
                     }
 
-                    //if we have a logged in user, lets send them to the user-account
-                    log("WE GOT A USER HERE"); // log(user.user)
-
-                    log("user");
-                    /* If a user is logged in, lets not confiuse them with un-necessary pages */
-
                     if (!(pathname == "/login" || pathname == "/signup" || pathname == "/landing")) {
-                      _context.next = 22;
+                      _context.next = 14;
                       break;
                     }
 
                     //routes to avoid when active user
-                    log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
-
+                    // log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
                     if (res) {
                       /* If were on the server side */
                       res.writeHead(302, {
@@ -492,10 +549,10 @@ function getOrCreateStore(initialState) {
                       next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push("/account-profile");
                     }
 
-                    _context.next = 38;
+                    _context.next = 27;
                     break;
 
-                  case 22:
+                  case 14:
                     /* got a user, on the correct page */
 
                     /* Maybe also check for the user_crowdsale */
@@ -503,36 +560,37 @@ function getOrCreateStore(initialState) {
                     user_crowdsale = state.crowdsales.user_crowdsale;
 
                     if (!(crowdsale_id && !Object.keys(user_crowdsale).length)) {
-                      _context.next = 38;
+                      _context.next = 27;
                       break;
                     }
 
-                    log("GET IT~~~~");
-                    API_SERVER = 'http://localhost:3000';
-                    log("".concat(API_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id));
-                    _context.next = 30;
+                    // log("GET IT~~~~");
+                    API_SERVER = 'http://localhost:3000'; // log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
+
+                    _context.next = 20;
                     return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              ".concat(API_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id, "\n              "));
 
-                  case 30:
+                  case 20:
                     crowdsale = _context.sent;
-                    _context.next = 33;
+                    _context.next = 23;
                     return crowdsale.json();
 
-                  case 33:
+                  case 23:
                     _user_crowdsale = _context.sent;
-                    log(_user_crowdsale);
-                    /* SET_CROWDSALE in store!!! */
 
+                    // log(user_crowdsale)
+
+                    /* SET_CROWDSALE in store!!! */
                     _reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_USER_CROWDSALE"])(_user_crowdsale));
 
-                    _context.next = 38;
+                    _context.next = 27;
                     break;
 
-                  case 38:
-                    _context.next = 42;
+                  case 27:
+                    _context.next = 31;
                     break;
 
-                  case 40:
+                  case 29:
                     log("NO USER HERE"); // //paths a non-user can ONLY go?
 
                     if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
@@ -551,27 +609,27 @@ function getOrCreateStore(initialState) {
 
                     }
 
-                  case 42:
+                  case 31:
                     if (appContext.ctx.res) logger.log(reduxStore.getState());else log(reduxStore.getState());
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 48;
+                      _context.next = 37;
                       break;
                     }
 
-                    _context.next = 47;
+                    _context.next = 36;
                     return App.getInitialProps(appContext);
 
-                  case 47:
+                  case 36:
                     appProps = _context.sent;
 
-                  case 48:
+                  case 37:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 49:
+                  case 38:
                   case "end":
                     return _context.stop();
                 }
@@ -977,7 +1035,7 @@ function initializeStore() {
 /*!********************************!*\
   !*** ./redux/web3_reducers.js ***!
   \********************************/
-/*! exports provided: WEB3_CONNECTED, WEB3_DISCONNECTED, USER_BALANCE, USER_ACCOUNT, SET_HAS_WALLET, SET_HAS_BROWSER_WALLET, LOADING, STOP_LOADING, ADD_NEW_ACCOUNT_ADDRESS, SET_ACCOUNTS_DATA, SET_METAMASK_WALLET, SET_SELECTED_ACCOUNT, get_all_account_balances, get_user_balance, get_eth_balance, get_account, add_new_account_address, web3Connect, set_accounts_data, web3Connected, web3Disconnected, loading, stop_loading, set_metamask_wallet, set_has_wallet, set_has_browser_wallet, set_selected_account, actions, default */
+/*! exports provided: WEB3_CONNECTED, WEB3_DISCONNECTED, USER_BALANCE, USER_ACCOUNT, SET_HAS_WALLET, SET_HAS_BROWSER_WALLET, LOADING, STOP_LOADING, ADD_NEW_ACCOUNT_ADDRESS, SET_ACCOUNTS_DATA, SET_METAMASK_WALLET, SET_SELECTED_ACCOUNT, get_all_account_balances, get_user_balance, get_eth_balance, get_account, add_new_account_address, web3Connect, web3Connected, web3Disconnected, loading, stop_loading, get_all_browser_addresses_and_balances, set_metamask_wallet, set_has_wallet, set_has_browser_wallet, set_selected_account, actions, default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -1000,11 +1058,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "get_account", function() { return get_account; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "add_new_account_address", function() { return add_new_account_address; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Connect", function() { return web3Connect; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "set_accounts_data", function() { return set_accounts_data; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Connected", function() { return web3Connected; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "web3Disconnected", function() { return web3Disconnected; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "loading", function() { return loading; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "stop_loading", function() { return stop_loading; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "get_all_browser_addresses_and_balances", function() { return get_all_browser_addresses_and_balances; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "set_metamask_wallet", function() { return set_metamask_wallet; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "set_has_wallet", function() { return set_has_wallet; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "set_has_browser_wallet", function() { return set_has_browser_wallet; });
@@ -1015,6 +1073,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var web3__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! web3 */ "web3");
 /* harmony import */ var web3__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(web3__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/utils/index.js */ "./components/utils/index.js");
 
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
@@ -1037,7 +1096,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 // Constants
 // ------------------------------------
  // import truffleConfig from '../../truffle.js'
-// ------------------------------------
+
+ // ------------------------------------
 // Constants
 // ------------------------------------
 
@@ -1163,12 +1223,10 @@ function () {
 
           case 2:
             _context3.prev = 2;
-            console.log(web3);
-            console.log(account_address);
-            _context3.next = 7;
+            _context3.next = 5;
             return web3.eth.getBalance(account_address);
 
-          case 7:
+          case 5:
             balance = _context3.sent;
             console.log({
               account_address: account_address
@@ -1178,19 +1236,19 @@ function () {
             });
             return _context3.abrupt("return", web3.utils.fromWei(balance, "ether"));
 
-          case 13:
-            _context3.prev = 13;
+          case 11:
+            _context3.prev = 11;
             _context3.t0 = _context3["catch"](2);
             console.log("err");
             console.log(_context3.t0);
             throw _context3.t0;
 
-          case 18:
+          case 16:
           case "end":
             return _context3.stop();
         }
       }
-    }, _callee3, this, [[2, 13]]);
+    }, _callee3, this, [[2, 11]]);
   }));
 
   return function get_eth_balance(_x4, _x5) {
@@ -1250,7 +1308,7 @@ var web3Connect = function web3Connect() {
   return function (dispatch) {
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
 
-    var web3Location = "".concat("http://localhost", ":", "8545"); // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
+    var web3Location = "".concat("http://".concat(location.hostname), ":", "8545"); // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
 
     /* Use Metamask */
 
@@ -1260,7 +1318,15 @@ var web3Connect = function web3Connect() {
       var _web = new web3__WEBPACK_IMPORTED_MODULE_1___default.a(web3__WEBPACK_IMPORTED_MODULE_1___default.a.givenProvider);
 
       console.log(_web);
-      var provider = _web.currentProvider.host === "metamask" ? "metamast" : "Other";
+      console.log(_web.currentProvider);
+      var meta_proxy = Object.assign({}, _web.currentProvider);
+      console.log(meta_proxy);
+      Object.keys(meta_proxy).forEach(function (key) {
+        return console.log(key);
+      });
+      console.log(meta_proxy.hasOwnProperty('_metamask') ? 'Metamask' : 'Other');
+      console.log(_web.currentProvider.metamask);
+      var provider = meta_proxy.hasOwnProperty('_metamask') ? 'Metamask' : 'Other';
       dispatch({
         type: WEB3_CONNECTED,
         payload: {
@@ -1282,14 +1348,14 @@ var web3Connect = function web3Connect() {
       });
     }
   };
-};
-function set_accounts_data(accounts_data) {
-  console.log('set_accounts_data');
-  return {
-    type: SET_ACCOUNTS_DATA,
-    accounts_data: accounts_data
-  };
-}
+}; // export function set_accounts_data(accounts_data, web3) {
+//   console.log('set_accounts_data')
+//   return {
+//     type: SET_ACCOUNTS_DATA,
+//     accounts_data, web3
+//   };
+// }
+
 function web3Connected(_ref6) {
   var web3 = _ref6.web3,
       isConnected = _ref6.isConnected;
@@ -1326,23 +1392,133 @@ function stop_loading() {
     type: STOP_LOADING
   };
 }
+var get_all_browser_addresses_and_balances = function get_all_browser_addresses_and_balances(_ref8) {
+  var web3 = _ref8.web3;
+  return (
+    /*#__PURE__*/
+    function () {
+      var _ref9 = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7(dispatch) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
+          while (1) {
+            switch (_context7.prev = _context7.next) {
+              case 0:
+                Object(_components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__["retry"])(1000,
+                /*#__PURE__*/
+                _asyncToGenerator(
+                /*#__PURE__*/
+                _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+                  var accounts_data, web3js_wallet;
+                  return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+                    while (1) {
+                      switch (_context6.prev = _context6.next) {
+                        case 0:
+                          // const { web3 } = this.props.web3;
+                          console.log(web3);
+
+                          if (web3) {
+                            _context6.next = 3;
+                            break;
+                          }
+
+                          throw "try again";
+
+                        case 3:
+                          accounts_data = [];
+                          web3js_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
+                          _context6.next = 7;
+                          return Promise.all(web3js_wallet.map(
+                          /*#__PURE__*/
+                          function () {
+                            var _ref11 = _asyncToGenerator(
+                            /*#__PURE__*/
+                            _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5(account, index) {
+                              var address, balance, type, wallet_index, account_data;
+                              return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+                                while (1) {
+                                  switch (_context5.prev = _context5.next) {
+                                    case 0:
+                                      address = "0x".concat(account.address);
+                                      _context5.next = 3;
+                                      return get_eth_balance(web3, address);
+
+                                    case 3:
+                                      balance = _context5.sent;
+                                      type = "BROWSER";
+                                      wallet_index = index;
+                                      account_data = {
+                                        address: address,
+                                        balance: balance,
+                                        type: type,
+                                        wallet_index: wallet_index
+                                      };
+                                      accounts_data[index] = account_data;
+                                      console.log({
+                                        accounts_data: accounts_data
+                                      });
+
+                                    case 9:
+                                    case "end":
+                                      return _context5.stop();
+                                  }
+                                }
+                              }, _callee5, this);
+                            }));
+
+                            return function (_x8, _x9) {
+                              return _ref11.apply(this, arguments);
+                            };
+                          }()));
+
+                        case 7:
+                          /* Add the addresses  */
+                          dispatch({
+                            type: 'SET_ACCOUNTS_DATA',
+                            accounts_data: accounts_data,
+                            web3: web3
+                          });
+                          return _context6.abrupt("return", true);
+
+                        case 9:
+                        case "end":
+                          return _context6.stop();
+                      }
+                    }
+                  }, _callee6, this);
+                })));
+
+              case 1:
+              case "end":
+                return _context7.stop();
+            }
+          }
+        }, _callee7, this);
+      }));
+
+      return function (_x7) {
+        return _ref9.apply(this, arguments);
+      };
+    }()
+  );
+};
 var set_metamask_wallet = function set_metamask_wallet(web3, address) {
   return (
     /*#__PURE__*/
     function () {
-      var _ref8 = _asyncToGenerator(
+      var _ref12 = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5(dispatch) {
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8(dispatch) {
         var balance, metamask_account_data;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
           while (1) {
-            switch (_context5.prev = _context5.next) {
+            switch (_context8.prev = _context8.next) {
               case 0:
-                _context5.next = 2;
+                _context8.next = 2;
                 return get_eth_balance(web3, address);
 
               case 2:
-                balance = _context5.sent;
+                balance = _context8.sent;
                 console.log({
                   balance: balance
                 });
@@ -1358,21 +1534,21 @@ var set_metamask_wallet = function set_metamask_wallet(web3, address) {
 
               case 6:
               case "end":
-                return _context5.stop();
+                return _context8.stop();
             }
           }
-        }, _callee5, this);
+        }, _callee8, this);
       }));
 
-      return function (_x7) {
-        return _ref8.apply(this, arguments);
+      return function (_x10) {
+        return _ref12.apply(this, arguments);
       };
     }()
   );
 };
-function set_has_wallet(_ref9) {
-  var wallet = _ref9.wallet,
-      has_wallet = _ref9.has_wallet;
+function set_has_wallet(_ref13) {
+  var wallet = _ref13.wallet,
+      has_wallet = _ref13.has_wallet;
   console.log({
     wallet: wallet
   }); // const account_address = [wallet[0].address];
@@ -1390,7 +1566,9 @@ function set_has_browser_wallet(has_browser_wallet) {
     has_browser_wallet: has_browser_wallet
   };
 }
-function set_selected_account(selected_account) {
+function set_selected_account(selected_account, web3) {
+  console.log("set defailt account to ".concat(selected_account.address));
+  web3.eth.defaultAccount = selected_account.address;
   return {
     type: SET_SELECTED_ACCOUNT,
     selected_account: selected_account
@@ -1420,7 +1598,10 @@ var actions = {
 var initialState = {
   isConnected: false,
   has_wallet: false,
-  selected_account: '',
+  selected_account: {
+    address: '',
+    type: ''
+  },
   // balances: [0],
   accounts_set: false,
   //flag to run only once sett accounts
@@ -1465,14 +1646,19 @@ function web3_reducer() {
       });
 
     case SET_ACCOUNTS_DATA:
-      // if (state.accounts_set) return;
-      var _accounts_data = action.accounts_data; // var accounts = [...state.accounts_data, ...accounts_data];
+      console.log('SET ACCOUNT DATA??'); // if (state.accounts_set) return;
 
+      var _accounts_data = action.accounts_data,
+          web3 = action.web3; // var accounts = [...state.accounts_data, ...accounts_data];
+
+      console.log(_accounts_data[0]);
+      console.log("set defailt account to ".concat(_accounts_data[0].address));
+      web3.eth.defaultAccount = _accounts_data[0].address;
       return _objectSpread({}, state, {
         accounts_set: true,
         //flag to prevent re-running
         accounts_data: _accounts_data,
-        selected_account: _accounts_data[0].address
+        selected_account: _accounts_data[0]
       });
 
     case SET_METAMASK_WALLET:
@@ -1548,7 +1734,7 @@ function web3_reducer() {
       var _browser_wallet_unlocked = action.browser_wallet_unlocked;
       console.log(_browser_wallet_unlocked);
       return _objectSpread({}, state, {
-        browser_wallet_unloacked: _browser_wallet_unlocked,
+        browser_wallet_unlocked: _browser_wallet_unlocked,
         has_wallet: true
       });
     // case "SET_USER_CROWDSALE":

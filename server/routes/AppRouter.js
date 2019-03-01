@@ -7,7 +7,7 @@ const strats = require("../services/passport");
 
 const {
   ensure_not_logged_in,
-  ensure_authenticated
+  ensure_authenticated, ensure_admin
 } = require("./../middleware/router_middleware.js");
 
 //PASSPORT FUNCTIONS
@@ -40,6 +40,15 @@ class AppRouter {
   buildRoutes(next_app) {
 /* Should split these up to help organize */
 /* All Route/handlers mapped to controllers */
+
+    /* Signature DATA for IP */
+    this.router.get('/signature_data', [ensure_authenticated], User_Controller.IP_checker)
+
+    /* ADMIN CHECKER */
+    this.router.get("/admin", [ensure_admin], (req, res, next)=>{
+      /* ensure_admin will verify the request and allow or deny */
+      next()
+    })
 
     /* verify_email */
     this.router.get("/verify_email", [ensure_authenticated], 

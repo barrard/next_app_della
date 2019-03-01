@@ -31,7 +31,7 @@ export default App => {
 
         
       }
-      log("getInitialProps app_with_store");
+      // log("getInitialProps app_with_store");
 
       /* Component, router, ctx */
       // for (let k in appContext) {
@@ -86,23 +86,23 @@ export default App => {
       ) {
         let { pathname, res, reduxStore } = appContext.ctx;
         let state = reduxStore.getState();
-        log({state})
-        log(state.user)
+        // log({state})
+        // log(state.user)
         var { user } = state;
         if(user.user)  var { user } = user;
 
-        log(user.user)
+        // log(user.user)
         // log({user})
         // log({primary_email})
         // log("Check for user?");
-        log({ pathname });
+        // log({ pathname });
 
         //TODO make thiss a function, and just pass in app,  path?
         if (user && Object.keys(user).length) {
           //if we have a logged in user, lets send them to the user-account
-          log("WE GOT A USER HERE");
+          // log("WE GOT A USER HERE");
           // log(user.user)
-          log("user");
+          // log("user");
           /* If a user is logged in, lets not confiuse them with un-necessary pages */
           if (
             pathname == "/login" ||
@@ -110,7 +110,7 @@ export default App => {
             pathname == "/landing"
           ) {
             //routes to avoid when active user
-            log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
+            // log("YOU ARE ALREADY LOGGED INNN!!!!!//TODOO");
             if (res) {
               /* If were on the server side */
               res.writeHead(302, {
@@ -127,14 +127,14 @@ export default App => {
             let { crowdsale_id } = user;
             const {user_crowdsale} = state.crowdsales
             if (crowdsale_id && !Object.keys(user_crowdsale).length) {
-              log("GET IT~~~~");
+              // log("GET IT~~~~");
               const API_SERVER = 'http://localhost:3000'
-              log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
+              // log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
               let crowdsale = await fetch(`
               ${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}
               `)
               let user_crowdsale = await crowdsale.json()
-              log(user_crowdsale)
+              // log(user_crowdsale)
               /* SET_CROWDSALE in store!!! */
               reduxStore.dispatch(SET_USER_CROWDSALE(user_crowdsale));
 

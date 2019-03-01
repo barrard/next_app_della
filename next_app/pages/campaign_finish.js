@@ -3,15 +3,21 @@ import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
 
+// import PDFObject from 'pdfobject'
 import Main_Layout from "../layouts/Main_Layout.js";
+import { Campaign_Builder_Breadcrumbs } from "../components/small_ui_items.js";
 import {
-  Campaign_Builder_Breadcrumbs,
-  Formatted_Date_Time
-} from "../components/small_ui_items.js";
+  sign_terms_and_agreement,
+  has_signed_terms_and_agreement,
+  is_authorized_investor
+} from "../components/contracts/Della.js";
+import {retry} from '../components/utils/index.js'
+import {UPDATE_USER_PROFILE} from '../redux/store.js'
 import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 import Transaction_Popup from "../components/forms/Transaction_Popup.js";
-import Router from 'next/router'
-
+import Router from "next/router";
+import User_Terms_And_Agreement_Modal from "../components/modals/User_Terms_And_Agreement_Modal.js";
+import { Della_Security_Token_abi } from "../components/contract_abi.js";
 class Campaign_Finish extends React.Component {
   constructor(props) {
     super(props);
@@ -28,10 +34,11 @@ class Campaign_Finish extends React.Component {
       balance: 0, //if not already present....
       transaction_processing: false,
       verifying_wallet_password: false,
-      incorrect_wallet_password: false
+      incorrect_wallet_password: false,
+      IP: "0.0.0.0"
     };
-    this.handle_input = this.handle_input.bind(this);
-
+    this.handle_state_input = this.handle_state_input.bind(this);
+    this.agree_to_terms = this.agree_to_terms.bind(this);
   }
 
   static async getInitialProps() {
@@ -39,8 +46,41 @@ class Campaign_Finish extends React.Component {
     return {};
   }
 
-  componentDidMount() {
-    this.get_balance();
+  async componentDidMount() {
+    /* Get IP */
+    console.log("get IP");
+    const signature_resp = await $.get("/signature_data");
+    console.log(signature_resp);
+    this.setState({
+      IP: signature_resp.ip
+    });
+
+    /* Use web3 to check is approved and terms signed */
+    retry(1000, async ()=>{
+      const {web3} = this.props.web3
+      const address = web3.eth.defaultAccount
+      console.log({address})
+      if(!address)throw 'No address try again';
+      const has_signed = await has_signed_terms_and_agreement({web3, address})
+      const is_authorized = await is_authorized_investor({web3, address})
+      if(has_signed || is_authorized){
+        this.props.dispatch(
+          UPDATE_USER_PROFILE({
+            key:'signed_terms_and_agreement',
+            value:has_signed
+          })
+        )
+        this.props.dispatch(
+          UPDATE_USER_PROFILE({
+            key:'is_approved',
+            value:is_authorized
+          })
+        )
+      }
+    })
+  
+
+    // this.get_balance();
 
     // socket.on("notification", data => {
     //   console.log("EDIT-FINALIZE NOTIFICATION");
@@ -69,7 +109,7 @@ class Campaign_Finish extends React.Component {
       pdfOpenParams: { view: "FitV", page: "12" }
     };
     PDFObject.embed(
-      "/pdf/Sample_BasicEquity_Sharing_Agreement.pdf",
+      "/static/pdf/Sample_BasicEquity_Sharing_Agreement.pdf",
       "#contract_pdf",
       pdf_options
     );
@@ -103,96 +143,97 @@ class Campaign_Finish extends React.Component {
   } //for two factor auth modal
 
   agree_to_terms(e) {
-    const user_signature = this.state.user_signature;
-    if (!user_signature) {
+    const { user_signature, IP } = this.state;
+    const { web3 } = this.props.web3;
+    if (!user_signature || !IP) {
       return toast("You must sign the agreement");
     }
-
 
     //disable UI to prevent double sending
     var btn = e.target;
     $(btn).prop("disabled", true);
     $("#user_signature").prop("disabled", true);
     hide_modal("terms_and_agreement");
+    sign_terms_and_agreement({ user_signature, IP, web3 });
 
     //two factor auth modal
-    var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
-    //after we have the info, the user needs to enter a password / verify authority
-    if (this.props.two_factor_auth.wallet_password)
-      this.verifying_wallet_password = true;
-    this.props.user.transaction_in_progress = true;
-    if (this.props.two_factor_auth.wallet_password)
-      start_spinner("Verifying password");
-    else start_spinner();
+    // var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
+    // //after we have the info, the user needs to enter a password / verify authority
+    // if (this.props.two_factor_auth.wallet_password)
+    //   this.verifying_wallet_password = true;
+    // this.props.user.transaction_in_progress = true;
+    // if (this.props.two_factor_auth.wallet_password)
+    //   start_spinner("Verifying password");
+    // else start_spinner();
     //two factor auth modal
 
-    $.post(
-      "/agree_to_terms",
-      { name: user_signature, _csrf: this.props.csrf, two_factor_auth },
-      resp => {
-        console.log(resp);
-        stop_spinner();
-        $(btn).prop("disabled", false);
-        $("#user_signature").prop("disabled", false);
-        this.props.user.transaction_in_progress = false; //two factor auth
-        this.verifying_wallet_password = false; //two factor auth
+    // $.post(
+    //   "/agree_to_terms",
+    //   { name: user_signature, _csrf: this.props.csrf, two_factor_auth },
+    //   resp => {
+    //     console.log(resp);
+    //     stop_spinner();
+    //     $(btn).prop("disabled", false);
+    //     $("#user_signature").prop("disabled", false);
+    //     this.props.user.transaction_in_progress = false; //two factor auth
+    //     this.verifying_wallet_password = false; //two factor auth
 
-        if (resp.err) {
-          this.props.user.transaction_in_progress = false;
-          this.props.two_factor_auth.gas_estimate = 0;
-          this.props.two_factor_auth.wallet_password = "";
-          console.log("show it?");
-          toastr.error("Error trying to sign Terms and Agreement");
-          show_modal("two_factor_auth_modal");
-          toastr.error(resp.err);
-        }
+    //     if (resp.err) {
+    //       this.props.user.transaction_in_progress = false;
+    //       this.props.two_factor_auth.gas_estimate = 0;
+    //       this.props.two_factor_auth.wallet_password = "";
+    //       console.log("show it?");
+    //       toastr.error("Error trying to sign Terms and Agreement");
+    //       show_modal("two_factor_auth_modal");
+    //       toastr.error(resp.err);
+    //     }
 
-        if (!resp.err && resp.resp) {
-          if (resp.resp.incorrect_wallet_password) {
-            this.incorrect_wallet_password = true;
-            show_two_factor_auth_modal();
-            return toastr.error("Incorrect Password");
-          }
+    //     if (!resp.err && resp.resp) {
+    //       if (resp.resp.incorrect_wallet_password) {
+    //         this.incorrect_wallet_password = true;
+    //         show_two_factor_auth_modal();
+    //         return toastr.error("Incorrect Password");
+    //       }
 
-          if (resp.resp.two_factor_auth) {
-            console.log("Got gas estimate");
-            start_spinner("Getting Gas estimates");
-            this.props.two_factor_auth.gas_estimate =
-              resp.resp.two_factor_auth.gas_estimate;
-            this.props.two_factor_auth.to = resp.resp.two_factor_auth.to;
-            this.props.two_factor_auth.from = resp.resp.two_factor_auth.from;
-            this.props.two_factor_auth.value = resp.resp.two_factor_auth.value;
-            this.props.two_factor_auth.transaction_type =
-              resp.resp.two_factor_auth.transaction_type;
-            this.props.two_factor_auth.fn_data = {
-              fn: this.agree_to_terms,
-              args: [e]
-            };
+    //       if (resp.resp.two_factor_auth) {
+    //         console.log("Got gas estimate");
+    //         start_spinner("Getting Gas estimates");
+    //         this.props.two_factor_auth.gas_estimate =
+    //           resp.resp.two_factor_auth.gas_estimate;
+    //         this.props.two_factor_auth.to = resp.resp.two_factor_auth.to;
+    //         this.props.two_factor_auth.from = resp.resp.two_factor_auth.from;
+    //         this.props.two_factor_auth.value = resp.resp.two_factor_auth.value;
+    //         this.props.two_factor_auth.transaction_type =
+    //           resp.resp.two_factor_auth.transaction_type;
+    //         this.props.two_factor_auth.fn_data = {
+    //           fn: this.agree_to_terms,
+    //           args: [e]
+    //         };
 
-            setTimeout(async () => {
-              const { median_price, median_time } = await gas_station_data();
-              this.props.two_factor_auth.gas_price = median_price;
-              this.props.two_factor_auth.median_time = median_time;
-              stop_spinner();
-              show_modal("two_factor_auth_modal");
-            }, 0);
-          } else if (resp.resp.transaction_processing) {
-            //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
-            //reset two_factor_auth credentials
-            this.props.two_factor_auth.gas_estimate = undefined;
-            this.props.two_factor_auth.wallet_password = undefined;
-            this.props.two_factor_auth.to = undefined;
-            this.props.two_factor_auth.from = undefined;
-            this.props.two_factor_auth.value = undefined;
-            this.props.two_factor_auth.transaction_type = "";
-            hide_modal("two_factor_auth_modal");
-            dynamic_message("warning", "Transaction Processing......");
-            return toastr.info("Transaction processing.....");
-          }
-        }
-      }
-    );
+    //         setTimeout(async () => {
+    //           const { median_price, median_time } = await gas_station_data();
+    //           this.props.two_factor_auth.gas_price = median_price;
+    //           this.props.two_factor_auth.median_time = median_time;
+    //           stop_spinner();
+    //           show_modal("two_factor_auth_modal");
+    //         }, 0);
+    //       } else if (resp.resp.transaction_processing) {
+    //         //Password was matched, and we will notify via sockets when done!
+    //         this.props.user.transaction_in_progress = true;
+    //         //reset two_factor_auth credentials
+    //         this.props.two_factor_auth.gas_estimate = undefined;
+    //         this.props.two_factor_auth.wallet_password = undefined;
+    //         this.props.two_factor_auth.to = undefined;
+    //         this.props.two_factor_auth.from = undefined;
+    //         this.props.two_factor_auth.value = undefined;
+    //         this.props.two_factor_auth.transaction_type = "";
+    //         hide_modal("two_factor_auth_modal");
+    //         dynamic_message("warning", "Transaction Processing......");
+    //         return toastr.info("Transaction processing.....");
+    //       }
+    //     }
+    //   }
+    // );
   }
   user_agreement_scroll_pos(event) {
     var percent_read = (
@@ -201,7 +242,10 @@ class Campaign_Finish extends React.Component {
     ).toFixed(0);
     console.log(percent_read);
     if (percent_read > 80) {
-      finalize_vue.has_not_read_user_agreement = false;
+      console.log("TODO check if they read it");
+      // this.setState({
+      //   has_not_read_user_agreement:false
+      // })
     }
   }
 
@@ -248,7 +292,7 @@ class Campaign_Finish extends React.Component {
             resp.err ==
             "Returned error: insufficient funds for gas * price + value"
           ) {
-            this.setState({needs_more_eth : true})
+            this.setState({ needs_more_eth: true });
           }
         } else if (!resp.err && resp.resp) {
           //two factor auth
@@ -335,13 +379,13 @@ class Campaign_Finish extends React.Component {
     );
   }
   calculated_end_of_crowdsale_total() {
-    console.log(
-      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE
-    );
-    console.log(
-      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
-        this.props.user_crowdsale.dollar_goal
-    );
+    // console.log(
+    //   this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE
+    // );
+    // console.log(
+    //   this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
+    //     this.props.user_crowdsale.dollar_goal
+    // );
     return this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE;
   }
   calculated_eth_for_downpayment() {
@@ -351,15 +395,19 @@ class Campaign_Finish extends React.Component {
     );
   }
   calculated_tokens_for_downpayment() {
+    console.log("NE TOO?!?!!?");
     return Math.floor(
       this.calculated_eth_for_downpayment() / this.calculated_eth_per_token()
     );
   }
 
-  handle_input(value, type, key) {
-    console.log({ value, type, key });
-    this.props.dispatch({ type, value, key });
-
+  handle_state_input(key, value) {
+    console.log(this.state);
+    console.log(key);
+    console.log(value);
+    this.setState({
+      [key]: value
+    });
   }
   render() {
     const { pathname } = this.props.router;
@@ -408,7 +456,9 @@ class Campaign_Finish extends React.Component {
               </p>
               <h6 className="mt-0 mb-0">
                 <strong>
-                  {parseInt(this.calculated_amount_tokens()).toLocaleString("en-US")}{" "}
+                  {parseInt(this.calculated_amount_tokens()).toLocaleString(
+                    "en-US"
+                  )}{" "}
                   Tokens
                 </strong>
               </h6>
@@ -432,25 +482,29 @@ class Campaign_Finish extends React.Component {
             <div className="col text-center">
               <p className="mt-0 mb-0">
                 Calculated total ETH (
-                {parseInt(this.calculated_amount_tokens()).toLocaleString("en-US")}
+                {parseInt(this.calculated_amount_tokens()).toLocaleString(
+                  "en-US"
+                )}
                 Tokens X {this.calculated_eth_per_token()} ETH/Token)
               </p>
               <h6 className="mt-0 mb-0">
-                <strong>ETH {this.calculated_total_eth().toLocaleString()}</strong>
+                <strong>
+                  ETH {this.calculated_total_eth().toLocaleString()}
+                </strong>
               </h6>
             </div>
             <div className="col text-center">
               <p className="mt-0 mb-0">
-                Estimated total USD when complete ({this.calculated_total_eth()} ETH x $
-                {this.props.locals.CURRENT_ETH_PRICE} USD/ETH)
+                Estimated total USD when complete ({this.calculated_total_eth()}{" "}
+                ETH x ${this.props.locals.CURRENT_ETH_PRICE} USD/ETH)
               </p>
               <h6 className="mt-0 mb-0">
                 <strong>
                   {" "}
                   $
-                  {parseInt(this.calculated_end_of_crowdsale_total()).toLocaleString(
-                    "en-US"
-                  )}
+                  {parseInt(
+                    this.calculated_end_of_crowdsale_total()
+                  ).toLocaleString("en-US")}
                 </strong>
               </h6>
             </div>
@@ -472,14 +526,16 @@ class Campaign_Finish extends React.Component {
                 ETH for Downpayment ($
                 {`${parseInt(
                   this.props.user_crowdsale.downpayment
-                ).toLocaleString("en-US")} / ${this.props.locals.CURRENT_ETH_PRICE} USD/ETH)`}
+                ).toLocaleString("en-US")} / ${
+                  this.props.locals.CURRENT_ETH_PRICE
+                } USD/ETH)`}
               </p>
               <h6 className="mt-0 mb-0">
                 <strong>
                   {" "}
-                  {parseInt(this.calculated_eth_for_downpayment()).toLocaleString(
-                    "en-US"
-                  )}{" "}
+                  {parseInt(
+                    this.calculated_eth_for_downpayment()
+                  ).toLocaleString("en-US")}{" "}
                   ETH
                 </strong>
               </h6>
@@ -493,15 +549,17 @@ class Campaign_Finish extends React.Component {
               <h6 className="mt-0 mb-0">
                 <strong>
                   {" "}
-                  {this.calculated_tokens_for_downpayment().toLocaleString()} Tokens
+                  {this.calculated_tokens_for_downpayment().toLocaleString()}{" "}
+                  Tokens
                 </strong>
               </h6>
             </div>
 
             <div className="col text-center">
               <p className="mt-0 mb-0">
-                ETH to start Campaign ({this.calculated_tokens_for_downpayment()}{" "}
-                Tokens X {this.calculated_eth_per_token()} ETH/Token)
+                ETH to start Campaign (
+                {this.calculated_tokens_for_downpayment()} Tokens X{" "}
+                {this.calculated_eth_per_token()} ETH/Token)
               </p>
               <h6 className="mt-0 mb-0">
                 <strong>
@@ -518,7 +576,7 @@ class Campaign_Finish extends React.Component {
                 {/* <transition name="slide-fade"> */}
                 {/* <!-- User needs to sign user agreement --> */}
                 {!this.props.user.signed_terms_and_agreement &&
-                  this.props.user.has_wallet && (
+                  this.props.web3.has_wallet && (
                     <div key="not_signed_agreement">
                       <div
                         className="center-text alert alert-danger"
@@ -550,7 +608,7 @@ class Campaign_Finish extends React.Component {
 
                 {/* <transition name="slide-fade"> */}
                 {/* <!-- User needs a wallet --> */}
-                {!this.props.user.has_wallet && (
+                {!this.props.web3.has_wallet && (
                   <div key="no_wallet">
                     <div className="center-text alert alert-info" role="alert">
                       <p>
@@ -558,7 +616,7 @@ class Campaign_Finish extends React.Component {
                         blockchain
                       </p>
                       <button
-                        onClick={()=> Router.push("/account-wallet")}
+                        onClick={() => Router.push("/account-wallet")}
                         type="button"
                         className="btn success btn-lg"
                       >
@@ -594,22 +652,20 @@ class Campaign_Finish extends React.Component {
 
                 {/* <transition name="slide-fade"> */}
                 {/* <!-- Everything is good to Go! --> */}
-                {this.props.user.has_wallet && 
-                !this.state.needs_more_eth && 
-                this.props.user.is_approved && 
-                this.props.user.signed_terms_and_agreement &&
-                <div
-                  key="ready"
-                  
-                >
-                  <button
-                    onClick={this.deploy_campaign}
-                    type="button"
-                    className="btn success btn-lg clickable"
-                  >
-                    Start Campaign
-                  </button>
-                </div>}
+                {this.props.web3.has_wallet &&
+                  !this.state.needs_more_eth &&
+                  this.props.user.is_approved &&
+                  this.props.user.signed_terms_and_agreement && (
+                    <div key="ready">
+                      <button
+                        onClick={this.deploy_campaign}
+                        type="button"
+                        className="btn success btn-lg clickable"
+                      >
+                        Start Campaign
+                      </button>
+                    </div>
+                  )}
                 {/* </transition> */}
               </div>
             </div>
@@ -623,72 +679,13 @@ class Campaign_Finish extends React.Component {
           <br />
           <br />
 
-          <div className="modal fade" id="terms_and_agreement">
-            <div className="modal-dialog" role="document">
-              <div className="modal-content">
-                <div className="modal-header">
-                  <h5 className="modal-title">User Terms and Agreement</h5>
-                  <button
-                    type="button"
-                    className="close"
-                    data-dismiss="modal"
-                    aria-label="Close"
-                  >
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <div
-                  id="contract_pdf"
-                  onScroll={() => user_agreement_scroll_pos(event)}
-                  className="modal-body scroll md_fixed_height bottom_inset_box_shadow"
-                />
-                <div className="p-2">
-                  <div className="row pb-2">
-                    <div className="col-sm-6 center-text">
-                      <input
-                        id="user_signature"
-                        value={this.state.user_signature}
-                        onChange={() => this.setState({
-                          user_signature:event.target.value
-                        })}
-                        disabled={this.state.has_not_read_user_agreement}
-                        type="text"
-                      />
-                    </div>
-                    <div className="col-sm-6">
-                      <button
-                        disabled={this.state.has_not_read_user_agreement}
-                        onClick={this.agree_to_terms}
-                        type="button"
-                        className="full-width btn btn-primary"
-                      >
-                        Agree
-                      </button>
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="col-sm-6">
-                      <p className="signature center-text">
-                        {this.state.user_signature}
-                      </p>
-                      <p className="center-text">
-                        <Formatted_Date_Time />
-                      </p>
-                    </div>
-                    <div className="col-sm-6">
-                      <button
-                        type="button"
-                        className="btn btn-secondary float_right"
-                        data-dismiss="modal"
-                      >
-                        Close
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <User_Terms_And_Agreement_Modal
+            user_agreement_scroll_pos={this.user_agreement_scroll_pos}
+            user_signature={this.state.user_signature}
+            handle_state_input={this.handle_state_input}
+            has_not_read_user_agreement={this.has_not_read_user_agreement}
+            agree_to_terms={this.agree_to_terms}
+          />
           <Two_Factor_auth />
         </div>
       </Main_Layout>
@@ -697,8 +694,15 @@ class Campaign_Finish extends React.Component {
 }
 
 function mapStateToProps(state) {
-  const { user, csrf, locals, crowdsales, two_factor_auth } = state;
-  return { ...user, ...csrf, ...locals, ...crowdsales, ...two_factor_auth };
+  const { user, csrf, locals, crowdsales, two_factor_auth, web3 } = state;
+  return {
+    ...user,
+    ...csrf,
+    ...locals,
+    ...crowdsales,
+    ...two_factor_auth,
+    web3
+  };
 }
 
 export default connect(mapStateToProps)(withRouter(Campaign_Finish));

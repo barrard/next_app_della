@@ -8,7 +8,6 @@ import { Formatted_Date_Time } from "../components/small_ui_items.js";
 import Transaction_View_Modal from "../components/modals/Transaction_View_Modal.js";
 import Add_Account_Modal from "../components/modals/Add_Account_Modal.js";
 import Unlock_Browsar_Wallet_Modal from "../components/modals/Unlock_Browsar_Wallet_Modal.js";
-import { retry } from "../components/utils/index.js";
 import {
   Create_in_browser_wallet,
   Wallet_Options,
@@ -19,15 +18,13 @@ import {
 import { Fade_Left } from "../components/transitions/Slide_Transition.js";
 import {
   set_has_wallet,
-  set_has_browser_wallet,
+  get_all_browser_addresses_and_balances,
   loading,
   stop_loading,
-  get_user_balance,
-  set_accounts_data,
+
   add_new_account_address,
   set_metamask_wallet,
   set_selected_account,
-  get_all_account_balances,
   get_eth_balance
 } from "../redux/web3_reducers.js";
 // import Web3_Client from '../components/web3/Web3_Client.js'
@@ -58,9 +55,8 @@ class Account_Wallet extends React.Component {
       random_text: this.generate_random_text(),
       current_eth_price: this.props.locals.CURRENT_ETH_PRICE
     };
-    this.get_all_addresses_and_balances = this.get_all_addresses_and_balances.bind(
-      this
-    );
+
+    this.remove_account = this.remove_account.bind(this)
     this.set_selected_account = this.set_selected_account.bind(this);
     this.set_metamask_wallet = this.set_metamask_wallet.bind(this);
     this.set_unlock_browser_wallet = this.set_unlock_browser_wallet.bind(this);
@@ -82,96 +78,12 @@ class Account_Wallet extends React.Component {
   }
 
   componentDidMount() {
-    var browser_wallet = localStorage.getItem("web3js_wallet");
-    // if (browser_wallet == "[]") browser_wallet = false; //this empty array is still an empty wallet
-    try {
-      browser_wallet = JSON.parse(browser_wallet);
-    } catch (err) {
-      /* Whatever is in local storange isn't a proper wallet */
-      browser_wallet = false;
-    }
 
-    if (!Array.isArray(browser_wallet) || browser_wallet.length == 0)
-      browser_wallet = false;
-    // const {has_wallet} = this.props.web3
 
-    /* This should just be set once */
-    /*once we know we have a wallet */
-    /* We can just update balances */
-    if (browser_wallet) {
-      console.log("Has browser wallet but not has wallet?");
-      /* Grab first address in wallet, TODO possibly have main address variable */
-      // const address = `0x${browser_wallet[0].address}`; //need "0x" yet not supplied..
-      // if (!address) browser_wallet = false;
-      // this.setState({ browser_wallet_in_storage: true });
-      console.log(this.props);
-      // console.log(address);
-      this.props.dispatch(set_has_browser_wallet(true));
-      this.get_all_addresses_and_balances();
 
-      retry(1000, () => {
-        const { web3 } = this.props.web3;
-        console.log(web3);
-        if (!web3) throw "try again";
-        const { addresses } = this.props.web3;
-        addresses.forEach((address, index) => {
-          this.props.dispatch(get_user_balance(web3, address, index));
-        });
-        return true;
-      });
-      /* Else, has_wallet is true, just get balances */
-    }
-    if (this.props.web3.isConnected) console.log(this.props.web3);
-
-    // setTimeout(() => {}, 1000);
-    //TWO FACTOR AUTH
-
-    // if(this.props.user)this.state.two_factor_auth.user_id = this.props.user._id
-
-    // console.log(this.props.web3.has_wallet);
-    // console.log("created");
-    // this.get_balance();
-
-    // this.transactions.forEach((transaction, index) => {
-    //   // var tx = JSON.parse(transaction)
-    //   var logs = tx.logs
-    //   var events = []
-    //   if (tx.timestamp) {
-    //     tx.timestamp = moment(tx.timestamp).format('MM/DD/YY hh:mm:ss a')
-    //   } else {
-    //     tx.timestamp = 'N/A'
-    //   }
-    //   logs.forEach((log) => {
-    //     var data = {}
-    //     events.push(parse_event_hash(log.topics[0]))
-    //   })
-    //   tx.events = events
-
-    //   this.parsed_transactions[index] = tx
-
-    // })
   }
 
-  //TWO FACTOR AUTH
-  // transaction_in_progress(){
-  // 	if(user){return user.transaction_in_progress}
-  // }
-  // remaining_balance() {
-  //   return this.state.balance - this.total_transaction_cost
-  // }
-  // value_ether() {
-  //   return toEth(this.state.two_factor_auth.value)
-  // }
-  // total_transaction_cost() {
-  //   return parseFloat(parseFloat(this.value_ether) + parseFloat(this.eth_transaction_cost)).toFixed(6)
-  // }
-  // eth_transaction_cost() {                             //this number is Gwei, 1 million wei
-  //   return toEth(this.state.two_factor_auth.gas_estimate * (this.state.two_factor_auth.gas_price * 1000000000))
-  // }
-  // dollar_transaction_cost() {
-  //   let val = (this.eth_transaction_cost * this.current_eth_price).toFixed(6)
-  //   return val
-  // }//TWO FACTOR AUTH
+
 
   submit_singed_tansaction() {
     hide_two_factor_auth_modal();
@@ -183,35 +95,7 @@ class Account_Wallet extends React.Component {
     fn(...args);
   }
 
-  // request_test_ether:function(e){
-  //   console.log(e)
-  //   var btn = e.target
-  //   console.log(btn)
-  //   $(btn).prop("disabled", true);
-
-  //   start_spinner()
-  //   $.post('/request_test_ether', {
-  //     _csrf:_csrf,
-  //     address: this.props.user.public_addresses[0]
-  //   }, (resp)=>{
-  //     stop_spinner()
-  //     $(btn).prop("disabled", false);
-
-  //     console.log('Client for response')
-  //     console.log(resp)
-  //     if(resp.err)toast(resp.err, "ERROR")
-  //     if(!resp.err)toast("Test ETH received", 'DONE')
-  //     // toast('')
-  //     // client_side_resp_handling_toast(resp)
-  //     this.get_balance()
-  //   })
-  // },
-  // copy: function (el_id) {
-  //   console.log(el_id)
-  //   var el = document.querySelector(`#${el_id}`)
-  //   var resp = selectElementContents(el)
-  //   console.log(resp)
-  // },
+  
   async send_ether(e) {
     console.log("SEND ETH!!!!!!!!!!!!!!");
     console.log(e);
@@ -219,40 +103,59 @@ class Account_Wallet extends React.Component {
     console.log("DONE IT");
     const { web3, selected_account } = this.props.web3;
     const { eth_recipient, eth_val } = this.state;
+    const {address}=selected_account.address
     //disable UI to prevent double sending
     var btn = e.target;
     // $(btn).prop("disabled", true);
     $("#ether_val_input").prop("disabled", true);
+    let default_account = web3.eth.defaultAccount
+    console.log(default_account)
     const tx_data = {
-      from:selected_account,
+      from:address,
       to: eth_recipient,
       value: web3.utils.toWei(eth_val.toString(), "ether"),
       // data: ""
     };
+    if(!address)return toastr.error('Need to set an account')
     // nonce, //default is web3.eth.getTransactionCount().
     // chainId, // default will use web3.eth.net.getId().
     // to, //The recevier of the transaction, can be empty when deploying a contract.
     // data, //The call data of the transaction, can be empty for simple value transfers.
     // value, //The value of the transaction in wei.
     // gasPrice //default web3.eth.getGasPrice
-
-    // const gas = await web3.eth.estimateGas(tx_data );
-    // console.log({gas})
-    // tx_data.gas=gas
-    // const gasPrice = 100
-    // const chainId = await web3.eth.net.getId();
-    // tx_data.gasPrice = await web3.eth.getGasPrice()
-    // tx_data.nonce = await web3.eth.getTransactionCount(selected_account);
-    // tx_data.chainId = chainId
-    // console.log(tx_data)
-    const privKey = '0x0ce3fd542fb43ea8ae1f00b31a8b26c7c451d1e88f0dcdb132b33ef53081b7cc'
+    console.log(tx_data)
+    const gas = await web3.eth.estimateGas(tx_data );
+    console.log({gas})
+    tx_data.gas=gas
+    const chainId = await web3.eth.net.getId();
+    tx_data.gasPrice = await web3.eth.getGasPrice()
+    tx_data.nonce = await web3.eth.getTransactionCount(address);
+    tx_data.chainId = chainId
+    console.log(tx_data)
     // const signed_tx = await web3.eth.accounts.signTransaction(
     //   tx_data, privKey
     // );
     // console.log(signed_tx)
     console.log(tx_data)
-    const reciept = await web3.eth.sendTransaction(tx_data)
-    console.log({reciept})
+    try {
+      const reciept = await web3.eth.sendTransaction(tx_data)
+      .on('transactionHash', (transactionHash)=>{
+        console.log({transactionHash})
+        toastr.success(`Transaction ${transactionHash} was sent`)
+      })
+      .on('receipt', (receipt)=>{
+        console.log({receipt})
+        toastr.success(`Receipt received`)
+
+      }) 
+      .on('error', (error)=>{
+        console.log({error})
+      }) 
+      // console.log({reciept})
+    } catch (err) {
+      console.log('Send transaction err')
+      console.log(err)
+    }
     // const tx_receipt = await web3.eth.sendSignedTransaction()
 
     //two factor auth modal
@@ -365,9 +268,15 @@ class Account_Wallet extends React.Component {
     return text;
   }
 
-  set_selected_account(address, index) {
+  async set_selected_account({address, type, index}) {
+    const {web3, browser_wallet_unlocked} = this.props.web3
+    web3.defaultAccount = address
     console.log(address, index);
-    this.props.dispatch(set_selected_account(address));
+    // let unlocked_account = await web3.eth.personal.unlockAccount(address, '1')
+    // console.log({unlocked_account})
+    this.props.dispatch(set_selected_account({address, type, index}, web3));
+    if((type == "BROWSER" && !browser_wallet_unlocked))
+      console.log('Need to unlock account')
     toastr.info(`${address} address selected`);
   }
 
@@ -397,13 +306,9 @@ class Account_Wallet extends React.Component {
         })
       );
       /* Get Ether balance for address */
-      this.get_all_addresses_and_balances();
-      // this.props.dispatch(
-      //   get_user_balance(
-      //     this.props.web3.web3,
-      //     this.props.web3.wallet[0].address
-      //   )
-      // );
+      this.props.dispatch(get_all_browser_addresses_and_balances({web3}));
+ 
+      
       toastr.success("Wallet loaded sucesfully!");
     } catch (err) {
       this.setState({ load_wallet_btn_txt: "Load Wallet" });
@@ -450,7 +355,7 @@ class Account_Wallet extends React.Component {
     // const has_wallet = true
     console.log(has_wallet);
     if (has_wallet) {
-      this.get_all_addresses_and_balances();
+      this.props.dispatch(get_all_browser_addresses_and_balances({web3}));
 
       this.props.dispatch(
         set_has_wallet({
@@ -463,33 +368,14 @@ class Account_Wallet extends React.Component {
     // const ecrypted_wallet = new_wallet.encrypt(pw)
     // console.log(ecrypted_wallet)
   }
-  get_all_addresses_and_balances() {
-    retry(1000, async () => {
-      const { web3 } = this.props.web3;
-      console.log(web3);
-      if (!web3) throw "try again";
-      const accounts_data = [];
-      const web3js_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
-      await Promise.all(
-        web3js_wallet.map(async (account, index) => {
-          const address = `0x${account.address}`;
-          let balance = await get_eth_balance(web3, address);
-          const account_data = { address, balance };
-          accounts_data.push(account_data);
-          console.log({ accounts_data });
-        })
-      );
-      /* Add the addresses  */
 
-      this.props.dispatch(set_accounts_data(accounts_data));
-    });
-    return true;
-  }
+
   test_wallet() {
     console.log("reset_wallet");
     const web3_wallet = this.props.web3.web3.eth.accounts.wallet;
+    const {web3} = this.props
     const browser_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
-    console.log({ browser_wallet, web3_wallet });
+    console.log({ browser_wallet, web3_wallet, web3 });
   }
   reset_wallet() {
     console.log("reset_wallet");
@@ -497,6 +383,21 @@ class Account_Wallet extends React.Component {
     const { web3 } = this.props.web3;
     const cleared_wallet = web3.eth.accounts.wallet.clear();
     console.log({ cleared_wallet });
+  }
+
+  remove_account(address){
+    const {web3} = this.props.web3
+    try {
+      const conf = confirm("Are You sure?")
+      if(!conf) return
+      console.log(address)
+      let removed_account = web3.eth.accounts.wallet.remove(address)
+      if(!removed_account) return toastr.error(`account ${address} was unable to be removed`)
+      toastr.success(`Account ${address} was removed`)
+    } catch (err) {
+      console.log('err')
+      console.log(err)
+    }
   }
 
   add_private_key_to_wallet() {
@@ -672,7 +573,8 @@ class Account_Wallet extends React.Component {
                     {/* TRANSITION FADE HAS WALLET */}
                     {/* {this.props.web3.has_wallet && ( */}
                     <Wallet_Balance_Details
-                      selected_account={this.props.web3.selected_account}
+                      remove_account={this.remove_account}
+                      selected_account={this.props.web3.selected_account.address}
                       set_selected_account={this.set_selected_account}
                       eth_val={this.state.eth_val}
                       eth_recipient={this.state.eth_recipient}

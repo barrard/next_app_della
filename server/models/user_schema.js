@@ -211,6 +211,11 @@ const user_schema = mongoose.Schema({
     type: Boolean,
     default: false
   },
+  ip:{
+    type:String,
+    default:'0.0.0.0'
+
+  },
   comments: [{ type: mongoose.Schema.Types.ObjectId, ref: "Comment", require: false }],
 
   transactions: {

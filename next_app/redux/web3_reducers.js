@@ -3,6 +3,7 @@
 // ------------------------------------
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
+import { retry } from "../components/utils/index.js";
 
 // ------------------------------------
 // Constants
@@ -57,8 +58,8 @@ export const get_eth_balance = async (web3, account_address) => {
     return console.log("Need to provide an account address");
 
   try {
-    console.log(web3);
-    console.log(account_address);
+    // console.log(web3);
+    // console.log(account_address);
     let balance = await web3.eth.getBalance(account_address);
     console.log({ account_address });
     console.log({ balance });
@@ -96,7 +97,7 @@ export const web3Connect = () => {
   return dispatch => {
     console.log("web3connect");
     // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
-    let web3Location = `${`http://localhost`}:${"8545"}`;
+    let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
 
     // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
     /* Use Metamask */
@@ -104,8 +105,17 @@ export const web3Connect = () => {
       console.log("this.state.web3 is enabled");
       const web3 = new Web3(Web3.givenProvider);
       console.log(web3);
+      console.log(web3.currentProvider)
+
+      const meta_proxy = Object.assign({}, web3.currentProvider)
+      console.log(meta_proxy)
+      Object.keys(meta_proxy).forEach(key=>console.log(key))
+      console.log( meta_proxy.hasOwnProperty('_metamask') ? 'Metamask':'Other')
+
+
+      console.log(web3.currentProvider.metamask)
       const provider =
-        web3.currentProvider.host === "metamask" ? "metamast" : "Other";
+        meta_proxy.hasOwnProperty('_metamask') ? 'Metamask':'Other';
 
       dispatch({
         type: WEB3_CONNECTED,
@@ -131,13 +141,13 @@ export const web3Connect = () => {
   };
 };
 
-export function set_accounts_data(accounts_data) {
-  console.log('set_accounts_data')
-  return {
-    type: SET_ACCOUNTS_DATA,
-    accounts_data
-  };
-}
+// export function set_accounts_data(accounts_data, web3) {
+//   console.log('set_accounts_data')
+//   return {
+//     type: SET_ACCOUNTS_DATA,
+//     accounts_data, web3
+//   };
+// }
 
 export function web3Connected({ web3, isConnected }) {
   return {
@@ -175,6 +185,37 @@ export function stop_loading() {
   };
 }
 
+export const get_all_browser_addresses_and_balances = ({web3})=> {
+  return async dispatch =>{
+    retry(1000, async () => {
+      // const { web3 } = this.props.web3;
+      console.log(web3);
+      if (!web3) throw "try again";
+      const accounts_data = [];
+      const web3js_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
+      await Promise.all(
+        web3js_wallet.map(async (account, index) => {
+          const address = `0x${account.address}`;
+          let balance = await get_eth_balance(web3, address);
+          const type = "BROWSER"
+          const wallet_index = index
+          const account_data = { address, balance, type, wallet_index };
+          accounts_data[index] = account_data;
+          console.log({ accounts_data });
+        })
+      );
+      /* Add the addresses  */
+        dispatch({
+          
+            type: 'SET_ACCOUNTS_DATA',
+            accounts_data, web3
+      
+        })
+      return true;
+    });
+  }
+}
+
 export const set_metamask_wallet = (web3, address)=> {
   return async dispatch => {
     const balance = await get_eth_balance(web3, address);
@@ -210,7 +251,9 @@ export function set_has_browser_wallet(has_browser_wallet) {
   };
 }
 
-export function set_selected_account(selected_account) {
+export function set_selected_account(selected_account, web3) {
+  console.log(`set defailt account to ${selected_account.address}`)
+  web3.eth.defaultAccount = selected_account.address
   return {
     type: SET_SELECTED_ACCOUNT,
     selected_account
@@ -243,7 +286,7 @@ export const actions = {
 const initialState = {
   isConnected: false,
   has_wallet: false,
-  selected_account: '',
+  selected_account: {address:'', type:''},
   // balances: [0],
   accounts_set: false, //flag to run only once sett accounts
   accounts_data: [],
@@ -275,14 +318,19 @@ export default function web3_reducer(state = initialState, action) {
         selected_account: action.selected_account
       };
     case SET_ACCOUNTS_DATA:
+    console.log('SET ACCOUNT DATA??')
       // if (state.accounts_set) return;
-      var { accounts_data } = action;
+      var { accounts_data, web3 } = action;
       // var accounts = [...state.accounts_data, ...accounts_data];
+      console.log(accounts_data[0])
+      console.log(`set defailt account to ${accounts_data[0].address}`)
+      web3.eth.defaultAccount = accounts_data[0].address
+    
       return {
         ...state,
         accounts_set: true, //flag to prevent re-running
         accounts_data,
-        selected_account:accounts_data[0].address
+        selected_account:accounts_data[0]
       };
     case SET_METAMASK_WALLET:
       const { metamask_account_data } = action;
@@ -344,7 +392,7 @@ export default function web3_reducer(state = initialState, action) {
       var { browser_wallet_unlocked } = action;
       console.log(browser_wallet_unlocked);
       return { ...state, 
-        browser_wallet_unloacked: browser_wallet_unlocked, 
+        browser_wallet_unlocked: browser_wallet_unlocked, 
         has_wallet: true };
 
     // case "SET_USER_CROWDSALE":

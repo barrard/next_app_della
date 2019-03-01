@@ -9,14 +9,14 @@ import Main_Footer from "../components/Main_Footer.js";
 import { Fragment } from "react";
 import { web3Connect } from "../redux/web3_reducers.js";
 import { Spinner } from "../components/transitions/Loading_Spinner.js";
-
+import Wallet from "../components/wallet/Wallet.js";
 class Layout extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
   }
 
-  componentWillMount() {
+  componentDidMount() {
     // console.log(this.props)
     if (!this.props.web3.isConnected) {
       this.props.dispatch(web3Connect());
@@ -24,9 +24,6 @@ class Layout extends React.Component {
       console.log("Already connected to web3!!!");
     }
 
-    /* Connect to web3 */
-    // this.props.web3.web3Connect()
-    // console.log(this.props)
   }
   render() {
     const {loading_message} = this.props.web3
@@ -36,6 +33,7 @@ class Layout extends React.Component {
         <Main_Head />
 
         <Main_Nav />
+        <Wallet />
         <Fragment>
           <main>{this.props.children}</main>
         </Fragment>

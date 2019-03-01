@@ -8,6 +8,8 @@ module.exports = () => {
     '/account-notifications':{page:'/account-notifications'},
     '/account-profile':{page:'/account-profile'},
     '/account-wallet':{page:'/account-wallet'},
+
+    '/admin':{page:'/admin'},
     '/campaign':{page:'/campaign'},
     '/campaign-contract':{page:'/campaign_contract'},
     '/campaign-finish':{page:'/campaign_finish'},
