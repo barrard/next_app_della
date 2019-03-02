@@ -103,7 +103,7 @@ class Account_Wallet extends React.Component {
     console.log("DONE IT");
     const { web3, selected_account } = this.props.web3;
     const { eth_recipient, eth_val } = this.state;
-    const {address}=selected_account.address
+    const {address}=selected_account
     //disable UI to prevent double sending
     var btn = e.target;
     // $(btn).prop("disabled", true);
@@ -116,6 +116,7 @@ class Account_Wallet extends React.Component {
       value: web3.utils.toWei(eth_val.toString(), "ether"),
       // data: ""
     };
+    console.log(tx_data)
     if(!address)return toastr.error('Need to set an account')
     // nonce, //default is web3.eth.getTransactionCount().
     // chainId, // default will use web3.eth.net.getId().

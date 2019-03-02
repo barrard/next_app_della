@@ -65,9 +65,9 @@ const two_factor_auth_reducer = (state = {}, action) => {
 const crowdsale_reducer = (state = {}, action) => {
   switch (action.type) {
     case "UPDATE_CROWDSALE":
-      console.log(state);
+      // console.log(state);
       console.log("UPDATE_CROWDSALE");
-      console.log(action);
+      // console.log(action);
       // return state
       return {
         ...state,
@@ -80,8 +80,8 @@ const crowdsale_reducer = (state = {}, action) => {
       return { ...state, crowdsales: action.crowdsales };
     case "SET_USER_CROWDSALE":
       console.log("SET_USER_CROWDSALE");
-      console.log(action);
-      console.log(state);
+      // console.log(action);
+      // console.log(state);
       return { ...state, user_crowdsale: action.user_crowdsale };
     default:
       return state;
@@ -99,9 +99,9 @@ const user_reducer = (state = {}, action) => {
         }
       }
     case "UPDATE_USER_PROFILE":
-      console.log(state);
+      // console.log(state);
       console.log("UPDATE_USER_PROFILE");
-      console.log(action);
+      // console.log(action);
       // return state
       return {
         ...state,
@@ -149,7 +149,7 @@ const user_reducer = (state = {}, action) => {
 
     case actionTypes.SET_USER:
       console.log("Setting user ACTION");
-      console.log(action.user);
+      // console.log(action.user);
       return { ...state, user: action.user };
 
     default:
@@ -227,7 +227,7 @@ export const UPDATE_USER_PROFILE = ({ key, value }) => dispatch => {
 };
 export const SET_PROFILE_IMGS = img_array => dispatch => {
   console.log("SET_PROFILE_IMGS");
-  console.log(img_array);
+  // console.log(img_array);
   return dispatch({ type: "SET_PROFILE_IMGS", img_array });
 };
 export const SET_FIRST_NAME = firstname => dispatch => {

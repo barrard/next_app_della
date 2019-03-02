@@ -97,8 +97,9 @@ export const web3Connect = () => {
   return dispatch => {
     console.log("web3connect");
     // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
-    let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
-
+    // let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
+    let web3Location = `https://${`rinkeby`}.infura.io/${`TjRTQBJlDPM6sQNN3Yyy`}`;
+    
     // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
     /* Use Metamask */
     if (typeof web3 !== "undefined") {
@@ -187,10 +188,10 @@ export function stop_loading() {
 
 export const get_all_browser_addresses_and_balances = ({web3})=> {
   return async dispatch =>{
-    retry(1000, async () => {
+    retry('get_all_browser_addresses_and_balances waiting for web3',1000, async () => {
       // const { web3 } = this.props.web3;
       console.log(web3);
-      if (!web3) throw "try again";
+      if (!web3) return false;
       const accounts_data = [];
       const web3js_wallet = JSON.parse(localStorage.getItem("web3js_wallet"));
       await Promise.all(

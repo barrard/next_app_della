@@ -4,17 +4,38 @@ import { run_transaction } from "./transaction_helper.js";
 export const sign_terms_and_agreement = async ({
   user_signature,
   IP,
-  web3
+  web3, _csrf
 }) => {
   const Della_Contract = _make_contract(web3);
-  console.log({ user_signature, IP });
-  await run_transaction({
+  console.log({ user_signature, IP, _csrf });
+  const resp = await run_transaction({
     to: Della_address,
     fn: Della_Contract.methods.sign_terms_and_agreement(user_signature, IP),
     web3,
-    value: "0"
+    value: "0", _csrf
   });
+  return resp
 };
+
+export async function make_tokenized_campaign(props){
+  console.log(props)
+  const { csrf, user_crowdsale, dispatch } = props
+  const {web3, selected_account} =  props.web3
+  console.log(web3)
+  const { goal} = user_crowdsale
+  const {address } = selected_account
+  const _csrf = csrf 
+  console.log({web3, address, goal, _csrf})
+  const Della_Contract = _make_contract(web3);
+  const resp = await run_transaction({
+    to:Della_address,
+    fn:Della_Contract.methods.make_tokenized_campaign(
+      goal, address, (1*60*60*24)//one day for testing//TODO this should be a defult on the smart contract
+    ),
+    web3, value:'0', _csrf
+  })
+  return resp
+}
 
 export async function has_signed_terms_and_agreement({ web3, address }) {
   console.log({ address });

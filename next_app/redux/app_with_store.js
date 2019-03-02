@@ -27,7 +27,7 @@ export default App => {
       function log(msg) {
         const isServer = appContext.ctx.req ? true : false;
         if(isServer) return logger.log(msg)
-        else return console.log(msg)
+        // else return console.log(msg)
 
         
       }
@@ -52,8 +52,9 @@ export default App => {
 
       /* On the server we have acces to the req, res, and we can see if user exists */
       if (appContext.ctx.req) {
-        // log(appContext.router.pathname);
-        // log('Guarns for sharns on the server')
+        log(appContext.router.pathname);
+        log('Guarns for sharns on the server')
+        log(appContext.ctx.res)
         /* Set the CSRF everytime, from the server */
         reduxStore.dispatch(
           SET_CSRF(appContext.ctx.res.locals.csrf_token_function())

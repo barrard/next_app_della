@@ -76148,8 +76148,9 @@ var home_styles = ['New Construction', 'Older Home', "Duplex", // 'City',
 'Single Family', 'Condominium', 'Townhome', 'Multi Family', 'Other']; //Shared equity agreement types
 
 var agreement_types = ['long term', 'short term', 'force by-back', 'no buy-back'];
-function retry(time, fn) {
-  var try_again = setTimeout(
+function retry(name, time, fn) {
+  var count = 0;
+  var try_again = setInterval(
   /*#__PURE__*/
   _asyncToGenerator(
   /*#__PURE__*/
@@ -76159,28 +76160,38 @@ function retry(time, fn) {
       while (1) {
         switch (_context.prev = _context.next) {
           case 0:
-            _context.prev = 0;
-            _context.next = 3;
+            console.log("Running ".concat(name, " count = ").concat(count));
+            count++;
+            _context.prev = 2;
+            _context.next = 5;
             return fn();
 
-          case 3:
+          case 5:
             ran = _context.sent;
-            if (ran) clearInterval(try_again);
-            _context.next = 11;
+            console.log({
+              ran: ran
+            });
+
+            if (ran) {
+              console.log("Clearing retry interval fpr ".concat(name));
+              clearInterval(try_again);
+            }
+
+            _context.next = 14;
             break;
 
-          case 7:
-            _context.prev = 7;
-            _context.t0 = _context["catch"](0);
+          case 10:
+            _context.prev = 10;
+            _context.t0 = _context["catch"](2);
             console.log(_context.t0);
             console.log('Try again?');
 
-          case 11:
+          case 14:
           case "end":
             return _context.stop();
         }
       }
-    }, _callee, this, [[0, 7]]);
+    }, _callee, this, [[2, 10]]);
   })), time);
 }
 
@@ -76468,7 +76479,7 @@ function getOrCreateStore(initialState) {
                   case 0:
                     log = function _ref(msg) {
                       var isServer = appContext.ctx.req ? true : false;
-                      if (isServer) return logger.log(msg);else return console.log(msg);
+                      if (isServer) return logger.log(msg); // else return console.log(msg)
                     };
 
                     // log("getInitialProps app_with_store");
@@ -76492,10 +76503,11 @@ function getOrCreateStore(initialState) {
                     /* On the server we have acces to the req, res, and we can see if user exists */
 
                     if (appContext.ctx.req) {
-                      // log(appContext.router.pathname);
-                      // log('Guarns for sharns on the server')
-
+                      log(appContext.router.pathname);
+                      log('Guarns for sharns on the server');
+                      log(appContext.ctx.res);
                       /* Set the CSRF everytime, from the server */
+
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
                       /* Better yet, set all locals here */
 
@@ -76674,7 +76686,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 197
+              lineNumber: 198
             },
             __self: this
           }));
@@ -76788,9 +76800,9 @@ var crowdsale_reducer = function crowdsale_reducer() {
 
   switch (action.type) {
     case "UPDATE_CROWDSALE":
-      console.log(state);
-      console.log("UPDATE_CROWDSALE");
-      console.log(action); // return state
+      // console.log(state);
+      console.log("UPDATE_CROWDSALE"); // console.log(action);
+      // return state
 
       return _objectSpread({}, state, {
         user_crowdsale: _objectSpread({}, state.user_crowdsale, _defineProperty({}, action.key, action.value))
@@ -76802,9 +76814,9 @@ var crowdsale_reducer = function crowdsale_reducer() {
       });
 
     case "SET_USER_CROWDSALE":
-      console.log("SET_USER_CROWDSALE");
-      console.log(action);
-      console.log(state);
+      console.log("SET_USER_CROWDSALE"); // console.log(action);
+      // console.log(state);
+
       return _objectSpread({}, state, {
         user_crowdsale: action.user_crowdsale
       });
@@ -76827,9 +76839,9 @@ var user_reducer = function user_reducer() {
       });
 
     case "UPDATE_USER_PROFILE":
-      console.log(state);
-      console.log("UPDATE_USER_PROFILE");
-      console.log(action); // return state
+      // console.log(state);
+      console.log("UPDATE_USER_PROFILE"); // console.log(action);
+      // return state
 
       return _objectSpread({}, state, {
         user: _objectSpread({}, state.user, _defineProperty({}, action.key, action.value))
@@ -76870,8 +76882,8 @@ var user_reducer = function user_reducer() {
       });
 
     case actionTypes.SET_USER:
-      console.log("Setting user ACTION");
-      console.log(action.user);
+      console.log("Setting user ACTION"); // console.log(action.user);
+
       return _objectSpread({}, state, {
         user: action.user
       });
@@ -76978,8 +76990,8 @@ var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref2) {
 };
 var SET_PROFILE_IMGS = function SET_PROFILE_IMGS(img_array) {
   return function (dispatch) {
-    console.log("SET_PROFILE_IMGS");
-    console.log(img_array);
+    console.log("SET_PROFILE_IMGS"); // console.log(img_array);
+
     return dispatch({
       type: "SET_PROFILE_IMGS",
       img_array: img_array
@@ -77414,7 +77426,7 @@ var get_all_browser_addresses_and_balances = function get_all_browser_addresses_
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
-                Object(_components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__["retry"])(1000,
+                Object(_components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__["retry"])('get_all_browser_addresses_and_balances waiting for web3', 1000,
                 /*#__PURE__*/
                 _asyncToGenerator(
                 /*#__PURE__*/
@@ -77432,7 +77444,7 @@ var get_all_browser_addresses_and_balances = function get_all_browser_addresses_
                             break;
                           }
 
-                          throw "try again";
+                          return _context6.abrupt("return", false);
 
                         case 3:
                           accounts_data = [];

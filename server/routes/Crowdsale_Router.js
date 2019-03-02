@@ -18,44 +18,39 @@ class Crowdsale_Router {
   }
 
   buildRoutes(next_app) {
-
-
     /* delete_crowdsale_photo */
-    this.crowdsale_router.post('/delete_crowdsale_photo', [
-      ensure_authenticated, 
-      ensure_crowdsale_owner
-    ], Crowdsale_Controller.delete_crowdsale_photo)
+    this.crowdsale_router.post(
+      "/delete_crowdsale_photo",
+      [ensure_authenticated, ensure_crowdsale_owner],
+      Crowdsale_Controller.delete_crowdsale_photo
+    );
 
     /* save_my_story campaign data */
-        this.crowdsale_router.post('/save_my_story_update', [
-          ensure_authenticated, 
-          ensure_crowdsale_init,
-          ensure_crowdsale_owner
-        ], Crowdsale_Controller.save_my_story_update)
-    
-    
-    
+    this.crowdsale_router.post(
+      "/save_my_story_update",
+      [ensure_authenticated, ensure_crowdsale_init, ensure_crowdsale_owner],
+      Crowdsale_Controller.save_my_story_update
+    );
 
     /* Moving zillow data address places updates to the servr */
-    this.crowdsale_router.post('/lookup_address', [
-      ensure_authenticated, ensure_crowdsale_init, ensure_crowdsale_owner
-    ], Crowdsale_Controller.lookup_address)
-
+    this.crowdsale_router.post(
+      "/lookup_address",
+      [ensure_authenticated, ensure_crowdsale_init, ensure_crowdsale_owner],
+      Crowdsale_Controller.lookup_address
+    );
 
     /* Get House data with address from source */
     this.crowdsale_router.get(
-      `/get_house_data/:address/:city_state_zip`,[
-        ensure_authenticated
-      ],
+      `/get_house_data/:address/:city_state_zip`,
+      [ensure_authenticated],
       Crowdsale_Controller.get_house_data
-    )
-
+    );
 
     /* Get crowdsale by ID */
     this.crowdsale_router.get(
-      '/fetch_user_crowdsale/:crowdsale_id',
+      "/fetch_user_crowdsale/:crowdsale_id",
       Crowdsale_Controller.get_crowdsale_by_id
-    )
+    );
 
     /* save_crowdsale_update */
     this.crowdsale_router.post(

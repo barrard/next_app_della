@@ -9,10 +9,11 @@ import { Campaign_Builder_Breadcrumbs } from "../components/small_ui_items.js";
 import {
   sign_terms_and_agreement,
   has_signed_terms_and_agreement,
-  is_authorized_investor
+  is_authorized_investor,
+  make_tokenized_campaign
 } from "../components/contracts/Della.js";
-import {retry} from '../components/utils/index.js'
-import {UPDATE_USER_PROFILE} from '../redux/store.js'
+import { retry } from "../components/utils/index.js";
+import { UPDATE_USER_PROFILE } from "../redux/store.js";
 import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 import Transaction_Popup from "../components/forms/Transaction_Popup.js";
 import Router from "next/router";
@@ -25,7 +26,7 @@ class Campaign_Finish extends React.Component {
       show_pw_input: false,
       // crowdsale: crowdsale,
       // user: user,
-      transaction_sent: false,
+      // transaction_sent: false,
       needs_more_eth: false,
       has_not_read_user_agreement: false, //TODO get scroll of PDF seems impossible
       user_signature: "",
@@ -37,6 +38,7 @@ class Campaign_Finish extends React.Component {
       incorrect_wallet_password: false,
       IP: "0.0.0.0"
     };
+    this.deploy_campaign = this.deploy_campaign.bind(this);
     this.handle_state_input = this.handle_state_input.bind(this);
     this.agree_to_terms = this.agree_to_terms.bind(this);
   }
@@ -56,29 +58,35 @@ class Campaign_Finish extends React.Component {
     });
 
     /* Use web3 to check is approved and terms signed */
-    retry(1000, async ()=>{
-      const {web3} = this.props.web3
-      const address = web3.eth.defaultAccount
-      console.log({address})
-      if(!address)throw 'No address try again';
-      const has_signed = await has_signed_terms_and_agreement({web3, address})
-      const is_authorized = await is_authorized_investor({web3, address})
-      if(has_signed || is_authorized){
-        this.props.dispatch(
-          UPDATE_USER_PROFILE({
-            key:'signed_terms_and_agreement',
-            value:has_signed
-          })
-        )
-        this.props.dispatch(
-          UPDATE_USER_PROFILE({
-            key:'is_approved',
-            value:is_authorized
-          })
-        )
-      }
-    })
-  
+    retry("Checking investors status to start campaign", 500, async () => {
+      const { web3 } = this.props.web3;
+      const address = web3.eth.defaultAccount;
+      // const address = undefined
+      console.log({ address });
+      console.log(address ? "got addres" : "no address");
+      if (!address) throw "No address try again";
+      const has_signed = await has_signed_terms_and_agreement({
+        web3,
+        address
+      });
+      const is_authorized = await is_authorized_investor({ web3, address });
+      console.log({ has_signed, is_authorized });
+      // if (has_signed || is_authorized) {
+      this.props.dispatch(
+        UPDATE_USER_PROFILE({
+          key: "signed_terms_and_agreement",
+          value: has_signed
+        })
+      );
+      this.props.dispatch(
+        UPDATE_USER_PROFILE({
+          key: "is_approved",
+          value: is_authorized
+        })
+      );
+      // }
+      return true;
+    });
 
     // this.get_balance();
 
@@ -142,9 +150,10 @@ class Campaign_Finish extends React.Component {
     fn(...args);
   } //for two factor auth modal
 
-  agree_to_terms(e) {
+  async agree_to_terms(e) {
     const { user_signature, IP } = this.state;
     const { web3 } = this.props.web3;
+    const _csrf = this.props.csrf;
     if (!user_signature || !IP) {
       return toast("You must sign the agreement");
     }
@@ -154,8 +163,23 @@ class Campaign_Finish extends React.Component {
     $(btn).prop("disabled", true);
     $("#user_signature").prop("disabled", true);
     hide_modal("terms_and_agreement");
-    sign_terms_and_agreement({ user_signature, IP, web3 });
-
+    let has_signed = await sign_terms_and_agreement({
+      user_signature,
+      IP,
+      web3,
+      _csrf
+    });
+    // console.log({has_signed})
+    // const { transactionHash, receipt, error } = has_signed;
+    // if(error)toastr.error('And error occured please try again later')
+    // if (receipt) {
+    //   this.props.dispatch(
+    //     UPDATE_USER_PROFILE({
+    //       key: "signed_terms_and_agreement",
+    //       value: has_signed
+    //     })
+    //   );
+    // }
     //two factor auth modal
     // var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
     // //after we have the info, the user needs to enter a password / verify authority
@@ -249,108 +273,127 @@ class Campaign_Finish extends React.Component {
     }
   }
 
-  deploy_campaign(e) {
-    if (this.transaction_sent) {
-      toastr.warning("One transaction at a time");
-      return;
-    }
-    this.transaction_sent = true;
+  async deploy_campaign(e) {
+    // if (this.transaction_sent) {
+    //   toastr.warning("One transaction at a time");
+    //   return;
+    // }
+    // this.transaction_sent = true;
     var btn = e.target;
     $(btn).prop("disabled", true);
+    console.log(this.props);
+    console.log(this.props.user_crowdsale);
+    const { web3 } = this.props.web3;
+    const address = web3.eth.defaultAccount;
+    const goal = this.props.user_crowdsale.dollar_goal.toString();
+    const _csrf = this.props.csrf
+    console.log({ goal, address, web3 });
+    const campaign_deployed = await make_tokenized_campaign(this.props);
+    console.log({ campaign_deployed });
+    // const { transactionHash, receipt, error } = campaign_deployed;
+    // if(error)toastr.error('And error occured please try again later')
+    // if (receipt) {
+    //   console.log('Update user campaign is deployed')
+    //   // this.props.dispatch(
+    //   //   UPDATE_USER_PROFILE({
+    //   //     key: "signed_terms_and_agreement",
+    //   //     value: has_signed
+    //   //   })
+    //   // );
+    // }
+    // //two factor auth modal
+    // var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
+    // //after we have the info, the user needs to enter a password / verify authority
+    // if (this.props.two_factor_auth.wallet_password) {
+    //   start_spinner("Verifying password");
+    //   this.verifying_wallet_password = true;
+    // } else {
+    //   start_spinner();
+    // } //two factor auth modal
 
-    //two factor auth modal
-    var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
-    //after we have the info, the user needs to enter a password / verify authority
-    if (this.props.two_factor_auth.wallet_password) {
-      start_spinner("Verifying password");
-      this.verifying_wallet_password = true;
-    } else {
-      start_spinner();
-    } //two factor auth modal
+    // $.post(
+    //   `/create_new_crowdsale`,
+    //   {
+    //     name: "QAltFi",
+    //     goal: this.props.user_crowdsale.dollar_goal,
+    //     two_factor_auth,
+    //     _csrf: _csrf
+    //   },
+    //   resp => {
+    //     stop_spinner();
+    //     this.transaction_sent = false;
+    //     console.log("making crowdsale");
+    //     console.log(resp);
+    //     this.props.user.transaction_in_progress = false; //two factor auth
+    //     this.verifying_wallet_password = false; //two factor auth
+    //     if (resp.err) {
+    //       console.log(resp.err);
+    //       $(btn).prop("disabled", false);
+    //       toastr.error("Error trying to deploy campaign");
+    //       toastr.error(resp.err);
+    //       if (
+    //         resp.err ==
+    //         "Returned error: insufficient funds for gas * price + value"
+    //       ) {
+    //         this.setState({ needs_more_eth: true });
+    //       }
+    //     } else if (!resp.err && resp.resp) {
+    //       //two factor auth
+    //       if (resp.resp.incorrect_wallet_password) {
+    //         this.incorrect_wallet_password = true;
+    //         show_modal("two_factor_auth_modal");
+    //         return toast("Incorrect Password", "ERROR");
+    //       }
+    //       if (resp.resp.two_factor_auth) {
+    //         console.log("Got gas estimate");
+    //         start_spinner("Getting gas estimate");
+    //         this.props.two_factor_auth.gas_estimate =
+    //           resp.resp.two_factor_auth.gas_estimate;
+    //         this.props.two_factor_auth.to = resp.resp.two_factor_auth.to;
+    //         this.props.two_factor_auth.from = resp.resp.two_factor_auth.from;
+    //         this.props.two_factor_auth.value = resp.resp.two_factor_auth.value;
+    //         // this.props.two_factor_auth.transaction_type = "create crowdsale"//hardcoded do not change
+    //         this.props.two_factor_auth.fn_data = {
+    //           fn: this.deploy_campaign,
+    //           args: [e]
+    //         };
 
-    $.post(
-      `/create_new_crowdsale`,
-      {
-        name: "QAltFi",
-        goal: this.props.user_crowdsale.dollar_goal,
-        two_factor_auth,
-        _csrf: _csrf
-      },
-      resp => {
-        stop_spinner();
-        this.transaction_sent = false;
-        console.log("making crowdsale");
-        console.log(resp);
-        this.props.user.transaction_in_progress = false; //two factor auth
-        this.verifying_wallet_password = false; //two factor auth
-        if (resp.err) {
-          console.log(resp.err);
-          $(btn).prop("disabled", false);
-          toastr.error("Error trying to deploy campaign");
-          toastr.error(resp.err);
-          if (
-            resp.err ==
-            "Returned error: insufficient funds for gas * price + value"
-          ) {
-            this.setState({ needs_more_eth: true });
-          }
-        } else if (!resp.err && resp.resp) {
-          //two factor auth
-          if (resp.resp.incorrect_wallet_password) {
-            this.incorrect_wallet_password = true;
-            show_modal("two_factor_auth_modal");
-            return toast("Incorrect Password", "ERROR");
-          }
-          if (resp.resp.two_factor_auth) {
-            console.log("Got gas estimate");
-            start_spinner("Getting gas estimate");
-            this.props.two_factor_auth.gas_estimate =
-              resp.resp.two_factor_auth.gas_estimate;
-            this.props.two_factor_auth.to = resp.resp.two_factor_auth.to;
-            this.props.two_factor_auth.from = resp.resp.two_factor_auth.from;
-            this.props.two_factor_auth.value = resp.resp.two_factor_auth.value;
-            // this.props.two_factor_auth.transaction_type = "create crowdsale"//hardcoded do not change
-            this.props.two_factor_auth.fn_data = {
-              fn: this.deploy_campaign,
-              args: [e]
-            };
+    //         setTimeout(async () => {
+    //           const { median_price, median_time } = await gas_station_data();
+    //           this.props.two_factor_auth.gas_price = median_price;
+    //           this.props.two_factor_auth.median_time = median_time;
+    //           // setTimeout(() => {
+    //           // show_two_factor_auth_modal()
+    //           stop_spinner();
+    //           show_modal("two_factor_auth_modal");
+    //           // }, 0);
+    //         }, 0);
+    //       } else if (resp.resp.transaction_processing) {
+    //         console.log("Transaction is processing");
+    //         //Password was matched, and we will notify via sockets when done!
+    //         this.props.user.transaction_in_progress = true;
+    //         //reset two_factor_auth credentials
+    //         this.props.two_factor_auth.gas_estimate = undefined;
+    //         this.props.two_factor_auth.wallet_password = undefined;
+    //         this.props.two_factor_auth.to = undefined;
+    //         this.props.two_factor_auth.from = undefined;
+    //         this.props.two_factor_auth.value = undefined;
+    //         this.props.two_factor_auth.transaction_type = "";
 
-            setTimeout(async () => {
-              const { median_price, median_time } = await gas_station_data();
-              this.props.two_factor_auth.gas_price = median_price;
-              this.props.two_factor_auth.median_time = median_time;
-              // setTimeout(() => {
-              // show_two_factor_auth_modal()
-              stop_spinner();
-              show_modal("two_factor_auth_modal");
-              // }, 0);
-            }, 0);
-          } else if (resp.resp.transaction_processing) {
-            console.log("Transaction is processing");
-            //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
-            //reset two_factor_auth credentials
-            this.props.two_factor_auth.gas_estimate = undefined;
-            this.props.two_factor_auth.wallet_password = undefined;
-            this.props.two_factor_auth.to = undefined;
-            this.props.two_factor_auth.from = undefined;
-            this.props.two_factor_auth.value = undefined;
-            this.props.two_factor_auth.transaction_type = "";
+    //         // dynamic_message('warning', 'Transaction Processing......')
+    //         this.props.user.signed_terms_and_agreement = true;
+    //         // setTimeout(() => {
+    //         // hide_two_factor_auth_modal()
+    //         hide_modal("two_factor_auth_modal");
 
-            // dynamic_message('warning', 'Transaction Processing......')
-            this.props.user.signed_terms_and_agreement = true;
-            // setTimeout(() => {
-            // hide_two_factor_auth_modal()
-            hide_modal("two_factor_auth_modal");
+    //         // }, 0);
+    //         return toastr.info("Transaction processing.....");
+    //       }
+    //     }
 
-            // }, 0);
-            return toastr.info("Transaction processing.....");
-          }
-        }
-
-        // client_side_resp_handling_toast(resp)
-      }
-    );
+    //     // client_side_resp_handling_toast(resp)
+    //   }
+    // );
   }
 
   calculated_amount_tokens() {
@@ -395,7 +438,7 @@ class Campaign_Finish extends React.Component {
     );
   }
   calculated_tokens_for_downpayment() {
-    console.log("NE TOO?!?!!?");
+    // console.log("NE TOO?!?!!?");
     return Math.floor(
       this.calculated_eth_for_downpayment() / this.calculated_eth_per_token()
     );

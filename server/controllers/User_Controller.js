@@ -28,6 +28,40 @@ module.exports = User;
 //   }
 // }
 
+module.exports.add_transactionHash_to_account = async (req, res, next)=>{
+  try {
+    const {transactionHash, default_account}  =req.body
+    const {id} = req.user
+    const updated_user = await User.findByIdAndUpdate(id, {
+      $push:{
+        transactionHashes:transactionHash
+      }
+    })
+    if(!updated_user)throw 'Error adding transaction hash to user'
+    res.send('ok')
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+}
+module.exports.add_receipt_to_account = async (req, res, next)=>{
+  try {
+    const {receipt, default_account} = req.body
+    const {id} = req.user
+    const updated_user = await User.findByIdAndUpdate(id, {
+      $push:{
+        transaction_receipt:receipt
+      }
+    })
+    if(!updated_user)throw 'Error adding transaction hash to user'
+    res.send('ok')
+  
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+}
+
 module.exports.IP_checker = async (req, res, next) =>{
   try {
     const {ip, user} = req

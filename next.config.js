@@ -1,9 +1,21 @@
-const withSass = require("@zeit/next-sass");
+// const withSass = require("@zeit/next-sass");
+const withBundleAnalyzer = require("@zeit/next-bundle-analyzer");
 
 module.exports =
-  /* withSass({ */
-
-  {
+withBundleAnalyzer({
+  // {
+    analyzeServer: ["server", "both"].includes(true),
+    analyzeBrowser: ["browser", "both"].includes(true),
+    bundleAnalyzerConfig: {
+      server: {
+        analyzerMode: 'static',
+        reportFilename: '../bundles/server.html'
+      },
+      browser: {
+        analyzerMode: 'static',
+        reportFilename: '../bundles/client.html'
+      }
+    },
     webpack: function(config) {
       // config.plugins = config.plugins.filter(
       //   (plugin) => (plugin.constructor.name !== 'UglifyJsPlugin')
@@ -13,5 +25,5 @@ module.exports =
     },
     useFileSystemPublicRoutes: false
     // srcDir: 'next_app/'
-  };
-// })
+  // };
+})

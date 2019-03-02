@@ -1,27 +1,125 @@
 {
-  "devFiles": [
-    "static/development/dll/dll_704a39911c0bfe3dbdb0.js"
-  ],
+  "devFiles": [],
   "pages": {
     "/_app": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
     ],
-    "/_error": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
+    "/about": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
     ],
-    "/campaign_finish": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
+    "/account-balances": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
     ],
-    "/campaign_property": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
+    "/account-notifications": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/account-profile": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/account-wallet": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/account": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
     ],
     "/admin": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/campaign_contract": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/campaign_finish": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/campaign_manage": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/campaign_property": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/campaign_story": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/campaign": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/explore": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/faqs": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/how_it_works": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/landing": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/login": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/marketplace": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/pre_qualify": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/signup": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/start": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
+    ],
+    "/_error": [
+      "static/runtime/webpack-42652fa8b82c329c0559.js",
+      "static/chunks/commons.e8d9f549a8cf0d0dac10.js",
+      "static/runtime/main-f483fe46b5bd6fe200cb.js"
     ]
   }
 }

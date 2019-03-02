@@ -218,8 +218,12 @@ const user_schema = mongoose.Schema({
   },
   comments: [{ type: mongoose.Schema.Types.ObjectId, ref: "Comment", require: false }],
 
-  transactions: {
+  transactionHashes: {
     type: [String],
+    default: []
+  },
+  transaction_receipt: {
+    type: [{}],
     default: []
   },
   socket_id:{

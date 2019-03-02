@@ -41,6 +41,14 @@ class AppRouter {
 /* Should split these up to help organize */
 /* All Route/handlers mapped to controllers */
 
+    /* Add transactionHash to account */
+    this.router.post("/add_transactionHash_to_account", [ensure_authenticated], 
+    User_Controller.add_transactionHash_to_account);
+
+    /* Add receipt to account */
+    this.router.post("/add_receipt_to_account", [ensure_authenticated], 
+    User_Controller.add_receipt_to_account);
+
     /* Signature DATA for IP */
     this.router.get('/signature_data', [ensure_authenticated], User_Controller.IP_checker)
 

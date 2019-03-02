@@ -45,14 +45,17 @@ class Wallet extends React.Component {
       // console.log(this.props);
       // console.log(address);
       dispatch(set_has_browser_wallet(true));
-      if(!this.props.accounts_set)
+      if(!this.props.accounts_set){
 
-      retry(1000, () => {
-        const { web3 } = this.props.web3;
-        console.log(web3);
-        if (!web3) throw "try again";
-        dispatch(get_all_browser_addresses_and_balances({web3}));
-      });
+        
+        retry('Waiting for web3 to call get_all_browser_addresses_and_balances',1000, () => {
+          const { web3 } = this.props.web3;
+          console.log({web3});
+          if (!web3) return false;
+          dispatch(get_all_browser_addresses_and_balances({web3}));
+          return true
+        });
+      }
 
     }
 
