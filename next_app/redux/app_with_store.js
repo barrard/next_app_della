@@ -54,7 +54,7 @@ export default App => {
       if (appContext.ctx.req) {
         log(appContext.router.pathname);
         log('Guarns for sharns on the server')
-        log(appContext.ctx.res)
+        // log(appContext.ctx.res)
         /* Set the CSRF everytime, from the server */
         reduxStore.dispatch(
           SET_CSRF(appContext.ctx.res.locals.csrf_token_function())

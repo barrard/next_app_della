@@ -492,8 +492,8 @@ function getOrCreateStore(initialState) {
 
                     if (appContext.ctx.req) {
                       log(appContext.router.pathname);
-                      log('Guarns for sharns on the server');
-                      log(appContext.ctx.res);
+                      log('Guarns for sharns on the server'); // log(appContext.ctx.res)
+
                       /* Set the CSRF everytime, from the server */
 
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));

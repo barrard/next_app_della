@@ -40,6 +40,7 @@ next_app.prepare()
 .then(() => {
   const server = express()
 logger.log('I AM SERVER'.yellow)
+server.set('trust proxy', 'loopback')
 
   middleware(server, next_app);
   
