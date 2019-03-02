@@ -24,10 +24,8 @@ class Signup extends React.Component {
   static async getInitialProps({req}) {
 
     if(req){
-      console.log(req)
-      console.log(req)
-      console.log(req)
-      console.log(req)
+      console.log('req')
+
     }else{
       console.log('NO REQ OBJECT INSIDE GET INITIAL PROPS SIGNUP COMPNENT')
     }
