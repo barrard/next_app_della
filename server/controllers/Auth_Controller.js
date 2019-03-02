@@ -104,6 +104,7 @@ class Auth_Controller {
   } //END POST SIGNUP
 
   async login(req, res, next) {
+    logger.log(req.csrfToken());
     logger.log("login hit");
     logger.log('Body has')
     logger.log(req.body)

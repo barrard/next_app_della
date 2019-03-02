@@ -53,8 +53,11 @@ app.use(express_validator(
       expires: new Date(253402300000000) //last loooong time
     }
   };
-  if (process.env.NODE_ENV == "production")
+  if (process.env.NODE_ENV == "production"){
+    logger.log('SECURE COOKIE')
     session_options.cookie.secure = true;
+  }
+    
 
   const session_middlesware = session(session_options);
   app.use(session_middlesware);

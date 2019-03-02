@@ -107,7 +107,7 @@ async function add_page_view(req) {
     await new_page_view.save()
     return true
   } catch (err) {
-    logger.log('err'.bgRed)
+    logger.log('err')
     logger.log(err)
     
   }

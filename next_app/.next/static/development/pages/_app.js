@@ -77329,8 +77329,9 @@ var add_new_account_address = function add_new_account_address(_ref4) {
 var web3Connect = function web3Connect() {
   return function (dispatch) {
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
+    // let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
 
-    var web3Location = "".concat("http://".concat(location.hostname), ":", "8545"); // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
+    var web3Location = "https://".concat("rinkeby", ".infura.io/", "TjRTQBJlDPM6sQNN3Yyy"); // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
 
     /* Use Metamask */
 
