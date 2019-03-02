@@ -27,7 +27,7 @@ class Auth_Controller {
     const errors = await req.validationErrors();
 
     if (errors) {
-      logger.log("errors".bgRed);
+      logger.log("errors");
       logger.log(errors);
       // [ { param: 'confirm_password',
       // msg: 'Password do not match',

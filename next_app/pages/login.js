@@ -102,8 +102,8 @@ class Login extends React.Component {
       }
     } catch (err) {
       //try text() on resp
-      logger.log('err'.bgRed)
-      logger.log(err)
+      console.log('err')
+      console.log(err)
     }
   }
   

@@ -93,8 +93,8 @@ class Contracts extends React.Component {
           toastr.success("Story saved!");
           this.state.save_state = true;
     } catch (err) {
-      logger.log('err'.bgRed)
-      logger.log(err)
+      console.log('err')
+      console.log(err)
       toastr.error(err);
     }
 

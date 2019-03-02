@@ -244,7 +244,7 @@ class Edit_Property extends React.Component {
       toastr.success("Campaign saved!");
       this.save_state = true;
     } catch (err) {
-      console.log("err".bgRed);
+      console.log("err");
       console.log(err);
     }
   }

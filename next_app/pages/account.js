@@ -152,7 +152,7 @@ class Account extends React.Component {
         }
       );
     } catch (err) {
-      console.log("err".bgRed);
+      console.log("err");
       console.log(err);
       toastr.error(`${err}`);
     }
