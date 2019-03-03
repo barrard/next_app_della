@@ -151,7 +151,7 @@ const user_schema = mongoose.Schema({
     type: String,
     default: ''
   },
-  public_addresses: {
+  wallet_addresses: {
     type: [String],
     default: []
   },

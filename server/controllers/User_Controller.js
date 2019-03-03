@@ -1,10 +1,13 @@
 const bcrypt = require("bcrypt");
 const formidable = require("formidable");
-
+const {
+  get_current_state_of_crowdsale_on_blockchain
+} = require("../services/campaign_functions.js");
 // const Socket_emitter = require('../socket_server.js').emit_event_to;
 const Socket_emitter = () => {
   logger.log("Socet emitter");
 };
+
 
 var mongoose = require("mongoose");
 
@@ -28,53 +31,54 @@ module.exports = User;
 //   }
 // }
 
-module.exports.add_transactionHash_to_account = async (req, res, next)=>{
+module.exports.add_transactionHash_to_account = async (req, res, next) => {
   try {
-    const {transactionHash, default_account}  =req.body
-    const {id} = req.user
+    const { transactionHash, default_account } = req.body;
+    const { id } = req.user;
     const updated_user = await User.findByIdAndUpdate(id, {
-      $push:{
-        transactionHashes:transactionHash
+      $push: {
+        transactionHashes: transactionHash
       }
-    })
-    if(!updated_user)throw 'Error adding transaction hash to user'
-    res.send('ok')
+    });
+    if (!updated_user) throw "Error adding transaction hash to user";
+    res.send("ok");
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
+    logger.log("err".bgRed);
+    logger.log(err);
   }
-}
-module.exports.add_receipt_to_account = async (req, res, next)=>{
+};
+/* BAd idea on second thought.....  Just save the Transacaction HAsh */
+module.exports.add_receipt_to_account = async (req, res, next) => {
   try {
-    const {receipt, default_account} = req.body
-    const {id} = req.user
+    logger.log(req.body);
+    const receipt = JSON.parse(req.body.receipt);
+    const { id } = req.user;
     const updated_user = await User.findByIdAndUpdate(id, {
-      $push:{
-        transaction_receipt:receipt
+      $push: {
+        transaction_receipt: receipt
       }
-    })
-    if(!updated_user)throw 'Error adding transaction hash to user'
-    res.send('ok')
-  
+    });
+    if (!updated_user) throw "Error adding transaction hash to user";
+    res.send("ok");
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
+    logger.log("err".bgRed);
+    logger.log(err);
   }
-}
+};
 
-module.exports.IP_checker = async (req, res, next) =>{
+module.exports.IP_checker = async (req, res, next) => {
   try {
-    const {ip, user} = req
-    const {id} = user
-    const saved_ip = await User.findByIdAndUpdate(id, {ip}, {new:true})
-    if(!saved_ip)throw 'Error saving the IP'
-    res.send({saved_ip, ip, id})
+    const { ip, user } = req;
+    const { id } = user;
+    const saved_ip = await User.findByIdAndUpdate(id, { ip }, { new: true });
+    if (!saved_ip) throw "Error saving the IP";
+    res.send({ saved_ip, ip, id });
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
-    res.send({err})
+    logger.log("err".bgRed);
+    logger.log(err);
+    res.send({ err });
   }
-}
+};
 
 module.exports.start_transaction_in_progress = async user_address => {
   try {
@@ -203,7 +207,7 @@ module.exports.check_id = user_id => {
       if (user_id.startsWith("0x")) {
         // logger.log(`user_id startsWith 0X ${user_id}`)
         let user = await User.findOne({
-          public_addresses: {
+          wallet_addresses: {
             $in: user_id
           }
         });
@@ -219,15 +223,41 @@ module.exports.check_id = user_id => {
     }
   });
 };
-module.exports.update_deployed_crowdsale = async user_id => {
+module.exports.set_campaign_deployed = async (req, res, next) => {
+  const user_id = req.user.id;
+  const {
+    campaign_address,
+    token_address,
+    wallet_address,
+    transactionHash,
+    blockNumber
+  } = req.body;
   try {
     let user = await User.findById(user_id);
-    user.deployed_crowdsale = true;
-    let saved = await user.save();
-    return saved;
+    /* Sanity Check look up to make sure the wallet address matches */
+    let wallet_index = user.wallet_addresses.indexOf(wallet_address);
+    if (wallet_index < 0)
+      return res.send({ err: "Sorry, this doesn't belong to you" });
+    user.crowdsale_deployed = true;
+    let updated_user = await user.save();
+    let blockchain_crowdsale_data = await get_current_state_of_crowdsale_on_blockchain(
+      campaign_address
+    );
+    const Crowdsale_Controller = require("./Crowdsale_Controller.js");
+
+    let new_crowdsale_data = await Crowdsale_Controller.add_crowdsale_created_to_db(
+      {
+        blockchain_crowdsale_data,
+        campaign_address,
+        token_address,
+        wallet_address
+      }
+    );
+    res.send({ updated_user, new_crowdsale_data });
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
+    res.send({ err });
   }
 };
 
@@ -274,24 +304,27 @@ module.exports.verify_email = async (req, res, next) => {
       req.session.messages.push({
         success: `Your email has been verified ${email}!`
       });
-      res.redirect('/account')
+      res.redirect("/account");
       // return res.json({
       //   success: `Your email has been verified ${email}!`});
     } else {
       req.session.messages.push({
         danger: "The email verification failed, please try again"
       });
-      res.json({error:'There was an error verifying this email address'});
+      res.json({ error: "There was an error verifying this email address" });
     }
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
     req.session.messages.push({ danger: err });
-    if (err.errmsg && err.errmsg.startsWith('E11000')) return res.json({
-       error:`The email address ${email} is registered to another account`
-    })
+    if (err.errmsg && err.errmsg.startsWith("E11000"))
+      return res.json({
+        error: `The email address ${email} is registered to another account`
+      });
 
-    return res.json({error:'There was an error verifying this email address'});
+    return res.json({
+      error: "There was an error verifying this email address"
+    });
   }
 };
 
@@ -483,7 +516,7 @@ module.exports.update_user_profile = async (req, res, next) => {
 module.exports.get_user_by_address = async user_address => {
   try {
     let user = await User.findOne({
-      public_addresses: {
+      wallet_addresses: {
         $in: [user_address.toLowerCase()]
       }
     });
@@ -502,7 +535,7 @@ module.exports.add_bid_for_tokens = async bid_for_tokens_data => {
   try {
     let user_add_bid = await User.findOneAndUpdate(
       {
-        public_addresses: {
+        wallet_addresses: {
           $in: [bidder_address]
         }
       },
@@ -525,7 +558,7 @@ module.exports.set_tokens_for_sale = async tokens_for_sale_data => {
   try {
     let user = await User.findOneAndUpdate(
       {
-        public_addresses: {
+        wallet_addresses: {
           $in: [seller_address]
         },
         "tokens.token_address": token_address
@@ -585,7 +618,7 @@ module.exports.update_purchase_token_for_sale = async purchase_token_for_sale_ev
   try {
     let updated_seller = await User.findOneAndUpdate(
       {
-        public_addresses: { $in: [seller_address] }
+        wallet_addresses: { $in: [seller_address] }
       },
       {
         $pull: {
@@ -667,7 +700,7 @@ module.exports.remove_bid_for_tokens = async event_data => {
     // logger.log({ event_data })
     let user_remove_BFT = await User.findOneAndUpdate(
       {
-        public_addresses: {
+        wallet_addresses: {
           $in: [bidder_address]
         },
         "bids_for_tokens.bidder_index": bidder_index,
@@ -734,7 +767,7 @@ module.exports.cancel_tokens_for_sale = async event_data => {
     // logger.log({ event_data })
     let user_tokens_inc = await User.findOneAndUpdate(
       {
-        public_addresses: {
+        wallet_addresses: {
           $in: [seller_address]
         },
         "tokens.token_address": token_address
@@ -811,7 +844,7 @@ module.exports.add_bid_for_tokens_accepted_to_database = async event_data => {
     //also reduce the sellers tokens
     let updated_seller = await findByIdAndUpdate(
       {
-        public_addresses: {
+        wallet_addresses: {
           $in: [seller_address]
         },
         "tokens.token_address": token_address
@@ -851,7 +884,7 @@ module.exports.add_token_purchase = async event_returnValues => {
     });
     var user_updated_token_purchase = await User.findOneAndUpdate(
       {
-        public_addresses: {
+        wallet_addresses: {
           $in: [purchaser]
         },
         "tokens.token_address": token_address
@@ -865,7 +898,7 @@ module.exports.add_token_purchase = async event_returnValues => {
       // logger.log('Ok we try and add the new token obj to the array'.yellow)
       user_updated_token_purchase = await User.findOneAndUpdate(
         {
-          public_addresses: {
+          wallet_addresses: {
             $in: [purchaser]
           }
         },

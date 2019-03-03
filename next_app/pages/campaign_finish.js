@@ -49,6 +49,9 @@ class Campaign_Finish extends React.Component {
   }
 
   async componentDidMount() {
+    if(this.props.user.crowdsale_deployed){
+      Router.push('/campaign-manage')
+    }
     /* Get IP */
     console.log("get IP");
     const signature_resp = await $.get("/signature_data");
@@ -128,7 +131,7 @@ class Campaign_Finish extends React.Component {
   }
   get_balance() {
     this.balance = "Aquiring balance";
-    get_eth_balance(this.props.user.public_addresses[0], resp => {
+    get_eth_balance(this.props.user.wallet_addresses[0], resp => {
       console.log(resp);
       if (resp.err) {
         this.balance = "Error gettign eth balance";
@@ -152,8 +155,7 @@ class Campaign_Finish extends React.Component {
 
   async agree_to_terms(e) {
     const { user_signature, IP } = this.state;
-    const { web3 } = this.props.web3;
-    const _csrf = this.props.csrf;
+
     if (!user_signature || !IP) {
       return toast("You must sign the agreement");
     }
@@ -166,8 +168,8 @@ class Campaign_Finish extends React.Component {
     let has_signed = await sign_terms_and_agreement({
       user_signature,
       IP,
-      web3,
-      _csrf
+      props:this.props
+
     });
     // console.log({has_signed})
     // const { transactionHash, receipt, error } = has_signed;
@@ -185,7 +187,7 @@ class Campaign_Finish extends React.Component {
     // //after we have the info, the user needs to enter a password / verify authority
     // if (this.props.two_factor_auth.wallet_password)
     //   this.verifying_wallet_password = true;
-    // this.props.user.transaction_in_progress = true;
+    // this.props.web3.transaction_in_progress = true;
     // if (this.props.two_factor_auth.wallet_password)
     //   start_spinner("Verifying password");
     // else start_spinner();
@@ -199,11 +201,11 @@ class Campaign_Finish extends React.Component {
     //     stop_spinner();
     //     $(btn).prop("disabled", false);
     //     $("#user_signature").prop("disabled", false);
-    //     this.props.user.transaction_in_progress = false; //two factor auth
+    //     this.props.web3.transaction_in_progress = false; //two factor auth
     //     this.verifying_wallet_password = false; //two factor auth
 
     //     if (resp.err) {
-    //       this.props.user.transaction_in_progress = false;
+    //       this.props.web3.transaction_in_progress = false;
     //       this.props.two_factor_auth.gas_estimate = 0;
     //       this.props.two_factor_auth.wallet_password = "";
     //       console.log("show it?");
@@ -243,7 +245,7 @@ class Campaign_Finish extends React.Component {
     //         }, 0);
     //       } else if (resp.resp.transaction_processing) {
     //         //Password was matched, and we will notify via sockets when done!
-    //         this.props.user.transaction_in_progress = true;
+    //         this.props.web3.transaction_in_progress = true;
     //         //reset two_factor_auth credentials
     //         this.props.two_factor_auth.gas_estimate = undefined;
     //         this.props.two_factor_auth.wallet_password = undefined;
@@ -280,7 +282,7 @@ class Campaign_Finish extends React.Component {
     // }
     // this.transaction_sent = true;
     var btn = e.target;
-    $(btn).prop("disabled", true);
+    // $(btn).prop("disabled", true);
     console.log(this.props);
     console.log(this.props.user_crowdsale);
     const { web3 } = this.props.web3;
@@ -324,7 +326,7 @@ class Campaign_Finish extends React.Component {
     //     this.transaction_sent = false;
     //     console.log("making crowdsale");
     //     console.log(resp);
-    //     this.props.user.transaction_in_progress = false; //two factor auth
+    //     this.props.web3.transaction_in_progress = false; //two factor auth
     //     this.verifying_wallet_password = false; //two factor auth
     //     if (resp.err) {
     //       console.log(resp.err);
@@ -371,7 +373,7 @@ class Campaign_Finish extends React.Component {
     //       } else if (resp.resp.transaction_processing) {
     //         console.log("Transaction is processing");
     //         //Password was matched, and we will notify via sockets when done!
-    //         this.props.user.transaction_in_progress = true;
+    //         this.props.web3.transaction_in_progress = true;
     //         //reset two_factor_auth credentials
     //         this.props.two_factor_auth.gas_estimate = undefined;
     //         this.props.two_factor_auth.wallet_password = undefined;

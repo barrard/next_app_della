@@ -527,7 +527,7 @@ function hide_two_factor_auth_modal() {
 // function get_eth_balance(address, cb) {
 //   console.log(address)
 //   $.get(`/eth_balance/${address}`,
-//     // accounts:this.user.public_addresses[0]//sending an array to keep the loop function on the server incase later i want to loop over more accoutns
+//     // accounts:this.user.wallet_addresses[0]//sending an array to keep the loop function on the server incase later i want to loop over more accoutns
 //     (resp) => {
 //       console.log('main account balance')
 //       cb(resp)

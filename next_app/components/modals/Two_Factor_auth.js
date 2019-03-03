@@ -29,7 +29,7 @@ class Two_Factor_Auth extends React.Component {
   // For two factor auth modal
   transaction_in_progress() {
     if (user) {
-      return this.props.user.transaction_in_progress;
+      return this.props.web3.transaction_in_progress;
     }
   }
   remaining_balance() {
@@ -60,7 +60,7 @@ class Two_Factor_Auth extends React.Component {
   // For two factor auth modal
   transaction_in_progress() {
     if (user) {
-      return this.props.user.transaction_in_progress;
+      return this.props.web3.transaction_in_progress;
     }
   }
   remaining_balance() {

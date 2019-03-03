@@ -37,9 +37,14 @@ export function retry(name, time, fn){
 let count = 0
   let try_again= setInterval(async ()=> {
 console.log(`Running ${name} count = ${count}`)
-count++
+if ( (count > 5)) {
+  console.log(`Clearing retry interval fpr ${name}`)
+  clearInterval(try_again)
+}
+
 let ran;
     try {
+      count++
       ran = await fn()
       console.log({ran})
     

@@ -5,7 +5,7 @@ const formidable = require("formidable");
 const request = require("request");
 const rp = require("request-promise");
 const HOUSE_DATA_SERVER = process.env.HOUSE_DATA_SERVER;
-
+const web3 = require('../services/web3_service.js')
 const Crowdsale = (module.exports = crowdsale_schema);
 
 module.exports.check_id = _id => {
@@ -291,7 +291,7 @@ module.exports.remove_zillow_data = async user_id => {
 
     let saved_crowdsale = await crowdsale.save();
     logger.log("zillow data removed");
-    return saved_crowdsale
+    return saved_crowdsale;
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
@@ -299,98 +299,94 @@ module.exports.remove_zillow_data = async user_id => {
   }
 };
 
-module.exports.get_zillow_data = async(formatted_address)=> {
-    var split_address = formatted_address.split(',')
-    var address = encodeURIComponent(split_address[0])
-    var city = split_address[1]
-    var state_zip = split_address[2]
-    var city_state_zip = encodeURIComponent([city, state_zip].join(' '))
-  
-    logger.log({ address, city_state_zip })
-    const API_SERVER = 'http://localhost:3000'
-    // console.log(`address=${address}&citystatezip=${city_state_zip}`)
-    // let resp = rp(`${API_SERVER}/crowdsale/get_house_data/${address}/${city_state_zip}`)
-    let resp = await module.exports.get_house_data({address,city_state_zip})
-    // if(resp.error)throw error
-    return resp
-  
-  
-}
+module.exports.get_zillow_data = async formatted_address => {
+  var split_address = formatted_address.split(",");
+  var address = encodeURIComponent(split_address[0]);
+  var city = split_address[1];
+  var state_zip = split_address[2];
+  var city_state_zip = encodeURIComponent([city, state_zip].join(" "));
 
-module.exports.lookup_address = async (req, res, next)=>{
-  const place = JSON.parse(req.body.place)
-  logger.log(place)
-    // var street_number, route, locality,region,postal_code,country
-    //google had the address built up in this form, so this is me parsing it
-    /* Moved from client, get the campaign from DB< and update */
-    const crowdsale_id = req.user.crowdsale_id
-    logger.log({crowdsale_id})
-    let user_crowdsale = await Crowdsale.findById(crowdsale_id)
-    logger.log(user_crowdsale)
-    place.address_components.forEach(addr_compont => {
-      let types = addr_compont.types;
-      if (types.indexOf("street_number") != -1) {
-        /* street number */
-        user_crowdsale.street_number = addr_compont.short_name;
-      }
-      if (types.indexOf("route") != -1) {
-        /* route */
-        user_crowdsale.route = addr_compont.short_name;
-      }
-      /* locality */
-      if (types.indexOf("locality") != -1) {
-        user_crowdsale.locality = addr_compont.short_name;
-      }
-      if (types.indexOf("administrative_area_level_1") != -1) {
-        user_crowdsale.region = addr_compont.short_name;
-      }
-      if (types.indexOf("postal_code") != -1) {
-        user_crowdsale.postal_code = addr_compont.short_name;
-      }
-      if (types.indexOf("country") != -1) {
-        user_crowdsale.country = addr_compont.short_name;
-      }
-    });
-    //then i discovered formatted address
-    user_crowdsale.formatted_address = place.formatted_address;
-    user_crowdsale.lat = place.geometry.location.lat;
-    user_crowdsale.lng = place.geometry.location.lng;
+  logger.log({ address, city_state_zip });
+  const API_SERVER = "http://localhost:3000";
+  // console.log(`address=${address}&citystatezip=${city_state_zip}`)
+  // let resp = rp(`${API_SERVER}/crowdsale/get_house_data/${address}/${city_state_zip}`)
+  let resp = await module.exports.get_house_data({ address, city_state_zip });
+  // if(resp.error)throw error
+  return resp;
+};
 
-    logger.log("SAAAAAVVVVEEEEE");
-    await user_crowdsale.save()
-    let resp = await module.exports.get_zillow_data(place.formatted_address);
-
-    logger.log('resp from get zilow')
-    logger.log(resp)
-    // this.save_state = false;
-    // this.auto_save();
-    if (resp.error || !resp.house_data) {
-      logger.log("err no zillow still save");
-      let removed_zillow_data = await Crowdsale.remove_zillow_data(req.user.id);
-      res.json({error:'No data found for this address', removed_zillow_data})
-    } else if(resp.house_data) {
-      let updated_crowdsale = await module.exports.add_zillow_data(req.user._id, resp.house_data)
-      res.json({updated_crowdsale})
-
-
+module.exports.lookup_address = async (req, res, next) => {
+  const place = JSON.parse(req.body.place);
+  logger.log(place);
+  // var street_number, route, locality,region,postal_code,country
+  //google had the address built up in this form, so this is me parsing it
+  /* Moved from client, get the campaign from DB< and update */
+  const crowdsale_id = req.user.crowdsale_id;
+  logger.log({ crowdsale_id });
+  let user_crowdsale = await Crowdsale.findById(crowdsale_id);
+  logger.log(user_crowdsale);
+  place.address_components.forEach(addr_compont => {
+    let types = addr_compont.types;
+    if (types.indexOf("street_number") != -1) {
+      /* street number */
+      user_crowdsale.street_number = addr_compont.short_name;
     }
-  
-}
+    if (types.indexOf("route") != -1) {
+      /* route */
+      user_crowdsale.route = addr_compont.short_name;
+    }
+    /* locality */
+    if (types.indexOf("locality") != -1) {
+      user_crowdsale.locality = addr_compont.short_name;
+    }
+    if (types.indexOf("administrative_area_level_1") != -1) {
+      user_crowdsale.region = addr_compont.short_name;
+    }
+    if (types.indexOf("postal_code") != -1) {
+      user_crowdsale.postal_code = addr_compont.short_name;
+    }
+    if (types.indexOf("country") != -1) {
+      user_crowdsale.country = addr_compont.short_name;
+    }
+  });
+  //then i discovered formatted address
+  user_crowdsale.formatted_address = place.formatted_address;
+  user_crowdsale.lat = place.geometry.location.lat;
+  user_crowdsale.lng = place.geometry.location.lng;
 
-module.exports.get_house_data = async ({address,city_state_zip}) => {
+  logger.log("SAAAAAVVVVEEEEE");
+  await user_crowdsale.save();
+  let resp = await module.exports.get_zillow_data(place.formatted_address);
+
+  logger.log("resp from get zilow");
+  logger.log(resp);
+  // this.save_state = false;
+  // this.auto_save();
+  if (resp.error || !resp.house_data) {
+    logger.log("err no zillow still save");
+    let removed_zillow_data = await Crowdsale.remove_zillow_data(req.user.id);
+    res.json({ error: "No data found for this address", removed_zillow_data });
+  } else if (resp.house_data) {
+    let updated_crowdsale = await module.exports.add_zillow_data(
+      req.user._id,
+      resp.house_data
+    );
+    res.json({ updated_crowdsale });
+  }
+};
+
+module.exports.get_house_data = async ({ address, city_state_zip }) => {
   try {
-
     logger.log({
       address,
       city_state_zip
     });
 
-    
     url = `${HOUSE_DATA_SERVER}/zillow/${address}/${city_state_zip}`;
     logger.log(url);
 
     let house_data = await rp.get(url);
-    logger.log(house_data)
+    logger.log(house_data);
 
     if (!house_data) throw "no body";
     logger.log("Zillow data returned");
@@ -399,7 +395,7 @@ module.exports.get_house_data = async ({address,city_state_zip}) => {
     // let updated_crowdsale = await Crowdsale.add_zillow_data(req.user.id, body);
     // // , (err, ) => {
     // if (!updated_crowdsale) throw err;
-    return ({ house_data });
+    return { house_data };
 
     // res_send(res, {...updated_crowdsale, zillow:body})
     // res_send(res, { resp:'zillow data saved' })
@@ -409,9 +405,9 @@ module.exports.get_house_data = async ({address,city_state_zip}) => {
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
-    return({
+    return {
       error: "No house data found"
-    });
+    };
   }
 };
 
@@ -533,7 +529,8 @@ module.exports.add_zillow_data = async (user_id, _data) => {
       { user_id: user_id },
       {
         zillow_data: { ...house_data }
-      },{new:true}
+      },
+      { new: true }
     );
     if (!updated_crowdsale) throw "Error saving Crowdsale";
     return updated_crowdsale;
@@ -609,26 +606,24 @@ module.exports.add_new_update = async (crowdsale_id, update_data) => {
   }
 };
 
-module.exports.delete_crowdsale_photo = async (req, res, next)=>{
+module.exports.delete_crowdsale_photo = async (req, res, next) => {
   try {
-    const photo = req.body.photo
-  logger.log(`delete this photo ${photo}`)
-  const crowdsale_id = req.user.crowdsale_id
-  let {photos} = await Crowdsale.findByIdAndUpdate(
-    { _id: crowdsale_id },
-    { $pull: { photos: photo } },
-    { new: true });
-  if(!photos)throw 'Error deleting photo'
-  res.json([photos])
+    const photo = req.body.photo;
+    logger.log(`delete this photo ${photo}`);
+    const crowdsale_id = req.user.crowdsale_id;
+    let { photos } = await Crowdsale.findByIdAndUpdate(
+      { _id: crowdsale_id },
+      { $pull: { photos: photo } },
+      { new: true }
+    );
+    if (!photos) throw "Error deleting photo";
+    res.json([photos]);
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
-    res.json({error:err})
+    logger.log("err".bgRed);
+    logger.log(err);
+    res.json({ error: err });
   }
-  
-}
-
-
+};
 
 module.exports.update_is_deployed = async ({
   crowdsale_id,
@@ -647,8 +642,6 @@ module.exports.update_is_deployed = async ({
     logger.log(err);
   }
 };
-
-
 
 module.exports.update_data = async (crowdsale_data, crowdsale_address) => {
   logger.log({ crowdsale_address });
@@ -738,75 +731,38 @@ module.exports.get_homepage_crowdsales = cb => {
     });
 };
 //bug catcher
-module.exports.add_crowdsale_created_to_db = async (
-  event_log,
-  current_block_number,
+module.exports.add_crowdsale_created_to_db = async ({
+  blockchain_crowdsale_data,
+  campaign_address,
+  token_address, wallet_address,
   retry_attempt
-) => {
-  try {
-    logger.log(event_log); //already is the returnedvalues
-    // var event_log = event_log.returnValues
-    const crowdsale_functions = require("../proxy_api_modules/crowdsale_functions.js");
-    const fundraiser_address = event_log.fundraiser_address;
-    const crowdsale_address = event_log.crowdsale_address;
-    const token_address = event_log.token_address;
-    logger.log(' === "Crowdsale_started"'.bgMagenta);
-    logger.log(
-      "Need to build the object, from this list of properties".bgMagenta
-    );
-    var new_crowdsale = {
-      deployed_address: crowdsale_address.toLowerCase(),
-      token_address: token_address.toLowerCase(),
-      owner: fundraiser_address.toLowerCase(),
-      wallet: fundraiser_address.toLowerCase(),
-      last_block_updated: current_block_number,
-      is_deployed: true,
-      block_deployed: current_block_number
-    }; // 7 props above, plus below
-    logger.log({ new_crowdsale });
-    //bug catcher
-    var retry_attempt = retry_attempt || 0;
-    const data_array = [
-      "goal",
-      "rate",
-      "weiRaised",
-      "vault",
-      "openingTime",
-      "name",
-      "symbol",
-      "is_canceled",
-      "goal_reached",
-      "hasClosed",
-      "closingTime",
-      "isFinalized",
-      "check_finalization_time_limit_done" // 7 plus ${data_array.length}
-    ];
-    await Promise.all(
-      data_array.map(async property => {
-        let value = await crowdsale_functions.get(crowdsale_address, property);
-        if (property == "vault")
-          value[property] = value[property].toLowerCase();
-        new_crowdsale = { ...new_crowdsale, ...value };
-      })
-    );
-    logger.log("Lets save this obj".bgMagenta);
-    logger.log(new_crowdsale);
-    //find user with address fundraiser_address
-    let user = await User_Controller.findOneAndUpdate(
-      { public_addresses: { $in: [fundraiser_address.toLowerCase()] } },
-      { crowdsale_deployed: true },
-      { new: true }
-    );
-    if (!user) throw "No user found for this campaign";
-    // logger.log(user)
+}) => {
+  var retry_attempt = retry_attempt || 1
+  const current_block_number = await web3.eth.getBlockNumber
 
-    logger.log(user.crowdsale_id);
+  const crowdsale_data = {
+    deployed_address: campaign_address.toLowerCase(),
+    token_address: token_address.toLowerCase(),
+    owner: fundraiser_address.toLowerCase(),
+    wallet: wallet_address.toLowerCase(),
+    last_block_updated: current_block_number,
+    is_deployed: true,
+    block_deployed: current_block_number,
+    ...blockchain_crowdsale_data
+  }
+
+
+try{
     let crowdsale = await Crowdsale.findOneAndUpdate(
       { _id: user.crowdsale_id },
-      new_crowdsale,
+      crowdsale_data,
       { new: true }
-    );
-  } catch (err) {
+    )
+    
+    return crowdsale
+
+    }
+ catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
     if (retry_attempt <= 2) {
@@ -818,6 +774,8 @@ module.exports.add_crowdsale_created_to_db = async (
       retry_attempt++;
     }
   }
+
+  
 };
 
 module.exports.upload_crowdsale_photos = (req, res, next) => {
@@ -934,22 +892,22 @@ module.exports.init_crowdsale = async (req, res, next) => {
       downpayment
     });
     try {
-      let save_new_crwodale = await new_crowdsale.save();
-      // logger.log(save_new_crwodale)
+      let user_crowdsale = await new_crowdsale.save();
+      // logger.log(user_crowdsale)
       // logger.log('whats happening????????????????/*  */')
-      let updated_user = await User_Controller.updateOne(
+      let updated_user = await User_Controller.findByIdAndUpdate(
         {
           _id: req.user._id
         },
         {
           crowdsale_init: true,
-          crowdsale_id: save_new_crwodale.id
-          // public_addresses: body,//body has aray of public address?
-        }
+          crowdsale_id: user_crowdsale.id
+          // wallet_addresses: body,//body has aray of public address?
+        }, {new:true}
       );
       // req.session.messages.push({'success':"Crowdsale Initiated"})
       res.send({
-        resp: "save_new_crwodale"
+         user_crowdsale, updated_user 
       });
     } catch (err) {
       logger.log("err".bgRed);
@@ -959,33 +917,29 @@ module.exports.init_crowdsale = async (req, res, next) => {
   }
 };
 
-module.exports.save_my_story_update = async (req, res, next)=>{
+module.exports.save_my_story_update = async (req, res, next) => {
   try {
     // logger.log(req.body)
-    logger.log('save_my_story_update')
+    logger.log("save_my_story_update");
     // delete req.body._csrf
-    const {parsed_youtube_link,
-      risk_factors,
-      written_story} = req.body;
+    const { parsed_youtube_link, risk_factors, written_story } = req.body;
     // logger.log(req.user.crowdsale_id)
-    let saved_crowdsale= await Crowdsale.findByIdAndUpdate({
-      _id: req.user.crowdsale_id
-    }, {parsed_youtube_link,
-      risk_factors,
-      written_story}, {
+    let saved_crowdsale = await Crowdsale.findByIdAndUpdate(
+      {
+        _id: req.user.crowdsale_id
+      },
+      { parsed_youtube_link, risk_factors, written_story },
+      {
         new: true
-      })
-      if(!saved_crowdsale)throw "Error saving Campaign update"
-      res.send({ resp: saved_crowdsale })
+      }
+    );
+    if (!saved_crowdsale) throw "Error saving Campaign update";
+    res.send({ resp: saved_crowdsale });
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
+    logger.log("err".bgRed);
+    logger.log(err);
 
     logger.log(err);
-    res.send({ err: 'err updating crowdsale data' })
+    res.send({ err: "err updating crowdsale data" });
   }
-
-
-     
-  
-}
+};

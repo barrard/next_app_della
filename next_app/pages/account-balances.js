@@ -137,7 +137,7 @@ class Account_Balances extends React.Component {
     //two factor auth modal
     var two_factor_auth = JSON.stringify(this.state.two_factor_auth);
     //after we have the info, the user needs to enter a password / verify authority
-    this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.state.two_factor_auth.wallet_password) {
       start_spinner("Verifying password");
       this.state.verifying_wallet_password = true;
@@ -159,10 +159,10 @@ class Account_Balances extends React.Component {
       resp => {
         console.log(resp);
         stop_spinner();
-        this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.state.verifying_wallet_password = false; //two factor auth
         if (resp.err) {
-          this.props.user.transaction_in_progress = false;
+          this.props.web3.transaction_in_progress = false;
           this.state.two_factor_auth.gas_estimate = 0;
           this.state.two_factor_auth.wallet_password = "";
           console.log("show it?");
@@ -200,7 +200,7 @@ class Account_Balances extends React.Component {
             }, 0);
           } else if (resp.resp.transaction_processing) {
             //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
+            this.props.web3.transaction_in_progress = true;
             //reset two_factor_auth credentials
             this.state.two_factor_auth.gas_estimate = undefined;
             this.state.two_factor_auth.wallet_password = undefined;
@@ -225,7 +225,7 @@ class Account_Balances extends React.Component {
     //after we have the info, the user needs to enter a password / verify authority
     if (this.state.two_factor_auth.wallet_password)
       this.state.verifying_wallet_password = true;
-    this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.state.two_factor_auth.wallet_password)
       start_spinner("Verifying password");
     else start_spinner();
@@ -243,11 +243,11 @@ class Account_Balances extends React.Component {
         stop_spinner();
         console.log(resp);
 
-        this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.state.verifying_wallet_password = false; //two factor auth
 
         if (resp.err) {
-          this.props.user.transaction_in_progress = false;
+          this.props.web3.transaction_in_progress = false;
           this.state.two_factor_auth.gas_estimate = 0;
           this.state.two_factor_auth.wallet_password = "";
           console.log("show it?"); //dont show the modal!
@@ -284,7 +284,7 @@ class Account_Balances extends React.Component {
             }, 0);
           } else if (resp.resp.transaction_processing) {
             //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
+            this.props.web3.transaction_in_progress = true;
             //reset two_factor_auth credentials
             this.state.two_factor_auth.gas_estimate = undefined;
             this.state.two_factor_auth.wallet_password = undefined;
@@ -307,7 +307,7 @@ class Account_Balances extends React.Component {
     //two factor auth modal
     var two_factor_auth = JSON.stringify(this.state.two_factor_auth);
     //after we have the info, the user needs to enter a password / verify authority
-    this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.state.two_factor_auth.wallet_password) {
       start_spinner("Verifying password");
       this.state.verifying_wallet_password = true;
@@ -323,18 +323,18 @@ class Account_Balances extends React.Component {
         token_address: token_address,
         token_amount: token_amount,
         wei_amount: this.state.total_price_for_tokens,
-        user_address: this.props.user.public_addresses[0],
+        user_address: this.props.user.wallet_addresses[0],
         two_factor_auth
       },
       resp => {
         console.log(resp);
         stop_spinner();
 
-        this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.state.verifying_wallet_password = false; //two factor auth
         // first check for errors
         if (resp.err) {
-          this.props.user.transaction_in_progress = false;
+          this.props.web3.transaction_in_progress = false;
           this.state.two_factor_auth.gas_estimate = 0;
           this.state.two_factor_auth.wallet_password = "";
           console.log("show it?"); //dont show two factor auth modal
@@ -377,7 +377,7 @@ class Account_Balances extends React.Component {
               key: "transaction_in_progress",
               value: true
             });
-            // this.props.user.transaction_in_progress = true
+            // this.props.web3.transaction_in_progress = true
             //reset two_factor_auth credentials
             this.state.two_factor_auth.gas_estimate = undefined;
             this.state.two_factor_auth.wallet_password = undefined;
@@ -396,7 +396,7 @@ class Account_Balances extends React.Component {
     );
   }
   get_balance_of(token_address) {
-    const user_address = this.props.user.public_addresses[0];
+    const user_address = this.props.user.wallet_addresses[0];
     $.get(`/token_balance_of/${token_address}/${user_address}`, resp => {
       console.log(resp);
       if (resp.resp) {

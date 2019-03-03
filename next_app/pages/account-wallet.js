@@ -21,7 +21,7 @@ import {
   get_all_browser_addresses_and_balances,
   loading,
   stop_loading,
-
+  REMOVE_ADDRESS_FROM_WALLET,
   add_new_account_address,
   set_metamask_wallet,
   set_selected_account,
@@ -37,15 +37,16 @@ class Account_Wallet extends React.Component {
         "0x38389bcec9beda5392e238004b9e9e218e3da7a66961dd5e79130410f4e55595",
       load_wallet_btn_txt: "Load Wallet",
       browser_wallet_in_storage: false,
+      metamask_wallet_is_set:false,
       wallet_password: "",
-      show_metamask: false,
+      show_metamask: true,
       show_browser_wallet: true,
-      show_opera: false,
-      make_in_browser_wallet: true,
+      show_opera: true,
+      make_in_browser_wallet: false,
       connect_metamask_wallet: false,
       connect_opera_wallet: false,
       transactions: [] /* transactions.reverse() */,
-      // main_account: this.props.user.public_addresses[0],
+      // main_account: this.props.user.wallet_addresses[0],
 
       eth_recipient: "0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6",
       // eth_recipient: "0x763D9dD7401266BCEAB676a57935606808083a58",
@@ -60,7 +61,7 @@ class Account_Wallet extends React.Component {
     this.set_selected_account = this.set_selected_account.bind(this);
     this.set_metamask_wallet = this.set_metamask_wallet.bind(this);
     this.set_unlock_browser_wallet = this.set_unlock_browser_wallet.bind(this);
-    this.unlock_account = this.unlock_account.bind(this);
+    this.unlock_wallet = this.unlock_wallet.bind(this);
     this.reset_wallet = this.reset_wallet.bind(this);
     this.test_wallet = this.test_wallet.bind(this);
     this.add_private_key_to_wallet = this.add_private_key_to_wallet.bind(this);
@@ -164,7 +165,7 @@ class Account_Wallet extends React.Component {
     // //after we have the info, the user needs to enter a password / verify authority
     // if (this.state.two_factor_auth.wallet_password)
     //   this.verifying_wallet_password = true;
-    // this.props.user.transaction_in_progress = true;
+    // this.props.web3.transaction_in_progress = true;
     // if (this.state.two_factor_auth.wallet_password)
     //   start_spinner("Verifying password");
     // else start_spinner();
@@ -179,18 +180,18 @@ class Account_Wallet extends React.Component {
     //     two_factor_auth
     //   },
     //   resp => {
-    //     this.props.user.transaction_in_progress = false;
+    //     this.props.web3.transaction_in_progress = false;
     //     stop_spinner();
     //     console.log("send_ether ajax response");
     //     console.log(resp);
     //     $(btn).prop("disabled", false);
     //     $("#ether_val_input").prop("disabled", false);
-    //     this.props.user.transaction_in_progress = false; //two factor auth
+    //     this.props.web3.transaction_in_progress = false; //two factor auth
     //     this.verifying_wallet_password = false; //two factor auth
 
     //     if (resp.err) {
     //       console.log("show it?");
-    //       this.props.user.transaction_in_progress = false;
+    //       this.props.web3.transaction_in_progress = false;
     //       this.state.two_factor_auth.gas_estimate = 0;
     //       this.state.two_factor_auth.wallet_password = "";
     //       show_modal("two_factor_auth_modal");
@@ -227,7 +228,7 @@ class Account_Wallet extends React.Component {
     //         }, 0);
     //       } else if (resp.resp.transaction_processing) {
     //         //Password was matched, and we will notify via sockets when done!
-    //         this.props.user.transaction_in_progress = true;
+    //         this.props.web3.transaction_in_progress = true;
     //         //reset two_factor_auth credentials
     //         this.state.two_factor_auth.gas_estimate = undefined;
     //         this.state.two_factor_auth.wallet_password = undefined;
@@ -303,7 +304,8 @@ class Account_Wallet extends React.Component {
       this.props.dispatch(
         set_has_wallet({
           wallet,
-          has_wallet: true
+          has_wallet: true, 
+          browser_wallet_unlocked:true
         })
       );
       /* Get Ether balance for address */
@@ -388,13 +390,26 @@ class Account_Wallet extends React.Component {
 
   remove_account(address){
     const {web3} = this.props.web3
+    const {browser_wallet_unlocked} = web3
+    const conf = confirm("Are You sure?")
+
+    if(!browser_wallet_unlocked) {
+      toastr.warning('You need to unlock your rowser wallet first')
+      // var wallet_password = prompt('Wallet Password')
+      // console.log(wallet_password)
+      // this.setState({wallet_password})
+      // console.log(this.state.wallet_password)
+      // this.load_wallet()
+    }
     try {
-      const conf = confirm("Are You sure?")
       if(!conf) return
       console.log(address)
       let removed_account = web3.eth.accounts.wallet.remove(address)
       if(!removed_account) return toastr.error(`account ${address} was unable to be removed`)
       toastr.success(`Account ${address} was removed`)
+      this.props.dispatch(
+        REMOVE_ADDRESS_FROM_WALLET(address)
+      )
     } catch (err) {
       console.log('err')
       console.log(err)
@@ -415,7 +430,7 @@ class Account_Wallet extends React.Component {
         this.load_wallet();
       }
       account_obj = web3.eth.accounts.wallet.add(add_private_key);
-      let saved_wallet = web3.eth.accounts.wallet.save("1");
+      let saved_wallet = web3.eth.accounts.wallet.save(this.state.wallet_password);
       // console.log({saved_wallet})
       console.log(account_obj);
       const { address } = account_obj;
@@ -472,13 +487,22 @@ class Account_Wallet extends React.Component {
     }
   }
   async set_metamask_wallet() {
+    const {metamask_wallet_is_set} = this.state
+    if(metamask_wallet_is_set) return
     console.log("set_metamask_wallet");
     try {
+      const { web3, has_metamask_wallet } = {...this.props.web3};
+      console.log(this.props.web3.has_metamask_wallet)
+      console.log(this.props.web3.has_metamask_wallet)
+      console.log(this.props.web3.has_metamask_wallet)
+      console.log(this.props.web3.has_metamask_wallet)
+      console.log(this.props.web3.has_metamask_wallet)
+      if (this.props.web3.has_metamask_wallet) throw "Already has_metamask_wallet";
       const accounts = await ethereum.enable();
-      const { web3, has_metamask_wallet } = this.props.web3;
-      if (has_metamask_wallet) throw "Already has_metamask_wallet";
       this.props.dispatch(set_metamask_wallet(web3, accounts[0]));
+      this.setState({metamask_wallet_is_set:true})
       // get_all_account_balances(web3, account_addresses)
+      return
     } catch (err) {
       console.log("err");
       console.log(err);
@@ -488,8 +512,8 @@ class Account_Wallet extends React.Component {
   set_unlock_browser_wallet() {
     console.log("set_unlock_browser_wallet");
   }
-  unlock_account() {
-    console.log("unlock_account");
+  unlock_wallet() {
+    console.log("unlock_wallet");
     const { wallet_password } = this.state;
     console.log({ wallet_password });
     this.load_wallet();
@@ -507,12 +531,34 @@ class Account_Wallet extends React.Component {
               </div>
               <h1>Wallet</h1>
               <Edit_Wallet_Buttons
+                has_browser_wallet={this.props.web3.has_browser_wallet}
+                set_make_in_browser_wallet={()=>this.setState({make_in_browser_wallet:!this.state.make_in_browser_wallet})}
+                browser_wallet_unlocked={this.props.web3.browser_wallet_unlocked}
+                metamask_wallet_is_set={this.props.web3.has_metamask_wallet}
                 set_matamask={this.set_metamask_wallet}
                 unlock_wallet={this.set_unlock_browser_wallet}
                 reset_wallet={this.reset_wallet}
                 test_wallet={this.test_wallet}
                 // add_private_key_to_wallet={this.add_private_key_to_wallet}
               />
+                                                    {/* If choose to make in browser wallet */}
+                  <Fade_Left show={this.state.make_in_browser_wallet}>
+                    
+                          <Create_in_browser_wallet
+                            browser_wallet={
+                              this.state.browser_wallet_in_storage
+                            }
+                            pw={this.state.pw}
+                            pw2={this.state.pw2}
+                            random_text={this.state.random_text}
+                            handle_input={this.handle_input}
+                            create_wallet={this.create_wallet}
+                            wallet_password={this.wallet_password}
+                            load_wallet={this.load_wallet}
+                            load_wallet_btn_txt={this.state.load_wallet_btn_txt}
+                          />
+                    
+                      </Fade_Left>
               <br />
               <br />
               <Account_Menu has_wallet={this.props.web3.has_wallet} />
@@ -533,6 +579,7 @@ class Account_Wallet extends React.Component {
                       {/* Create browser Wallet */}
                       <div className="row">
                         <Wallet_Options
+                          set_matamask={this.set_metamask_wallet}
                           select={this.set_wallet_option}
                           reset={this.reset_wallet_options}
                           show_metamask={this.state.show_metamask}
@@ -541,29 +588,12 @@ class Account_Wallet extends React.Component {
                         />
                       </div>
 
-                      {/* If choose to make in browser wallet */}
-                      <Fade_Left show={this.state.make_in_browser_wallet}>
-                        {this.state.make_in_browser_wallet && (
-                          <Create_in_browser_wallet
-                            browser_wallet={
-                              this.state.browser_wallet_in_storage
-                            }
-                            pw={this.state.pw}
-                            pw2={this.state.pw2}
-                            random_text={this.state.random_text}
-                            handle_input={this.handle_input}
-                            create_wallet={this.create_wallet}
-                            wallet_password={this.wallet_password}
-                            load_wallet={this.load_wallet}
-                            load_wallet_btn_txt={this.state.load_wallet_btn_txt}
-                          />
-                        )}
-                      </Fade_Left>
+  
 
                       {/* Look for metamask */}
                       {this.state.connect_metamask_wallet && (
                         /* Should have ethereum object available */
-                        <Connect_Metamask reset={this.reset_wallet_options} />
+                        <Connect_Metamask set_matamask={this.set_metamask_wallet} reset={this.reset_wallet_options} />
                       )}
                     </div>
                   </Fade_Left>
@@ -585,6 +615,8 @@ class Account_Wallet extends React.Component {
                     />
                   </Fade_Left>
 
+
+
                   {/* </transition> */}
                 </div>
               </div>
@@ -603,7 +635,7 @@ class Account_Wallet extends React.Component {
           />
 
           <Unlock_Browsar_Wallet_Modal
-            unlock_account={this.unlock_account}
+            unlock_wallet={this.unlock_wallet}
             handle_input={this.handle_input}
             wallet_password={this.wallet_password}
           />

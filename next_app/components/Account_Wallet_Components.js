@@ -8,26 +8,30 @@ const Type_Badge = ({ type }) => {
   return <span className={`badge badge-${color}`}>{type}</span>;
 };
 
-export const Connect_Metamask = ({ reset, status }) => {
+export const Connect_Metamask = ({ reset, status, set_matamask }) => {
   console.log("CONNECT METTMASK");
   if (!window.ethereum) {
     alert("Not found");
     return <div>NOT FOUND</div>;
   } else {
-    <div>{status || "requesting...."}</div>;
+    set_matamask()
+    return (<div>{status || "requesting...."}</div>);
   }
 };
 
 export const Edit_Wallet_Buttons = ({
-  test_wallet,
-  reset_wallet,
-  // add_private_key_to_wallet,
+  metamask_wallet_is_set,
+  browser_wallet_unlocked,
+  set_make_in_browser_wallet,
   set_matamask,
+  test_wallet,
   unlock_wallet,
-  unlock_account
+  unlock_account,
+  has_browser_wallet
 }) => {
   return (
     <>
+      {!metamask_wallet_is_set &&
       <button
         onClick={set_matamask}
         type="button"
@@ -36,7 +40,8 @@ export const Edit_Wallet_Buttons = ({
         // data-target="#add_account_key_modal"
       >
         Metamask
-      </button>
+      </button>}
+      {!browser_wallet_unlocked &&
       <button
         onClick={unlock_wallet}
         type="button"
@@ -45,7 +50,8 @@ export const Edit_Wallet_Buttons = ({
         data-target="#unlock_wallet_modal"
       >
         Unlock Browser Wallet
-      </button>
+      </button>}
+      {browser_wallet_unlocked &&
       <button
         type="button"
         className="btn btn-primary"
@@ -53,12 +59,13 @@ export const Edit_Wallet_Buttons = ({
         data-target="#add_account_key_modal"
       >
         Add Account
-      </button>
+      </button>}
 
-      <button onClick={reset_wallet} type="button" className="btn btn-danger">
-        Reset
-      </button>
-      <button onClick={test_wallet} type="button" className="btn btn-danger">
+      {!has_browser_wallet &&
+      <button onClick={set_make_in_browser_wallet} type="button" className="btn btn-primary">
+        Create Browser Wallet
+      </button>}
+       {/*<button onClick={test_wallet} type="button" className="btn btn-danger">
         TEST
       </button>
       <button
@@ -67,7 +74,7 @@ export const Edit_Wallet_Buttons = ({
         className="btn btn-primary"
       >
         unlock
-      </button>
+      </button> */}
     </>
   );
 };

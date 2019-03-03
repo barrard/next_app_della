@@ -1,16 +1,25 @@
-import { UPDATE_USER_PROFILE } from '../../redux/store.js'
+import { UPDATE_USER_PROFILE } from "../../redux/store.js";
+import { toastr } from "react-redux-toastr";
+import Router from "next/router";
 
-export async function run_transaction({web3, fn, to, value, _csrf}){
-
-  let default_account = web3.eth.defaultAccount
-  console.log(default_account)
+export async function run_transaction({
+  web3,
+  fn,
+  to,
+  value,
+  _csrf,
+  dispatch
+}) {
+  let default_account = web3.eth.defaultAccount;
+  console.log(default_account);
   const tx_data = {
-    from:default_account,
+    from: default_account,
     to: to,
     value,
     data: fn.encodeABI()
   };
-  if(!default_account)return toastr.error('Need to set an account')
+  if (!default_account) return toastr.error("Need to set an account");
+  /* 6043924 gas needed to deploy a campaign, this has been giving me errors */
   // nonce, //default is web3.eth.getTransactionCount().
   // chainId, // default will use web3.eth.net.getId().
   // to, //The recevier of the transaction, can be empty when deploying a contract.
@@ -18,52 +27,134 @@ export async function run_transaction({web3, fn, to, value, _csrf}){
   // value, //The value of the transaction in wei.
   // gasPrice //default web3.eth.getGasPrice
   // console.log(tx_data)
-  const gas = await web3.eth.estimateGas(tx_data );
-  console.log({gas})
-  // tx_data.gas=gas + (gas*.05)//adding 5% to gas becauase deploy campaign needs it smh
-  tx_data.gas=gas
+  const gas = await web3.eth.estimateGas(tx_data);
+  console.log({ gas });
+  // tx_data.gas=Math.ceil(gas + (gas*.05))//adding 5% to gas becauase deploy campaign needs it smh
+  tx_data.gas = gas;
   const chainId = await web3.eth.net.getId();
-  tx_data.gasPrice = await web3.eth.getGasPrice()
+  tx_data.gasPrice = await web3.eth.getGasPrice();
   tx_data.nonce = await web3.eth.getTransactionCount(default_account);
-  tx_data.chainId = chainId
+  tx_data.chainId = chainId;
 
-  console.log(tx_data)
-  const transaction_obj = {...tx_data}
-  console.log({transaction_obj})
+  console.log(tx_data);
+  const transaction_obj = { ...tx_data };
+  console.log({ transaction_obj });
 
+  dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: true });
+  dispatch({
+    type: "LOADING",
+    flag: true,
+    message: "Sending Transaction"
+  });
 
-  await fn
-  .send(
-    transaction_obj
-  )
-  .on('transactionHash', async (transactionHash)=> {
-    console.log(transactionHash)
-    /* TODO possible push these to server, or save somewehre, local storage? */
-    const resp = await $.post('/add_transactionHash_to_account', {
-      transactionHash, default_account, _csrf
+  let transactionHash;
+  fn.send(transaction_obj)
+    .on("transactionHash", async transactionHash => {
+      transactionHash = transactionHash;
+      console.log(transactionHash);
+      /* TODO possible push these to server, or save somewehre, local storage? */
+      await $.post("/add_transactionHash_to_account", {
+        transactionHash,
+        default_account,
+        _csrf
+      });
+      dispatch({
+        type: "LOADING",
+        flag: false
+      });
+      // console.log({resp})
+      /* Metamask will give me this hash, but not ell me when its mined */
+      /* Need to check if wallet type = metamask */
+      /* If it is, set interval to check for mined transaction hash */
+      /* TODO */
     })
-    console.log({resp})
-    // return {transactionHash}
-  })
 
-  .on('receipt', async receipt => {
-    console.log( receipt)
-    const resp = await $.post('/add_receipt_to_account', {
-      receipt, default_account, _csrf
+    .on("receipt", async receipt => {
+      dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: false });
+
+      console.log(receipt);
+      /* DECIDED NOT TO DO< BUT SAVING :P */
+      // var receipt = JSON.stringify(receipt)
+      // const resp = await $.post('/add_receipt_to_account', {
+      //   receipt, default_account, _csrf
+      // }, {dataType:'json'})
+      // console.log({resp})
+      update_ui_based_on_events({ receipt, dispatch, _csrf });
+      /* TODO add a large switch statement  */
+      /* here to catch events and update UI accordingly */
+      return { receipt };
     })
-    console.log({resp})
-    /* TODO add a large switch statement  */
-    /* here to catch events and update UI accordingly */
-    // return {receipt}
-  })
-  .on('error', error => {
-    console.log( error)
-    // return {error}
-  })
+    .on("error", (error) => {
+      dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: false });
+      /* No need to await, we dont care for response */
+      // $.post('/add_failed_transactionHash_to_account', {
+      //   transactionHash, default_account, _csrf
+      // })
+      dispatch({
+        type: "LOADING",
+        flag: false
+      });
+      if(error.message)toastr.error(`${error.message}`)
+      else toastr.error(`Sorry an error occured`)
+      // console.log((error.split(' ')));
+      // console.log(error.Error);
+      console.log(error);
 
-
+      console.log(error.message);
+      /* Errors some times not enough gas, so retry with little more gas? */
+      // return {error}
+    });
 }
 
-function parse_receipt({receipt, web3}){
-  let {events} = receipt
+function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
+  let { events } = receipt;
+  for (let key in events) {
+    /* Terms_and_agreement_signed */
+    switch (key) {
+      case "Campaign_Deployed":
+        set_campaign_deployed_flag({ _csrf, receipt });
+        dispatch(
+          UPDATE_USER_PROFILE({
+            key: "crowdsale_deployed",
+            value: true
+          })
+        );
+        break;
+      case "Terms_and_agreement_signed":
+        return dispatch(
+          UPDATE_USER_PROFILE({
+            key: "signed_terms_and_agreement",
+            value: true
+          })
+        );
+    }
+  }
+}
+
+async function set_campaign_deployed_flag({ _csrf, receipt }) {
+  console.log(deployed_campaign_data);
+  const { transactionHash, blockNumber, events } = receipt;
+  const deployed_campaign_data = events.Campaign_Deployed.returnValues;
+
+  const {
+    campaign_address,
+    token_address,
+    wallet_address
+  } = deployed_campaign_data;
+  let resp = await $.post("/user/set_campaign_deployed", {
+    campaign_address,
+    token_address,
+    wallet_address,
+    _csrf,
+    transactionHash,
+    blockNumber
+  });
+  if (resp.err) {
+    toastr.error(resp.err);
+    console.log(`ERROR set_campaign_deployed_flag ${resp.err}`);
+  } else {
+    console.log(resp);
+    /* Need to get the user_crowdsale data resp.user_crowdsale? */
+    Router.push("/campaign_manage");
+  }
 }

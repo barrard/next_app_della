@@ -1,4 +1,4 @@
-const Unlock_Browsar_Wallet_Modal = ({ unlock_account, handle_input, wallet_password }) => (
+const Unlock_Browsar_Wallet_Modal = ({ unlock_wallet, handle_input, wallet_password }) => (
   <div
     className="modal fade"
     id="unlock_wallet_modal"
@@ -37,7 +37,7 @@ const Unlock_Browsar_Wallet_Modal = ({ unlock_account, handle_input, wallet_pass
         </div>
         <div className="modal-footer">
           <button
-            onClick={unlock_account}
+            onClick={unlock_wallet}
             data-dismiss="modal"
             className="btn btn-primary"
           >

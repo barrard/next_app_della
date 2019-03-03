@@ -162,7 +162,7 @@ class Contracts extends React.Component {
     //two factor auth modal
     var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
     //after we have the info, the user needs to enter a password / verify authority
-    this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.props.two_factor_auth.wallet_password) {
       start_spinner("Verifying password");
       this.verifying_wallet_password = true;
@@ -187,7 +187,7 @@ class Contracts extends React.Component {
         enable_ui($("#total_token_bid_input"));
         enable_ui($("#total_ether_bid_input"));
         enable_ui($("#create_bid_btn"));
-        this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.verifying_wallet_password = false; //two factor auth
 
         // first check for errors
@@ -231,7 +231,7 @@ class Contracts extends React.Component {
             }, 0);
           } else if (resp.resp.transaction_processing) {
             //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
+            this.props.web3.transaction_in_progress = true;
             //reset two_factor_auth credentials
             this.props.two_factor_auth.gas_estimate = undefined;
             this.props.two_factor_auth.wallet_password = undefined;
@@ -349,7 +349,7 @@ class Contracts extends React.Component {
     //two factor auth modal
     var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
     //after we have the info, the user needs to enter a password / verify authority
-    this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.props.two_factor_auth.wallet_password) {
       start_spinner("Verifying password");
       this.verifying_wallet_password = true;
@@ -364,17 +364,17 @@ class Contracts extends React.Component {
         ...bid_for_token_data,
         _csrf,
         two_factor_auth,
-        user_address: this.props.user.public_addresses[0]
+        user_address: this.props.user.wallet_addresses[0]
       },
       resp => {
         console.log(resp);
         stop_spinner();
 
-        this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.verifying_wallet_password = false; //two factor auth
         // first check for errors
         if (resp.err) {
-          this.props.user.transaction_in_progress = false;
+          this.props.web3.transaction_in_progress = false;
           this.props.two_factor_auth.gas_estimate = 0;
           this.props.two_factor_auth.wallet_password = "";
           console.log("show it?"); //dont show two factor auth modal
@@ -413,7 +413,7 @@ class Contracts extends React.Component {
             }, 0);
           } else if (resp.resp.transaction_processing) {
             //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
+            this.props.web3.transaction_in_progress = true;
             //reset two_factor_auth credentials
             this.props.two_factor_auth.gas_estimate = undefined;
             this.props.two_factor_auth.wallet_password = undefined;
@@ -439,7 +439,7 @@ class Contracts extends React.Component {
     //two factor auth modal
     var two_factor_auth = JSON.stringify(this.props.two_factor_auth);
     //after we have the info, the user needs to enter a password / verify authority
-    this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.props.two_factor_auth.wallet_password) {
       start_spinner("Verifying password");
       this.verifying_wallet_password = true;
@@ -457,12 +457,12 @@ class Contracts extends React.Component {
       resp => {
         console.log(resp);
         stop_spinner();
-        this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.verifying_wallet_password = false; //two factor auth
         // first check for errors
         if (resp.err) {
           // show_modal('bid_for_tokens_modal')
-          this.props.user.transaction_in_progress = false;
+          this.props.web3.transaction_in_progress = false;
           this.props.two_factor_auth.gas_estimate = 0;
           this.props.two_factor_auth.wallet_password = "";
           console.log("show it?"); //dont show two factor auth modal
@@ -501,7 +501,7 @@ class Contracts extends React.Component {
             }, 0);
           } else if (resp.resp.transaction_processing) {
             //Password was matched, and we will notify via sockets when done!
-            this.props.user.transaction_in_progress = true;
+            this.props.web3.transaction_in_progress = true;
             //reset two_factor_auth credentials
             this.props.two_factor_auth.gas_estimate = undefined;
             this.props.two_factor_auth.wallet_password = undefined;

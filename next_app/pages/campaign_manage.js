@@ -86,7 +86,7 @@ class CAmpaign_Manage extends React.Component {
     }
 
     //TODO this should be on the layout page??
-    // get_eth_balance(this.props.user.public_addresses[0], (eth_balance) => {
+    // get_eth_balance(this.props.user.wallet_addresses[0], (eth_balance) => {
     //   if (eth_balance.err) {
     //     this.balance = 'Error gettign eth balance'
     //   } else {
@@ -261,7 +261,7 @@ class CAmpaign_Manage extends React.Component {
     //after we have the info, the user needs to enter a password / verify authority
     if (this.props.two_factor_auth.wallet_password)
       this.verifying_wallet_password = true;
-    this.this.props.user.transaction_in_progress = true;
+    this.props.web3.transaction_in_progress = true;
     if (this.props.two_factor_auth.wallet_password)
       start_spinner("Verifying password");
     else start_spinner();
@@ -279,7 +279,7 @@ class CAmpaign_Manage extends React.Component {
         this.transaction_sent = false;
         console.log(resp);
 
-        this.this.props.user.transaction_in_progress = false; //two factor auth
+        this.props.web3.transaction_in_progress = false; //two factor auth
         this.verifying_wallet_password = false; //two factor auth
 
         if (!resp.err && resp.resp) {
@@ -311,7 +311,7 @@ class CAmpaign_Manage extends React.Component {
             }, 0);
           } else if (resp.resp.transaction_processing) {
             //Password was matched, and we will notify via sockets when done!
-            this.this.props.user.transaction_in_progress = true;
+            this.props.web3.transaction_in_progress = true;
             //reset two_factor_auth credentials
             this.props.two_factor_auth.gas_estimate = undefined;
             this.props.two_factor_auth.wallet_password = undefined;

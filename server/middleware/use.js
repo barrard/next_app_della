@@ -14,6 +14,7 @@ const helper = require('./helper.js')
 module.exports = (app, next_app) => {
   const {router} = require('../routes/AppRouter')(next_app)
   const {crowdsale_router} = require('../routes/Crowdsale_Router.js')(next_app)
+  const {user_router} = require('../routes/User_Router.js')(next_app)
 
   app.use(helmet());
   app.use((req, res, next)=>{
@@ -172,6 +173,7 @@ app.use((err, req, res, next)=> {
 
   app.use(router)
   app.use('/crowdsale', crowdsale_router)
+  app.use('/user', user_router)
   // app.use((req, res, next)=>{
   //   logger.log('res.checkBody9')
   //   next()

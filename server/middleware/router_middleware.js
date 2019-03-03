@@ -1,4 +1,8 @@
 const User = require('../controllers/User_Controller.js')
+
+function handle_error(err, res, msg){
+  res.send({err:msg})
+}
 module.exports = {
    ensure_crowdsale_owner(req, res, next) {
     const crowdsale_id = req.user.crowdsale_id
@@ -59,7 +63,7 @@ module.exports = {
       _id: req.user.id
     }, (err, user) => {
       if (err) {
-        handle_error(err, res, 'Sorry an error occured....') //TODO handdle_error
+        handle_error(err, res, 'Sorry an error occured....')
       } else {
         if (!user.crowdsale_deployed) {
           next()

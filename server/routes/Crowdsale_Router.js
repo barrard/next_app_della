@@ -80,6 +80,6 @@ class Crowdsale_Router {
   }
 }
 
-const crowdsale_Router = new Crowdsale_Router();
+// const crowdsale_Router = new Crowdsale_Router();
 
 module.exports = next_app => new Crowdsale_Router(next_app);

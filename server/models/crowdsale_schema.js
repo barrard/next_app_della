@@ -24,7 +24,7 @@ const Crowdsale_schema = mongoose.Schema({
   wallet: { type: String, default: '0x0000000000000000000000000000' },                               //5
   rate: { type: String, default: '100000000000000000' },                                 //6
   weiRaised: { type: String, default: '100000000000000000' },                            //7
-  vault: { type: String, default: '0x0000000000000000000000000000' },                                //8
+  escrow_address: { type: String, default: '0x0000000000000000000000000000' },                                //8
   symbol: { type: String, default: 'QAltFi' },                               //9
   openingTime: Number,                          //10  
   closingTime: Number,                          //11
@@ -32,7 +32,7 @@ const Crowdsale_schema = mongoose.Schema({
   goal_reached: Boolean,                        //13
   is_canceled: { type: Boolean, default: false },                          //14
   hasClosed: { type: Boolean, default: false },                            //15    
-  isFinalized: { type: Boolean, default: false },                          //16
+  finalized: { type: Boolean, default: false },                          //16
   check_finalization_time_limit_done: { type: Boolean, default: false },  //17
   transaction: { type: String, default: '' },
   contract_type: { type: String, default: 'Long term Contract' },

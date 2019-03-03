@@ -63,15 +63,24 @@ class Start_Campaign extends React.Component {
         if (resp.err) {
           stop_spinner();
 
-          console.log("errrrors init crowdsale");
+          console.log("errors init crowdsale");
           resp.err.forEach(err => {
             toastr.error(err.msg)
           });
-        } else if (resp.resp) {
+        } else if (resp.user_crowdsale && resp.updated_user) {
+          
+          const {user_crowdsale, updated_user} = resp
           console.log("success init crowdsale");
+
           toastr.success('Initialized Crowdsale')
           toastr.success('Redirecting to Edit Campaign Page')
-
+          this.props.dispatch({
+            type: 'SET_USER_CROWDSALE', user_crowdsale
+          })
+          this.props.dispatch({
+            type:"SET_USER", user:{...updated_user}
+          })
+          
           setTimeout(() => {
             Router.push('/campaign_property');
           }, 3000);
