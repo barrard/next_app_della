@@ -1312,7 +1312,7 @@ body {
   -webkit-animation: spin 1s ease-in-out infinite;
 }
 
-.img-remove-spinner-overlay {
+/* .img-remove-spinner-overlay {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1353,7 +1353,7 @@ body {
   to {
     -webkit-transform: rotate(360deg);
   }
-}
+} */
 
 @keyframes fadeIn {
   from {

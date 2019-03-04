@@ -2,11 +2,17 @@ import React from "react";
 import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
+import Link from "next/link";
+import moment from "moment";
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 
-import { Short_Address, Click_To_Copy } from "../components/small_ui_items.js";
+import {
+  Short_Address,
+  Click_To_Copy,
+  Formatted_Date_Time
+} from "../components/small_ui_items.js";
 
 class CAmpaign_Manage extends React.Component {
   constructor(props) {
@@ -27,7 +33,8 @@ class CAmpaign_Manage extends React.Component {
       token_transfer_events: "",
       days_left: "",
       hours_left: "",
-      minutes_left: ""
+      minutes_left: "",
+      crowdsale_has_ended: false
       //two_factor_auth
       // balance: 0,//if not already present....
       // transaction_processing: false,
@@ -50,15 +57,22 @@ class CAmpaign_Manage extends React.Component {
       //   }
       // },
     };
-
-    this.activate_update_title = this.activate_update_title.bind(this)
-    this.activate_update_text = this.activate_update_text.bind(this)
-    this.update_title_long_enough = this.update_title_long_enough.bind(this)
-    this.update_text_long_enough = this.update_text_long_enough.bind(this)
-    
+    this.add_new_update = this.add_new_update.bind(this);
+    this.delete_photo = this.delete_photo.bind(this);
+    this.handle_img_upload = this.handle_img_upload.bind(this);
+    this.activate_update_title = this.activate_update_title.bind(this);
+    this.activate_update_text = this.activate_update_text.bind(this);
+    this.update_title_long_enough = this.update_title_long_enough.bind(this);
+    this.update_text_long_enough = this.update_text_long_enough.bind(this);
   }
 
   componentDidMount() {
+    setTimeout(()=>{
+      console.log(this.props)
+      const {web3} = this.props.web3
+      console.log(web3)
+      console.log(web3.utils.toBN(11111111111))
+    }, 3000)
     // socket.on('notification', (data) => {
     //   if (data.transaction_type == "Campaign Finalized") {
     //     this.props.user_crowdsale.isFinalized = true
@@ -73,15 +87,21 @@ class CAmpaign_Manage extends React.Component {
     }
 
     //check time
-    //TODO we have react Moment somewhere
+
     var close = new moment(this.props.user_crowdsale.closingTime * 1000);
     var now = new moment();
+
     if (close > now) {
       var data = moment.duration(close.diff(now));
-      this.state.days_left = data._data.days;
-      this.state.hours_left = data._data.hours;
-      this.state.minutes_left = data._data.minutes;
+      this.setState({
+        days_left: data._data.days,
+        hours_left: data._data.hours,
+        minutes_left: data._data.minutes
+      });
     } else {
+      this.setState({
+        crowdsale_has_ended: true
+      });
       console.log("THIS IS OVER!!");
     }
 
@@ -129,7 +149,7 @@ class CAmpaign_Manage extends React.Component {
     handle_img_upload(
       this.props.csrf,
       event.target,
-      "/upload_crowdsale_photos",
+      "/crowdsale/upload_crowdsale_photos",
       photos_array => {
         console.log(photos_array);
         if (photos_array.img_processing) {
@@ -148,7 +168,7 @@ class CAmpaign_Manage extends React.Component {
           console.log("phot array");
           this.props.dispatch({
             type: "UPDATE_CROWDSALE",
-            key: photos,
+            key: "photos",
             value: photos_array
           });
           this.setState({
@@ -163,23 +183,25 @@ class CAmpaign_Manage extends React.Component {
 
   delete_photo(photo, index) {
     console.log(photo);
+    // $(`img[src="${photo}"]`)
+    //   .parent()
+    //   .addClass("img-remove-spinner-overlay");
     const ask = confirm("Are you sure you want to delete this photo");
-    $(`img[src="${photo}"]`)
-      .parent()
-      .addClass("img-remove-spinner-overlay");
+
     if (ask) {
       console.log("Delete " + photo);
       ajax_delete_photo(
-        photo, this.props.csrf,
+        photo,
+        this.props.csrf,
         "/crowdsale/delete_crowdsale_photo",
         returned_photo_array => {
           if (returned_photo_array.err) {
             console.log("error deleteing photo");
           } else {
+            console.log(returned_photo_array);
             this.props.dispatch({
-              type: "UPDATE_CROWDSALE",
-              key: photos,
-              value: returned_photo_array
+              type: "SET_CROWDSALE_PHOTOS",
+              photos_array: [...returned_photo_array]
             });
             console.log(returned_photo_array);
             // manage_vue.crowdsale.photos.splice(index, 1)
@@ -212,7 +234,7 @@ class CAmpaign_Manage extends React.Component {
     };
     console.log(data);
     $.post(
-      "/add_new_update",
+      "/crowdsale/add_new_update",
       { data, _csrf: this.props.csrf },
 
       // author_id: this.this.props.user._id,
@@ -227,10 +249,12 @@ class CAmpaign_Manage extends React.Component {
           console.log(resp);
           this.state.parsed_updates[0] = data;
           toastr.success("Comment Submited!");
-          this.setState({ new_update_text: "" });
-          this.setState({ new_update_title: "" });
-          this.setState({ update_title_active: false });
-          this.setState({ update_text_active: false });
+          this.setState({
+            new_update_text: "",
+            new_update_title: "",
+            update_title_active: false,
+            update_text_active: false
+          });
         }
       }
     );
@@ -353,8 +377,8 @@ class CAmpaign_Manage extends React.Component {
       <Main_Layout>
         {/* <link rel="stylesheet" href="/vendor/treant-js-master/Treant.css"> */}
         <div className="container-fluid">
-        <br/>
-        <br/>
+          <br />
+          <br />
           <div className="row">
             <div className="col-sm-12 center-text">
               <h1>Manage Camapaign</h1>
@@ -365,23 +389,27 @@ class CAmpaign_Manage extends React.Component {
               <div className="row">
                 <div className="col-sm-6">
                   <h4>Campaign Address</h4>
-                  <a href={`/campaign/${this.props.user_crowdsale._id}`}>
-                    <p className="hidden-off-screen" id="crowdsale_address">
-                      {this.props.user_crowdsale.deployed_address}
-                    </p>
-                    <h6
-                      title={this.props.user_crowdsale.deployed_address}
-                      className="mt-2 ml-2"
-                    >
-                      <Short_Address
-                        address={this.props.user_crowdsale.deployed_address}
-                      />
-                    </h6>
-                  </a>
+                  <Link
+                    href={`
+                  /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
+                    as={`/campaign-view/${this.props.user_crowdsale._id}`}
+                  >
+                    <a>
+                      <p className="hidden-off-screen" id="crowdsale_address">
+                        {this.props.user_crowdsale.deployed_address}
+                      </p>
+                      <h6
+                        title={this.props.user_crowdsale.deployed_address}
+                        className="mt-2 ml-2"
+                      >
+                        <Short_Address
+                          address={this.props.user_crowdsale.deployed_address}
+                        />
+                      </h6>
+                    </a>
+                  </Link>
                   <span>
-                  <Click_To_Copy 
-                    el_id={"crowdsale_address"}
-                  />
+                    <Click_To_Copy el_id={"crowdsale_address"} />
 
                     {/* <button
                       onClick={()=>this.copy('crowdsale_address')}
@@ -393,7 +421,10 @@ class CAmpaign_Manage extends React.Component {
                 </div>
                 <div className="col-sm-6">
                   <h4>Token Address</h4>
-                  <a href={`/campaign/${this.props.user_crowdsale._id}`}>
+                  <Link href={`
+                  /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
+                    as={`/campaign-view/${this.props.user_crowdsale._id}`}>
+                  <a >
                     <p className="hidden-off-screen" id="token_address">
                       {this.props.user_crowdsale.token_address}
                     </p>
@@ -406,10 +437,9 @@ class CAmpaign_Manage extends React.Component {
                       />
                     </h6>
                   </a>
+                  </Link>
                   <span>
-                  <Click_To_Copy 
-                    el_id={"token_address"}
-                  />
+                    <Click_To_Copy el_id={"token_address"} />
                     {/* <button
                       onClick={()=>this.copy('token_address')}
                       className="btn btn-sm copy-address-btn"
@@ -455,7 +485,8 @@ class CAmpaign_Manage extends React.Component {
                       </a>
                     </p>
                     Percent to goal: %
-                    {(this.props.user_crowdsale.weiRaised / this.props.user_crowdsale.goal) *
+                    {(this.props.user_crowdsale.weiRaised /
+                      this.props.user_crowdsale.goal) *
                       100}
                     {!this.props.user_crowdsale.hasClosed && (
                       <div className="row ">
@@ -787,40 +818,46 @@ class CAmpaign_Manage extends React.Component {
                 {this.state.main_gallery_img && (
                   <img
                     className=" main-gallery-item"
-                    src={`/crowdsale_photos/${this.state.main_gallery_img}`}
+                    src={`/static/crowdsale_photos/${
+                      this.state.main_gallery_img
+                    }`}
                     alt=""
                   />
                 )}
               </div>
               <div className="col-sm-4 overflow-y gallery inner-shadow">
-                {this.props.user_crowdsale.photos.map((photo, key) => (
-                  <div className="card relative gallery_img ">
-                    <div className="edit-box">
-                      <button
-                        onClick={() => this.delete_photo(photo, key)}
-                        className="btn btn-sm btn-danger"
-                      >
-                        X
-                      </button>
-                    </div>
-                    {!isNaN(photo) && (
+                {this.props.user_crowdsale.photos.length > 0 && (
+                  <>
+                    {this.props.user_crowdsale.photos.map((photo, key) => (
+                      <div className="card relative gallery_img" key={key}>
+                        <div className="edit-box">
+                          <button
+                            onClick={() => this.delete_photo(photo, key)}
+                            className="btn btn-sm btn-danger"
+                          >
+                            X
+                          </button>
+                        </div>
+                        {/* {!isNaN(photo) && (
                       <img
                         className="img-fluid"
                         src="/static/img/load-spinner.webp"
                         alt=""
                       />
-                    )}
+                    )} */}
 
-                    {
-                      <img
-                        onClick={() => this.set_main_gallery_img(photo)}
-                        src={`/crowdsale_photos/${photo}`}
-                        className="img-fluid"
-                        alt=""
-                      />
-                    }
-                  </div>
-                ))}
+                        {
+                          <img
+                            onClick={() => this.set_main_gallery_img(photo)}
+                            src={`/static/crowdsale_photos/${photo}`}
+                            className="img-fluid"
+                            alt=""
+                          />
+                        }
+                      </div>
+                    ))}
+                  </>
+                )}
               </div>
             </div>
           )}
@@ -847,8 +884,8 @@ class CAmpaign_Manage extends React.Component {
 }
 
 function mapStateToProps(state) {
-  const { user, csrf, locals, crowdsales, two_factor_auth } = state;
-  return { ...user, ...csrf, ...locals, ...crowdsales, ...two_factor_auth };
+  const { user, csrf, locals, crowdsales, web3 } = state;
+  return { ...user, ...csrf, ...locals, ...crowdsales, web3 };
 }
 
 export default connect(mapStateToProps)(withRouter(CAmpaign_Manage));

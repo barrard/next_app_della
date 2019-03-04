@@ -223,6 +223,20 @@ module.exports.check_id = user_id => {
     }
   });
 };
+
+module.exports.get_campaign_owner = async (req, res, next)=>{
+  const {campaign_owner_id}=req.params
+  let campaign_owner = await User.findById(campaign_owner_id);
+  logger.log("campaign_owner")
+  logger.log("campaign_owner")
+  logger.log("campaign_owner")
+  logger.log("campaign_owner")
+  logger.log("campaign_owner")
+  logger.log("campaign_owner")
+  res.json(campaign_owner)
+  
+}
+
 module.exports.set_campaign_deployed = async (req, res, next) => {
   const user_id = req.user.id;
   const {

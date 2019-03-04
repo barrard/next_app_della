@@ -255,7 +255,7 @@ function handle_img_upload(_csrf, input, url, cb) {
 
 function ajax_delete_photo(photo, _csrf, url, cb) {
   $.post(url,
-    { photo: photo, _csrf: _csrf },
+    { photo, _csrf },
     (resp) => {
       cb(resp)
 

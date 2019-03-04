@@ -76,6 +76,16 @@ const crowdsale_reducer = (state = {}, action) => {
           [action.key]: action.value
         }
       };
+      case "SET_CROWDSALE_PHOTOS":
+      console.log(action.photos_array)
+        return{
+          ...state, 
+          user_crowdsale:{
+            ...state.user_crowdsale,
+            photos:[...action.photos_array]
+
+          }
+        }
     case "SET_CROWDSALES":
       return { ...state, crowdsales: action.crowdsales };
     case "SET_USER_CROWDSALE":

@@ -18,6 +18,14 @@ class Crowdsale_Router {
   }
 
   buildRoutes(next_app) {
+
+    /* add_new_update */
+    this.crowdsale_router.post(
+      "/add_new_update",
+      [ensure_authenticated, ensure_crowdsale_owner],
+      Crowdsale_Controller.add_new_update
+    );
+
     /* delete_crowdsale_photo */
     this.crowdsale_router.post(
       "/delete_crowdsale_photo",
@@ -48,8 +56,8 @@ class Crowdsale_Router {
 
     /* Get crowdsale by ID */
     this.crowdsale_router.get(
-      "/fetch_user_crowdsale/:crowdsale_id",
-      Crowdsale_Controller.get_crowdsale_by_id
+      "/get_campaign/:campaign_id",
+      Crowdsale_Controller.get_campaign
     );
 
     /* save_crowdsale_update */

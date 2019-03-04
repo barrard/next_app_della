@@ -16,6 +16,7 @@ module.exports = () => {
     '/campaign-manage':{page:'/campaign_manage'},
     '/campaign-property':{page:'/campaign_property'},
     '/campaign-story':{page:'/campaign_story'},
+    // '/campaign-view':{page:'/campaign_view'},
     '/explore':{page:'/explore'},
     '/how-it-works':{page:'/how_it_works'},
     '/faqs':{page:'/faqs'},

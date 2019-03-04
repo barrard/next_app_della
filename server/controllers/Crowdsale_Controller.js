@@ -6,19 +6,20 @@ const request = require("request");
 const rp = require("request-promise");
 const HOUSE_DATA_SERVER = process.env.HOUSE_DATA_SERVER;
 const { web3 } = require("../services/web3_service.js");
+const Update = require("../models/Update.js");
 const Crowdsale = (module.exports = crowdsale_schema);
 
-module.exports.check_id = _id => {
-  return new Promise(async function(resolve, reject) {
+module.exports.check_id = async _id => {
+  // return new Promise(async function(resolve, reject) {
     try {
       if (!_id) reject("no id given");
       if (_id.startsWith("0x")) {
         logger.log(`_id startsWith 0X ${_id}`);
         let crowdsale = await Crowdsale.findOne({ deployed_address: _id });
         logger.log(crowdsale._id);
-        resolve(crowdsale._id);
+        return(crowdsale._id);
       } else {
-        resolve(_id);
+        return(_id);
       }
     } catch (err) {
       logger.log("ERRR");
@@ -28,7 +29,7 @@ module.exports.check_id = _id => {
       );
       reject(err);
     }
-  });
+  // });
 };
 
 module.exports.update_purchase_token_for_sale = async purchase_token_for_sale_data => {
@@ -588,21 +589,28 @@ module.exports.get_all_tradeable_crowdsales = cb => {
     }
   );
 };
-module.exports.add_new_update = async (crowdsale_id, update_data) => {
-  logger.log(crowdsale_id);
+module.exports.add_new_update = async (req, res, next) => {
+  const { text, title } = req.body;
+  const {id, crowdsale_id} = req.user
   try {
-    let _id = await module.exports.check_id(crowdsale_id);
-    logger.log(_id);
-    let updated_crowdsale = await Crowdsale.findByIdAndUpdate(
-      { _id },
+    let update_created = await Update.add_update(
       {
-        $push: { updates: update_data }
-      }
+        title,
+        text
+      },
+      id, crowdsale_id
     );
-    return "updated_crowdsale";
+    let crowdsale = await Crowdsale.findById({_id:crowdsale_id})
+    crowdsale.updates.push(update_created._id)
+    crowdsale.save()
+
+    res.send({
+      resp: update_created
+    });
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
+    res.send({ err });
   }
 };
 
@@ -617,11 +625,11 @@ module.exports.delete_crowdsale_photo = async (req, res, next) => {
       { new: true }
     );
     if (!photos) throw "Error deleting photo";
-    res.json([photos]);
+    res.send(photos);
   } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
-    res.json({ error: err });
+    res.send({ err });
   }
 };
 
@@ -740,7 +748,7 @@ module.exports.add_crowdsale_created_to_db = async ({
 }) => {
   var retry_attempt = retry_attempt || 1;
   const current_block_number = await web3.eth.getBlockNumber();
-  logger.log({current_block_number})
+  logger.log({ current_block_number });
 
   const crowdsale_data = {
     deployed_address: campaign_address.toLowerCase(),
@@ -839,11 +847,15 @@ module.exports.upload_crowdsale_photos = (req, res, next) => {
   //
 };
 
-module.exports.get_crowdsale_by_id = async (req, res, next) => {
-  logger.log("TESETERTESER");
-  let { crowdsale_id } = req.params;
-  logger.log(crowdsale_id);
-  let crowdsale = await Crowdsale.findById(crowdsale_id);
+module.exports.get_campaign = async (req, res, next) => {
+  // logger.log("TESETERTESER");
+  let { campaign_id } = req.params;
+  logger.log(campaign_id);
+  /* check if its HEX or not..... */
+  let ID = await module.exports.check_id(campaign_id)
+  logger.log(ID)
+  let crowdsale = await Crowdsale.findById(ID);
+  // logger.log(crowdsale)
   res.json(crowdsale);
 };
 

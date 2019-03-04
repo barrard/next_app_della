@@ -130,9 +130,9 @@ export default App => {
             if (crowdsale_id && !Object.keys(user_crowdsale).length) {
               // log("GET IT~~~~");
               const API_SERVER = 'http://localhost:3000'
-              // log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
+              // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
               let crowdsale = await fetch(`
-              ${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}
+              ${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}
               `)
               let user_crowdsale = await crowdsale.json()
               // log(user_crowdsale)

@@ -201,7 +201,10 @@ class Edit_Property extends React.Component {
           if (!this.props.user_crowdsale.photos.length)
             first_upladed_img = true;
           console.log("phot array");
-          this.props.user_crowdsale.photos = photos_array;
+          this.props.dispatch({
+            type: "SET_CROWDSALE_PHOTOS",
+            photos_array: photos_array
+          });
           if (first_upladed_img)
             this.set_main_img(this.props.user_crowdsale.photos[0]);
         }

@@ -76595,10 +76595,10 @@ function getOrCreateStore(initialState) {
                     }
 
                     // log("GET IT~~~~");
-                    API_SERVER = 'http://localhost:3000'; // log(`${API_SERVER}/crowdsale/fetch_user_crowdsale/${crowdsale_id}`)
+                    API_SERVER = 'http://localhost:3000'; // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
 
                     _context.next = 20;
-                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              ".concat(API_SERVER, "/crowdsale/fetch_user_crowdsale/").concat(crowdsale_id, "\n              "));
+                    return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              ".concat(API_SERVER, "/crowdsale/get_campaign/").concat(crowdsale_id, "\n              "));
 
                   case 20:
                     crowdsale = _context.sent;
@@ -76734,6 +76734,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-redux-toastr */ "../node_modules/react-redux-toastr/lib/index.js");
 /* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_redux_toastr__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _web3_reducers_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./web3_reducers.js */ "./redux/web3_reducers.js");
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance"); }
+
+function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.prototype.toString.call(iter) === "[object Arguments]") return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = new Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } }
+
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -76813,6 +76821,14 @@ var crowdsale_reducer = function crowdsale_reducer() {
 
       return _objectSpread({}, state, {
         user_crowdsale: _objectSpread({}, state.user_crowdsale, _defineProperty({}, action.key, action.value))
+      });
+
+    case "SET_CROWDSALE_PHOTOS":
+      console.log(action.photos_array);
+      return _objectSpread({}, state, {
+        user_crowdsale: _objectSpread({}, state.user_crowdsale, {
+          photos: _toConsumableArray(action.photos_array)
+        })
       });
 
     case "SET_CROWDSALES":

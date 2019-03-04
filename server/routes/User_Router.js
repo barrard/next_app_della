@@ -17,6 +17,11 @@ class User_Router {
   }
 
   buildRoutes() {
+    /* Get campaing owner data */
+    this.user_router.get(
+      '/get_campaign_owner/:campaign_owner_id',
+      User_Controller.get_campaign_owner
+    )
     /* remove_account_address */
     this.user_router.post(
       "/remove_account_address",

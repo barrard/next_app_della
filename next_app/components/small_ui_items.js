@@ -2,37 +2,37 @@ import Link from "next/link";
 import Moment from "react-moment";
 import { toastr } from "react-redux-toastr";
 
-export const To_Eth = ({wei, web3})=> {
-  console.log(web3)
+export const To_Eth = ({ wei, web3 }) => {
+  console.log(web3);
   // return(web3.utils.fromWei(wei, 'ether'))
-  return(10)
-}
+  return 10;
+};
 
 export const Click_To_Copy = ({ el_id }) => {
-  function copy (el_id) {
-    console.log(el_id)
-    var el = document.querySelector(`#${el_id}`)
+  function copy(el_id) {
+    console.log(el_id);
+    var el = document.querySelector(`#${el_id}`);
     var range = document.createRange();
     range.selectNodeContents(el);
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
     try {
-      // Now that we've selected the anchor text, execute the copy command  
-      var successful = document.execCommand('copy');
-      var msg = successful ? 'successful' : 'unsuccessful';
+      // Now that we've selected the anchor text, execute the copy command
+      var successful = document.execCommand("copy");
+      var msg = successful ? "successful" : "unsuccessful";
       toastr.info(`Address is saved in clipboard`);
-      return (null, msg)
+      return null, msg;
     } catch (err) {
-      toastr.error('Oops, unable to copy');
-      return ('err')
+      toastr.error("Oops, unable to copy");
+      return "err";
     }
-  
+
     // Remove the selections - NOTE: Should use
-    // removeRange(range) when it is supported  
+    // removeRange(range) when it is supported
     window.getSelection().removeAllRanges();
   }
-  
+
   return (
     <button onClick={() => copy(`${el_id}`)} className="btn btn-sm">
       COPY
@@ -124,9 +124,7 @@ export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
     </li>
     <li>
       <Link href="/campaign_story" as="/campaign-story">
-        <a
-          className={`${pathname == "/campaign_story" ? " active " : ""}`}
-        >
+        <a className={`${pathname == "/campaign_story" ? " active " : ""}`}>
           Story
         </a>
       </Link>
@@ -169,9 +167,7 @@ export const Marketplace_Explore_Nav_Buttons = props => (
       }
     >
       <Link href="/marketplace">
-        <a className="nav-link">
-          Marketplace
-        </a>
+        <a className="nav-link">Marketplace</a>
       </Link>
     </li>
   </ul>
@@ -180,9 +176,7 @@ export const Marketplace_Explore_Nav_Buttons = props => (
 export const Learn_More_Nav_Dropdown = props => (
   <>
     <ul className="navbar-nav">
-      <li
-        className="nav-item dropdown pr-5"
-      >
+      <li className="nav-item dropdown pr-5">
         <a
           href="#"
           className="nav-link dropdown-toggle"
@@ -258,7 +252,6 @@ export const Learn_More_Nav_Dropdown = props => (
 
 export const Start_Campaign_Nav_Button = props => (
   <ul className="navbar-nav">
-
     {props.user && !props.user.crowdsale_init && (
       <li
         className={props.pathname == "/start" ? " active " : "" + ` nav-item`}
@@ -286,18 +279,17 @@ export const Start_Campaign_Nav_Button = props => (
     {/* <!-- Post- Deploy to BlockChain --> */}
 
     {props.user && props.user.crowdsale_deployed && (
-      <li className="nav-item">
-        <a
-          className={
-            props.pathname == "/edit-manage" ? " active " : " " + ` nav-link `
-          }
-          href="/edit-manage"
-        >
-          Manage Campaign
-        </a>
+      <li
+        className={`${
+          props.pathname == "/edit-manage" ? " active " : " "
+        } nav-item`}
+      >
+        <Link href="/campaign_manage" as="campaign-manage">
+          <a className="nav-link">Manage Campaign</a>
+        </Link>
       </li>
     )}
-    </ul>
+  </ul>
 );
 
 export const Logout_btn = props => (
