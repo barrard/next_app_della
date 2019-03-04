@@ -1,4 +1,4 @@
-import { UPDATE_USER_PROFILE } from "../../redux/store.js";
+import { UPDATE_USER_PROFILE, SET_USER_CROWDSALE,SET_USER } from "../../redux/store.js";
 import { toastr } from "react-redux-toastr";
 import Router from "next/router";
 
@@ -106,19 +106,21 @@ export async function run_transaction({
     });
 }
 
-function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
+async function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
   let { events } = receipt;
   for (let key in events) {
     /* Terms_and_agreement_signed */
     switch (key) {
       case "Campaign_Deployed":
-        set_campaign_deployed_flag({ _csrf, receipt });
+        let {new_crowdasle_data, updated_user}=await set_campaign_deployed_flag({ _csrf, receipt });
         dispatch(
-          UPDATE_USER_PROFILE({
-            key: "crowdsale_deployed",
-            value: true
-          })
+          SET_USER(updated_user)
         );
+        dispatch(
+          SET_USER_CROWDSALE(new_crowdasle_data)
+        )
+        Router.push("/campaign-manage");
+
         break;
       case "Terms_and_agreement_signed":
         return dispatch(
@@ -150,11 +152,13 @@ async function set_campaign_deployed_flag({ _csrf, receipt }) {
     blockNumber
   });
   if (resp.err) {
-    toastr.error(resp.err);
+    // toastr.error(resp.err);
     console.log(`ERROR set_campaign_deployed_flag ${resp.err}`);
   } else {
     console.log(resp);
+    const {new_crowdasle_data, updated_user} = resp
     /* Need to get the user_crowdsale data resp.user_crowdsale? */
-    Router.push("/campaign_manage");
+    return {new_crowdasle_data, updated_user}
+
   }
 }

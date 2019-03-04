@@ -235,11 +235,12 @@ module.exports.set_campaign_deployed = async (req, res, next) => {
   try {
     let user = await User.findById(user_id);
     /* Sanity Check look up to make sure the wallet address matches */
-    let wallet_index = user.wallet_addresses.indexOf(wallet_address);
+    let wallet_index = user.wallet_addresses.indexOf(wallet_address.toLowerCase());
     if (wallet_index < 0)
       return res.send({ err: "Sorry, this doesn't belong to you" });
     user.crowdsale_deployed = true;
     let updated_user = await user.save();
+    const {crowdsale_id} = user
     let blockchain_crowdsale_data = await get_current_state_of_crowdsale_on_blockchain(
       campaign_address
     );
@@ -247,10 +248,11 @@ module.exports.set_campaign_deployed = async (req, res, next) => {
 
     let new_crowdsale_data = await Crowdsale_Controller.add_crowdsale_created_to_db(
       {
+        campaign_address,
         blockchain_crowdsale_data,
         campaign_address,
         token_address,
-        wallet_address
+        crowdsale_id
       }
     );
     res.send({ updated_user, new_crowdsale_data });
@@ -512,6 +514,38 @@ module.exports.update_user_profile = async (req, res, next) => {
     res.send({ err });
   }
 };
+
+module.exports.add_account_address = async (req, res, next)=>{
+  try {
+    const {id} = req.user
+    const {address}=req.body
+    let saved = await User.findOneAndUpdate(id, {$push:{wallet_addresses:address.toLowerCase()}})
+    if(!saved)throw"error saving new wallet address"
+    res.send({ok:'ok'})
+
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+    res.send({err})
+  }
+}
+
+
+
+module.exports.remove_account_address = async (req, res, next)=>{
+  try {
+    const {id} = req.user
+    const {address}=req.body
+    let saved = await User.findOneAndUpdate(id, {$pull:{wallet_addresses:address.toLowerCase()}})
+    if(!saved)throw"error saving new wallet address"
+    res.send({ok:'ok'})
+
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+    res.send({err})
+  }
+}
 
 module.exports.get_user_by_address = async user_address => {
   try {

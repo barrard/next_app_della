@@ -171,8 +171,8 @@ export default App => {
 
 
       }
-      if(appContext.ctx.res)logger.log(reduxStore.getState())
-      else log(reduxStore.getState())
+      // if(appContext.ctx.res)logger.log(reduxStore.getState())
+      // else log(reduxStore.getState())
 
       let appProps = {};
       if (typeof App.getInitialProps === "function") {

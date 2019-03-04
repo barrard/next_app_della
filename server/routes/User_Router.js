@@ -4,7 +4,8 @@ const Crowdsale_Controller = require("../controllers/Crowdsale_Controller.js");
 
 const {
   ensure_crowdsale_init,
-  ensure_user_crowdsale_not_deployed
+  ensure_user_crowdsale_not_deployed,
+  ensure_authenticated
 } = require("../middleware/router_middleware.js");
 
 class User_Router {
@@ -16,6 +17,20 @@ class User_Router {
   }
 
   buildRoutes() {
+    /* remove_account_address */
+    this.user_router.post(
+      "/remove_account_address",
+      [ensure_authenticated],
+      User_Controller.remove_account_address
+    );
+
+    /* Keep track of which user has which account address */
+    this.user_router.post(
+      "/add_account_address",
+      [ensure_authenticated],
+      User_Controller.add_account_address
+    );
+
     /* Set user has campaign deployed */
     this.user_router.post(
       "/set_campaign_deployed",

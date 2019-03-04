@@ -1,8 +1,9 @@
-const web3 = require('./web3_service.js');
+const {web3} = require('./web3_service.js');
 const {Campaign_Crowdsale_abi} = require('../../next_app/components/es5_contract_abi.js')
 // const {Campaign_Crowdsale_abi} = contracts_abi
 
 function make(crowdsale_address) {
+  // logger.log({web3})
   return new web3.eth.Contract(Campaign_Crowdsale_abi, crowdsale_address);
 }
 
@@ -11,11 +12,12 @@ module.exports = {
 
     let Campaign_Crowdsale = make(crowdsale_address);
     // logger.log({ crowdsale_address, property })
-    // logger.log(MVP2_Crowdsale)
+    // logger.log({Campaign_Crowdsale, crowdsale_address})
     try {
       let resp = await Campaign_Crowdsale.methods[property]().call();
       return { [property]: resp };
     } catch (err) {
+      logger.log(`err on ${property}`)
       throw err;
     }
   },
@@ -33,8 +35,8 @@ module.exports = {
       "weiRaised",
       "escrow_address",
       "openingTime",
-      "name",
-      "symbol",
+      // "name",
+      // "symbol",
       // "is_canceled",
       "goalReached",
       "hasClosed",

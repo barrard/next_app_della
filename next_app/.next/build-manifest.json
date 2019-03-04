@@ -11,15 +11,7 @@
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/account-wallet": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/account-profile": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/admin": [
+    "/campaign_manage": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

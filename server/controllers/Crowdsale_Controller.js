@@ -5,7 +5,7 @@ const formidable = require("formidable");
 const request = require("request");
 const rp = require("request-promise");
 const HOUSE_DATA_SERVER = process.env.HOUSE_DATA_SERVER;
-const web3 = require('../services/web3_service.js')
+const { web3 } = require("../services/web3_service.js");
 const Crowdsale = (module.exports = crowdsale_schema);
 
 module.exports.check_id = _id => {
@@ -730,52 +730,51 @@ module.exports.get_homepage_crowdsales = cb => {
       }
     });
 };
-//bug catcher
+
 module.exports.add_crowdsale_created_to_db = async ({
   blockchain_crowdsale_data,
   campaign_address,
-  token_address, wallet_address,
+  token_address,
+  crowdsale_id,
   retry_attempt
 }) => {
-  var retry_attempt = retry_attempt || 1
-  const current_block_number = await web3.eth.getBlockNumber
+  var retry_attempt = retry_attempt || 1;
+  const current_block_number = await web3.eth.getBlockNumber();
+  logger.log({current_block_number})
 
   const crowdsale_data = {
     deployed_address: campaign_address.toLowerCase(),
     token_address: token_address.toLowerCase(),
-    owner: fundraiser_address.toLowerCase(),
-    wallet: wallet_address.toLowerCase(),
-    last_block_updated: current_block_number,
+    // owner: fundraiser_address.toLowerCase(),
+    // wallet: wallet_address.toLowerCase(),
+    last_block_updated: current_block_number.toString(),
     is_deployed: true,
     block_deployed: current_block_number,
     ...blockchain_crowdsale_data
-  }
+  };
 
-
-try{
+  try {
     let crowdsale = await Crowdsale.findOneAndUpdate(
-      { _id: user.crowdsale_id },
+      { _id: crowdsale_id },
       crowdsale_data,
       { new: true }
-    )
-    
-    return crowdsale
+    );
 
-    }
- catch (err) {
+    return crowdsale;
+  } catch (err) {
     logger.log("err".bgRed);
     logger.log(err);
     if (retry_attempt <= 2) {
       module.exports.add_crowdsale_created_to_db(
-        event_log,
-        current_block_number,
+        blockchain_crowdsale_data,
+        campaign_address,
+        token_address,
+        crowdsale_id,
         ++retry_attempt
       );
       retry_attempt++;
     }
   }
-
-  
 };
 
 module.exports.upload_crowdsale_photos = (req, res, next) => {
@@ -903,11 +902,13 @@ module.exports.init_crowdsale = async (req, res, next) => {
           crowdsale_init: true,
           crowdsale_id: user_crowdsale.id
           // wallet_addresses: body,//body has aray of public address?
-        }, {new:true}
+        },
+        { new: true }
       );
       // req.session.messages.push({'success':"Crowdsale Initiated"})
       res.send({
-         user_crowdsale, updated_user 
+        user_crowdsale,
+        updated_user
       });
     } catch (err) {
       logger.log("err".bgRed);

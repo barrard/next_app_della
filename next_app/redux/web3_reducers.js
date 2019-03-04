@@ -252,7 +252,7 @@ export const set_metamask_wallet = (web3, address) => {
 export function set_has_wallet({
   wallet,
   has_wallet,
-  browser_wallet_unlocked
+  browser_wallet_unlocked,has_browser_wallet
 }) {
   console.log({ wallet });
   // const account_address = [wallet[0].address];
@@ -261,7 +261,7 @@ export function set_has_wallet({
     type: SET_HAS_WALLET,
     wallet,
     has_wallet,
-    browser_wallet_unlocked
+    browser_wallet_unlocked,has_browser_wallet
     // account_address
   };
 }
@@ -423,7 +423,7 @@ export default function web3_reducer(state = initialState, action) {
         provider
       };
     case SET_HAS_WALLET:
-      const { has_wallet, wallet, browser_wallet_unlocked } = action;
+      const { has_wallet, wallet, browser_wallet_unlocked, has_browser_wallet } = action;
       console.log(action);
       console.log(action);
       console.log(action);
@@ -431,7 +431,7 @@ export default function web3_reducer(state = initialState, action) {
         ...state,
         has_wallet: has_wallet,
         wallet: wallet,
-        browser_wallet_unlocked
+        browser_wallet_unlocked, has_browser_wallet
       };
     case SET_HAS_BROWSER_WALLET:
       var { has_browser_wallet } = action;

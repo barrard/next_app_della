@@ -628,26 +628,27 @@ function getOrCreateStore(initialState) {
                     }
 
                   case 31:
-                    if (appContext.ctx.res) logger.log(reduxStore.getState());else log(reduxStore.getState());
+                    // if(appContext.ctx.res)logger.log(reduxStore.getState())
+                    // else log(reduxStore.getState())
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 37;
+                      _context.next = 36;
                       break;
                     }
 
-                    _context.next = 36;
+                    _context.next = 35;
                     return App.getInitialProps(appContext);
 
-                  case 36:
+                  case 35:
                     appProps = _context.sent;
 
-                  case 37:
+                  case 36:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 38:
+                  case 37:
                   case "end":
                     return _context.stop();
                 }
@@ -878,8 +879,8 @@ var user_reducer = function user_reducer() {
       });
 
     case actionTypes.SET_USER:
-      console.log("Setting user ACTION");
-      console.log(action.user);
+      console.log("Setting user ACTION"); // console.log(action.user);
+
       return _objectSpread({}, state, {
         user: action.user
       });
@@ -1578,7 +1579,8 @@ var set_metamask_wallet = function set_metamask_wallet(web3, address) {
 function set_has_wallet(_ref13) {
   var wallet = _ref13.wallet,
       has_wallet = _ref13.has_wallet,
-      browser_wallet_unlocked = _ref13.browser_wallet_unlocked;
+      browser_wallet_unlocked = _ref13.browser_wallet_unlocked,
+      has_browser_wallet = _ref13.has_browser_wallet;
   console.log({
     wallet: wallet
   }); // const account_address = [wallet[0].address];
@@ -1587,7 +1589,8 @@ function set_has_wallet(_ref13) {
     type: SET_HAS_WALLET,
     wallet: wallet,
     has_wallet: has_wallet,
-    browser_wallet_unlocked: browser_wallet_unlocked // account_address
+    browser_wallet_unlocked: browser_wallet_unlocked,
+    has_browser_wallet: has_browser_wallet // account_address
 
   };
 }
@@ -1780,20 +1783,22 @@ function web3_reducer() {
     case SET_HAS_WALLET:
       var has_wallet = action.has_wallet,
           wallet = action.wallet,
-          browser_wallet_unlocked = action.browser_wallet_unlocked;
+          browser_wallet_unlocked = action.browser_wallet_unlocked,
+          _has_browser_wallet = action.has_browser_wallet;
       console.log(action);
       console.log(action);
       console.log(action);
       return _objectSpread({}, state, {
         has_wallet: has_wallet,
         wallet: wallet,
-        browser_wallet_unlocked: browser_wallet_unlocked
+        browser_wallet_unlocked: browser_wallet_unlocked,
+        has_browser_wallet: _has_browser_wallet
       });
 
     case SET_HAS_BROWSER_WALLET:
-      var has_browser_wallet = action.has_browser_wallet;
+      var _has_browser_wallet = action.has_browser_wallet;
       return _objectSpread({}, state, {
-        has_browser_wallet: has_browser_wallet,
+        has_browser_wallet: _has_browser_wallet,
         browser_wallet_unlocked: false,
         has_wallet: true
       });

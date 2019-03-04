@@ -330,7 +330,7 @@ class Account_Wallet extends React.Component {
     /* Should maybe check for wallet? */
     const already_has_wallet = localStorage.getItem("web3js_wallet");
     if (already_has_wallet) {
-      const conf = confirm("Looks like you already have a wallet");
+      const conf = confirm("Looks like you already have a wallet, this action will errase your current walle,t are yo usure yo uwant to proceed?");
       if (!conf) return;
     }
 
@@ -353,18 +353,28 @@ class Account_Wallet extends React.Component {
     /* web3 api create wallet web3.eth.account */
     /* web3.eth.accounts.wallet.create(account#, random text) */
     const wallet = web3.eth.accounts.wallet.create(1, random_text);
-    console.log({ wallet });
+    console.log( wallet);
+    console.log(wallet[0])
+    console.log(wallet['0'])
     const has_wallet = web3.eth.accounts.wallet.save(pw);
     // const has_wallet = true
     console.log(has_wallet);
     if (has_wallet) {
+      const {address} = wallet[0]
+      const _csrf = this.props.csrf
+      $.post('/user/add_account_address', {address, _csrf})
+ 
+      this.setState({
+        make_in_browser_wallet:!has_wallet
+      })
       this.props.dispatch(get_all_browser_addresses_and_balances({web3}));
 
       this.props.dispatch(
         set_has_wallet({
           has_wallet,
           wallet,
-          browser_wallet_unlocked: true
+          browser_wallet_unlocked: true,
+          has_browser_wallet:true
         })
       );
     }
@@ -389,27 +399,29 @@ class Account_Wallet extends React.Component {
   }
 
   remove_account(address){
-    const {web3} = this.props.web3
-    const {browser_wallet_unlocked} = web3
-    const conf = confirm("Are You sure?")
-
+    const _csrf = this.props.csrf
+    const {web3, browser_wallet_unlocked} = this.props.web3
+    console.log('REMOVE ADDRESS')
+    const {wallet_password}=this.state
     if(!browser_wallet_unlocked) {
-      toastr.warning('You need to unlock your rowser wallet first')
-      // var wallet_password = prompt('Wallet Password')
-      // console.log(wallet_password)
-      // this.setState({wallet_password})
-      // console.log(this.state.wallet_password)
-      // this.load_wallet()
+      return toastr.warning('You need to unlock your rowser wallet first')
+
     }
     try {
+      const conf = confirm("Are You sure?")
       if(!conf) return
       console.log(address)
       let removed_account = web3.eth.accounts.wallet.remove(address)
       if(!removed_account) return toastr.error(`account ${address} was unable to be removed`)
+      console.log(`resaving wallet with password ${wallet_password}`)
+      web3.eth.accounts.wallet.save(wallet_password)
       toastr.success(`Account ${address} was removed`)
       this.props.dispatch(
         REMOVE_ADDRESS_FROM_WALLET(address)
       )
+      $.post('/user/remove_account_address', {
+        address, _csrf
+      })
     } catch (err) {
       console.log('err')
       console.log(err)
@@ -417,23 +429,20 @@ class Account_Wallet extends React.Component {
   }
 
   add_private_key_to_wallet() {
-    // console.log("add_private_key_to_wallet");
-    /* open some modal to type in private key */
-    // console.log(this.state.add_private_key);
-    // const add_account_modal = document.getElementById("add_account_key_modal");
-    // add_account_modal.classList.add("show");
     const { web3, browser_wallet_unlocked } = this.props.web3;
-    const { add_private_key, wallet_pasword } = this.state;
+    const _csrf = this.props.csrf
+    const { add_private_key, wallet_password } = this.state;
     let account_obj;
     try {
       if (!browser_wallet_unlocked) {
         this.load_wallet();
       }
       account_obj = web3.eth.accounts.wallet.add(add_private_key);
-      let saved_wallet = web3.eth.accounts.wallet.save(this.state.wallet_password);
+      let saved_wallet = web3.eth.accounts.wallet.save(wallet_password);
       // console.log({saved_wallet})
       console.log(account_obj);
       const { address } = account_obj;
+      $.post('/user/add_account_address', {address, _csrf})
       toastr.success(`Added ${address} to your wallet`);
       this.props.dispatch(
         add_new_account_address({

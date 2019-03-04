@@ -149,7 +149,7 @@ const user_reducer = (state = {}, action) => {
 
     case actionTypes.SET_USER:
       console.log("Setting user ACTION");
-      console.log(action.user);
+      // console.log(action.user);
       return { ...state, user: action.user };
 
     default:
