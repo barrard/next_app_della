@@ -1,13 +1,14 @@
 import React from "react";
 import { connect } from "react-redux";
 import { withRouter } from "next/router";
-
+import Wallet_Details from '../components/Nav_Components/Wallet_Details.js'
 import {
   Logout_btn,
   Profile_Nav_Dropdown,
   Start_Campaign_Nav_Button,
   Learn_More_Nav_Dropdown,
-  Marketplace_Explore_Nav_Buttons
+  Marketplace_Explore_Nav_Buttons,
+  
 } from "./small_ui_items.js";
 
 import Link from "next/link";
@@ -81,7 +82,9 @@ class Main_Nav extends React.Component {
                   user={this.props.user}
                 />
                 <Profile_Nav_Dropdown user={this.props.user} />
-                {/* <Logout_btn /> */}
+
+              <Wallet_Details 
+              />
                 </>
             )}
           </div>
@@ -92,8 +95,8 @@ class Main_Nav extends React.Component {
 }
 
 function mapStateToProps(state) {
-  const { user, csrf, locals } = state;
-  return { ...user, ...csrf, ...locals };
+  const { user, csrf, locals, web3 } = state;
+  return { ...user, ...csrf, ...locals, web3 };
 }
 
 export default connect(mapStateToProps)(withRouter(Main_Nav));

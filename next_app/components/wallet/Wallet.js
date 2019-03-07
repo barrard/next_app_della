@@ -3,17 +3,30 @@ import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
 import { retry } from "../../components/utils/index.js";
-
+import Unlock_Browsar_Wallet_Modal from "../modals/Unlock_Browsar_Wallet_Modal.js";
 import {
+  set_has_wallet,
+  get_all_browser_addresses_and_balances,
+  loading,
+  stop_loading,
   set_has_browser_wallet,
-  get_all_account_balances,
-  get_all_browser_addresses_and_balances
+  // REMOVE_ADDRESS_FROM_WALLET,
+  // add_new_account_address,
+  // set_metamask_wallet,
+  // set_selected_account,
+  // get_eth_balance
 } from "../../redux/web3_reducers.js";
+
 
 class Wallet extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {};
+    this.state = {
+      wallet_password:undefined
+    };
+    this.load_wallet = this.load_wallet.bind(this)
+    this.unlock_wallet = this.unlock_wallet.bind(this)
+    this.handle_dispatch_input = this.handle_dispatch_input.bind(this)
   }
 
   componentDidMount() {
@@ -41,10 +54,10 @@ class Wallet extends React.Component {
       /* Grab first address in wallet, TODO possibly have main address variable */
       // const address = `0x${browser_wallet[0].address}`; //need "0x" yet not supplied..
       // if (!address) browser_wallet = false;
+      dispatch(set_has_browser_wallet(true));
       // this.setState({ browser_wallet_in_storage: true });
       // console.log(this.props);
       // console.log(address);
-      dispatch(set_has_browser_wallet(true));
       if(!this.props.accounts_set){
 
         
@@ -60,19 +73,88 @@ class Wallet extends React.Component {
     }
 
   }
+
+  async load_wallet() {
+    console.log('load wallet')
+    console.log(this.props)
+    const { wallet_password } = this.props.web3;
+    // if (!wallet_password) throw toastr.error("Please type in a password");
+
+    try {
+      const flag = true;
+      // this.setState({ load_wallet_btn_txt: "Loading..." });
+      const message = "Loading Wallet";
+      this.props.dispatch(loading({ flag, message }));
+      const { web3 } = this.props.web3;
+      const wallet = await web3.eth.accounts.wallet.load(wallet_password);
+      if (!wallet.length) throw "No Address found"; //No account_address found
+      console.log(wallet);
+      // this.setState({ load_wallet_btn_txt: "Load Wallet" });
+
+      /* This stop and start loading doesnt seem to work */
+      this.props.dispatch(stop_loading());
+
+      /* Has wallet state, we have the account address, and wallet? */
+      this.props.dispatch(
+        set_has_wallet({
+          wallet,
+          has_browser_wallet: true,
+          has_wallet: true,
+          browser_wallet_unlocked: true
+        })
+      );
+      /* Get Ether balance for address */
+      this.props.dispatch(get_all_browser_addresses_and_balances({ web3 }));
+
+      toastr.success("Wallet loaded sucesfully!");
+    } catch (err) {
+      // this.setState({ load_wallet_btn_txt: "Load Wallet" });
+
+      this.props.dispatch(stop_loading());
+      console.log("err");
+      console.log(err);
+      toastr.error("Incorrect Password / No address found");
+    }
+  }
+
+  unlock_wallet() {
+    console.log("unlock_wallet");
+    const { wallet_password } = this.props.web3;
+    console.log({ wallet_password });
+    this.load_wallet();
+  }
+
+  handle_dispatch_input(type, value) {
+    console.log('handle_dispatch_input')
+    console.log('handle_dispatch_input')
+    console.log('handle_dispatch_input')
+    console.log('handle_dispatch_input')
+    this.props.dispatch({
+      type, wallet_password:value
+    })
+      // this.setState({
+      //   [key]: value
+      // });
+  }
+
   render() {
-    return <></>;
+    console.log('WA::ETT')
+    console.log(this.props)
+    return <>
+          <Unlock_Browsar_Wallet_Modal
+            unlock_wallet={this.unlock_wallet}
+            handle_dispatch_input={this.handle_dispatch_input}
+            wallet_password={this.props.web3.wallet_password}
+          />    </>;
   }
 }
 
 function mapStateToProps(state) {
-  const { user, csrf, locals, crowdsales, two_factor_auth, web3 } = state;
+  const { user, csrf, locals, web3 } = state;
   return {
     ...user,
     ...csrf,
     ...locals,
-    ...crowdsales,
-    ...two_factor_auth,
     web3
   };
 }

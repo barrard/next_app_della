@@ -1,4 +1,4 @@
-const Unlock_Browsar_Wallet_Modal = ({ unlock_wallet, handle_input, wallet_password }) => (
+const Unlock_Browsar_Wallet_Modal = ({ unlock_wallet, handle_dispatch_input, wallet_password }) => (
   <div
     className="modal fade"
     id="unlock_wallet_modal"
@@ -23,7 +23,7 @@ const Unlock_Browsar_Wallet_Modal = ({ unlock_wallet, handle_input, wallet_passw
             <label>Browser Account Password</label>
             <input
               onChange={() =>
-                handle_input({ wallet_password: event.target.value })
+                handle_dispatch_input("UPDATE_WALLET_PASSWORD", event.target.value )
               }
               value={wallet_password}
               type="text"

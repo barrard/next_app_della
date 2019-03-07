@@ -3,7 +3,10 @@ import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
 import Head from "next/head";
+import $ from "jquery";
 
+import {Can_Start_Campaign} from '../components/Admin_Components/Can_Start_Campaign.js'
+import  View_Allowed_Campaign from "../components/Admin_Components/View_Allowed_Campaign.js";
 import {Della_abi, Della_address} from '../components/contract_abi.js'
 import {Formatted_Date_Time, To_Eth} from '../components/small_ui_items.js'
 
@@ -12,6 +15,8 @@ class Admin extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
+      allowed_campaign_goal:'',
+      address_to_allow:'',
       all_receipts: [],
       all_users: [],
       selected_data: "",
@@ -35,6 +40,8 @@ class Admin extends React.Component {
       verifying_wallet_password: false,
       incorrect_wallet_password: false
     };
+    this.send_allow_campaign_data =this.send_allow_campaign_data.bind(this)
+    this.handle_state_input = this.handle_state_input.bind(this)
     this.approve_user = this.approve_user.bind(this)
     this.show_all_users = this.show_all_users.bind(this)
     this.get_local = this.get_local.bind(this);
@@ -100,6 +107,51 @@ class Admin extends React.Component {
       this.state.missing_transaction_event_data = null;
     });
   }
+
+  async send_allow_campaign_data(){
+    const {address_to_allow, allowed_campaign_goal} = this.state
+    console.log(allowed_campaign_goal)
+
+
+    let address = this.state.user_address_for_approval;
+    const {web3} = this.props.web3
+    //disable UI to prevent double sending
+    // var btn = e.target;
+    // $(btn).prop("disabled", true);
+    // $("#user_address_for_approval").prop("disabled", true);
+
+    console.log(`allow ${address_to_allow} to make campaign for ${allowed_campaign_goal}`)
+    if(!allowed_campaign_goal || ! address_to_allow) return toastr.error('Please eneter an address and goal to allow')
+    /* Make the contract object */
+    const Della_Contract = new web3.eth.Contract(Della_abi, Della_address);
+
+    // const function_call = 
+    let resp = await Della_Contract.methods.set_can_start_campaign(
+      address_to_allow, allowed_campaign_goal
+    ).send({
+      // from:"0x82BF2A0Cb4939F3BC865a5b47A0863856895c163"//metamask account 2
+      from:"0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6"//ganache account
+      // from:"0x763D9dD7401266BCEAB676a57935606808083a58"//metamask account
+    })
+    .on('transactionHash', (transactionHash)=> console.log(transactionHash))
+    // .on('confirmation', function(confNumber, receipt){ 
+    //   console.log('CONFIRMATION')
+    //   console.log({confNumber, receipt})
+    //  })
+
+    .on('receipt', receipt => console.log( receipt))
+    .on('error', error => console.log( error))
+
+  }
+
+
+  handle_state_input(key, value) {
+    console.log(key)
+    console.log(value)
+    this.setState({ [key]: value });
+
+  }
+
 
   get_local(key) {
     const val = localStorage.getItem(key);
@@ -581,13 +633,28 @@ class Admin extends React.Component {
                       APPROVE USER
                     </button>
                     <span>{this.props.locals.CURRENT_ETH_PRICE}</span>
+
                   </div>
+   
                 </div>
+
               </nav>
             </div>
           </div>
 
           <div className="row main" id="main_content">
+          <div class='row justify-content-center'>
+            <div class='col-sm-12'>
+            <Can_Start_Campaign 
+                    send_allow_campaign_data={this.send_allow_campaign_data}
+                    address_to_allow={this.state.address_to_allow}
+                    handle_state_input={this.handle_state_input}
+                  />
+                <View_Allowed_Campaign>
+                  
+                </View_Allowed_Campaign>
+            </div>
+          </div>
             <div className="col-sm-9 card">
               <div className="row">
                 <div className="col-sm-12 main_list_of_data">
@@ -894,7 +961,7 @@ class Admin extends React.Component {
                   <p>
                     <strong>value:</strong>{" "}
                     
-                    <To_Eth wei={this.state.single_data.value} web3={this.props.web3}/>
+                    <To_Eth wei={this.state.single_data.value}/>
                      Ether.
                   </p>
                   <p>

@@ -14,6 +14,14 @@
     "/campaign_view": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
+    ],
+    "/campaign_manage": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/admin": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ]
   }
 }

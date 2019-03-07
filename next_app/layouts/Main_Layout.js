@@ -10,18 +10,22 @@ import { Fragment } from "react";
 import { web3Connect } from "../redux/web3_reducers.js";
 import { Spinner } from "../components/transitions/Loading_Spinner.js";
 import Wallet from "../components/wallet/Wallet.js";
+import {get_current_eth_price} from '../components/contracts/Eth_Price_Oracle.js'
 class Layout extends React.Component {
   constructor(props) {
     super(props);
     this.state = {};
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     // console.log(this.props)
     if (!this.props.web3.isConnected) {
       this.props.dispatch(web3Connect());
     } else {
       console.log("Already connected to web3!!!");
+      const {web3}=this.props.web3
+      let eth_price = await get_current_eth_price(web3)
+      console.log({eth_price})
     }
 
   }

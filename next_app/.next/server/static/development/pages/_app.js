@@ -195,7 +195,7 @@ function retry(name, time, fn) {
           case 11:
             _context.prev = 11;
             _context.t0 = _context["catch"](2);
-            console.log(_context.t0);
+            console.log(_context.t0.message);
             console.log('Try again?');
 
           case 15:
@@ -352,6 +352,7 @@ function (_App) {
         transitionIn: "fadeIn",
         transitionOut: "fadeOut",
         progressBar: true,
+        showCloseButton: false,
         closeOnToastrClick: true,
         __source: {
           fileName: _jsxFileName,
@@ -361,7 +362,7 @@ function (_App) {
       }), react__WEBPACK_IMPORTED_MODULE_2___default.a.createElement(Component, _extends({}, pageProps, {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 99
+          lineNumber: 100
         },
         __self: this
       })))));
@@ -505,8 +506,10 @@ function getOrCreateStore(initialState) {
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
                       /* Better yet, set all locals here */
 
-                      locals = appContext.ctx.res.locals; // log({ locals });
-
+                      locals = appContext.ctx.res.locals;
+                      log({
+                        locals: locals
+                      });
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_LOCALS"])(locals));
                       logger.log('fuck this');
 
@@ -699,12 +702,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, SET_MAIN_USER_CROWDSALE_IMGS, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_MAIN_USER_CROWDSALE_IMGS", function() { return SET_MAIN_USER_CROWDSALE_IMGS; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_TWO_FACTOR_AUTH", function() { return UPDATE_TWO_FACTOR_AUTH; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_USER_CROWDSALE", function() { return SET_USER_CROWDSALE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_USER_PROFILE", function() { return UPDATE_USER_PROFILE; });
@@ -799,11 +803,29 @@ var two_factor_auth_reducer = function two_factor_auth_reducer() {
   }
 };
 
+var initial_crowdsale_state = {
+  user_crowdsale: {
+    crowdsale_youtube_link: ''
+  },
+  crowdsales: []
+};
+
 var crowdsale_reducer = function crowdsale_reducer() {
   var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    // case "UPDATE_CROWDSALE_VIEW_DATA":
+    //   return{
+    //     ...state, campaign_view_data
+    //   }
+    case "SET_MAIN_USER_CROWDSALE_IMGS":
+      return _objectSpread({}, state, {
+        user_crowdsale: _objectSpread({}, state.user_crowdsale, {
+          main_crowdsale_img: action.img
+        })
+      });
+
     case "UPDATE_CROWDSALE":
       // console.log(state);
       console.log("UPDATE_CROWDSALE"); // console.log(action);
@@ -827,11 +849,11 @@ var crowdsale_reducer = function crowdsale_reducer() {
       });
 
     case "SET_USER_CROWDSALE":
-      console.log("SET_USER_CROWDSALE"); // console.log(action);
-      // console.log(state);
-
+      console.log("SET_USER_CROWDSALE");
+      console.log(action.user_crowdsale);
+      console.log(state);
       return _objectSpread({}, state, {
-        user_crowdsale: action.user_crowdsale
+        user_crowdsale: _objectSpread({}, action.user_crowdsale)
       });
 
     default:
@@ -968,6 +990,16 @@ var reducers = {
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(reducers); // ACTIONS
 
+var SET_MAIN_USER_CROWDSALE_IMGS = function SET_MAIN_USER_CROWDSALE_IMGS(img) {
+  return function (dispatch) {
+    console.log("SET_MAIN_USER_CROWDSALE_IMGS"); // console.log(img_array);
+
+    return dispatch({
+      type: "SET_MAIN_USER_CROWDSALE_IMGS",
+      img: img
+    });
+  };
+};
 var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref) {
   var key = _ref.key,
       value = _ref.value;
@@ -982,6 +1014,7 @@ var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref) {
 };
 var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
   return function (dispatch) {
+    console.log(user_crowdsale);
     var type = "SET_USER_CROWDSALE";
     return dispatch({
       type: type,
@@ -1661,9 +1694,10 @@ var initialState = {
   //flag to run only once sett accounts
   accounts_data: [],
   transactions: [],
-  events: {},
+  // events: {},
   has_metamask_wallet: false,
   browser_wallet_unlocked: false,
+  wallet_password: '',
   has_browser_wallet: false,
   wallet: null,
   loading: false,
@@ -1674,6 +1708,18 @@ function web3_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    case "UPDATE_WALLET_PASSWORD":
+      {
+        console.log("UPDATE_WALLET_WASSPORD?");
+        console.log({
+          action: action
+        });
+        var wallet_password = action.wallet_password;
+        return _objectSpread({}, state, {
+          wallet_password: wallet_password
+        });
+      }
+
     case "REMOVE_ADDRESS_FROM_WALLET":
       {
         var _address = action.address;
@@ -1802,8 +1848,6 @@ function web3_reducer() {
           browser_wallet_unlocked = action.browser_wallet_unlocked,
           _has_browser_wallet = action.has_browser_wallet;
       console.log(action);
-      console.log(action);
-      console.log(action);
       return _objectSpread({}, state, {
         has_wallet: has_wallet,
         wallet: wallet,
@@ -1812,12 +1856,14 @@ function web3_reducer() {
       });
 
     case SET_HAS_BROWSER_WALLET:
-      var _has_browser_wallet = action.has_browser_wallet;
-      return _objectSpread({}, state, {
-        has_browser_wallet: _has_browser_wallet,
-        browser_wallet_unlocked: false,
-        has_wallet: true
-      });
+      {
+        var _has_browser_wallet = action.has_browser_wallet;
+        return _objectSpread({}, state, {
+          has_browser_wallet: _has_browser_wallet,
+          browser_wallet_unlocked: false,
+          has_wallet: true
+        });
+      }
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");
     //   console.log(action);

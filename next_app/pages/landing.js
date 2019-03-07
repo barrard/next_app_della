@@ -4,6 +4,7 @@
 /* Get this logger thing figured out */
 import React from "react";
 import { connect } from "react-redux";
+import $ from "jquery";
 
 import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
 import Landing_Page_Masthead from "../components/Landing_Page/Landing_Page_Masthead.js";

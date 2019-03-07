@@ -633,23 +633,24 @@ module.exports.delete_crowdsale_photo = async (req, res, next) => {
   }
 };
 
-module.exports.update_is_deployed = async ({
-  crowdsale_id,
-  crowdsale_address,
-  token_address
-}) => {
-  try {
-    let crowdsale = await Crowdsale.findByIdAndUpdate(crowdsale_id);
-    crowdsale.deployed_address = crowdsale_address;
-    crowdsale.is_deployed = true;
-    crowdsale.token_address = token_address;
-    await crowdsale.save();
-    return;
-  } catch (err) {
-    logger.log("err".bgRed);
-    logger.log(err);
-  }
-};
+/* NOT SURE THIS IS NEEDED 3-4-19 4 year coding :P */
+// module.exports.update_is_deployed = async ({
+//   crowdsale_id,
+//   crowdsale_address,
+//   token_address
+// }) => {
+//   try {
+//     let crowdsale = await Crowdsale.findByIdAndUpdate(crowdsale_id);
+//     crowdsale.deployed_address = crowdsale_address;
+//     crowdsale.is_deployed = true;
+//     crowdsale.token_address = token_address;
+//     await crowdsale.save();
+//     return;
+//   } catch (err) {
+//     logger.log("err".bgRed);
+//     logger.log(err);
+//   }
+// };
 
 module.exports.update_data = async (crowdsale_data, crowdsale_address) => {
   logger.log({ crowdsale_address });
@@ -864,14 +865,14 @@ module.exports.save_crowdsale_update = async (req, res, next) => {
   logger.log("save_crowdsale_update");
   delete req.body._csrf;
   /* Define specifiv things here, address, downpayment, etc */
-  const {} = req.body;
+  const {dollar_goal, downpayment, tax_id, description, main_crowdsale_img} = req.body;
   // logger.log(req.user.crowdsale_id)
   let saved_crowdsale = await Crowdsale.findByIdAndUpdate(
     {
       _id: req.user.crowdsale_id
     },
     {
-      ...req.body
+      dollar_goal, downpayment, tax_id, description, main_crowdsale_img
     },
     {
       new: true

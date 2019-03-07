@@ -53,7 +53,7 @@ let ran;
         clearInterval(try_again)
       }
     } catch (err) {
-      console.log(err)
+      console.log(err.message)
       console.log('Try again?')
     }
     

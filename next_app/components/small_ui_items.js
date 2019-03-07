@@ -1,11 +1,98 @@
+import React, { Fragment, Component } from "react";
+
 import Link from "next/link";
 import Moment from "react-moment";
 import { toastr } from "react-redux-toastr";
+import web3 from "web3";
 
-export const To_Eth = ({ wei, web3 }) => {
-  console.log(web3);
-  // return(web3.utils.fromWei(wei, 'ether'))
-  return 10;
+export const To_Eth = ({ wei }) => {
+  if (!wei) return "N/A";
+  let val = web3.utils.toBN(wei);
+  return parseFloat(web3.utils.fromWei(val, "ether")).toLocaleString();
+  // return 10;
+};
+
+export const To_Number = ({num}) =>(
+  (num).toLocaleString('en-US', {
+
+  })
+)
+
+export const Hover_To_Copy = ({ el_id, value }) => {
+  var el = document.querySelector(`#${el_id}`);
+
+  function copy(el_id) {
+    console.log(el_id);
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try {
+      // Now that we've selected the anchor text, execute the copy command
+      var successful = document.execCommand("copy");
+      // var msg = successful ? "successful" : "unsuccessful";
+      toastr.info(`Address is saved in clipboard`);
+      window.getSelection().removeAllRanges();
+      el.classList.add("highlight");
+
+      // return null, msg;
+    } catch (err) {
+      window.getSelection().removeAllRanges();
+      coppied = false;
+
+      toastr.error("Oops, unable to copy");
+      return "err";
+    }
+
+    // Remove the selections - NOTE: Should use
+    // removeRange(range) when it is supported
+  }
+
+  return (
+    <Fragment>
+      <p onMouseEnter={() => copy(el_id)} id={`${el_id}`}
+      onMouseLeave={() =>       el.classList.remove("highlight")    }
+      >
+        {value}
+      </p>
+      {/* <p 
+        
+      className="hidden-off-screen" id={`${el_id}`}>
+    {value}
+      </p> */}
+      <style jsx>{`
+
+        @keyframes highlightBg {
+          0% {
+            background: #fff;
+          }
+          25% {
+            background: #96ef4f;
+          }
+          50% {
+            background: #8df23c;
+          }
+          50% {
+            background: #81f226;
+          }
+          to {
+            background: #fff;
+          }
+        }
+
+        .highlight {
+          /*     box-shadow: 0 0 0 2px #FF4081; */
+          -webkit-animation: highlightBg 1s linear;
+          -o-animation: highlightBg 1s linear;
+          animation: highlightBg 0.3s linear;
+          -webkit-animation-iteration-count: 1;
+          -o-animation-iteration-count: 1;
+          animation-iteration-count: 1;
+        }
+      `}</style>
+    </Fragment>
+  );
 };
 
 export const Click_To_Copy = ({ el_id }) => {
@@ -47,16 +134,16 @@ export const Short_Address = ({ address }) => {
   return `${start}...${end}`;
 };
 
-export const My_Story_Preview = ({ crowdsale }) => {
+export const My_Story_Preview = ({ crowdsale, parsed_youtube_link }) => {
   const {
     crowdsale_youtube_link,
-    parsed_youtube_link,
     written_story,
     risk_factors
   } = crowdsale;
+  console.log({parsed_youtube_link})
   return (
     <div className="card">
-      {!crowdsale_youtube_link && (
+      {!parsed_youtube_link && (
         <>
           <img
             src="/static/img/youtube_pic.png"
@@ -69,7 +156,7 @@ export const My_Story_Preview = ({ crowdsale }) => {
         </>
       )}
 
-      {crowdsale_youtube_link && (
+      {parsed_youtube_link && (
         <>
           <iframe
             className="img-fluid hidden-xs-down"
@@ -147,7 +234,7 @@ export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
 );
 
 export const Formatted_Date_Time = props => {
-  var date = props.data || new Date().getTime();
+  var date = props.date || new Date().getTime();
   return <Moment format={"MM/DD/YY hh:mm:ss a"} date={date} />;
 };
 

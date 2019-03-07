@@ -5,6 +5,8 @@ import Router from 'next/router'
 import {toastr} from 'react-redux-toastr'
 import Link from 'next/link'
 import Main_Layout from "../layouts/Main_Layout.js";
+import $ from "jquery";
+
 class Start_Campaign extends React.Component {
   constructor(props) {
     super(props);
@@ -92,19 +94,19 @@ class Start_Campaign extends React.Component {
   render() {
     return (
       <Main_Layout>
-        <div className="container-fluid">
-          <div className="row">
-            <div className="col-sm-4 offset-sm-4">
+          <div className="row justify-content-center container-fluid">
+            <div className="col-sm-8 ">
             <br />
-    <div className='row hidden-sm-down'>
-                <br />
+            <div className='row hidden-sm-down'>
+            <br />{/* needed for styleing on smaller screen */}
+            <br />
               </div>
-              <h1>Start a Shared Equity campaign</h1>
-              <Link href={'/start'}> START</Link>
-
+              <h1>Start Your Shared Equity Campaign</h1>
               <br />
               <br />
-              <div className="form-group">
+              <div className='row justify-content-center'>
+                <div className='col-md-8'>
+                <div className="form-group">
                 <label htmlFor="dollar_goal">
                   How much money would you like to raise?: <br />
                   ${this.parsed_dollar_goal()}.00
@@ -127,7 +129,11 @@ class Start_Campaign extends React.Component {
                   </span>
                 </p>
               </div>
-              <div className="form-group">
+                </div>
+              </div>
+              <div className='row justify-content-center'>
+                <div className='col-md-8'>
+                <div className="form-group">
                 <label htmlFor="downpayment">
                   How much do you have for a downpayment <br />
                    ${this.parsed_downpayment()}.00
@@ -144,6 +150,8 @@ class Start_Campaign extends React.Component {
                 />
                 <p id="passwordHelpBlock" className="form-text text-muted" />
               </div>
+                </div>
+              </div>
 
               <button onClick={this.init_new_crowdsale} className="btn btn-primary">
                 Create a crowdsale
@@ -153,7 +161,6 @@ class Start_Campaign extends React.Component {
           <br />
           <br />
           <br />
-        </div>
       </Main_Layout>
     );
   }

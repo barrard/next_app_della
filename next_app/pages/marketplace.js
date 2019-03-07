@@ -2,6 +2,7 @@ import React from "react";
 import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
+import $ from "jquery";
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";

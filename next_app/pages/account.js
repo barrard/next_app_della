@@ -3,6 +3,7 @@ import { connect } from "react-redux";
 import Cleave from "cleave.js";
 import {toastr} from 'react-redux-toastr'
 import NumberFormat from 'react-number-format';
+import $ from "jquery";
 
 
 import Main_Layout from "../layouts/Main_Layout.js";

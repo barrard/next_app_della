@@ -2,7 +2,8 @@ import React from "react";
 import { connect } from "react-redux";
 import { withRouter } from "next/router";
 import {toastr} from 'react-redux-toastr'
-
+import $ from "jquery";
+import{SET_USER_CROWDSALE} from '../redux/store.js'
 import {
   Campaign_Builder_Breadcrumbs,
   My_Story_Preview
@@ -13,12 +14,12 @@ class Contracts extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      // crowdsale_youtube_link: parsed_youtube_link,
+      crowdsale_youtube_link: props.user_crowdsale.parsed_youtube_link,
       // risk_factors: risk_factors,
       // written_story: written_story,
       save_state: true
     };
-
+    this.parsed_youtube_link = this.parsed_youtube_link.bind(this)
     this.toggle_save_state = this.toggle_save_state.bind(this)
     this.handle_auto_save = this.handle_auto_save.bind(this)
     this.auto_save = this.auto_save.bind(this)
@@ -70,12 +71,12 @@ class Contracts extends React.Component {
       if (this.state.save_state) return;
       console.log("save_my_story_update");
       
-      const {parsed_youtube_link,
+      const {
         risk_factors,
         written_story} = this.props.user_crowdsale
   
       var data = {
-        parsed_youtube_link,
+        parsed_youtube_link:this.parsed_youtube_link(),
         risk_factors,
         written_story
       };
@@ -89,7 +90,9 @@ class Contracts extends React.Component {
         if(updated_story.err)throw updated_story.err
   
           console.log(updated_story.resp);
-          this.crowdsale = updated_story.resp;
+          this.props.dispatch(
+            SET_USER_CROWDSALE(updated_story.resp)
+          )
           toastr.success("Story saved!");
           this.state.save_state = true;
     } catch (err) {
@@ -104,7 +107,7 @@ class Contracts extends React.Component {
   }
 
   parsed_youtube_link() {
-    const link = this.crowdsale_youtube_link;
+    const link = this.state.crowdsale_youtube_link;
     if (link.indexOf("embed") != -1) return link;
     if (link.indexOf("watch") != -1) {
       // https://www.youtube.com/embed/QfUBty3_zpE?rel=0
@@ -122,7 +125,7 @@ class Contracts extends React.Component {
   }
 
 //UPDATE_CROWDSALE
-  handle_input(value, type, key) {
+  handle_store_input(value, type, key) {
     console.log({ value, type, key });
     this.props.dispatch({ type, value, key });
 
@@ -177,10 +180,11 @@ class Contracts extends React.Component {
                         <input
                           type="text"
                           onChange={
-                            ()=>this.handle_input(event.target.value ,"UPDATE_CROWDSALE", 'crowdsale_youtube_link')
+                            ()=>this.setState({crowdsale_youtube_link:event.target.value})
+                            // ()=>this.handle_store_input(event.target.value ,"UPDATE_CROWDSALE", 'crowdsale_youtube_link')
                           }
                           value={
-                            this.props.user_crowdsale.crowdsale_youtube_link
+                            this.state.crowdsale_youtube_link
                           }
                           placeholder="Property YouTube URL"
                         />
@@ -206,7 +210,7 @@ class Contracts extends React.Component {
                         rows="11"
                         className="form-control"
                         onChange={
-                          ()=>this.handle_input(event.target.value ,"UPDATE_CROWDSALE", 'written_story')
+                          ()=>this.handle_store_input(event.target.value ,"UPDATE_CROWDSALE", 'written_story')
                         }
                         value={this.props.user_crowdsale.written_story}
                       />
@@ -229,7 +233,7 @@ class Contracts extends React.Component {
                         rows="5"
                         className="form-control"
                         onChange={
-                          ()=>this.handle_input(event.target.value ,"UPDATE_CROWDSALE", 'risk_factors')
+                          ()=>this.handle_store_input(event.target.value ,"UPDATE_CROWDSALE", 'risk_factors')
                         }
                         value={this.props.user_crowdsale.risk_factors}
                       />
@@ -243,7 +247,9 @@ class Contracts extends React.Component {
                 <div className="col-sm-10 offset-sm-2">
                   <strong>Preview My Story</strong>
                   <hr />
-                  <My_Story_Preview crowdsale={this.props.user_crowdsale} />
+                  <My_Story_Preview 
+                    parsed_youtube_link={this.props.user_crowdsale.parsed_youtube_link}
+                    crowdsale={this.props.user_crowdsale} />
                 </div>
               </div>
             </div>

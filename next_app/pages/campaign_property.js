@@ -1,10 +1,18 @@
 import React from "react";
 import { connect } from "react-redux";
 import { withRouter } from "next/router";
-import { Campaign_Builder_Breadcrumbs } from "../components/small_ui_items.js";
+import {
+  Campaign_Builder_Breadcrumbs,
+  To_Number
+} from "../components/small_ui_items.js";
 import { Property_Edit_Box } from "../components/utils/Property_Edit_Box.js";
 import { toastr } from "react-redux-toastr";
-import { SET_USER_CROWDSALE } from "../redux/store.js";
+import $ from "jquery";
+
+import {
+  SET_USER_CROWDSALE,
+  SET_MAIN_USER_CROWDSALE_IMGS
+} from "../redux/store.js";
 import Main_Layout from "../layouts/Main_Layout.js";
 class Edit_Property extends React.Component {
   constructor(props) {
@@ -19,6 +27,8 @@ class Edit_Property extends React.Component {
       gps_message: "",
       map_marker: null
     };
+    this.auto_save = this.auto_save.bind(this);
+    this.toggle_save_state = this.toggle_save_state.bind(this);
     this.handle_input = this.handle_input.bind(this);
     this.handle_auto_save = this.handle_auto_save.bind(this);
     this.handle_img_upload = this.handle_img_upload.bind(this);
@@ -75,7 +85,7 @@ class Edit_Property extends React.Component {
         lng: -116.44492709999997
       };
     }
-    if(typeof google !== "undefined"){
+    if (typeof google !== "undefined") {
       var map = new google.maps.Map(document.getElementById("map"), {
         zoom: 16,
         center: map_marker,
@@ -88,7 +98,7 @@ class Edit_Property extends React.Component {
         // icon: iconBase + 'icon23.png'
       });
       const input = document.getElementById("address_search");
-  
+
       const autocomplete_options = {
         types: ["address"]
       };
@@ -99,7 +109,7 @@ class Edit_Property extends React.Component {
       autocomplete.addListener("place_changed", () => {
         // console.log('account_profile_map')
         var place = autocomplete.getPlace();
-        console.log(place)
+        console.log(place);
         this.get_place(place, map);
       });
     }
@@ -108,7 +118,6 @@ class Edit_Property extends React.Component {
   handle_input(value, type, key) {
     console.log({ value, type, key });
     this.props.dispatch({ type, value, key });
-
   }
 
   dollar_goal() {
@@ -133,19 +142,26 @@ class Edit_Property extends React.Component {
   //   return this.window_width > 580 ? 'fixed_card ' : ' no'
   // }
   calculated_amount_tokens() {
-    return Math.ceil(this.props.user_crowdsale.dollar_goal / DOLLARS_PER_TOKEN); //TODO hard foded price in USD per token
+    return Math.ceil(
+      this.props.user_crowdsale.dollar_goal /
+        this.props.locals.DOLLARS_PER_TOKEN
+    ); //TODO hard foded price in USD per token
   }
   calculated_eth_per_token() {
     return (
       Math.round(
-        (DOLLARS_PER_TOKEN / this.props.locals.CURRENT_ETH_PRICE) * 100000
+        (this.props.locals.DOLLARS_PER_TOKEN /
+          this.props.locals.CURRENT_ETH_PRICE) *
+          100000
       ) / 100000
     );
   }
   calculated_total_eth() {
     return (
       Math.round(
-        this.calculated_amount_tokens * this.calculated_eth_per_token * 100000
+        this.calculated_amount_tokens() *
+          this.calculated_eth_per_token() *
+          100000
       ) / 100000
     );
   }
@@ -157,15 +173,16 @@ class Edit_Property extends React.Component {
     ).toFixed(2);
   }
   calculated_end_of_crowdsale_total_raised_enough() {
+    console.log(this.calculated_total_eth());
     console.log(
-      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE
+      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE
     );
     console.log(
-      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE >=
+      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
         this.props.user_crowdsale.dollar_goal
     );
     return (
-      this.calculated_total_eth * this.props.locals.CURRENT_ETH_PRICE >=
+      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
       this.props.user_crowdsale.dollar_goal
     );
   }
@@ -211,67 +228,85 @@ class Edit_Property extends React.Component {
       }
     );
   }
-  set_main_img(img) {
+  async set_main_img(img) {
     console.log("set main img ");
     console.log(img);
-    this.props.user_crowdsale.main_crowdsale_img = img;
+    await this.props.dispatch(SET_MAIN_USER_CROWDSALE_IMGS(img));
     this.save_state = false;
+    console.log(this.props.user_crowdsale.main_crowdsale_img);
 
     this.auto_save();
   }
   auto_save() {
+    console.log("RUN AUTO SAVE");
     this.save_crowdsale_update();
   }
   async save_crowdsale_update() {
     if (this.save_state) return;
     console.log("save_crowdsale_update");
 
-    var data = this.props.user_crowdsale;
+    console.log(this.props.user_crowdsale.main_crowdsale_img);
 
+    const {
+      dollar_goal,
+      downpayment,
+      tax_id,
+      description,
+      main_crowdsale_img
+    } = this.props.user_crowdsale;
+    console.log({
+      dollar_goal,
+      downpayment,
+      tax_id,
+      description,
+      main_crowdsale_img
+    });
     console.log("user_crowdsale data");
-    console.log(data);
 
     try {
       let updated_crowdsale = await $.post("/crowdsale/save_crowdsale_update", {
-        ...data,
+        dollar_goal,
+        downpayment,
+        tax_id,
+        description,
+        main_crowdsale_img,
         _csrf: this.props.csrf
       });
 
       console.log(updated_crowdsale);
-      if (!updated_crowdsale)
-        return new Toast("Save failed", Toast.TYPE_ERROR, 3000);
+      if (!updated_crowdsale) return toastr.error("Save failed");
 
       this.props.dispatch(SET_USER_CROWDSALE(updated_crowdsale.resp));
 
-      this.crowdsale = updated_crowdsale.resp;
       toastr.success("Campaign saved!");
-      this.save_state = true;
+      this.state.save_state = true;
     } catch (err) {
       console.log("err");
       console.log(err);
     }
   }
   toggle_save_state() {
-    console.log("input");
-    this.save_state = false;
-    console.log(this.save_state);
+    // console.log("input");
+    this.state.save_state = false;
+    console.log(this.state.save_state);
   }
   handle_auto_save() {
     console.log("blur");
-    if (!this.save_state) {
+    if (!this.state.save_state) {
       console.log("SAVE ME");
-      console.log(this.save_state);
+      console.log(this.state.save_state);
       this.auto_save();
     }
 
-    if (this.save_state) {
-      console.log(this.save_state);
+    if (this.state.save_state) {
+      console.log(this.state.save_state);
       console.log("DONT SAVE ME!!!");
     }
   }
   add_auto_save(index, input) {
     $(input).on("input", this.toggle_save_state);
     $(input).on("blur", this.handle_auto_save);
+    $(input).on("focus", () => console.log(input));
   }
 
   async get_place(place, map) {
@@ -283,7 +318,7 @@ class Edit_Property extends React.Component {
       lat: lat,
       lng: lng
     };
-    console.log(map_marker)
+    // console.log(map_marker)
 
     map.panTo(new google.maps.LatLng(lat, lng));
     map.setZoom(15);
@@ -302,37 +337,29 @@ class Edit_Property extends React.Component {
     //get address from the data
     // this.parse_address(place);
     /* Send this to the server? */
-    let resp = await $.post('/crowdsale/lookup_address', {
-      place:JSON.stringify(place), _csrf:this.props.csrf
+    let resp = await $.post("/crowdsale/lookup_address", {
+      place: JSON.stringify(place),
+      _csrf: this.props.csrf
     });
-    console.log(resp)
-    if(resp.error){
+    console.log(resp);
+    if (resp.error) {
       toastr.error(resp.error);
-      this.props.dispatch(
-        SET_USER_CROWDSALE(resp.removed_zillow_data)
-      );
-      return
-
+      this.props.dispatch(SET_USER_CROWDSALE(resp.removed_zillow_data));
+      return;
     }
-    if(resp.updated_crowdsale){
+    if (resp.updated_crowdsale) {
       toastr.success("Found Property Data");
       /* dispatch event */
       this.props.dispatch(SET_USER_CROWDSALE(resp.updated_crowdsale));
     }
   }
 
-
-
   render() {
-    console.log(this.props);
     const { pathname } = this.props.router;
-    console.log({ pathname });
-    console.log({ pathname });
 
     return (
       <Main_Layout>
         <br />
-
         <br />
         <br />
         <div className="container">
@@ -420,6 +447,7 @@ class Edit_Property extends React.Component {
                     </span>
                   </div>
                   <input
+                    key={"address_search"}
                     value={this.props.user_crowdsale.formatted_address}
                     id="address_search"
                     type="text"
@@ -565,11 +593,16 @@ class Edit_Property extends React.Component {
                 </div>
               </div>
 
+              {/* THIS NEED TO BE MADE A COMPONENT */}
               <div className="form-group light-blue">
-                <label htmlFor="goal">Funding goal ${`this.dollar_goal`}</label>
+                <label htmlFor="goal">
+                  Funding goal{" "}
+                  <To_Number num={this.props.user_crowdsale.dollar_goal} />
+                </label>
                 <div className="input-group  col-10">
                   $
                   <input
+                    key={"dollar_goal"}
                     type="text"
                     className="form-control form-control-lg"
                     placeholder="The total price on the property"
@@ -578,25 +611,100 @@ class Edit_Property extends React.Component {
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
-                        "formatted_address"
-                      )}
+                        "dollar_goal"
+                      )
+                    }
                     aria-describedby="basic-addon2"
                   />
                 </div>
                 <p id="passwordHelpBlock" className="form-text text-muted">
-                  If your project is successfully funded, the following fees
-                  will be collected from your funding total: 5% fee and payment
-                  processing fees (between 3% and 5%). Please note we do not
-                  withhold VAT. If funding isn’t successful, there are no fees.
+                  If your campaign is successfully funded, the funds are
+                  transfered to the Home Seller, and Title is owned by the
+                  address of the token created when the Campaign is Deployed
+                  Live to the <a href="https://www.ethereum.org/">Ethereum</a>{" "}
+                  Network
                 </p>
+                <hr />
+                <div class="row justify-content-center align-items-center">
+                  <div class="col-sm-6 ">
+                    <h2 className="">
+                      <span className="float-right badge badge-secondary ">
+                        Token Rate:
+                      </span>
+                    </h2>{" "}
+                  </div>
+                  <div class="col-sm-6 ">
+                    <h3 className="">
+                      <span className="float-left badge badge-info ">
+                        {" "}
+                        ${" "}
+                        <To_Number
+                          num={this.props.locals.DOLLARS_PER_TOKEN}
+                        />{" "}
+                      </span>
+                      <span className="float-left badge badge-success ">
+                        Per/Token
+                      </span>
+                    </h3>
+                  </div>
+                </div>
+
+                <br />
+                <div class="row justify-content-center align-items-center">
+                  <div class="col-sm-6">
+                    <h2>
+                      <span className=" float-right  badge  badge-secondary">
+                        Total Tokens
+                      </span>
+                    </h2>{" "}
+                  </div>
+                  <div class="col-sm-6">
+                    <h3>
+                      <span className="float-left  badge badge-info">
+                        <To_Number num={this.calculated_amount_tokens()} />
+                      </span>
+                    </h3>
+                  </div>
+                </div>
+                <hr />
+
+                <div class="row justify-content-center">
+                  <div class="row justify-content-center align-items-center">
+                    <div class="col-sm-6">
+                      <h2>
+                        <span className=" float-right  badge  badge-secondary">
+                          Target Goal
+                        </span>
+                      </h2>{" "}
+                    </div>
+                    <div class="col-sm-6">
+                      <h3>
+                        <span className="float-left  badge badge-info">
+                          $
+                          <To_Number
+                            num={
+                              this.calculated_total_eth() *
+                              this.props.locals.CURRENT_ETH_PRICE
+                            }
+                          />
+                        </span>
+                      </h3>
+                    </div>
+                  </div>
+                </div>
               </div>
+              {/* END OF FUNDING GOAL */}
+
+{/* START DOWNPAYMENT COMPOENT */}
               <div className="form-group light-blue">
                 <label htmlFor="downpayment">
-                  Downpayment ${`downpayment`}
+                  Downpayment $
+                  <To_Number num={this.props.user_crowdsale.downpayment} />
                 </label>
                 <div className="input-group  col-10">
                   $
                   <input
+                    key={"downpayment"}
                     type="text"
                     className="form-control form-control-lg"
                     placeholder="Your Downpyment"
@@ -605,8 +713,9 @@ class Edit_Property extends React.Component {
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
-                        "formatted_address"
-                      )}
+                        "downpayment"
+                      )
+                    }
                     aria-describedby="basic-addon2"
                   />
                 </div>
@@ -617,11 +726,23 @@ class Edit_Property extends React.Component {
                     Your starting share %{this.calculated_percent_funded()}
                   </span>
                 </p>
+                <div className="justify-content-center alert alert-info">
+
+                  To Start your Campaign, you will need to send $
+                  <To_Number
+                    num={
+                      this.props.user_crowdsale.downpayment
+                    }
+                  />
+                </div>
               </div>
+{/* DOWNPAYMENT COMPOENT END */}
+
               <div className="form-group light-blue">
                 <label htmlFor="crowdsale_tax_id">Property Tax ID</label>
                 <input
                   type="text"
+                  key={"tax_id"}
                   className="form-control form-control-lg"
                   id="crowdsale_tax_id"
                   value={this.props.user_crowdsale.tax_id}
@@ -630,7 +751,8 @@ class Edit_Property extends React.Component {
                       event.target.value,
                       "UPDATE_CROWDSALE",
                       "tax_id"
-                    )}
+                    )
+                  }
                   aria-describedby="tax_id"
                   placeholder="Property Tax ID"
                   name="crowdsale_tax_id"
@@ -643,13 +765,15 @@ class Edit_Property extends React.Component {
               <div className="form-group light-blue">
                 <label htmlFor="Legal description">Legal Description</label>
                 <textarea
+                  key={"description"}
                   value={this.props.user_crowdsale.description}
                   onChange={() =>
                     this.handle_input(
                       event.target.value,
                       "UPDATE_CROWDSALE",
                       "description"
-                    )}
+                    )
+                  }
                   className="form-control form-control-lg"
                   placeholder="Legal description of the proerty"
                   rows="3"
@@ -688,14 +812,7 @@ class Edit_Property extends React.Component {
           <br />
           <br />
         </div>
-
-        {/* //This should be a props
-  // var crowdsale = <%- JSON.stringify(crowdsale) %>
-
-  //on locals
-  // const DOLLARS_PER_TOKEN = <%= DOLLARS_PER_TOKEN %>
-
- */}
+        */}
       </Main_Layout>
     );
   }

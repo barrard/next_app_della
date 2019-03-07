@@ -43825,11 +43825,11 @@ function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) ===
 
 function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
+function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
+
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); if (superClass) _setPrototypeOf(subClass, superClass); }
 
 function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
@@ -43845,9 +43845,9 @@ function (_React$Component) {
 
     _this = _possibleConstructorReturn(this, _getPrototypeOf(ReduxToastr).call(this, props));
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "toastrFired", {});
+    _defineProperty(_assertThisInitialized(_this), "toastrFired", {});
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "toastrPositions", ['top-left', 'top-right', 'top-center', 'bottom-left', 'bottom-right', 'bottom-center']);
+    _defineProperty(_assertThisInitialized(_this), "toastrPositions", ['top-left', 'top-right', 'top-center', 'bottom-left', 'bottom-right', 'bottom-center']);
 
     (0, _utils.updateConfig)(props);
     return _this;
@@ -44057,11 +44057,11 @@ function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) ===
 
 function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
+function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
+
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); if (superClass) _setPrototypeOf(subClass, superClass); }
 
 function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
@@ -44077,13 +44077,13 @@ function (_React$Component) {
 
     _this = _possibleConstructorReturn(this, _getPrototypeOf(ToastrBox).call(this, props));
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "handlePressEnterOrSpaceKeyToastr", function (e) {
+    _defineProperty(_assertThisInitialized(_this), "handlePressEnterOrSpaceKeyToastr", function (e) {
       if (e.key === ' ' || e.key === 'enter') {
         _this.handleClickToastr(e);
       }
     });
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "handleClickToastr", function () {
+    _defineProperty(_assertThisInitialized(_this), "handleClickToastr", function () {
       var _this$props$item$opti = _this.props.item.options,
           onToastrClick = _this$props$item$opti.onToastrClick,
           closeOnToastrClick = _this$props$item$opti.closeOnToastrClick;
@@ -44100,7 +44100,7 @@ function (_React$Component) {
       }
     });
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "handleClickCloseButton", function (e) {
+    _defineProperty(_assertThisInitialized(_this), "handleClickCloseButton", function (e) {
       var onCloseButtonClick = _this.props.item.options.onCloseButtonClick;
       e.stopPropagation();
       _this.ignoreIsHiding = true;
@@ -44114,7 +44114,7 @@ function (_React$Component) {
       _this._removeToastr();
     });
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "mouseEnter", function () {
+    _defineProperty(_assertThisInitialized(_this), "mouseEnter", function () {
       clearTimeout(_this.intervalId);
 
       _this._setIntervalId(null);
@@ -44132,7 +44132,7 @@ function (_React$Component) {
       }
     });
 
-    _defineProperty(_assertThisInitialized(_assertThisInitialized(_this)), "mouseLeave", function () {
+    _defineProperty(_assertThisInitialized(_this), "mouseLeave", function () {
       var _this$props$item$opti2 = _this.props.item.options,
           removeOnHover = _this$props$item$opti2.removeOnHover,
           removeOnHoverTimeOut = _this$props$item$opti2.removeOnHoverTimeOut;
@@ -44170,7 +44170,7 @@ function (_React$Component) {
     _this.state = {
       progressBar: null
     };
-    (0, _utils._bind)(['renderSubComponent', 'renderIcon', 'renderToastr', 'renderCloseButton', 'renderMessage', '_onAnimationComplete', '_removeToastr', '_setTransition', '_clearTransition', '_setIntervalId', '_setIsHiding', '_setShouldClose'], _assertThisInitialized(_assertThisInitialized(_this)));
+    (0, _utils._bind)(['renderSubComponent', 'renderIcon', 'renderToastr', 'renderCloseButton', 'renderMessage', '_onAnimationComplete', '_removeToastr', '_setTransition', '_clearTransition', '_setIntervalId', '_setIsHiding', '_setShouldClose'], _assertThisInitialized(_this));
     return _this;
   }
 
@@ -44503,11 +44503,11 @@ function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) ===
 
 function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
+function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
+
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); if (superClass) _setPrototypeOf(subClass, superClass); }
 
 function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
@@ -44539,7 +44539,7 @@ function (_React$Component) {
     _this.transitionIn = transitionIn || confirmOptions.transitionIn || props.transitionIn;
     _this.transitionOut = transitionOut || confirmOptions.transitionOut || props.transitionOut;
     _this.disableCancel = disableCancel || confirmOptions.disableCancel;
-    (0, _utils._bind)('setTransition removeConfirm handleOnKeyUp handleOnKeyDown', _assertThisInitialized(_assertThisInitialized(_this)));
+    (0, _utils._bind)('setTransition removeConfirm handleOnKeyUp handleOnKeyDown', _assertThisInitialized(_this));
     _this.isKeyDown = false; // an identifier to facilitate aria labelling for a11y for multiple instances of the component family in the DOM
 
     _this.id = Math.floor(Math.random() * 9999);
@@ -44558,7 +44558,7 @@ function (_React$Component) {
       } // when toast loads the toast close button automatically focuses on the toast control
 
 
-      if (this.closeButton !== undefined) {
+      if (this.closeButton !== undefined && this.closeButton.focus !== undefined) {
         this.closeButton.focus();
       }
     }
@@ -45391,7 +45391,7 @@ function preventDuplication(currentData, newObjec) {
   var hasDuplication = false;
   currentData.forEach(function (item) {
     // If the toastr options implicitly specify not to prevent duplicates then skip
-    if (item.options.preventDuplicates === false) return; // Because the toastr has a unic id we will check by the title and message.
+    if (item.options && item.options.preventDuplicates === false) return; // Because the toastr has a unic id we will check by the title and message.
 
     if (item.title === newObjec.title && item.message === newObjec.message && item.type === newObjec.type) {
       hasDuplication = true;
@@ -76189,7 +76189,7 @@ function retry(name, time, fn) {
           case 11:
             _context.prev = 11;
             _context.t0 = _context["catch"](2);
-            console.log(_context.t0);
+            console.log(_context.t0.message);
             console.log('Try again?');
 
           case 15:
@@ -76345,6 +76345,7 @@ function (_App) {
         transitionIn: "fadeIn",
         transitionOut: "fadeOut",
         progressBar: true,
+        showCloseButton: false,
         closeOnToastrClick: true,
         __source: {
           fileName: _jsxFileName,
@@ -76354,7 +76355,7 @@ function (_App) {
       }), react__WEBPACK_IMPORTED_MODULE_2___default.a.createElement(Component, _extends({}, pageProps, {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 99
+          lineNumber: 100
         },
         __self: this
       })))));
@@ -76517,8 +76518,10 @@ function getOrCreateStore(initialState) {
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_CSRF"])(appContext.ctx.res.locals.csrf_token_function()));
                       /* Better yet, set all locals here */
 
-                      locals = appContext.ctx.res.locals; // log({ locals });
-
+                      locals = appContext.ctx.res.locals;
+                      log({
+                        locals: locals
+                      });
                       reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_LOCALS"])(locals));
                       logger.log('fuck this');
 
@@ -76711,12 +76714,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, SET_MAIN_USER_CROWDSALE_IMGS, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_MAIN_USER_CROWDSALE_IMGS", function() { return SET_MAIN_USER_CROWDSALE_IMGS; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_TWO_FACTOR_AUTH", function() { return UPDATE_TWO_FACTOR_AUTH; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_USER_CROWDSALE", function() { return SET_USER_CROWDSALE; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_USER_PROFILE", function() { return UPDATE_USER_PROFILE; });
@@ -76809,11 +76813,29 @@ var two_factor_auth_reducer = function two_factor_auth_reducer() {
   }
 };
 
+var initial_crowdsale_state = {
+  user_crowdsale: {
+    crowdsale_youtube_link: ''
+  },
+  crowdsales: []
+};
+
 var crowdsale_reducer = function crowdsale_reducer() {
   var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    // case "UPDATE_CROWDSALE_VIEW_DATA":
+    //   return{
+    //     ...state, campaign_view_data
+    //   }
+    case "SET_MAIN_USER_CROWDSALE_IMGS":
+      return _objectSpread({}, state, {
+        user_crowdsale: _objectSpread({}, state.user_crowdsale, {
+          main_crowdsale_img: action.img
+        })
+      });
+
     case "UPDATE_CROWDSALE":
       // console.log(state);
       console.log("UPDATE_CROWDSALE"); // console.log(action);
@@ -76837,11 +76859,11 @@ var crowdsale_reducer = function crowdsale_reducer() {
       });
 
     case "SET_USER_CROWDSALE":
-      console.log("SET_USER_CROWDSALE"); // console.log(action);
-      // console.log(state);
-
+      console.log("SET_USER_CROWDSALE");
+      console.log(action.user_crowdsale);
+      console.log(state);
       return _objectSpread({}, state, {
-        user_crowdsale: action.user_crowdsale
+        user_crowdsale: _objectSpread({}, action.user_crowdsale)
       });
 
     default:
@@ -76978,6 +77000,16 @@ var reducers = {
 };
 var combined_reducers = Object(redux__WEBPACK_IMPORTED_MODULE_0__["combineReducers"])(reducers); // ACTIONS
 
+var SET_MAIN_USER_CROWDSALE_IMGS = function SET_MAIN_USER_CROWDSALE_IMGS(img) {
+  return function (dispatch) {
+    console.log("SET_MAIN_USER_CROWDSALE_IMGS"); // console.log(img_array);
+
+    return dispatch({
+      type: "SET_MAIN_USER_CROWDSALE_IMGS",
+      img: img
+    });
+  };
+};
 var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref) {
   var key = _ref.key,
       value = _ref.value;
@@ -76992,6 +77024,7 @@ var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref) {
 };
 var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
   return function (dispatch) {
+    console.log(user_crowdsale);
     var type = "SET_USER_CROWDSALE";
     return dispatch({
       type: type,
@@ -77671,9 +77704,10 @@ var initialState = {
   //flag to run only once sett accounts
   accounts_data: [],
   transactions: [],
-  events: {},
+  // events: {},
   has_metamask_wallet: false,
   browser_wallet_unlocked: false,
+  wallet_password: '',
   has_browser_wallet: false,
   wallet: null,
   loading: false,
@@ -77684,6 +77718,18 @@ function web3_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    case "UPDATE_WALLET_PASSWORD":
+      {
+        console.log("UPDATE_WALLET_WASSPORD?");
+        console.log({
+          action: action
+        });
+        var wallet_password = action.wallet_password;
+        return _objectSpread({}, state, {
+          wallet_password: wallet_password
+        });
+      }
+
     case "REMOVE_ADDRESS_FROM_WALLET":
       {
         var _address = action.address;
@@ -77812,8 +77858,6 @@ function web3_reducer() {
           browser_wallet_unlocked = action.browser_wallet_unlocked,
           _has_browser_wallet = action.has_browser_wallet;
       console.log(action);
-      console.log(action);
-      console.log(action);
       return _objectSpread({}, state, {
         has_wallet: has_wallet,
         wallet: wallet,
@@ -77822,12 +77866,14 @@ function web3_reducer() {
       });
 
     case SET_HAS_BROWSER_WALLET:
-      var _has_browser_wallet = action.has_browser_wallet;
-      return _objectSpread({}, state, {
-        has_browser_wallet: _has_browser_wallet,
-        browser_wallet_unlocked: false,
-        has_wallet: true
-      });
+      {
+        var _has_browser_wallet = action.has_browser_wallet;
+        return _objectSpread({}, state, {
+          has_browser_wallet: _has_browser_wallet,
+          browser_wallet_unlocked: false,
+          has_wallet: true
+        });
+      }
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");
     //   console.log(action);

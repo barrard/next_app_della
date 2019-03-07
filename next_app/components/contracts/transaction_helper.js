@@ -1,24 +1,39 @@
 import { UPDATE_USER_PROFILE, SET_USER_CROWDSALE,SET_USER } from "../../redux/store.js";
 import { toastr } from "react-redux-toastr";
 import Router from "next/router";
+// import $ from "jquery";
 
 export async function run_transaction({
-  web3,
-  fn,
-  to,
-  value,
-  _csrf,
-  dispatch
+  props,
+  fn,//fn to call with web3
+  to,//who the transactio is going too
+  value,//amount of wei sending with transaction
 }) {
+  const web3_store = props.web3
+  const{web3, selected_account, browser_wallet_unlocked} = web3_store
+  const _csrf = props.csrf;
+  const {dispatch} = props;
   let default_account = web3.eth.defaultAccount;
-  console.log(default_account);
+  console.log({default_account});
+  console.log(default_account ? true : false)
+  
+  if (!default_account) return toastr.error("Need to set an account");
+
+  const address_type = selected_account.type
+  console.log(address_type == "BROWSER" && !browser_wallet_unlocked)
+
+  if(address_type == "BROWSER" && !browser_wallet_unlocked){
+    /* opwn modal to unlock wallet */
+     $('#unlock_wallet_modal').modal('show')
+     return 
+
+  }
   const tx_data = {
     from: default_account,
     to: to,
     value,
     data: fn.encodeABI()
   };
-  if (!default_account) return toastr.error("Need to set an account");
   /* 6043924 gas needed to deploy a campaign, this has been giving me errors */
   // nonce, //default is web3.eth.getTransactionCount().
   // chainId, // default will use web3.eth.net.getId().
@@ -29,8 +44,8 @@ export async function run_transaction({
   // console.log(tx_data)
   const gas = await web3.eth.estimateGas(tx_data);
   console.log({ gas });
-  // tx_data.gas=Math.ceil(gas + (gas*.05))//adding 5% to gas becauase deploy campaign needs it smh
-  tx_data.gas = gas;
+  tx_data.gas=Math.ceil(gas + (gas*.05))//adding 5% to gas becauase deploy campaign needs it smh
+  // tx_data.gas = gas;
   const chainId = await web3.eth.net.getId();
   tx_data.gasPrice = await web3.eth.getGasPrice();
   tx_data.nonce = await web3.eth.getTransactionCount(default_account);
@@ -40,28 +55,25 @@ export async function run_transaction({
   const transaction_obj = { ...tx_data };
   console.log({ transaction_obj });
 
-  dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: true });
-  dispatch({
-    type: "LOADING",
-    flag: true,
-    message: "Sending Transaction"
-  });
+
+  // if(!web3.browser_wallet_unlocked) return toastr()
+
+
 
   let transactionHash;
   fn.send(transaction_obj)
     .on("transactionHash", async transactionHash => {
       transactionHash = transactionHash;
       console.log(transactionHash);
+      dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: true });
+
       /* TODO possible push these to server, or save somewehre, local storage? */
       await $.post("/add_transactionHash_to_account", {
         transactionHash,
         default_account,
         _csrf
       });
-      dispatch({
-        type: "LOADING",
-        flag: false
-      });
+
       // console.log({resp})
       /* Metamask will give me this hash, but not ell me when its mined */
       /* Need to check if wallet type = metamask */
@@ -90,10 +102,7 @@ export async function run_transaction({
       // $.post('/add_failed_transactionHash_to_account', {
       //   transactionHash, default_account, _csrf
       // })
-      dispatch({
-        type: "LOADING",
-        flag: false
-      });
+
       if(error.message)toastr.error(`${error.message}`)
       else toastr.error(`Sorry an error occured`)
       // console.log((error.split(' ')));
@@ -101,6 +110,8 @@ export async function run_transaction({
       console.log(error);
 
       console.log(error.message);
+      toastr.error(error.message);//TODO set up a a switch to handle these?
+      //Returned error: sender account not recognized //Means we need to unlick wallet
       /* Errors some times not enough gas, so retry with little more gas? */
       // return {error}
     });
@@ -112,14 +123,17 @@ async function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
     /* Terms_and_agreement_signed */
     switch (key) {
       case "Campaign_Deployed":
-        let {new_crowdasle_data, updated_user}=await set_campaign_deployed_flag({ _csrf, receipt });
+        let {new_crowdsale_data, updated_user}=await set_campaign_deployed_flag({ _csrf, receipt });
+console.log(new_crowdsale_data)
+console.log(updated_user)
+        
         dispatch(
           SET_USER(updated_user)
         );
         dispatch(
-          SET_USER_CROWDSALE(new_crowdasle_data)
+          SET_USER_CROWDSALE(new_crowdsale_data)
         )
-        Router.push("/campaign-manage");
+        Router.push("/campaign_manage");
 
         break;
       case "Terms_and_agreement_signed":
@@ -156,9 +170,9 @@ async function set_campaign_deployed_flag({ _csrf, receipt }) {
     console.log(`ERROR set_campaign_deployed_flag ${resp.err}`);
   } else {
     console.log(resp);
-    const {new_crowdasle_data, updated_user} = resp
+    const {new_crowdsale_data, updated_user} = resp
     /* Need to get the user_crowdsale data resp.user_crowdsale? */
-    return {new_crowdasle_data, updated_user}
+    return {new_crowdsale_data, updated_user}
 
   }
 }

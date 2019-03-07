@@ -2,17 +2,17 @@
 // web3 = new Web3()
 
 //add scroll into view for all input fields.....
-$(document).ready(() => {
-  setTimeout(() => {
-    //move the body down to make room for the navbar
-    let navbar = document.getElementById('navbar')
-    if(!navbar) return
-    let height = navbar.offsetHeight
-    console.log(height)
-    document.body.style.paddingTop = height + 'px'
-  }, 0);
+// $(document).ready(() => {
+//   setTimeout(() => {
+//     //move the body down to make room for the navbar
+//     let navbar = document.getElementById('navbar')
+//     if(!navbar) return
+//     let height = navbar.offsetHeight
+//     console.log(height)
+//     document.body.style.paddingTop = height + 'px'
+//   }, 0);
 
-})
+// })
 var sfy = JSON.stringify
 var pse = JSON.parse
 

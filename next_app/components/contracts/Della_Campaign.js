@@ -1,0 +1,44 @@
+import { Campaign_Crowdsale_abi } from "../contract_abi.js";
+import { run_transaction } from "./transaction_helper.js";
+
+export async function buy_campaign_tokens({ token_amount, props }) {
+  const campaign_address = props.campaign_view_data.deployed_address;
+  const { web3, selected_account } = props.web3;
+  const sending_address = selected_account.address;
+  console.log({sending_address, campaign_address, token_amount})
+  if (!campaign_address || !token_amount) {
+    return { err: "missing data for the request" };
+  }
+  try {
+    let Della_Campaign = _make_campaign_contract({ web3, campaign_address });
+    let rate = await Della_Campaign.methods.rate().call();
+
+    console.log({ rate, token_amount });
+    let total_amount = rate * token_amount;
+    console.log({ total_amount });
+    let total_value = total_amount.toString();
+
+    const resp = await run_transaction({
+      to: campaign_address,
+      fn: Della_Campaign.methods.buyTokens(sending_address),
+      value: total_value,
+      props
+    });
+    console.log(resp);
+  } catch (err) {
+    console.log(err);
+    if (err.message) err = err.message;
+    console.log(err)
+    // The database state my be incorrct
+    // let crowdsale_data = await module.exports.get_current_state_of_crowdsale_on_blockchain(
+    //   campaign_address
+    // );
+    // Crowdsale.update_data(crowdsale_data, campaign_address);
+
+    throw err;
+  }
+}
+
+function _make_campaign_contract({ web3, campaign_address }) {
+  return new web3.eth.Contract(Campaign_Crowdsale_abi, campaign_address);
+}

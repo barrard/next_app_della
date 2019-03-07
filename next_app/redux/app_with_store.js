@@ -61,7 +61,7 @@ export default App => {
         );
         /* Better yet, set all locals here */
         let locals = appContext.ctx.res.locals;
-        // log({ locals });
+        log({ locals });
         reduxStore.dispatch(SET_LOCALS(locals));
         logger.log('fuck this')
 

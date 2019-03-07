@@ -26,7 +26,6 @@ class Login_Form extends React.Component {
     this.setState({ [type]: input });
     // console.log({ input, type });
     this.props.handle_input(input, type)
-
   }
 
   handle_login(e) {

@@ -1,6 +1,7 @@
 const { Router } = require("express");
 const Auth_Controller = require("../controllers/Auth_Controller.js");
 const User_Controller = require("../controllers/User_Controller.js");
+const Crowdsale_Controller = require("../controllers/Crowdsale_Controller.js");
 
 const passport = require("passport");
 const strats = require("../services/passport");
@@ -40,6 +41,29 @@ class AppRouter {
   buildRoutes(next_app) {
 /* Should split these up to help organize */
 /* All Route/handlers mapped to controllers */
+
+    /* LIKE_BTN */
+    this.router.post('/like', [ensure_authenticated],
+    async (req, res) => {
+
+      try {
+        const {crowdsale_id} = req.body
+        let user_id = req.user.id
+
+        let updated_user_likes = await User_Controller.like({user_id, crowdsale_id})
+        let updated_crowdsale_user_likes = await Crowdsale_Controller.like({user_id, crowdsale_id})
+        logger.log({updated_crowdsale_user_likes, updated_user_likes})
+    
+        res.send({ resp: {updated_crowdsale_user_likes, updated_user_likes} })
+        
+      } catch (err) {
+        logger.log('err'.bgRed)
+        logger.log(err)
+        res.send({ err })
+      }
+    
+    })
+    
 
     /* Add transactionHash to account */
     this.router.post("/add_transactionHash_to_account", [ensure_authenticated], 

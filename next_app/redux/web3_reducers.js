@@ -315,9 +315,10 @@ const initialState = {
   accounts_set: false, //flag to run only once sett accounts
   accounts_data: [],
   transactions: [],
-  events: {},
+  // events: {},
   has_metamask_wallet: false,
   browser_wallet_unlocked: false,
+  wallet_password:'',
   has_browser_wallet: false,
   wallet: null,
   loading: false,
@@ -325,6 +326,15 @@ const initialState = {
 };
 export default function web3_reducer(state = initialState, action) {
   switch (action.type) {
+    case "UPDATE_WALLET_PASSWORD":{
+      console.log("UPDATE_WALLET_WASSPORD?")
+      console.log({action})
+      const {wallet_password}=action
+      return {...state, 
+        wallet_password
+      }
+    }
+
     case "REMOVE_ADDRESS_FROM_WALLET":{
     const {address}=action
     const accounts_data = state.accounts_data.filter(data=> data.address != address)
@@ -425,15 +435,13 @@ export default function web3_reducer(state = initialState, action) {
     case SET_HAS_WALLET:
       const { has_wallet, wallet, browser_wallet_unlocked, has_browser_wallet } = action;
       console.log(action);
-      console.log(action);
-      console.log(action);
       return {
         ...state,
         has_wallet: has_wallet,
         wallet: wallet,
         browser_wallet_unlocked, has_browser_wallet
       };
-    case SET_HAS_BROWSER_WALLET:
+    case SET_HAS_BROWSER_WALLET:{
       var { has_browser_wallet } = action;
       return {
         ...state,
@@ -441,6 +449,8 @@ export default function web3_reducer(state = initialState, action) {
         browser_wallet_unlocked: false,
         has_wallet: true
       };
+    }
+      
 
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");

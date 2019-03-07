@@ -25,7 +25,6 @@ export const Edit_Wallet_Buttons = ({
   set_make_in_browser_wallet,
   set_matamask,
   test_wallet,
-  unlock_wallet,
   unlock_account,
   has_browser_wallet
 }) => {
@@ -43,7 +42,6 @@ export const Edit_Wallet_Buttons = ({
       </button>}
       {!browser_wallet_unlocked &&
       <button
-        onClick={unlock_wallet}
         type="button"
         className="btn btn-success"
         data-toggle="modal"
@@ -267,7 +265,7 @@ export const Create_in_browser_wallet = ({
             <input
               className="form-control form-control-lg"
               type="password"
-              onChange={() => onChange({ wallet_password: event.target.value })}
+              onChange={() => handle_input({ wallet_password: event.target.value })}
               // onChange={() =>
               //   this.setState({ pw: event.target.value })
               // }
@@ -310,7 +308,7 @@ export const Create_in_browser_wallet = ({
 
                 <textarea
                   value={random_text}
-                  onChange={() => onChange({ random_text: event.target.value })}
+                  onChange={() => handle_input({ random_text: event.target.value })}
                   placeholder="add random text to create more entropy for your new wallet. See BIP39 "
                   className="form-control form-control-lg"
                   name="rndom_text"
@@ -327,7 +325,7 @@ export const Create_in_browser_wallet = ({
                   className="form-control form-control-lg"
                   type="password"
                   name="pw"
-                  onChange={() => onChange({ pw: event.target.value })}
+                  onChange={() => handle_input({ pw: event.target.value })}
                   // onChange={() =>
                   //   this.setState({ pw: event.target.value })
                   // }
@@ -338,7 +336,7 @@ export const Create_in_browser_wallet = ({
                 <label htmlFor="pw2">Confirm Password</label>
 
                 <input
-                  onChange={() => onChange({ pw2: event.target.value })}
+                  onChange={() => handle_input({ pw2: event.target.value })}
                   className="form-control form-control-lg"
                   type="password"
                   name="pw2"

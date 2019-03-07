@@ -94,7 +94,8 @@ class MyApp extends App {
             position="top-left"
             transitionIn="fadeIn"
             transitionOut="fadeOut"
-            progressBar
+            progressBar={true}
+            showCloseButton={false}
             closeOnToastrClick/>
             <Component {...pageProps} />
             </>

@@ -1,5 +1,7 @@
 import Document, { Head, Main, NextScript } from 'next/document'
 import Google_Tag_Manager from "../components/Google_Tag_Manager.js";
+// import $ from "jquery";
+
 export default class MyDocument extends Document {
   // static async getInitialProps (ctx) {
   //   console.log("getInitialProps _document")

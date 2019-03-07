@@ -1,5 +1,6 @@
 import React from "react";
 import { connect } from "react-redux";
+import $ from "jquery";
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";

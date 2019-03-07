@@ -2,6 +2,7 @@ import React from "react";
 import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
+import $ from "jquery";
 
 // import PDFObject from 'pdfobject'
 import Main_Layout from "../layouts/Main_Layout.js";

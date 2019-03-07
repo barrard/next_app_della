@@ -62,8 +62,27 @@ const two_factor_auth_reducer = (state = {}, action) => {
   }
 };
 
+const initial_crowdsale_state={
+  user_crowdsale:{
+    crowdsale_youtube_link:''
+  },
+  crowdsales:[],
+
+}
+
 const crowdsale_reducer = (state = {}, action) => {
   switch (action.type) {
+    // case "UPDATE_CROWDSALE_VIEW_DATA":
+    //   return{
+    //     ...state, campaign_view_data
+    //   }
+    case "SET_MAIN_USER_CROWDSALE_IMGS":
+      return {
+        ...state, user_crowdsale:{
+          ...state.user_crowdsale,
+          main_crowdsale_img:action.img
+        }
+      }
     case "UPDATE_CROWDSALE":
       // console.log(state);
       console.log("UPDATE_CROWDSALE");
@@ -88,11 +107,12 @@ const crowdsale_reducer = (state = {}, action) => {
         }
     case "SET_CROWDSALES":
       return { ...state, crowdsales: action.crowdsales };
+      
     case "SET_USER_CROWDSALE":
       console.log("SET_USER_CROWDSALE");
-      // console.log(action);
-      // console.log(state);
-      return { ...state, user_crowdsale: action.user_crowdsale };
+      console.log(action.user_crowdsale);
+      console.log(state);
+      return { ...state, user_crowdsale: {...action.user_crowdsale} };
     default:
       return state;
   }
@@ -223,11 +243,17 @@ const reducers = {
 const combined_reducers = combineReducers(reducers);
 
 // ACTIONS
+export const SET_MAIN_USER_CROWDSALE_IMGS = img => dispatch => {
+  console.log("SET_MAIN_USER_CROWDSALE_IMGS");
+  // console.log(img_array);
+  return dispatch({ type: "SET_MAIN_USER_CROWDSALE_IMGS", img });
+};
 export const UPDATE_TWO_FACTOR_AUTH = ({ key, value }) => dispatch => {
   const type = "UPDATE_TWO_FACTOR_AUTH";
   return dispatch({ type, key, value });
 };
 export const SET_USER_CROWDSALE = user_crowdsale => dispatch => {
+  console.log(user_crowdsale)
   const type = "SET_USER_CROWDSALE";
   return dispatch({ type, user_crowdsale });
 };

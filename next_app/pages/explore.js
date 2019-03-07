@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import {toastr} from 'react-redux-toastr'
 import {home_styles} from '../components/utils/index.js'
+import $ from "jquery";
 
 
 import Main_Layout from '../layouts/Main_Layout.js';
