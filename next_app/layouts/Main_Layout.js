@@ -18,14 +18,20 @@ class Layout extends React.Component {
   }
 
   async componentDidMount() {
-    // console.log(this.props)
+    console.log(this.props)
+
+
     if (!this.props.web3.isConnected) {
-      this.props.dispatch(web3Connect());
+      const { PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY } = this.props.locals;
+      console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+
+
+      this.props.dispatch(web3Connect({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}));
     } else {
       console.log("Already connected to web3!!!");
-      const {web3}=this.props.web3
-      let eth_price = await get_current_eth_price(web3)
-      console.log({eth_price})
+      // const {web3}=this.props.web3
+      // let eth_price = await get_current_eth_price(web3)
+      // console.log({eth_price})
     }
 
   }
@@ -48,8 +54,8 @@ class Layout extends React.Component {
 }
 
 function mapStateToProps(state) {
-  const {  web3 } = state;
-  return {  web3 };
+  const {  web3, locals } = state;
+  return {  web3, ...locals };
 }
 
 export default connect(mapStateToProps)(withRouter(Layout));

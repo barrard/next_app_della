@@ -16,6 +16,8 @@ import {
   // set_selected_account,
   // get_eth_balance
 } from "../../redux/web3_reducers.js";
+import { NEW_ETH_PRICE_EVENT_INIT } from "../contracts/Eth_Price_Oracle.js";
+import { dst_balance_of } from "../contracts/Della_Stable_Token.js";
 
 
 class Wallet extends React.Component {
@@ -63,9 +65,11 @@ class Wallet extends React.Component {
         
         retry('Waiting for web3 to call get_all_browser_addresses_and_balances',1000, () => {
           const { web3 } = this.props.web3;
-          console.log({web3});
+          // console.log({web3});
           if (!web3) return false;
           dispatch(get_all_browser_addresses_and_balances({web3}));
+          this.start_event_listeners();
+          dst_balance_of(web3, "0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6")
           return true
         });
       }
@@ -74,9 +78,18 @@ class Wallet extends React.Component {
 
   }
 
+  async start_event_listeners(){
+    const {web3, dispatch}=this.props
+    const {isConnected}= web3
+    if(isConnected) console.log('WEB3 IS READY YET')
+    console.log('EVENT LISTENERS ACTIVE')
+    /* NEW ETH PRICE */
+    NEW_ETH_PRICE_EVENT_INIT({web3, dispatch})
+  }
+
   async load_wallet() {
     console.log('load wallet')
-    console.log(this.props)
+    // console.log(this.props)
     const { wallet_password } = this.props.web3;
     // if (!wallet_password) throw toastr.error("Please type in a password");
 
@@ -88,7 +101,7 @@ class Wallet extends React.Component {
       const { web3 } = this.props.web3;
       const wallet = await web3.eth.accounts.wallet.load(wallet_password);
       if (!wallet.length) throw "No Address found"; //No account_address found
-      console.log(wallet);
+      // console.log(wallet);
       // this.setState({ load_wallet_btn_txt: "Load Wallet" });
 
       /* This stop and start loading doesnt seem to work */
@@ -125,10 +138,6 @@ class Wallet extends React.Component {
   }
 
   handle_dispatch_input(type, value) {
-    console.log('handle_dispatch_input')
-    console.log('handle_dispatch_input')
-    console.log('handle_dispatch_input')
-    console.log('handle_dispatch_input')
     this.props.dispatch({
       type, wallet_password:value
     })

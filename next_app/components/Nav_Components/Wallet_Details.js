@@ -28,12 +28,13 @@ class Wallet_Details extends React.Component {
     if (this.state.fetching_balance) return;
     this.setState({ fetching_balance: true });
     retry("wallet_details_balance", 2000, async () => {
-      console.log(this.props);
+      // console.log(this.props);
       const { web3, selected_account, browser_wallet_unlocked } = this.props;
       const { type, address } = selected_account;
       console.log("WHATS THE BALANCE??");
-      console.log(this.props);
+      // console.log(this.props);
       if (!this.props.web3) return false;
+      console.log(`DOES GET BALANCE EVER FINISH?`)
 
       let balance = await this.props.web3.eth.getBalance(address);
       console.log(balance);
@@ -62,7 +63,7 @@ class Wallet_Details extends React.Component {
     }
   }
   render() {
-    console.log(this.props);
+    // console.log(this.props);
     const { browser_wallet_unlocked, has_wallet } = this.props;
 
     return (

@@ -4,6 +4,7 @@
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
 import { retry } from "../components/utils/index.js";
+// import {hi} from '../components/contracts/Della_Campaign.js'
 
 // ------------------------------------
 // Constants
@@ -24,6 +25,14 @@ export const SET_SELECTED_ACCOUNT = "SET_SELECTED_ACCOUNT";
 // ------------------------------------
 // Actions
 // ------------------------------------
+
+export const get_dst_balance = ({web3, address}) =>{
+  return async dispatch=>{
+    let dst_balance = await dst_balance_of(address)
+    console.log({dst_balance})
+
+  }
+}
 
 export const REMOVE_ADDRESS_FROM_WALLET = (address)=>{
   return dispatch => {
@@ -77,7 +86,7 @@ export const get_eth_balance = async (web3, account_address) => {
     return web3.utils.fromWei(balance, "ether");
   } catch (err) {
     console.log("err");
-    console.log(err);
+    // console.log(err);
     throw err;
   }
 };
@@ -105,11 +114,21 @@ export const add_new_account_address = ({ web3, address }) => {
   };
 };
 
-export const web3Connect = () => {
+export const web3Connect = ({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}) => {
   return dispatch => {
+    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+    console.log(`COMPONENT WEB# CLIENT DID MOUNT!!`);
+    const web3Location = PRODUCTION
+    // ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/9ae38af7e81f42459059c6af302327e8`
+    ? `https://${BLOCKCHAIN_NETWORK}.infura.io/${INFURA_KEY}`
+      : `${`http://${location.hostname}`}:${"8545"}`;
+
     console.log("web3connect");
     // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
-    let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
+    // let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
     // let web3Location = `https://${`rinkeby`}.infura.io/${`TjRTQBJlDPM6sQNN3Yyy`}`;
 
     // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
@@ -134,10 +153,16 @@ export const web3Connect = () => {
         type: WEB3_CONNECTED,
         payload: {
           web3,
+          ws_web3:new Web3(
+            new Web3.providers.WebsocketProvider(
+              `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/9ae38af7e81f42459059c6af302327e8`
+            )
+          ),
           provider,
           isConnected: true
         }
       });
+      
 
       /* Use Infura */
     } else {
@@ -145,6 +170,7 @@ export const web3Connect = () => {
       dispatch({
         type: WEB3_CONNECTED,
         payload: {
+          ws_web3:new Web3(new Web3.providers.WebsocketProvider(`ws://${`${location.hostname}:8545`}`)),
           web3: new Web3(new Web3.providers.HttpProvider(web3Location)),
           provider: "HTTP/Infura",
           isConnected: true
@@ -162,12 +188,12 @@ export const web3Connect = () => {
 //   };
 // }
 
-export function web3Connected({ web3, isConnected }) {
+export function web3Connected({ web3, isConnected, ws_web3 }) {
   return {
     type: WEB3_CONNECTED,
     payload: {
       web3,
-      isConnected
+      isConnected, ws_web3
     }
   };
 }
@@ -198,6 +224,8 @@ export function stop_loading() {
   };
 }
 
+
+
 export const get_all_browser_addresses_and_balances = ({ web3 }) => {
   return async dispatch => {
     retry(
@@ -218,6 +246,7 @@ export const get_all_browser_addresses_and_balances = ({ web3 }) => {
             const account_data = { address, balance, type, wallet_index };
             accounts_data[index] = account_data;
             console.log({ accounts_data });
+            
           })
         );
         /* Add the addresses  */
@@ -252,7 +281,8 @@ export const set_metamask_wallet = (web3, address) => {
 export function set_has_wallet({
   wallet,
   has_wallet,
-  browser_wallet_unlocked,has_browser_wallet
+  browser_wallet_unlocked,
+  has_browser_wallet
 }) {
   console.log({ wallet });
   // const account_address = [wallet[0].address];
@@ -265,6 +295,25 @@ export function set_has_wallet({
     // account_address
   };
 }
+
+
+export function wallet_created({
+  wallet,
+  has_wallet,
+  browser_wallet_unlocked,
+  has_browser_wallet,
+  wallet_password
+}) {
+  console.log({ wallet });
+
+  return {
+    type: 'WALLET_CREATED',
+    wallet,
+    has_wallet,
+    browser_wallet_unlocked,has_browser_wallet, wallet_password
+  };
+}
+
 
 export function set_has_browser_wallet(has_browser_wallet) {
   console.log({ has_browser_wallet });
@@ -423,16 +472,16 @@ export default function web3_reducer(state = initialState, action) {
         loading_message: "Loading..."
       };
     case "WEB3_CONNECTED":
-      var { web3, provider } = action.payload;
+      var { web3, provider, ws_web3 } = action.payload;
       console.log("WEB3_CONNECTED");
 
       return {
         ...state,
         isConnected: true,
         web3,
-        provider
+        provider, ws_web3
       };
-    case SET_HAS_WALLET:
+      case SET_HAS_WALLET:
       const { has_wallet, wallet, browser_wallet_unlocked, has_browser_wallet } = action;
       console.log(action);
       return {
@@ -441,6 +490,16 @@ export default function web3_reducer(state = initialState, action) {
         wallet: wallet,
         browser_wallet_unlocked, has_browser_wallet
       };
+      case 'WALLET_CREATED':{
+      const {wallet_password, has_wallet, wallet, browser_wallet_unlocked, has_browser_wallet } = action;
+      console.log(action);
+      return {
+        ...state,
+        has_wallet: has_wallet,
+        wallet: wallet,
+        browser_wallet_unlocked, has_browser_wallet,wallet_password
+      };
+    }
     case SET_HAS_BROWSER_WALLET:{
       var { has_browser_wallet } = action;
       return {

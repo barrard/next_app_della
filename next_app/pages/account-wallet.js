@@ -5,7 +5,7 @@ import { toastr } from "react-redux-toastr";
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
-import { Formatted_Date_Time } from "../components/small_ui_items.js";
+// import { Formatted_Date_Time } from "../components/small_ui_items.js";
 import Transaction_View_Modal from "../components/modals/Transaction_View_Modal.js";
 import Add_Account_Modal from "../components/modals/Add_Account_Modal.js";
 import {
@@ -17,13 +17,14 @@ import {
 } from "../components/Account_Wallet_Components.js";
 import { Fade_Left } from "../components/transitions/Slide_Transition.js";
 import {
-  set_has_wallet,
+  // set_has_wallet,
   get_all_browser_addresses_and_balances,
   REMOVE_ADDRESS_FROM_WALLET,
   add_new_account_address,
   set_metamask_wallet,
   set_selected_account,
-  get_eth_balance
+  // get_eth_balance,
+  wallet_created
 } from "../redux/web3_reducers.js";
 // import Web3_Client from '../components/web3/Web3_Client.js'
 
@@ -321,14 +322,15 @@ class Account_Wallet extends React.Component {
       this.props.dispatch(get_all_browser_addresses_and_balances({ web3 }));
 
       this.props.dispatch(
-        set_has_wallet({
+        wallet_created({
           has_wallet,
           wallet,
           browser_wallet_unlocked: true,
-          has_browser_wallet: true
+          has_browser_wallet: true,
+          wallet_password:pw
         })
       );
-    }
+    }else{toastr.error("Sorry unable to create a Browser Wallet")}
     // const ecrypted_wallet = new_wallet.encrypt(pw)
     // console.log(ecrypted_wallet)
   }
@@ -383,15 +385,15 @@ class Account_Wallet extends React.Component {
     const { add_private_key } = this.state;
     let account_obj;
     try {
-      if(!wallet_password){
-        console.log({wallet_password})
-        return  $('#unlock_wallet_modal').modal('show')
+      // if(!wallet_password){
+      //   console.log({wallet_password})
+      //   return  $('#unlock_wallet_modal').modal('show')
 
-      }
+      // }
 
-      if (!browser_wallet_unlocked) {
-        this.load_wallet();
-      }
+    // if (!browser_wallet_unlocked) {
+      //   this.load_wallet();
+      // }
       account_obj = web3.eth.accounts.wallet.add(add_private_key);
       console.log(`Saving with password ${wallet_password}`)
       let saved_wallet = web3.eth.accounts.wallet.save(wallet_password);

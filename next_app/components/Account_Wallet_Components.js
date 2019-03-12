@@ -28,6 +28,11 @@ export const Edit_Wallet_Buttons = ({
   unlock_account,
   has_browser_wallet
 }) => {
+  // const wallet_unlocks =       if(!wallet_password){
+  //       console.log({wallet_password})
+  //       return  $('#unlock_wallet_modal').modal('show')
+
+  //     }
   return (
     <>
       {!metamask_wallet_is_set &&
@@ -98,7 +103,7 @@ export const Wallet_Balance_Details = ({
                 <th className="center-text">Type</th>
                 <th className="center-text">Account</th>
                 <th className="center-text">ETH Balance</th>
-                <th className="center-text">Shared Equity Tokens</th>
+                <th className="center-text">della Tokens</th>
                 {/* <th className="center-text">Actions</th> */}
                 <th className="center-text">View account details</th>
                 <th></th>
@@ -138,7 +143,9 @@ export const Wallet_Balance_Details = ({
                   >
                     {account_data.balance}
                   </td>
-                  <td className="center-text">0</td>
+                  <td className="center-text">
+                    {account_data.della_stable_tokens_balance}
+                  </td>
                   {/* <td className="center-text">
         
                   </td> */}

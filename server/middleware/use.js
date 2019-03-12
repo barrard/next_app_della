@@ -104,7 +104,9 @@ app.use((req, res, next) => {
   // logger.log(DATA.get('current_eth_price'))
   // logger.log(req.cookies)
 
-  
+  res.locals.BLOCKCHAIN_NETWORK = process.env.BLOCKCHAIN_NETWORK
+  res.locals.INFURA_KEY = process.env.INFURA_KEY
+  res.locals.PRODUCTION = process.env.NODE_ENV =="production"
   res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
   res.locals.CURRENT_ETH_PRICE = 100 /* DATA.get('current_eth_price') || '0' */
   res.locals.csrf_token_function = req.csrfToken

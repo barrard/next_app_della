@@ -36,9 +36,9 @@ export const agreement_types = [
 export function retry(name, time, fn){
 let count = 0
   let try_again= setInterval(async ()=> {
-console.log(`Running ${name} count = ${count}`)
+// console.log(`Running ${name} count = ${count}`)
 if ( (count > 5)) {
-  console.log(`Clearing retry interval fpr ${name}`)
+  // console.log(`Clearing retry interval for ${name}`)
   clearInterval(try_again)
 }
 
@@ -46,15 +46,15 @@ let ran;
     try {
       count++
       ran = await fn()
-      console.log({ran})
+      // console.log({ran})
     
       if (ran) {
-        console.log(`Clearing retry interval fpr ${name}`)
+        // console.log(`Clearing retry interval fpr ${name}`)
         clearInterval(try_again)
       }
     } catch (err) {
-      console.log(err.message)
-      console.log('Try again?')
+      // console.log(err.message)
+      // console.log('Try again?')
     }
     
   }, time);

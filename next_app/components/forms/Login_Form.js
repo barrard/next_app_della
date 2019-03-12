@@ -40,7 +40,7 @@ class Login_Form extends React.Component {
   render() {
     return (
       <div className="container">
-        <form onSubmit={()=>this.handle_login(event)}>
+        <form onSubmit={(event)=>this.handle_login(event)}>
           <div className="form-group row">
             <label
               htmlFor="example-text-input"
@@ -50,7 +50,7 @@ class Login_Form extends React.Component {
             </label>
             <div className="col-8">
               <input
-                onChange={() => this.handle_input(event.target.value, "email")}
+                onChange={(event) => this.handle_input(event.target.value, "email")}
                 className="form-control"
                 type="email"
                 name="email"
@@ -69,7 +69,7 @@ class Login_Form extends React.Component {
             </label>
             <div className="col-8">
               <input
-                onChange={() => this.handle_input(event.target.value, "password")}
+                onChange={(event) => this.handle_input(event.target.value, "password")}
                 className="form-control"
                 type="password"
                 name="password"

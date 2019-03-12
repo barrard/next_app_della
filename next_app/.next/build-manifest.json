@@ -11,15 +11,11 @@
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/campaign_view": [
+    "/account-wallet": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/campaign_manage": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/admin": [
+    "/account-balances": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

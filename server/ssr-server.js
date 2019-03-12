@@ -4,7 +4,6 @@ logger = require("tracer").colorConsole({
     "{{timestamp.green}} <{{title.yellow}}> {{message.cyan}} (in {{file.red}}:{{line}})",
   dateformat: "HH:MM:ss.L"
 });
-require("dotenv").config();
 
 // import {Logger, createConsoleProcessor} from '@grabrinc/isomorphic-logger';
 
@@ -26,6 +25,10 @@ const handle = next_app.getRequestHandler();
 
 const get_routes = require("./routes");
 const routes = get_routes();
+
+/* ORACLE here? */
+// const oracle = require('./services/Eth_Price_Oracle/Eth_Price_Oracle.js')
+// oracle()
 
 //TODO figure out if this will be useful
 // const LRUCache = require('lru-cache')

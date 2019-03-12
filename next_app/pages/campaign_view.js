@@ -580,13 +580,13 @@ class Campaign extends React.Component {
                         <iframe
                           width="100%"
                           height="250"
-                          allowfullscreen
+                          allowFullScreen
                           src={
                             this.props.campaign_view_data.parsed_youtube_link
                           }
                           frameborder="0"
                           allow="autoplay; encrypted-media"
-                          allowfullscreen
+                          allowFullScreen
                         />
                       )}
 

@@ -15,3 +15,21 @@ export async function get_current_eth_price(web3){
 function _make_token_contract(web3) {
   return new web3.eth.Contract(Eth_price_Oracle_abi,Eth_price_Oracle_address);
 }
+
+
+export function NEW_ETH_PRICE_EVENT_INIT({web3, dispatch}) {
+  const {ws_web3} = web3
+  const WS_Eth_Price_Oracle = _make_token_contract(ws_web3);
+  WS_Eth_Price_Oracle.events.NEW_ETH_PRICE({
+    fromBlock:'latest', toBlock:'latest'
+  })
+  .once('data', (event_data)=> (dispatch)=> handle_eth_data({event_data, dispatch}))
+  .on('changed', (event_changed)=> console.log({event_changed}))
+  .on('error', (error)=> console.log({error}))
+
+}
+
+function handle_eth_data({event_data, dispatch}){
+  console.log('DID THIS REALLY WORK?')
+
+}
