@@ -4,7 +4,7 @@
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
 import { retry } from "../components/utils/index.js";
-// import {hi} from '../components/contracts/Della_Campaign.js'
+// import {dst_balance_of} from '../components/contracts/Della_Stable_Token.js'
 
 // ------------------------------------
 // Constants
@@ -26,23 +26,27 @@ export const SET_SELECTED_ACCOUNT = "SET_SELECTED_ACCOUNT";
 // Actions
 // ------------------------------------
 
-export const get_dst_balance = ({web3, address}) =>{
-  return async dispatch=>{
-    let dst_balance = await dst_balance_of(address)
-    console.log({dst_balance})
+// export const set_dst_balance = ({address, balance}) => {
+//   console.log('SET set_dst_balance')
+//   console.log('SET set_dst_balance')
+//   console.log('SET set_dst_balance')
+//   console.log('SET set_dst_balance')
+//     dispatch({ 
+//       type: "DST_BALANCE" ,
+//       address, balance
+//     });
+//     // let dst_balance = await dst_balance_of(address)
+//     // console.log({dst_balance})
+// };
 
-  }
-}
-
-export const REMOVE_ADDRESS_FROM_WALLET = (address)=>{
+export const REMOVE_ADDRESS_FROM_WALLET = address => {
   return dispatch => {
     dispatch({
-      type:'REMOVE_ADDRESS_FROM_WALLET',
+      type: "REMOVE_ADDRESS_FROM_WALLET",
       address
-    })
-  }
-
-}
+    });
+  };
+};
 
 export function get_all_account_balances(web3, accounts) {
   accounts.forEach(async (account, index) => {
@@ -114,16 +118,16 @@ export const add_new_account_address = ({ web3, address }) => {
   };
 };
 
-export const web3Connect = ({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}) => {
+export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
   return dispatch => {
-    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
-    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
-    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
-    console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
     console.log(`COMPONENT WEB# CLIENT DID MOUNT!!`);
     const web3Location = PRODUCTION
-    // ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/9ae38af7e81f42459059c6af302327e8`
-    ? `https://${BLOCKCHAIN_NETWORK}.infura.io/${INFURA_KEY}`
+      ? // ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/9ae38af7e81f42459059c6af302327e8`
+        `https://${BLOCKCHAIN_NETWORK}.infura.io/${INFURA_KEY}`
       : `${`http://${location.hostname}`}:${"8545"}`;
 
     console.log("web3connect");
@@ -153,7 +157,7 @@ export const web3Connect = ({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}) => {
         type: WEB3_CONNECTED,
         payload: {
           web3,
-          ws_web3:new Web3(
+          ws_web3: new Web3(
             new Web3.providers.WebsocketProvider(
               `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/9ae38af7e81f42459059c6af302327e8`
             )
@@ -162,7 +166,6 @@ export const web3Connect = ({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}) => {
           isConnected: true
         }
       });
-      
 
       /* Use Infura */
     } else {
@@ -170,7 +173,11 @@ export const web3Connect = ({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}) => {
       dispatch({
         type: WEB3_CONNECTED,
         payload: {
-          ws_web3:new Web3(new Web3.providers.WebsocketProvider(`ws://${`${location.hostname}:8545`}`)),
+          ws_web3: new Web3(
+            new Web3.providers.WebsocketProvider(
+              `ws://${`${location.hostname}:8545`}`
+            )
+          ),
           web3: new Web3(new Web3.providers.HttpProvider(web3Location)),
           provider: "HTTP/Infura",
           isConnected: true
@@ -193,7 +200,8 @@ export function web3Connected({ web3, isConnected, ws_web3 }) {
     type: WEB3_CONNECTED,
     payload: {
       web3,
-      isConnected, ws_web3
+      isConnected,
+      ws_web3
     }
   };
 }
@@ -224,8 +232,6 @@ export function stop_loading() {
   };
 }
 
-
-
 export const get_all_browser_addresses_and_balances = ({ web3 }) => {
   return async dispatch => {
     retry(
@@ -246,7 +252,6 @@ export const get_all_browser_addresses_and_balances = ({ web3 }) => {
             const account_data = { address, balance, type, wallet_index };
             accounts_data[index] = account_data;
             console.log({ accounts_data });
-            
           })
         );
         /* Add the addresses  */
@@ -291,11 +296,11 @@ export function set_has_wallet({
     type: SET_HAS_WALLET,
     wallet,
     has_wallet,
-    browser_wallet_unlocked,has_browser_wallet
+    browser_wallet_unlocked,
+    has_browser_wallet
     // account_address
   };
 }
-
 
 export function wallet_created({
   wallet,
@@ -307,13 +312,14 @@ export function wallet_created({
   console.log({ wallet });
 
   return {
-    type: 'WALLET_CREATED',
+    type: "WALLET_CREATED",
     wallet,
     has_wallet,
-    browser_wallet_unlocked,has_browser_wallet, wallet_password
+    browser_wallet_unlocked,
+    has_browser_wallet,
+    wallet_password
   };
 }
-
 
 export function set_has_browser_wallet(has_browser_wallet) {
   console.log({ has_browser_wallet });
@@ -367,31 +373,58 @@ const initialState = {
   // events: {},
   has_metamask_wallet: false,
   browser_wallet_unlocked: false,
-  wallet_password:'',
+  wallet_password: "",
   has_browser_wallet: false,
   wallet: null,
   loading: false,
-  loading_message: "loading..."
+  loading_message: "loading...",
+  eth_price_data:{
+    eth_price:'Loading...',
+    eth_price_url:'', eth_price_time:''
+  }
 };
 export default function web3_reducer(state = initialState, action) {
   switch (action.type) {
-    case "UPDATE_WALLET_PASSWORD":{
-      console.log("UPDATE_WALLET_WASSPORD?")
-      console.log({action})
-      const {wallet_password}=action
-      return {...state, 
-        wallet_password
+    case 'NEW_ETH_PRICE':{
+      const {eth_price, eth_price_time, eth_price_url} = action;
+      return{
+        ...state,
+        eth_price_data:{
+          eth_price, eth_price_time, eth_price_url
+        }
+
       }
     }
+    case "DST_BALANCE":{
 
-    case "REMOVE_ADDRESS_FROM_WALLET":{
-    const {address}=action
-    const accounts_data = state.accounts_data.filter(data=> data.address != address)
+      const {address, balance} = action
+      // console.log({address, balance})
+      const accounts_data = [...state.accounts_data]
+      const account_index = accounts_data.findIndex(data => data.address == address)
+      // console.log({account_index})
+      accounts_data[account_index].dst_balance = balance
+      // console.log(accounts_data)
+      return{
+        ...state, 
+        accounts_data
+      }
+    }
+    case "UPDATE_WALLET_PASSWORD": {
+      console.log("UPDATE_WALLET_WASSPORD?");
+      console.log({ action });
+      const { wallet_password } = action;
+      return { ...state, wallet_password };
+    }
+
+    case "REMOVE_ADDRESS_FROM_WALLET": {
+      const { address } = action;
+      const accounts_data = state.accounts_data.filter(
+        data => data.address != address
+      );
       return {
         ...state,
         accounts_data
-
-      }
+      };
     }
     case "WEB3_TRANSACTION_IN_PROGRESS":
       return {
@@ -479,28 +512,43 @@ export default function web3_reducer(state = initialState, action) {
         ...state,
         isConnected: true,
         web3,
-        provider, ws_web3
+        provider,
+        ws_web3
       };
-      case SET_HAS_WALLET:
-      const { has_wallet, wallet, browser_wallet_unlocked, has_browser_wallet } = action;
+    case SET_HAS_WALLET:
+      const {
+        has_wallet,
+        wallet,
+        browser_wallet_unlocked,
+        has_browser_wallet
+      } = action;
       console.log(action);
       return {
         ...state,
         has_wallet: has_wallet,
         wallet: wallet,
-        browser_wallet_unlocked, has_browser_wallet
+        browser_wallet_unlocked,
+        has_browser_wallet
       };
-      case 'WALLET_CREATED':{
-      const {wallet_password, has_wallet, wallet, browser_wallet_unlocked, has_browser_wallet } = action;
+    case "WALLET_CREATED": {
+      const {
+        wallet_password,
+        has_wallet,
+        wallet,
+        browser_wallet_unlocked,
+        has_browser_wallet
+      } = action;
       console.log(action);
       return {
         ...state,
         has_wallet: has_wallet,
         wallet: wallet,
-        browser_wallet_unlocked, has_browser_wallet,wallet_password
+        browser_wallet_unlocked,
+        has_browser_wallet,
+        wallet_password
       };
     }
-    case SET_HAS_BROWSER_WALLET:{
+    case SET_HAS_BROWSER_WALLET: {
       var { has_browser_wallet } = action;
       return {
         ...state,
@@ -509,7 +557,6 @@ export default function web3_reducer(state = initialState, action) {
         has_wallet: true
       };
     }
-      
 
     // case "SET_USER_CROWDSALE":
     //   console.log("SET_USER_CROWDSALE");

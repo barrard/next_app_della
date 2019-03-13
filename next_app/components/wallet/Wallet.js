@@ -16,9 +16,8 @@ import {
   // set_selected_account,
   // get_eth_balance
 } from "../../redux/web3_reducers.js";
-import { NEW_ETH_PRICE_EVENT_INIT } from "../contracts/Eth_Price_Oracle.js";
-import { dst_balance_of } from "../contracts/Della_Stable_Token.js";
-
+import { NEW_ETH_PRICE_EVENT_INIT, get_eth_price_on_chain } from "../contracts/Eth_Price_Oracle.js";
+import {dst_balance_of} from '../contracts/Della_Stable_Token.js'
 
 class Wallet extends React.Component {
   constructor(props) {
@@ -63,15 +62,22 @@ class Wallet extends React.Component {
       if(!this.props.accounts_set){
 
         
-        retry('Waiting for web3 to call get_all_browser_addresses_and_balances',1000, () => {
+        retry('Waiting for web3 to call get_all_browser_addresses_and_balances',1000,  () => {
           const { web3 } = this.props.web3;
           // console.log({web3});
           if (!web3) return false;
-          dispatch(get_all_browser_addresses_and_balances({web3}));
+           dispatch(get_all_browser_addresses_and_balances({web3}));
           this.start_event_listeners();
-          dst_balance_of(web3, "0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6")
           return true
         });
+        retry('waiting for adderss to be populated', 2000, ()=>{
+          const {accounts_data, web3} =  this.props.web3
+          if(!accounts_data.length) return false
+          console.log(this.props.web3.accounts_data)
+          accounts_data.map((data)=>dst_balance_of(this.props.dispatch,web3, data.address))
+          return true
+        })
+        
       }
 
     }
@@ -81,10 +87,13 @@ class Wallet extends React.Component {
   async start_event_listeners(){
     const {web3, dispatch}=this.props
     const {isConnected}= web3
+    const web3_props = web3
     if(isConnected) console.log('WEB3 IS READY YET')
     console.log('EVENT LISTENERS ACTIVE')
     /* NEW ETH PRICE */
-    NEW_ETH_PRICE_EVENT_INIT({web3, dispatch})
+    get_eth_price_on_chain({web3_props, dispatch})
+    // NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch})
+
   }
 
   async load_wallet() {

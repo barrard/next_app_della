@@ -26,12 +26,14 @@ import {
   // get_eth_balance,
   wallet_created
 } from "../redux/web3_reducers.js";
+import {buy_della_stable_tokens} from '../components/contracts/Della_Stable_Token.js'
 // import Web3_Client from '../components/web3/Web3_Client.js'
 
 class Account_Wallet extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
+      number_dst_tokens_purchase:0,
       add_private_key:
         "0x38389bcec9beda5392e238004b9e9e218e3da7a66961dd5e79130410f4e55595",
       load_wallet_btn_txt: "Load Wallet",
@@ -55,7 +57,7 @@ class Account_Wallet extends React.Component {
       random_text: this.generate_random_text(),
       current_eth_price: this.props.locals.CURRENT_ETH_PRICE
     };
-
+    this.buy_stable_tokens = this.buy_stable_tokens.bind(this)
     this.remove_account = this.remove_account.bind(this);
     this.set_selected_account = this.set_selected_account.bind(this);
     this.set_metamask_wallet = this.set_metamask_wallet.bind(this);
@@ -75,6 +77,17 @@ class Account_Wallet extends React.Component {
   }
 
   componentDidMount() {}
+
+  buy_stable_tokens(){
+    // if(!)
+    console.log(this.state.number_dst_tokens_purchase)
+    const {number_dst_tokens_purchase} = this.state
+    const {eth_price} =this.props.web3.eth_price_data
+    /* BUY DELLA STABLE TOKENS */
+    const eth_val = number_dst_tokens_purchase/eth_price
+    buy_della_stable_tokens(this.props, eth_val)
+
+  }
 
   submit_singed_tansaction() {
     hide_two_factor_auth_modal();
@@ -259,13 +272,14 @@ class Account_Wallet extends React.Component {
     return text;
   }
 
-  async set_selected_account({ address, type, index }) {
-    const { web3, browser_wallet_unlocked } = this.props.web3;
+  async set_selected_account(selected_account) {
+    const { web3, browser_wallet_unlocked, type } = this.props.web3;
+    const {address, index } = selected_account
     web3.defaultAccount = address;
     console.log(address, index);
     // let unlocked_account = await web3.eth.personal.unlockAccount(address, '1')
     // console.log({unlocked_account})
-    this.props.dispatch(set_selected_account({ address, type, index }, web3));
+    this.props.dispatch(set_selected_account( selected_account, web3));
     if (type == "BROWSER" && !browser_wallet_unlocked)
       console.log("Need to unlock account");
     toastr.info(`${address} address selected`);
@@ -567,9 +581,12 @@ class Account_Wallet extends React.Component {
                     {/* TRANSITION FADE HAS WALLET */}
                     {/* {this.props.web3.has_wallet && ( */}
                     <Wallet_Balance_Details
+                    number_dst_tokens_purchase={this.state.number_dst_tokens_purchase}
+                    buy_stable_tokens={this.buy_stable_tokens}
+                      eth_price_data={this.props.web3.eth_price_data}
                       remove_account={this.remove_account}
                       selected_account={
-                        this.props.web3.selected_account.address
+                        this.props.web3.selected_account
                       }
                       set_selected_account={this.set_selected_account}
                       eth_val={this.state.eth_val}

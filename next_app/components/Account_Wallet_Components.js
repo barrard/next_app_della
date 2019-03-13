@@ -1,5 +1,7 @@
 // import {Transition} from 'react-transition-group';
+import { toastr } from "react-redux-toastr";
 import { Fade_Up } from "../components/transitions/Slide_Transition.js";
+import { To_Eth } from "./small_ui_items.js";
 
 const Type_Badge = ({ type }) => {
   var color;
@@ -14,8 +16,8 @@ export const Connect_Metamask = ({ reset, status, set_matamask }) => {
     alert("Not found");
     return <div>NOT FOUND</div>;
   } else {
-    set_matamask()
-    return (<div>{status || "requesting...."}</div>);
+    set_matamask();
+    return <div>{status || "requesting...."}</div>;
   }
 };
 
@@ -35,40 +37,48 @@ export const Edit_Wallet_Buttons = ({
   //     }
   return (
     <>
-      {!metamask_wallet_is_set &&
-      <button
-        onClick={set_matamask}
-        type="button"
-        className="btn btn-warning"
-        // data-toggle="modal"
-        // data-target="#add_account_key_modal"
-      >
-        Metamask
-      </button>}
-      {!browser_wallet_unlocked &&
-      <button
-        type="button"
-        className="btn btn-success"
-        data-toggle="modal"
-        data-target="#unlock_wallet_modal"
-      >
-        Unlock Browser Wallet
-      </button>}
-      {browser_wallet_unlocked &&
-      <button
-        type="button"
-        className="btn btn-primary"
-        data-toggle="modal"
-        data-target="#add_account_key_modal"
-      >
-        Add Account
-      </button>}
+      {!metamask_wallet_is_set && (
+        <button
+          onClick={set_matamask}
+          type="button"
+          className="btn btn-warning"
+          // data-toggle="modal"
+          // data-target="#add_account_key_modal"
+        >
+          Metamask
+        </button>
+      )}
+      {!browser_wallet_unlocked && (
+        <button
+          type="button"
+          className="btn btn-success"
+          data-toggle="modal"
+          data-target="#unlock_wallet_modal"
+        >
+          Unlock Browser Wallet
+        </button>
+      )}
+      {browser_wallet_unlocked && (
+        <button
+          type="button"
+          className="btn btn-primary"
+          data-toggle="modal"
+          data-target="#add_account_key_modal"
+        >
+          Add Account
+        </button>
+      )}
 
-      {!has_browser_wallet &&
-      <button onClick={set_make_in_browser_wallet} type="button" className="btn btn-primary">
-        Create Browser Wallet
-      </button>}
-       {/*<button onClick={test_wallet} type="button" className="btn btn-danger">
+      {!has_browser_wallet && (
+        <button
+          onClick={set_make_in_browser_wallet}
+          type="button"
+          className="btn btn-primary"
+        >
+          Create Browser Wallet
+        </button>
+      )}
+      {/*<button onClick={test_wallet} type="button" className="btn btn-danger">
         TEST
       </button>
       <button
@@ -90,7 +100,9 @@ export const Wallet_Balance_Details = ({
   eth_recipient,
   set_selected_account,
   selected_account,
-  remove_account
+  remove_account,
+  number_dst_tokens_purchase,
+  eth_price_data,buy_stable_tokens,
 }) => {
   return (
     <div key="has_wallet">
@@ -106,7 +118,7 @@ export const Wallet_Balance_Details = ({
                 <th className="center-text">della Tokens</th>
                 {/* <th className="center-text">Actions</th> */}
                 <th className="center-text">View account details</th>
-                <th></th>
+                <th />
               </tr>
             </thead>
             <tbody>
@@ -114,7 +126,7 @@ export const Wallet_Balance_Details = ({
                 <tr
                   key={index}
                   className={`${
-                    selected_account == account_data.address
+                    selected_account.address == account_data.address
                       ? " table-active "
                       : " "
                   }`}
@@ -143,9 +155,7 @@ export const Wallet_Balance_Details = ({
                   >
                     {account_data.balance}
                   </td>
-                  <td className="center-text">
-                    {account_data.della_stable_tokens_balance}
-                  </td>
+                  <td className="center-text"><To_Eth wei={account_data.dst_balance}/></td>
                   {/* <td className="center-text">
         
                   </td> */}
@@ -183,46 +193,48 @@ export const Wallet_Balance_Details = ({
           {/* <!-- <button type="button" className="btn btn-primary" v-on:click="request_test_ether">Request Test Ether</button> --> */}
           <br />
           <br />
-          <div className="row">
-            <div className="col-12">
-              <table>
-                <tbody>
-                  <tr>
-                    <td> Value:</td>
-                    <td>
-                      <input
-                        onChange={
-                          () => handle_input({ eth_val: event.target.value })
-                          // this.setState({
-                          //   eth_val: event.target.value
-                          // })
-                        }
-                        value={eth_val}
-                        id="ether_val_input"
-                        type="number"
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td> To:</td>
-                    <td>
-                      <input
-                        name="eth_recipient"
-                        type="text"
-                        value={eth_recipient}
-                        onChange={
-                          () =>
-                            handle_input({ eth_recipient: event.target.value })
 
-                          // this.setState({
-                          //   eth_recipient: event.target.value
-                          // })
-                        }
-                      />
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+          <div className="row container-fluid">
+            <div className="col-sm-6 justify-content-center align-items-center ">
+            <h3>Send Ether</h3>
+              <div className="form-group">
+                <label>Value</label>
+                <input
+                  className="form-control"
+                  onChange={
+                    (event) => handle_input({ eth_val: event.target.value })
+                    // this.setState({
+                    //   eth_val: event.target.value
+                    // })
+                  }
+                  value={eth_val}
+                  id="ether_val_input"
+                  type="number"
+                />
+
+                <small id="" className="form-text text-muted">
+                  Amount of Ether you wish to send.
+                </small>
+              </div>
+              <div className="form-group">
+                <label>To</label>
+                <input
+                  className="form-control"
+                  name="eth_recipient"
+                  type="text"
+                  value={eth_recipient}
+                  onChange={
+                    (event) => handle_input({ eth_recipient: event.target.value })
+
+                    // this.setState({
+                    //   eth_recipient: event.target.value
+                    // })
+                  }
+                />{" "}
+                <small id="emailHelp" className="form-text text-muted">
+                  Address you wish to send Ether to.
+                </small>
+              </div>
 
               <br />
               <br />
@@ -237,6 +249,58 @@ export const Wallet_Balance_Details = ({
               >
                 Send Ether
               </button>
+            </div>
+            <div class="col-sm-6  ">
+            <div class='row justify-content-center align-items-center flex'>
+            <div class='col-sm-12'>
+              <div class='row justify-content-center align-items-center'>
+              <h3>BUY Della Stable Tokens</h3>
+              </div>
+            </div>
+            <hr/>
+              <div class='row form-group flex justify-content-center '>
+              <label>Number of Della Stable Tokens you wish to purchase</label>
+              <input
+                className="form-control"
+                type="number"
+                onChange={(event) =>{
+                  handle_input({ number_dst_tokens_purchase: event.target.value })
+                  //Maybe needs to be tweaked....
+                  //   if( (number_dst_tokens_purchase / eth_price_data.eth_price) > selected_account.balance)
+                  //     toastr.error('Not enough funds')
+                    
+                }}
+                value={number_dst_tokens_purchase}
+              />
+              </div>
+              <div class='col-sm-12'>
+                <div class='row justify-content-center align-items-center'>
+                  Current Eth Price is ${eth_price_data.eth_price}
+                </div>
+              </div>
+              <div class='col-sm-12'>
+                <div class='row justify-content-center align-items-center'>
+                  Your current Balance = {selected_account.balance}
+
+                </div>
+              </div>
+              <div class='col-sm-12'>
+                <div class={`${
+                  (number_dst_tokens_purchase / eth_price_data.eth_price) <= selected_account.balance ?
+                  ' is_valid ' : ' is_invalid '
+                }row justify-content-center align-items-center`}>
+                Total:{number_dst_tokens_purchase} / ${eth_price_data.eth_price} = {number_dst_tokens_purchase / eth_price_data.eth_price} ETH
+
+                </div>
+              </div>
+              <div class='col-sm-12'>
+                <div class='row justify-content-center align-items-center'>
+                  <button 
+                    onClick={buy_stable_tokens}
+                    className="btn btn-primary">BUY Stable Tokens</button>
+                </div>
+              </div>
+            </div>
             </div>
           </div>
         </div>
@@ -272,8 +336,10 @@ export const Create_in_browser_wallet = ({
             <input
               className="form-control form-control-lg"
               type="password"
-              onChange={() => handle_input({ wallet_password: event.target.value })}
-              // onChange={() =>
+              onChange={(event) =>
+                handle_input({ wallet_password: event.target.value })
+              }
+              // onChange={(event) =>
               //   this.setState({ pw: event.target.value })
               // }
               value={wallet_password}
@@ -298,8 +364,8 @@ export const Create_in_browser_wallet = ({
             <input
               className="form-control form-control-lg"
               type="test"
-              onChange={() => onChange({ wallet_name: event.target.value })}
-              // onChange={() =>
+              onChange={(event) => onChange({ wallet_name: event.target.value })}
+              // onChange={(event) =>
               //   this.setState({ pw: event.target.value })
               // }
               value={wallet_name}
@@ -315,7 +381,9 @@ export const Create_in_browser_wallet = ({
 
                 <textarea
                   value={random_text}
-                  onChange={() => handle_input({ random_text: event.target.value })}
+                  onChange={(event) =>
+                    handle_input({ random_text: event.target.value })
+                  }
                   placeholder="add random text to create more entropy for your new wallet. See BIP39 "
                   className="form-control form-control-lg"
                   name="rndom_text"
@@ -332,8 +400,8 @@ export const Create_in_browser_wallet = ({
                   className="form-control form-control-lg"
                   type="password"
                   name="pw"
-                  onChange={() => handle_input({ pw: event.target.value })}
-                  // onChange={() =>
+                  onChange={(event) => handle_input({ pw: event.target.value })}
+                  // onChange={(event) =>
                   //   this.setState({ pw: event.target.value })
                   // }
                   value={pw}
@@ -343,7 +411,7 @@ export const Create_in_browser_wallet = ({
                 <label htmlFor="pw2">Confirm Password</label>
 
                 <input
-                  onChange={() => handle_input({ pw2: event.target.value })}
+                  onChange={(event) => handle_input({ pw2: event.target.value })}
                   className="form-control form-control-lg"
                   type="password"
                   name="pw2"

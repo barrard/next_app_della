@@ -38,7 +38,7 @@ class Wallet_Details extends React.Component {
 
       let balance = await this.props.web3.eth.getBalance(address);
       console.log(balance);
-      if(!this._is_mounted) return
+      if(!this._is_mounted) return true
       this.setState({ balance });
       this.setState({ fetching_balance: false });
 
@@ -70,7 +70,7 @@ class Wallet_Details extends React.Component {
       <>
         {has_wallet && this.get_wallet_type() && (
           <ul onMouseEnter={() => this.get_balance()} className="navbar-nav">
-            <li className="nav-item dropdown pr-5">
+            <li className="nav-item dropdown">
               <a
                 href="#"
                 className="avatar nav-link dropdown-toggle"
@@ -93,7 +93,10 @@ class Wallet_Details extends React.Component {
                 <div>
                   {this.state.fetching_balance && `Loading..`}
                   {!this.state.fetching_balance && (
-                    <To_Eth wei={this.state.balance} />
+                    <>
+                    <To_Eth wei={this.state.balance}/>{' '} 
+                    ETH
+                    </>
                   )}
                 </div>
                 {!browser_wallet_unlocked && (
@@ -112,6 +115,14 @@ class Wallet_Details extends React.Component {
                     />
                   </div>
                 </div>
+                {/* <div className="row justify-content-center">
+                  <div className="col-sm-12">
+                    <button className="btn btn-primary">
+                      Buy Della Stable Tokens
+                    </button>
+                  </div>
+                </div> */}
+
                 {}
               </div>
             </li>

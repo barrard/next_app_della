@@ -32,7 +32,7 @@ export async function run_transaction({
     from: default_account,
     to: to,
     value,
-    data: fn.encodeABI()
+    data: fn ? fn.encodeABI() : ''
   };
   /* 6043924 gas needed to deploy a campaign, this has been giving me errors */
   // nonce, //default is web3.eth.getTransactionCount().
@@ -61,7 +61,7 @@ export async function run_transaction({
 
 
   let transactionHash;
-  fn.send(transaction_obj)
+  fn ? fn.send(transaction_obj) : web3.eth.sendTransaction(transaction_obj)
     .on("transactionHash", async transactionHash => {
       transactionHash = transactionHash;
       console.log(transactionHash);

@@ -89,15 +89,15 @@ async function init() {
 function listen_for_events() {
   WS_Eth_Price_Oracle.events
     .NEW_ETH_PRICE({
-      fromBlock: 0,
-      toBlock: "latest"
+
+      fromBlock: "latest"
     })
     .once("data", event_data => logger.log({ event_data }))
     .on("changed", event_changed => logger.log({ event_changed }))
     .on("error", error => logger.log({ error }));
-  WS_Eth_Price_Oracle.once("NEW_ETH_PRICE", {}, (err, data) =>
-    logger.log({ err, data })
-  );
+  // WS_Eth_Price_Oracle.once("NEW_ETH_PRICE", {}, (err, data) =>
+  //   logger.log({ err, data })
+  // );
 }
 
 function check_price_change(PENNIES) {
@@ -257,7 +257,7 @@ function display_receipt(receipt) {
 
   transaction_counter++;
   // get_events("NEW_ETH_PRICE", blockNumber - 30, "latest");
-  // listen_for_events();
+  // listen_for_events()
   return;
 }
 
@@ -280,23 +280,23 @@ async function get_events(event, from, to) {
   }
 }
 
-var current_block = 0;
+// var current_block = 0;
 
-async function get_current_block() {
-  let block_numnber = await web3.eth.getBlockNumber();
-  logger.log(block_numnber);
-  if (current_block != block_numnber) {
-    // get_events('NEW_URL_SET', current_block, block_numnber)
-    current_block = block_numnber;
-  }
-}
+// async function get_current_block() {
+//   let block_numnber = await web3.eth.getBlockNumber();
+//   logger.log(block_numnber);
+//   if (current_block != block_numnber) {
+//     // get_events('NEW_URL_SET', current_block, block_numnber)
+//     current_block = block_numnber;
+//   }
+// }
 
-function get_block_number_timer() {
-  if (!current_block) {
-    setInterval(() => {
-      get_current_block();
-    }, 2000);
-  }
-}
+// function get_block_number_timer() {
+//   if (!current_block) {
+//     setInterval(() => {
+//       get_current_block();
+//     }, 2000);
+//   }
+// }
 
 // get_block_number_timer()

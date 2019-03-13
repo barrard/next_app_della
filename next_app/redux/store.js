@@ -29,7 +29,6 @@ const InitialState = {
       }
     }
   },
-
   csrf: "",
   user: {},
   locals: {},
@@ -237,7 +236,7 @@ const reducers = {
   user: user_reducer,
   csrf: csrf_reducer,
   locals: locals_reducer,
-  web3:web3_reducer
+  web3:web3_reducer || undefined
 };
 
 const combined_reducers = combineReducers(reducers);
