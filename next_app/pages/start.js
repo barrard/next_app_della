@@ -83,7 +83,7 @@ class Start_Campaign extends React.Component {
           })
           
           setTimeout(() => {
-            Router.push('/campaign-property');
+            Router.push('/campaign_property', 'campaign-property');
           }, 3000);
           this.props.router.prefetch('/campaign-property')
         }
