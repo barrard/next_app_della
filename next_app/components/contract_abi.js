@@ -1,1 +1,0 @@
-/home/dave/code/ethereum/della_security_token/custom_abi_build.js
