@@ -2,6 +2,8 @@ import React from "react";
 import { connect } from "react-redux";
 import {Formatted_Date_Time} from "../components/small_ui_items.js"
 import Router from 'next/router'
+import { withRouter } from 'next/router'
+
 import {toastr} from 'react-redux-toastr'
 import Link from 'next/link'
 import Main_Layout from "../layouts/Main_Layout.js";
@@ -33,10 +35,7 @@ class Start_Campaign extends React.Component {
     if(crowdsale_init)Router.push('/campaign-property')
     
     console.log(user)
-    if(user.crowdsale_init){
-      toastr.success('You have already started a Crowdsale.')
-      Router.push("/campaign-property")
-    }
+
   }
 
   parsed_dollar_goal() {
@@ -84,8 +83,9 @@ class Start_Campaign extends React.Component {
           })
           
           setTimeout(() => {
-            Router.push('/campaign_property');
+            Router.push('/campaign-property');
           }, 3000);
+          this.props.router.prefetch('/campaign-property')
         }
       }
     );
@@ -115,7 +115,7 @@ class Start_Campaign extends React.Component {
                   type="number"
                   className="form-control form-control-lg"
                   value={this.state.dollar_goal}
-                  onChange={() =>
+                  onChange={(event) =>
                     this.setState({ dollar_goal: event.target.value })
                   }
                   aria-describedby="dollar goal"
@@ -142,7 +142,7 @@ class Start_Campaign extends React.Component {
                   type="number"
                   className="form-control form-control-lg"
                   value={this.state.downpayment}
-                  onChange={() =>
+                  onChange={(event) =>
                     this.setState({ downpayment: event.target.value })
                   }
                   aria-describedby="downpayment"
@@ -171,4 +171,4 @@ function mapStateToProps(state) {
   return { ...user, ...csrf, ...locals };
 }
 
-export default connect(mapStateToProps)(Start_Campaign);
+export default connect(mapStateToProps)(withRouter(Start_Campaign));

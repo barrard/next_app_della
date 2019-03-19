@@ -14,16 +14,18 @@ import {
   make_tokenized_campaign
 } from "../components/contracts/Della.js";
 import { retry } from "../components/utils/index.js";
+import {Block_Spinner} from '../components/transitions/spinners.js'
 import { UPDATE_USER_PROFILE } from "../redux/store.js";
 import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 import Transaction_Popup from "../components/forms/Transaction_Popup.js";
 import Router from "next/router";
 import User_Terms_And_Agreement_Modal from "../components/modals/User_Terms_And_Agreement_Modal.js";
-import { Della_Security_Token_abi } from "../components/contract_abi.js";
+import { Fade_Left } from "../components/transitions/Slide_Transition.js";
 class Campaign_Finish extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
+      campaign_is_being_deployed: false,
       show_pw_input: false,
       // crowdsale: crowdsale,
       // user: user,
@@ -50,8 +52,8 @@ class Campaign_Finish extends React.Component {
   }
 
   async componentDidMount() {
-    if(this.props.user.crowdsale_deployed){
-      Router.push('/campaign-manage')
+    if (this.props.user.crowdsale_deployed) {
+      Router.push("/campaign_manage");
     }
     /* Get IP */
     console.log("get IP");
@@ -113,7 +115,7 @@ class Campaign_Finish extends React.Component {
 
     if (this.props.user_crowdsale.is_deployed) {
       console.log("IT DEPLOYED");
-      Router.push("/campaign-manage");
+      Router.push("/campaign_manage");
     }
 
     const pdf_options = {
@@ -169,8 +171,7 @@ class Campaign_Finish extends React.Component {
     let has_signed = await sign_terms_and_agreement({
       user_signature,
       IP,
-      props:this.props
-
+      props: this.props
     });
     // console.log({has_signed})
     // const { transactionHash, receipt, error } = has_signed;
@@ -289,10 +290,25 @@ class Campaign_Finish extends React.Component {
     const { web3 } = this.props.web3;
     const address = web3.eth.defaultAccount;
     const goal = this.props.user_crowdsale.dollar_goal.toString();
-    const _csrf = this.props.csrf
+    const _csrf = this.props.csrf;
     console.log({ goal, address, web3 });
-    const campaign_deployed = await make_tokenized_campaign(this.props);
-    console.log({ campaign_deployed });
+    make_tokenized_campaign(this.props, (resp)=>{
+      const{error, transactionHash, receipt} = resp
+      this.setState({ campaign_is_being_deployed: true });
+      if(error){
+        if(error.message)toastr.error(error.message)
+        this.setState({ campaign_is_being_deployed: false });
+      }else if(transactionHash){
+        console.log((transactionHash))
+        toastr.info(`Transaction hash ${transactionHash}`)
+      }else if(receipt){
+        console.log(receipt)
+        toastr.info(`receipt received for ${transactionHash}`)
+      }
+    });
+
+
+
     // const { transactionHash, receipt, error } = campaign_deployed;
     // if(error)toastr.error('And error occured please try again later')
     // if (receipt) {
@@ -617,91 +633,98 @@ class Campaign_Finish extends React.Component {
               </h6>
             </div>
 
-            <div className="row">
-              <div className="col-sm-12">
-                {/* <transition name="slide-fade"> */}
-                {/* <!-- User needs to sign user agreement --> */}
-                {!this.props.user.signed_terms_and_agreement &&
-                  this.props.web3.has_wallet && (
-                    <div key="not_signed_agreement">
+            <Fade_Left show={!this.state.campaign_is_being_deployed} key={`campaign_is_not_being_deployed`}>
+              <div className="row">
+                <div className="col-sm-12">
+                  {/* <transition name="slide-fade"> */}
+                  {/* <!-- User needs to sign user agreement --> */}
+                  {!this.props.user.signed_terms_and_agreement &&
+                    this.props.web3.has_wallet && (
+                      <div key="not_signed_agreement">
+                        <div
+                          className="center-text alert alert-danger"
+                          role="alert"
+                        >
+                          <p>
+                            Please read and sign the
+                            <a onClick={this.show_terms_and_agreement} href="#">
+                              Terms and Agreement
+                            </a>
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  {/* </transition> */}
+                  {/* <transition name="slide-fade"> */}
+                  {/* <!-- User isnt approved yet --> */}
+                  {!this.props.user.is_approved && (
+                    <div key="not_approved">
                       <div
                         className="center-text alert alert-danger"
                         role="alert"
                       >
-                        <p>
-                          Please read and sign the
-                          <a onClick={this.show_terms_and_agreement} href="#">
-                            Terms and Agreement
-                          </a>
-                        </p>
+                        <p>You aren't approved yet</p>
                       </div>
                     </div>
                   )}
-                {/* </transition> */}
-                {/* <transition name="slide-fade"> */}
-                {/* <!-- User isnt approved yet --> */}
-                {!this.props.user.is_approved && (
-                  <div key="not_approved">
-                    <div
-                      className="center-text alert alert-danger"
-                      role="alert"
-                    >
-                      <p>You aren't approved yet</p>
-                    </div>
-                  </div>
-                )}
-                {/* </transition> */}
+                  {/* </transition> */}
 
-                {/* <transition name="slide-fade"> */}
-                {/* <!-- User needs a wallet --> */}
-                {!this.props.web3.has_wallet && (
-                  <div key="no_wallet">
-                    <div className="center-text alert alert-info" role="alert">
-                      <p>
-                        You must Create a wallet Before you can deploy to the
-                        blockchain
-                      </p>
-                      <button
-                        onClick={() => Router.push("/account-wallet")}
-                        type="button"
-                        className="btn success btn-lg"
+                  {/* <transition name="slide-fade"> */}
+                  {/* <!-- User needs a wallet --> */}
+                  {!this.props.web3.has_wallet && (
+                    <div key="no_wallet">
+                      <div
+                        className="center-text alert alert-info"
+                        role="alert"
                       >
-                        Create Wallet
-                      </button>
+                        <p>
+                          You must Create a wallet Before you can deploy to the
+                          blockchain
+                        </p>
+                        <button
+                          onClick={() => Router.push("/account-wallet")}
+                          type="button"
+                          className="btn success btn-lg"
+                        >
+                          Create Wallet
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                )}
-                {/* </transition> */}
+                  )}
+                  {/* </transition> */}
 
-                {/* <!-- User needs more eth --> */}
-                {/* <transition name="slide-fade"> */}
+                  {/* <!-- User needs more eth --> */}
+                  {/* <transition name="slide-fade"> */}
 
-                {this.state.needs_more_eth && (
-                  <div key="no_eth" className="alert alert-danger">
-                    <p>
-                      Looks like you dont have enough Ether to complete this
-                      transaction
-                    </p>
-                    <p>
-                      Visit your
-                      <Link href="/account-profile">
-                        <a className="alert-link">profile</a>, and select your
-                      </Link>
-                      <Link href="account-wallet">
-                        <a className="alert-link">account wallet</a> to request
-                        more free test Ether
-                      </Link>
-                    </p>
-                  </div>
-                )}
-                {/* </transition> */}
+                  {this.state.needs_more_eth && (
+                    <div key="no_eth" className="alert alert-danger">
+                      <p>
+                        Looks like you dont have enough Ether to complete this
+                        transaction
+                      </p>
+                      <p>
+                        Visit your
+                        <Link prefetch href="/account-profile">
+                          <a className="alert-link">profile</a>, and select your
+                        </Link>
+                        <Link prefetch href="account-wallet">
+                          <a className="alert-link">account wallet</a> to
+                          request more free test Ether
+                        </Link>
+                      </p>
+                    </div>
+                  )}
+                  {/* </transition> */}
 
-                {/* <transition name="slide-fade"> */}
-                {/* <!-- Everything is good to Go! --> */}
-                {this.props.web3.has_wallet &&
-                  !this.state.needs_more_eth &&
-                  this.props.user.is_approved &&
-                  this.props.user.signed_terms_and_agreement && (
+                  {/* <!-- Everything is good to Go! --> */}
+                  <Fade_Left
+                    show={
+                      this.props.web3.has_wallet &&
+                      !this.state.needs_more_eth &&
+                      this.props.user.is_approved &&
+                      this.props.user.signed_terms_and_agreement
+                    }
+                  >
                     <div key="ready">
                       <button
                         onClick={this.deploy_campaign}
@@ -711,10 +734,21 @@ class Campaign_Finish extends React.Component {
                         Start Campaign
                       </button>
                     </div>
-                  )}
-                {/* </transition> */}
+                  </Fade_Left>
+                </div>
               </div>
-            </div>
+            </Fade_Left>
+            {/* campaign_is_being_deployed */}
+
+            <Fade_Left show={this.state.campaign_is_being_deployed} key={`campaign_is_being_deployed`}>
+              <div class="row justify-content-center align-items-center">
+                <div className="alert alert-success center-text">
+                  Campaign is being deployed
+                </div>
+                <Block_Spinner />
+
+              </div>
+            </Fade_Left>
 
             <div className="col-sm-12">
               <Campaign_Builder_Breadcrumbs pathname={pathname} />

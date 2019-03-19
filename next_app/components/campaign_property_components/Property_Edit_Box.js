@@ -1,3 +1,5 @@
+import {To_Number} from '../../components/small_ui_items.js'
+
 export const Property_Edit_Box = ({
   crowdsale,
   current_eth_price,
@@ -24,12 +26,12 @@ export const Property_Edit_Box = ({
       Math.round((DOLLARS_PER_TOKEN / current_eth_price) * 100000) / 100000
     );
   }
-  function calculated_total_eth() {
-    return (
-      Math.round(calculated_amount_tokens() * calculated_eth_per_token() * 100000) /
-      100000
-    );
-  }
+  // function calculated_total_eth() {
+  //   return (
+  //     Math.round(calculated_amount_tokens() * calculated_eth_per_token() * 100000) /
+  //     100000
+  //   );
+  // }
   function calculated_percent_funded() {
     return ((crowdsale.downpayment / crowdsale.dollar_goal) * 100).toFixed(2);
   }
@@ -89,13 +91,13 @@ export const Property_Edit_Box = ({
           <div className="col text-center my-2">
             <p className="underline-blue mb-1">Downpayment</p>
             <h6 className="mt-0 mb-0">
-              <strong>${crowdsale.downpayment}</strong>
+              $<strong><To_Number num={crowdsale.downpayment}/></strong>
             </h6>
           </div>
           <div className="col text-center my-2">
             <p className="underline-blue mb-1">Goal</p>
             <h6 className="mt-0 mb-0">
-              <strong>${crowdsale.dollar_goal}</strong>
+              $<strong> <To_Number num={crowdsale.dollar_goal} /></strong>
             </h6>
           </div>
 
@@ -108,9 +110,9 @@ export const Property_Edit_Box = ({
             </h6>
           </div>
           <div className="col text-center my-2">
-            <p className="underline-blue mb-1">ETH/token</p>
+            <p className="underline-blue mb-1">$/token</p>
             <h6 className="mt-0 mb-0">
-              <strong>{calculated_eth_per_token()}</strong>
+              $<strong>{DOLLARS_PER_TOKEN}</strong>
             </h6>
           </div>
           <div className="col text-center my-2">
@@ -120,18 +122,16 @@ export const Property_Edit_Box = ({
             </h6>
           </div>
         </div>
-        <div className="col text-center my-2">
+        {/* <div className="col text-center my-2">
           <p className="underline-blue mb-1">Total ETH</p>
           <h6 className="mt-0 mb-0">
             <strong>ETH {calculated_total_eth()}</strong>
           </h6>
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            bottom: "10px",
-            width: "86%"
-          }}
+        </div> */}
+
+      </div>
+      <div
+     
         >
           <div className="funding-progress">
             <div
@@ -145,7 +145,6 @@ export const Property_Edit_Box = ({
           </div>
           <p className="mb-1">{calculated_percent_funded()}% funded</p>
         </div>
-      </div>
     </div>
   );
 };

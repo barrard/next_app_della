@@ -31,7 +31,7 @@ const User_Terms_And_Agreement_Modal = ({
               <input
                 id="user_signature"
                 value={user_signature}
-                onChange={() =>
+                onChange={(event) =>
                   handle_state_input(
                     'user_signature', event.target.value
                   )

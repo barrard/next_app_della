@@ -247,6 +247,11 @@ module.exports.set_campaign_deployed = async (req, res, next) => {
     blockNumber
   } = req.body;
   try {
+    logger.log({  campaign_address,
+      token_address,
+      wallet_address,
+      transactionHash,
+      blockNumber})
     let user = await User.findById(user_id);
     /* Sanity Check look up to make sure the wallet address matches */
     let wallet_index = user.wallet_addresses.indexOf(wallet_address.toLowerCase());

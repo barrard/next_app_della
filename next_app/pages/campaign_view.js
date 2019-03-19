@@ -2,14 +2,19 @@ import React from "react";
 import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import web3 from "web3";
-import $ from "jquery";
+// import $ from "jquery";
 import { get_token_details_data } from "../components/contracts/Della_Token.js";
-import { buy_campaign_tokens } from "../components/contracts/Della_Campaign.js";
+// import { buy_campaign_tokens } from "../components/contracts/Della_Campaign.js";
+import { send_dst_tokens } from "../components/contracts/Della_Stable_Token.js";
 import Like_Btn from "../components/user/Like_Btn.js";
 import moment from "moment";
 import Main_Layout from "../layouts/Main_Layout.js";
 import { retry } from "../components/utils/index.js";
-import { Formatted_Date_Time, To_Eth } from "../components/small_ui_items.js";
+import {
+  Formatted_Date_Time,
+  To_Eth,
+  To_Number
+} from "../components/small_ui_items.js";
 
 class Campaign extends React.Component {
   constructor(props) {
@@ -21,7 +26,7 @@ class Campaign extends React.Component {
       user_has_this_token: false,
       number_tokens_user_has: 0,
       transaction_sent: false,
-      number_tokens_to_purchase: "",
+      number_tokens_to_purchase: 0,
       web3: props.web3.web3,
 
       goal: parseInt(props.campaign_view_data.dollar_goal).toLocaleString(
@@ -70,15 +75,15 @@ class Campaign extends React.Component {
     /* TODO SET UP SOCKETS!! */
     // socket.on("token_purchase_confirm", updated_crowdsale_data => {
     //   console.log("");
-    //   console.log(updated_crowdsale_data.weiRaised);
-    //   console.log(this.props.campaign_view_data.weiRaised);
-    //   this.props.campaign_view_data.weiRaised = updated_crowdsale_data.weiRaised;
+    //   console.log(updated_crowdsale_data.stable_tokens_raised);
+    //   console.log(this.props.campaign_view_data.stable_tokens_raised);
+    //   this.props.campaign_view_data.stable_tokens_raised = updated_crowdsale_data.stable_tokens_raised;
     //   toast("A token was just purchased", "INFO");
     //   // for(k in updated_crowdsale_data){//WTF is this?  updated crowdsale has los of other keys dont need
     //   // 	if(this.crowdsale[k] == undefined) continue
     //   // 	 this.crowdsale[k] = updated_crowdsale_data[k]
     //   // }
-    //   console.log(this.props.campaign_view_data.weiRaised);
+    //   console.log(this.props.campaign_view_data.stable_tokens_raised);
     //   console.log(updated_crowdsale_data);
     //   this.get_token_details();
     //   get_eth_balance(web3.selected_account.address, eth_balance => {
@@ -149,8 +154,6 @@ class Campaign extends React.Component {
       });
     }
 
-
-
     //check state of campaign, look for goal, finalized, time??
 
     //check time
@@ -174,7 +177,7 @@ class Campaign extends React.Component {
     if (this.props.campaign_view_data.is_deployed) {
       retry("get_token_details", 2000, () => {
         const { web3, selected_account } = this.props.web3;
-        const user_address = selected_account.address
+        const user_address = selected_account.address;
         if (!web3 || !user_address) return false;
         this.get_token_details();
         return true;
@@ -187,9 +190,6 @@ class Campaign extends React.Component {
 
     disable_ui(refund_btn);
     const crowdsale_address = this.props.campaign_view_data.deployed_address;
-
-    
-
 
     // $.post(`/claim_refund/`, {
     //   two_factor_auth,
@@ -274,6 +274,11 @@ class Campaign extends React.Component {
     );
   }
 
+  async sent_dst_to_campaign(r){
+
+
+  }
+
   async buy_tokens(e) {
     try {
       if (!this.state.number_tokens_to_purchase) {
@@ -290,20 +295,22 @@ class Campaign extends React.Component {
       $(btn).prop("disabled", true);
       $("#number_tokens_to_purchase_input").prop("disabled", true);
 
- 
-      const token_amount = this.state.number_tokens_to_purchase
-     
-        const {props}=this
-      let resp = await buy_campaign_tokens({
-      props,
-      token_amount
-    })
+      const token_amount = this.state.number_tokens_to_purchase;
 
-    $(btn).prop("disabled", false);
-    $("#number_tokens_to_purchase_input").prop("disabled", false);
-    this.setState({
-      number_tokens_to_purchase:0
-    })
+      const { props } = this;
+      let to = props.campaign_view_data.deployed_address
+      let amount = token_amount;
+      let resp = await send_dst_tokens({
+        props,
+        amount, to, onReceipt:this.sent_dst_to_campaign
+      });
+      console.log({resp})
+
+      $(btn).prop("disabled", false);
+      $("#number_tokens_to_purchase_input").prop("disabled", false);
+      this.setState({
+        number_tokens_to_purchase: 0
+      });
 
       // let resp = await $.post(`/buy_token`, {
       //   _csrf: _csrf,
@@ -320,7 +327,6 @@ class Campaign extends React.Component {
       // this.props.user.transaction_in_progress = false; //two factor auth
       // this.verifying_wallet_password = false; //two factor auth
 
-      console.log(resp);
       // this.get_token_details();
     } catch (err) {
       console.log("err");
@@ -460,7 +466,13 @@ class Campaign extends React.Component {
       user_address
     });
     if (!token_details) return toastr.error("Error getting token delatils");
-
+    console.log(token_details)
+    console.log(token_details)
+    console.log(token_details)
+    console.log(token_details)
+    console.log(token_details)
+    console.log(token_details)
+    console.log(token_details)
     this.setState({
       token_details_fetching: false
     });
@@ -481,11 +493,11 @@ class Campaign extends React.Component {
     }
   }
 
-  eth_raised() {
-    return web3.utils.fromWei(this.props.campaign_view_data.weiRaised, "ether");
+  stable_tokens_raised() {
+    return this.props.campaign_view_data.stable_tokens_raised;
   }
   calculated_dollar_raised() {
-    return (this.eth_raised() * this.props.locals.CURRENT_ETH_PRICE).toFixed(2);
+    return this.stable_tokens_raised();
   }
 
   calculated_amount_tokens() {
@@ -498,7 +510,7 @@ class Campaign extends React.Component {
     return (
       Math.round(
         (this.props.locals.DOLLARS_PER_TOKEN /
-          this.props.locals.CURRENT_ETH_PRICE) *
+          this.props.web3.eth_price_data.eth_price) *
           1000
       ) / 1000
     );
@@ -516,7 +528,7 @@ class Campaign extends React.Component {
       // return "TODO";
       return (
         web3.utils
-          .toBN(this.props.campaign_view_data.weiRaised)
+          .toBN(this.props.campaign_view_data.stable_tokens_raised)
           .div(web3.utils.toBN(this.props.campaign_view_data.goal)) * 100
       ).toFixed(2);
     } else {
@@ -529,14 +541,14 @@ class Campaign extends React.Component {
   }
   calculated_end_of_crowdsale_total_raised_enough() {
     console.log(
-      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE
+      this.calculated_total_eth() * this.props.web3.eth_price_data.eth_price
     );
     console.log(
-      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
+      this.calculated_total_eth() * this.props.web3.eth_price_data.eth_price >=
         this.props.campaign_view_data.dollar_goal
     );
     return (
-      this.calculated_total_eth() * this.props.locals.CURRENT_ETH_PRICE >=
+      this.calculated_total_eth() * this.props.web3.eth_price_data.eth_price >=
       this.props.campaign_view_data.dollar_goal
     );
   }
@@ -615,7 +627,7 @@ class Campaign extends React.Component {
                         {this.props.campaign_view_data.is_deployed && (
                           <div className="col-sm-6">
                             <p className="mb-1 text-muted">Eth Raised</p>
-                            <h3>{this.eth_raised()}</h3>
+                            <h3>{this.stable_tokens_raised()}</h3>
                             <p className="mb-1">
                               Calculated USD ${this.calculated_dollar_raised()}
                             </p>
@@ -662,7 +674,11 @@ class Campaign extends React.Component {
                         )}
                         <div className="col-sm-6 text-right">
                           <p className="mb-1">Goal</p>
-                          <h3>${this.goal}</h3>
+                          <h3>
+                            $<To_Number
+                            num ={this.props.campaign_view_data.dollar_goal}
+                            />
+                            </h3>
                         </div>
 
                         <div className="row justify-content-center">
@@ -1241,19 +1257,24 @@ class Campaign extends React.Component {
                       </div>
 
                       {!this.props.campaign_view_data.goal_reached &&
+                        this.props.user &&
                         !this.props.campaign_view_data.hasClosed && (
                           <div className="row ">
                             <div className="col-sm-12">
                               <div className="form-group">
                                 <label htmlFor="number_tokens_to_purchase_input">
                                   # Tokens
-                                </label>
+                                </label>{' '}
+                                <To_Number
+                                num={parseInt(this.state.number_tokens_to_purchase)}
+                                />
+                                
                                 <div>
                                   <input
                                     id="number_tokens_to_purchase_input"
                                     className="form-control"
                                     type="number"
-                                    onChange={() =>
+                                    onChange={event =>
                                       this.handle_state_input(
                                         "number_tokens_to_purchase",
                                         event.target.value
@@ -1263,26 +1284,49 @@ class Campaign extends React.Component {
                                     placeholder="# of tokens"
                                   />
                                   <p className="form-text text-muted">
-                                    Your current balance ETH{" "}
-                                    {this.props.web3.balance}.
+                                    Della Stable Token balance{" "}
+                                    <strong>
+                                      <To_Eth
+                                        wei={
+                                          this.props.web3.selected_account
+                                            .dst_balance
+                                        }
+                                      />
+                                    </strong>
+                                    .
                                   </p>
                                   <p className="form-text text-muted">
-                                    Current ETH price $
-                                    {this.props.locals.CURRENT_ETH_PRICE}.
+                                    Token Rate:{" "}
+                                    <strong>
+                                      {this.props.campaign_view_data.TOTAL_RATE}
+                                    </strong>
+                                    {' '}
+                                    Della Stable Tokens
                                   </p>
-                                  <p className="form-text text-muted">
+                                  {/* <p className="form-text text-muted">
                                     ETH/Token{" "}
                                     <To_Eth
                                       wei={this.props.campaign_view_data.rate}
                                     />
                                     .
-                                  </p>
+                                  </p> */}
                                   <p className="form-text text-muted">
-                                    Total{" "}
-                                    {web3.utils.fromWei(
-                                      this.props.campaign_view_data.rate,
-                                      "ether"
-                                    ) * this.state.number_tokens_to_purchase}
+                                    Total Della Stable Tokens{" "}
+                                    <strong className={ this.state.number_tokens_to_purchase &&
+                                      web3.utils.fromWei(
+                                        this.props.web3.selected_account.dst_balance ?
+                                        this.props.web3.selected_account.dst_balance.toString():
+                                        '0', 'ether'
+                                      ) >  (this.props.campaign_view_data.TOTAL_RATE * this.state.number_tokens_to_purchase) ?
+                                      "is_valid":"is_invalid"
+                                    }>
+                                      <To_Number
+                                        num={
+                                          (this.props.campaign_view_data.TOTAL_RATE) *
+                                          this.state.number_tokens_to_purchase
+                                        }
+                                      />
+                                    </strong>
                                     .
                                   </p>
                                 </div>
@@ -1296,11 +1340,6 @@ class Campaign extends React.Component {
                                   Buy Tokens
                                 </button>
                               </div>
-                            </div>
-                            <div className="col-sm-12 center-text">
-                              <p className="text-muted">
-                                Login to purchase tokens
-                              </p>
                             </div>
                           </div>
                         )}
@@ -1330,8 +1369,8 @@ class Campaign extends React.Component {
                                 className="col-sm-12 center-text"
                               >
                                 <strong>
-                                  You have {this.state.number_tokens_user_has} tokens from
-                                  this campaign
+                                  You have {this.state.number_tokens_user_has}{" "}
+                                  tokens from this campaign
                                 </strong>
                                 {this.state.number_tokens_user_has > 0 && (
                                   <div
@@ -1350,7 +1389,9 @@ class Campaign extends React.Component {
                                         {this.state.refund_value > 0 && (
                                           <div>
                                             <p>
-                                              <strong>{this.state.refund_value}</strong>{" "}
+                                              <strong>
+                                                {this.state.refund_value}
+                                              </strong>{" "}
                                               eth of yours, click button to
                                               claim.
                                             </p>
@@ -1376,17 +1417,15 @@ class Campaign extends React.Component {
                           </div>
                         )}
 
-                      {this.props.campaign_view_data.goal_reached &&
-                      <div
-                        
-                        className="row"
-                      >
-                        <div className="col-sm-12 center-text">
-                          <strong>
-                            This Campaign's goal has been reached!
-                          </strong>
+                      {this.props.campaign_view_data.goal_reached && (
+                        <div className="row">
+                          <div className="col-sm-12 center-text">
+                            <strong>
+                              This Campaign's goal has been reached!
+                            </strong>
+                          </div>
                         </div>
-                      </div>}
+                      )}
 
                       {!this.props.campaign_view_data.hasClosed && (
                         <div className="row ">
@@ -1472,12 +1511,14 @@ class Campaign extends React.Component {
                           <div className="row ">
                             <div className="col-sm-12 center-text">
                               <strong>Tokens Sold:</strong>{" "}
-                              <To_Eth
-                                wei={
-                                  this.state.total_token_supply -
-                                  this.state.crowdsale_token_balance
+
+                              <To_Number
+                                num={
+                                  (web3.utils.fromWei(this.state.total_token_supply.toString(), 'ether') -
+                                  web3.utils.fromWei(this.state.crowdsale_token_balance.toString(), 'ether'))
                                 }
-                              />
+                                />
+
                             </div>
                           </div>
                         </div>

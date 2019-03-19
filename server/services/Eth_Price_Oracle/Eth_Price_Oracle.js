@@ -18,6 +18,10 @@ const {
   Eth_price_Oracle_address
 } = require("../../../next_app/components/es5_contract_abi.js");
 var Eth_Price_Oracle;
+Eth_Price_Oracle =  new web3.eth.Contract(
+  Eth_price_Oracle_abi,
+  Eth_price_Oracle_address
+);
 logger.log(Eth_Price_Oracle);
 const WS_Eth_Price_Oracle = new wss_web3.eth.Contract(
   Eth_price_Oracle_abi,
@@ -61,10 +65,7 @@ init();
 
 module.exports = init;
 async function init() {
-  Eth_Price_Oracle = await new web3.eth.Contract(
-    Eth_price_Oracle_abi,
-    Eth_price_Oracle_address
-  );
+
   logger.log({ Eth_price_Oracle_address });
   var wallet = web3.eth.accounts.wallet;
   // logger.log({ wallet });

@@ -8,6 +8,7 @@ export async function run_transaction({
   fn,//fn to call with web3
   to,//who the transactio is going too
   value,//amount of wei sending with transaction
+  onReceipt, onTxHash, onError
 }) {
   const web3_store = props.web3
   const{web3, selected_account, browser_wallet_unlocked} = web3_store
@@ -42,6 +43,9 @@ export async function run_transaction({
   // value, //The value of the transaction in wei.
   // gasPrice //default web3.eth.getGasPrice
   // console.log(tx_data)
+  try{
+
+  
   const gas = await web3.eth.estimateGas(tx_data);
   console.log({ gas });
   tx_data.gas=Math.ceil(gas + (gas*.05))//adding 5% to gas becauase deploy campaign needs it smh
@@ -61,7 +65,7 @@ export async function run_transaction({
 
 
   let transactionHash;
-  fn ? fn.send(transaction_obj) : web3.eth.sendTransaction(transaction_obj)
+ fn.send(transaction_obj) 
     .on("transactionHash", async transactionHash => {
       transactionHash = transactionHash;
       console.log(transactionHash);
@@ -73,9 +77,10 @@ export async function run_transaction({
         default_account,
         _csrf
       });
-
+      check_if_mined(transactionHash, web3)
+      if(onTxHash) onTxHash({transactionHash})
       // console.log({resp})
-      /* Metamask will give me this hash, but not ell me when its mined */
+      /* Metamask will give me this hash, but not tell me when its mined */
       /* Need to check if wallet type = metamask */
       /* If it is, set interval to check for mined transaction hash */
       /* TODO */
@@ -94,7 +99,7 @@ export async function run_transaction({
       update_ui_based_on_events({ receipt, dispatch, _csrf });
       /* TODO add a large switch statement  */
       /* here to catch events and update UI accordingly */
-      return { receipt };
+      if(onReceipt) onReceipt({ receipt });
     })
     .on("error", (error) => {
       dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: false });
@@ -108,6 +113,7 @@ export async function run_transaction({
       // console.log((error.split(' ')));
       // console.log(error.Error);
       console.log(error);
+      if(onError) onError({ error });
 
       console.log(error.message);
       toastr.error(error.message);//TODO set up a a switch to handle these?
@@ -115,42 +121,79 @@ export async function run_transaction({
       /* Errors some times not enough gas, so retry with little more gas? */
       // return {error}
     });
+  }catch(error){
+    console.log(error)
+      if(onError) onError({ error });
+
+    return false
+  }
 }
 
 async function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
   let { events } = receipt;
   for (let key in events) {
-    /* Terms_and_agreement_signed */
     switch (key) {
-      case "Campaign_Deployed":
-        let {new_crowdsale_data, updated_user}=await set_campaign_deployed_flag({ _csrf, receipt });
-console.log(new_crowdsale_data)
-console.log(updated_user)
-        
-        dispatch(
-          SET_USER(updated_user)
+      /* Campaign deployed */
+      case "Campaign_Deployed":{
+      let {new_crowdsale_data, updated_user}=await set_campaign_deployed_flag({ _csrf, receipt });
+      console.log(new_crowdsale_data)
+      console.log(updated_user)
+      
+      dispatch(
+        SET_USER(updated_user)
         );
         dispatch(
           SET_USER_CROWDSALE(new_crowdsale_data)
-        )
-        Router.push("/campaign_manage");
-
-        break;
-      case "Terms_and_agreement_signed":
+          )
+          Router.push("/campaign-manage");
+          
+          break;
+        }
+          /* Terms_and_agreement_signed */
+      case "Terms_and_agreement_signed":{
         return dispatch(
           UPDATE_USER_PROFILE({
             key: "signed_terms_and_agreement",
             value: true
           })
         );
+      }
     }
   }
 }
 
+function display_receipt(receipt) {
+  console.log("display_receipt");
+  const { gasPrice, gas, blockNumber } = receipt;
+  // const { NEW_ETH_PRICE } = events;
+  // const { returnValues } = NEW_ETH_PRICE;
+  console.log(receipt);
+  console.log({ gas, gasPrice, blockNumber });
+
+  // get_events("NEW_ETH_PRICE", blockNumber - 30, "latest");
+  // listen_for_events()
+  return;
+}
+
+function check_if_mined(hash, web3) {
+  var null_blockNumber_bug_count = 0;
+  const miner_timer = setInterval(async () => {
+    const receipt = await web3.eth.getTransaction(hash);
+    // console.log({receipt})
+    if (!receipt.blockNumber) {
+      null_blockNumber_bug_count++;
+      console.log({ null_blockNumber_bug_count });
+      return;
+    }
+    clearInterval(miner_timer);
+    display_receipt(receipt);
+  }, 3000);
+}
+
 async function set_campaign_deployed_flag({ _csrf, receipt }) {
-  console.log(deployed_campaign_data);
   const { transactionHash, blockNumber, events } = receipt;
   const deployed_campaign_data = events.Campaign_Deployed.returnValues;
+  console.log(deployed_campaign_data);
 
   const {
     campaign_address,

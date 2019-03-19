@@ -5,7 +5,7 @@ import {
   Campaign_Builder_Breadcrumbs,
   To_Number
 } from "../components/small_ui_items.js";
-import { Property_Edit_Box } from "../components/utils/Property_Edit_Box.js";
+import { Property_Edit_Box } from "../components/campaign_property_components/Property_Edit_Box.js";
 import { toastr } from "react-redux-toastr";
 import $ from "jquery";
 
@@ -455,7 +455,7 @@ class Edit_Property extends React.Component {
                     placeholder="Begin typing address"
                     aria-label="Username"
                     aria-describedby="basic-addon1"
-                    onChange={() =>
+                    onChange={(event) =>
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
@@ -607,7 +607,7 @@ class Edit_Property extends React.Component {
                     className="form-control form-control-lg"
                     placeholder="The total price on the property"
                     value={this.props.user_crowdsale.dollar_goal}
-                    onChange={() =>
+                    onChange={(event) =>
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
@@ -709,7 +709,7 @@ class Edit_Property extends React.Component {
                     className="form-control form-control-lg"
                     placeholder="Your Downpyment"
                     value={this.props.user_crowdsale.downpayment}
-                    onChange={() =>
+                    onChange={(event) =>
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
@@ -746,7 +746,7 @@ class Edit_Property extends React.Component {
                   className="form-control form-control-lg"
                   id="crowdsale_tax_id"
                   value={this.props.user_crowdsale.tax_id}
-                  onChange={() =>
+                  onChange={(event) =>
                     this.handle_input(
                       event.target.value,
                       "UPDATE_CROWDSALE",
@@ -767,7 +767,7 @@ class Edit_Property extends React.Component {
                 <textarea
                   key={"description"}
                   value={this.props.user_crowdsale.description}
-                  onChange={() =>
+                  onChange={(event) =>
                     this.handle_input(
                       event.target.value,
                       "UPDATE_CROWDSALE",

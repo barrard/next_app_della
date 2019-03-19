@@ -25,6 +25,8 @@ class Wallet extends React.Component {
     this.state = {
       wallet_password:undefined
     };
+    
+    this.add_to_user_model = this.add_to_user_model.bind(this)
     this.load_wallet = this.load_wallet.bind(this)
     this.unlock_wallet = this.unlock_wallet.bind(this)
     this.handle_dispatch_input = this.handle_dispatch_input.bind(this)
@@ -74,6 +76,8 @@ class Wallet extends React.Component {
           const {accounts_data, web3} =  this.props.web3
           if(!accounts_data.length) return false
           console.log(this.props.web3.accounts_data)
+          accounts_data.map((data)=>this.add_to_user_model( data.address))
+
           accounts_data.map((data)=>dst_balance_of(this.props.dispatch,web3, data.address))
           return true
         })
@@ -81,6 +85,17 @@ class Wallet extends React.Component {
       }
 
     }
+
+  }
+
+  async add_to_user_model(address){
+    if(this.props.user.wallet_addresses.indexOf(address.toLowerCase()<0)){
+      /* add this address to the server */
+      let _csrf = this.props.csrf
+      let resp = await $.post('/user/add_account_address', {_csrf,address})
+      if(!resp.ok)toastr.error(`Couldnt add ${address}`)
+    }
+    
 
   }
 
@@ -127,6 +142,10 @@ class Wallet extends React.Component {
       );
       /* Get Ether balance for address */
       this.props.dispatch(get_all_browser_addresses_and_balances({ web3 }));
+      const {accounts_data} =  this.props.web3
+      if(!accounts_data.length) return false
+      console.log(this.props.web3.accounts_data)
+      accounts_data.map((data)=>dst_balance_of(this.props.dispatch,web3, data.address))
 
       toastr.success("Wallet loaded sucesfully!");
     } catch (err) {
@@ -137,18 +156,18 @@ class Wallet extends React.Component {
       console.log(err);
       toastr.error("Incorrect Password / No address found");
     }
-  }
+  }//LOAD WALLET
 
   unlock_wallet() {
     console.log("unlock_wallet");
     const { wallet_password } = this.props.web3;
     console.log({ wallet_password });
     this.load_wallet();
-  }
+  }//UNLOCK_WALLET
 
-  handle_dispatch_input(type, value) {
+  handle_dispatch_input(type, key, value) {
     this.props.dispatch({
-      type, wallet_password:value
+      type, [key]:value
     })
       // this.setState({
       //   [key]: value

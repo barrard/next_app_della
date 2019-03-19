@@ -28,7 +28,7 @@ const Add_Account_Modal = ({
         <div className="form-group">
             <label>Account Private Key</label>
             <input
-              onChange={() =>
+              onChange={(event) =>
                 handle_input({ add_private_key: event.target.value })
               }
               value={add_private_key}
@@ -44,7 +44,7 @@ const Add_Account_Modal = ({
           <div className="form-group">
             <label>Browser Wallet Password</label>
             <input
-              onChange={() =>
+              onChange={(event) =>
                 handle_input({ wallet_password: event.target.value })
               }
               value={wallet_password}

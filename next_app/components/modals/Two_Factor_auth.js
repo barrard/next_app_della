@@ -193,7 +193,7 @@ class Two_Factor_Auth extends React.Component {
                                 step="0.1"
                                 type="number"
                                 value={this.props.two_factor_auth.gas_price}
-                                onChange={() =>
+                                onChange={(event) =>
                                   this.props.dispatch(
                                     UPDATE_TWO_FACTOR_AUTH(
                                       event.target.value,
@@ -372,7 +372,7 @@ class Two_Factor_Auth extends React.Component {
                                 value={
                                   this.props.two_factor_auth.wallet_password
                                 }
-                                onChange={() =>
+                                onChange={(event) =>
                                   this.props.dispatch(
                                     UPDATE_TWO_FACTOR_AUTH(
                                       event.target.value,

@@ -19,7 +19,7 @@ export const sign_terms_and_agreement = async ({
   return resp
 };
 
-export async function make_tokenized_campaign(props){
+export async function make_tokenized_campaign(props, cb){
   const {  user_crowdsale } = props
   const {web3} =  props.web3
   console.log(web3)
@@ -27,15 +27,13 @@ export async function make_tokenized_campaign(props){
   console.log({web3, dollar_goal})
   const Della_Contract = _make_contract(web3);
 
-  const resp = await run_transaction({
+  run_transaction({
     to:Della_address,
     fn:Della_Contract.methods.make_tokenized_campaign(
       dollar_goal, (1*60*60*24)//one day for testing//TODO this should be a defult on the smart contract
     ),
-    value:'0', props
-  })
-  console.log({resp})
-  return resp
+    value:'0', props, onTxHash:cb, onError:cb, onReceipt:cb
+  }, )
 }
 
 export async function has_signed_terms_and_agreement({ web3, address }) {

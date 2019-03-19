@@ -28,11 +28,11 @@ module.exports = {
     let crowdsale_data = {};
     const data_array = [
       "goal",
-      "rate",
+      "TOTAL_RATE",
       "owner",
       "wallet",
       "token",
-      "weiRaised",
+      "stable_tokens_raised",//replacing weiRasied
       "escrow_address",
       "openingTime",
       // "name",

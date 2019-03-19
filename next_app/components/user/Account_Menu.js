@@ -19,7 +19,7 @@ class Account_Menu extends React.Component {
       <>
         <ul className="nav nav-tabs hidden-sm-down">
           <li className="nav-item">
-            <Link href="/account" as="/account">
+            <Link prefetch href="/account" as="/account">
               <a
                 className={
                   "nav-link " + (pathname === "/account" ? "active" : "")
@@ -30,7 +30,7 @@ class Account_Menu extends React.Component {
             </Link>
           </li>
           <li className="nav-item">
-            <Link href="/account-profile" as="/account-profile">
+            <Link prefetch href="/account-profile" as="/account-profile">
               <a
                 className={
                   "nav-link " +
@@ -42,7 +42,7 @@ class Account_Menu extends React.Component {
             </Link>
           </li>
           <li className="nav-item">
-            <Link href="/account-balances" as="/account-balances">
+            <Link prefetch href="/account-balances" as="/account-balances">
               <a
                 className={
                   "nav-link " +
@@ -54,7 +54,7 @@ class Account_Menu extends React.Component {
             </Link>
           </li>
           <li className="nav-item">
-            <Link href="/account-wallet" as="/account-wallet">
+            <Link prefetch href="/account-wallet" as="/account-wallet">
               <a
                 className={`
                 ${!this.props.web3.has_wallet ? " must_create_wallet " : ""} 
@@ -67,7 +67,7 @@ class Account_Menu extends React.Component {
             </Link>
           </li>
           <li className="nav-item">
-            <Link href="/account-notifications" as="/account-notifications">
+            <Link prefetch href="/account-notifications" as="/account-notifications">
               <a
                 className={
                   "nav-link " +
@@ -102,7 +102,7 @@ class Account_Menu extends React.Component {
               aria-labelledby="btnGroupDrop1"
             >
               <li className="nav-item">
-                <Link href="/account" as="/account">
+                <Link prefetch href="/account" as="/account">
                   <a
                     className={
                       "nav-link " + (pathname === "/account" ? "active" : "")
@@ -114,7 +114,7 @@ class Account_Menu extends React.Component {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/account-profile" as="/account-profile">
+                <Link prefetch href="/account-profile" as="/account-profile">
                   <a
                     className={
                       "nav-link " +
@@ -126,7 +126,7 @@ class Account_Menu extends React.Component {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/account-balances" as="/account-balances">
+                <Link prefetch href="/account-balances" as="/account-balances">
                   <a
                     className={
                       "nav-link " +
@@ -138,7 +138,7 @@ class Account_Menu extends React.Component {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/account-wallet" as="/account-wallet">
+                <Link prefetch href="/account-wallet" as="/account-wallet">
                   <a
                     className={
                       !this.props.has_wallet ? " must_create_wallet " : ""
@@ -153,7 +153,7 @@ class Account_Menu extends React.Component {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/account-notifications" as="/account-notifications">
+                <Link prefetch href="/account-notifications" as="/account-notifications">
                   <a
                     className={
                       "nav-link " +

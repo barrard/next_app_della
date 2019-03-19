@@ -7,15 +7,22 @@ import web3 from "web3";
 
 export const To_Eth = ({ wei }) => {
   if (!wei) return "N/A";
-  let val = web3.utils.toBN(wei);
-  return parseFloat(web3.utils.fromWei(val, "ether")).toLocaleString();
+  try{
+    console.log(wei)
+
+    console.log(parseInt(wei))
+    console.log(parseFloat(wei))
+    console.log(wei.toString())
+    let val = web3.utils.toBN(wei.toString());
+    return parseFloat(web3.utils.fromWei(val.toString(), "ether")).toLocaleString();
+  }catch(err){
+    return "Err"
+  }
   // return 10;
 };
 
 export const To_Number = ({num}) =>(
-  (num).toLocaleString('en-US', {
-
-  })
+  num ? (num).toLocaleString('en-US') : 'N/A'
 )
 
 export const Hover_To_Copy = ({ el_id, value }) => {
@@ -196,35 +203,35 @@ export const My_Story_Preview = ({ crowdsale, parsed_youtube_link }) => {
 export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
   <ul id="edit_breadcrumb" className="breadcrumb">
     <li>
-      <Link href="/pre_qualify" as="/pre-qualify">
+      <Link prefetch href="/pre_qualify" as="/pre-qualify">
         <a className={`${pathname == "/pre_qualify" ? " active " : ""}`}>
           Pre-Qualify
         </a>
       </Link>
     </li>
     <li>
-      <Link href="/campaign_property" as="/campaign-property">
+      <Link prefetch href="/campaign_property" as="/campaign-property">
         <a className={`${pathname == "/campaign_property" ? " active " : ""}`}>
           Property
         </a>
       </Link>
     </li>
     <li>
-      <Link href="/campaign_story" as="/campaign-story">
+      <Link prefetch href="/campaign_story" as="/campaign-story">
         <a className={`${pathname == "/campaign_story" ? " active " : ""}`}>
           Story
         </a>
       </Link>
     </li>
     <li>
-      <Link href="/campaign_contract" as="/campaign-contract">
+      <Link prefetch href="/campaign_contract" as="/campaign-contract">
         <a className={`${pathname == "/campaign_contract" ? " active " : ""}`}>
           Contract
         </a>
       </Link>
     </li>
     <li className="active">
-      <Link href="/campaign_finish" as="/campaign-finish">
+      <Link prefetch href="/campaign_finish" as="/campaign-finish">
         <a className={`${pathname == "/campaign_finish" ? " active " : ""}`}>
           Finish
         </a>
@@ -243,7 +250,7 @@ export const Marketplace_Explore_Nav_Buttons = props => (
     <li
       className={props.pathname == "/explore" ? "active " : " " + ` nav-item `}
     >
-      <Link href="/explore">
+      <Link prefetch href="/explore">
         <a className="nav-link">Explore</a>
       </Link>
     </li>
@@ -253,7 +260,7 @@ export const Marketplace_Explore_Nav_Buttons = props => (
         props.pathname == "/marketplace" ? "active " : " " + ` nav-item`
       }
     >
-      <Link href="/marketplace">
+      <Link prefetch href="/marketplace">
         <a className="nav-link">Marketplace</a>
       </Link>
     </li>
@@ -277,7 +284,7 @@ export const Learn_More_Nav_Dropdown = props => (
         </a>
 
         <div className="dropdown-menu" id="learn_more_nav_dropdown">
-          <Link href="/how_it_works" as="/how-it-works">
+          <Link prefetch href="/how_it_works" as="/how-it-works">
             <a
               className={`${
                 props.pathname == "/how_it_works" ? "active " : " "
@@ -287,7 +294,7 @@ export const Learn_More_Nav_Dropdown = props => (
             </a>
           </Link>
 
-          <Link href="/about">
+          <Link prefetch href="/about">
             <a
               className={`${
                 props.pathname == "/about" ? "active " : " "
@@ -297,7 +304,7 @@ export const Learn_More_Nav_Dropdown = props => (
             </a>
           </Link>
 
-          <Link href="/faqs">
+          <Link prefetch href="/faqs">
             <a
               className={`${
                 props.pathname == "/faqs" ? "active " : " "
@@ -311,7 +318,7 @@ export const Learn_More_Nav_Dropdown = props => (
     </ul>
     <ul className="navbar-nav">
       <li className="nav-item">
-        <Link href="/login">
+        <Link prefetch href="/login">
           <a
             className="nav-link"
             // data-toggle="modal"
@@ -322,7 +329,7 @@ export const Learn_More_Nav_Dropdown = props => (
         </Link>
       </li>
       <li className="nav-item">
-        <Link href="/signup">
+        <Link prefetch href="/signup">
           <a
             className="nav-link"
 
@@ -343,7 +350,7 @@ export const Start_Campaign_Nav_Button = props => (
       <li
         className={props.pathname == "/start" ? " active " : "" + ` nav-item`}
       >
-        <Link href="/start">
+        <Link prefetch href="/start">
           <a className="nav-link" href="/start">
             Start a campaign
           </a>
@@ -357,7 +364,7 @@ export const Start_Campaign_Nav_Button = props => (
         className={`
       ${props.pathname == "/campaign_property" ? " active " : " "} nav-item`}
       >
-        <Link href="/campaign_property" as="campaign-property">
+        <Link prefetch href="/campaign_property" as="campaign-property">
           <a className="nav-link">Edit Property</a>
         </Link>
       </li>
@@ -371,7 +378,7 @@ export const Start_Campaign_Nav_Button = props => (
           props.pathname == "/edit-manage" ? " active " : " "
         } nav-item`}
       >
-        <Link href="/campaign_manage" as="campaign-manage">
+        <Link prefetch href="/campaign_manage" as="campaign-manage">
           <a className="nav-link">Manage Campaign</a>
         </Link>
       </li>
@@ -381,7 +388,7 @@ export const Start_Campaign_Nav_Button = props => (
 
 export const Logout_btn = props => (
   <li className="nav-item">
-    <Link href="/logout">
+    <Link prefetch href="/logout">
       <a
         className="nav-link"
         // data-toggle="modal"
@@ -428,10 +435,10 @@ export const Profile_Nav_Dropdown = props => (
         <a className="nav-link dropdown-item" href="/logout">
           <i className="fa fa-sign-out" aria-hidden="true" /> Logout
         </a>
-        <Link href="/account-balances">
+        <Link prefetch href="/account-balances">
           <a className="nav-link dropdown-item">Token Balance</a>
         </Link>
-        <Link href="/account-wallet">
+        <Link prefetch href="/account-wallet">
           <a className="nav-link dropdown-item">Wallet</a>
         </Link>
       </div>

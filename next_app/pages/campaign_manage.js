@@ -422,7 +422,7 @@ class CAmpaign_Manage extends React.Component {
                 </div>
                 <div className="col-sm-6">
                   <h4>Token Address</h4>
-                  <Link href={`
+                  <Link prefetch href={`
                   /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
                     as={`/campaign-view/${this.props.user_crowdsale._id}`}>
                   <a >
@@ -477,16 +477,18 @@ class CAmpaign_Manage extends React.Component {
                     <h3>The campaign is live and active.</h3>
                     <p>
                       View{" "}
-                      <a
-                        href={`/campaign/${
-                          this.props.user_crowdsale.deployed_address
-                        }`}
-                      >
-                        HERE
-                      </a>
+                      <Link
+                    href={`
+                  /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
+                    as={`/campaign-view/${this.props.user_crowdsale._id}`}
+                  >
+                    <a>
+                      HERE
+                    </a>
+                  </Link>
                     </p>
                     Percent to goal: %
-                    {(this.props.user_crowdsale.weiRaised /
+                    {(this.props.user_crowdsale.stable_tokens_raised /
                       this.props.user_crowdsale.goal) *
                       100}
                     {!this.props.user_crowdsale.hasClosed && (
@@ -569,12 +571,12 @@ class CAmpaign_Manage extends React.Component {
                       can now be traded
                     </h3>
                     <span>View </span>
-                    <Link href="/account-balances">
+                    <Link prefetch href="/account-balances">
                       <a>Your Tokens</a>
                     </Link>
                     <br />
                     <span>Sell/Buy/Trade Tokens At The </span>
-                    <Link href="/marketplace">
+                    <Link prefetch href="/marketplace">
                       <a>Market Place</a>
                     </Link>
                   </div>
@@ -616,7 +618,7 @@ class CAmpaign_Manage extends React.Component {
                         type="text"
                         onFocus={this.activate_update_title}
                         value={this.state.new_update_title}
-                        onChange={() =>
+                        onChange={(event) =>
                           this.setState({
                             new_update_title: event.target.value
                           })
@@ -653,7 +655,7 @@ class CAmpaign_Manage extends React.Component {
                       placeholder="Write your update here"
                       onFocus={this.activate_update_text}
                       value={this.state.new_update_text}
-                      onChange={() =>
+                      onChange={(event) =>
                         this.setState({ new_update_text: event.target.value })
                       }
                     />

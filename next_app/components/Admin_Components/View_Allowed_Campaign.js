@@ -71,7 +71,7 @@ const State_Input = ({ name, handle_state_input, value, type }) => {
       name={name}
       type={type || "text"}
       value={value}
-      onChange={() => handle_state_input(name, event.target.value)}
+      onChange={(event) => handle_state_input(name, event.target.value)}
     />
   );
 }

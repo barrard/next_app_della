@@ -4,7 +4,7 @@
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
 import { retry } from "../components/utils/index.js";
-// import {dst_balance_of} from '../components/contracts/Della_Stable_Token.js'
+import {dst_balance_of} from '../components/contracts/Della_Stable_Token_balance.js'
 
 // ------------------------------------
 // Constants
@@ -247,6 +247,7 @@ export const get_all_browser_addresses_and_balances = ({ web3 }) => {
           web3js_wallet.map(async (account, index) => {
             const address = `0x${account.address}`;
             let balance = await get_eth_balance(web3, address);
+            dst_balance_of(dispatch, web3, address)
             const type = "BROWSER";
             const wallet_index = index;
             const account_data = { address, balance, type, wallet_index };
@@ -331,7 +332,7 @@ export function set_has_browser_wallet(has_browser_wallet) {
 
 export function set_selected_account(selected_account, web3) {
   console.log(`set defailt account to ${selected_account.address}`);
-  web3.eth.defaultAccount = selected_account.address;
+  web3.eth.defaultAccount = selected_account.address.toLowerCase();;
   return {
     type: SET_SELECTED_ACCOUNT,
     selected_account
@@ -365,7 +366,7 @@ const initialState = {
   transaction_in_progress: false,
   isConnected: false,
   has_wallet: false,
-  selected_account: { address: "", type: "" },
+  selected_account:false,
   // balances: [0],
   accounts_set: false, //flag to run only once sett accounts
   accounts_data: [],
@@ -396,12 +397,14 @@ export default function web3_reducer(state = initialState, action) {
       }
     }
     case "DST_BALANCE":{
-
+      console.log('DST_BALANCE')
       const {address, balance} = action
       // console.log({address, balance})
       const accounts_data = [...state.accounts_data]
-      const account_index = accounts_data.findIndex(data => data.address == address)
-      // console.log({account_index})
+      const account_index = accounts_data.findIndex(data => data.address == address.toLowerCase())
+      console.log(accounts_data)
+      console.log(address)
+      if(account_index<0)return console.error(`account_index is ${account_index} not good`)
       accounts_data[account_index].dst_balance = balance
       // console.log(accounts_data)
       return{
@@ -449,24 +452,40 @@ export default function web3_reducer(state = initialState, action) {
         ...state,
         selected_account: action.selected_account
       };
-    case SET_ACCOUNTS_DATA:
+    case SET_ACCOUNTS_DATA:{
       console.log("SET ACCOUNT DATA??");
       // if (state.accounts_set) return;
-      var { accounts_data, web3 } = action;
-      // var accounts = [...state.accounts_data, ...accounts_data];
-      console.log(accounts_data[0]);
-      console.log(`set defailt account to ${accounts_data[0].address}`);
-      web3.eth.defaultAccount = accounts_data[0].address;
+      let { accounts_data, web3 } = action;
+      let {accounts_set} = state
+      /* This keeps prior selected account if there is. */
+      let selected_account_index = state.selected_account ?
+      state.selected_account.wallet_index:0
+      console.log({selected_account_index})
+      console.log(accounts_data[selected_account_index]);
+      console.log(`set defailt account to ${accounts_data[selected_account_index].address}`);
+      web3.eth.defaultAccount = accounts_data[selected_account_index].address;
+      if(accounts_set){
+        let combine_accounts_data = state.accounts_data.map((act_data, index)=>({...act_data, ...accounts_data[index]}))
+        return {
+          ...state,
+          selected_account: accounts_data[selected_account_index],
+          accounts_data:combine_accounts_data,
+        };
 
-      return {
-        ...state,
-        accounts_set: true, //flag to prevent re-running
-        accounts_data,
-        selected_account: accounts_data[0]
-      };
-    case SET_METAMASK_WALLET:
+      }else{
+
+        return {
+          ...state,
+          accounts_set: true, //flag to prevent re-running
+          accounts_data,
+          selected_account: accounts_data[selected_account_index]
+        };
+      }
+    }
+    case SET_METAMASK_WALLET:{
       const { metamask_account_data } = action;
-      var new_accounts_data = [...state.accounts_data];
+      let new_accounts_data = [...state.accounts_data];
+      metamask_account_data.wallet_index = new_accounts_data.length
       new_accounts_data.push(metamask_account_data);
       return {
         ...state,
@@ -474,17 +493,21 @@ export default function web3_reducer(state = initialState, action) {
         has_wallet: true,
         accounts_data: new_accounts_data
       };
-    case "USER_BALANCE":
+    }
+    case "USER_BALANCE":{
       console.log("USER_BALANCE");
       console.log({ action });
-      var { account_index, balance } = action;
-      var balances = [...state.balances];
-      balances[account_index] = balance;
-      console.log(balances);
+      console.log('wtf')
+      console.log(state.accounts_data)
+      const { account_index, balance } = action;
+      const accounts_data = [...state.accounts_data];
+      accounts_data[account_index].balance = balance;
+
       return {
         ...state,
-        balances
+        accounts_data
       };
+    }
     case LOADING:
       console.log("LOADING");
       console.log("LOADING");

@@ -22,8 +22,8 @@ const Unlock_Browsar_Wallet_Modal = ({ unlock_wallet, handle_dispatch_input, wal
           <div className="form-group">
             <label>Browser Account Password</label>
             <input
-              onChange={() =>
-                handle_dispatch_input("UPDATE_WALLET_PASSWORD", event.target.value )
+              onChange={(event) =>
+                handle_dispatch_input("UPDATE_WALLET_PASSWORD", 'wallet_password',  event.target.value )
               }
               value={wallet_password}
               type="text"

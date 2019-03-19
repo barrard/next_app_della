@@ -23,12 +23,12 @@ export const Fade_Left = ({ show, children, key }) => {
       transform: "translateX(0%)"
     },
     exiting:{
-      opacity: 1,
+      opacity: 0,
       transform: "translateX(0%)"
     },
     exited:{
       // display:'none',
-      opacity: 0,
+      opacity: 1,
       transform: "translateX(130%)"
     }
   };
@@ -67,27 +67,31 @@ export const Fade_Up = ({ show, children, keyy }) => {
   const defaultStyle = {
     transition: `all ${duration}ms ease-in-out`,
     opacity: 0,
-    transform: "translateY(0%)"
+    transform: "translateY(0%)",
   };
 
   const transitionStyles = {
     entering: {
       opacity: 0,
-      transform: "translateY(130%)"
+      transform: "translateY(130%)",
+
     },
     entered: {
       // display:'block',
       opacity: 1,
-      transform: "translateY(0%)"
+      transform: "translateY(0%)",
+
     },
     exiting:{
       opacity: 1,
-      transform: "translateY(0%)"
+      transform: "translateY(0%)",
+
     },
     exited:{
       // display:'none',
       opacity: 0,
-      transform: "translateY(130%)"
+      transform: "translateY(130%)",
+
     }
   };
   return (

@@ -8,7 +8,7 @@ const HOUSE_DATA_SERVER = process.env.HOUSE_DATA_SERVER;
 const { web3 } = require("../services/web3_service.js");
 const Update = require("../models/Update.js");
 const Crowdsale = (module.exports = crowdsale_schema);
-
+const {get_current_state_of_crowdsale_on_blockchain} = require('../services/campaign_functions.js')
 module.exports.check_id = async _id => {
   // return new Promise(async function(resolve, reject) {
     try {
@@ -855,8 +855,20 @@ module.exports.get_campaign = async (req, res, next) => {
   /* check if its HEX or not..... */
   let ID = await module.exports.check_id(campaign_id)
   logger.log(ID)
-  let crowdsale = await Crowdsale.findById(ID);
+  /* GET CURRENT BLOCKCHAIN DATA */
+  var crowdsale = await Crowdsale.findById(ID);
+  // logger.log(bc_campaign_data)
+  // crowdsale = {...crowdsale, ...bc_campaign_data} 
+  
   // logger.log(crowdsale)
+  if(crowdsale.is_deployed){
+    let bc_campaign_data = await get_current_state_of_crowdsale_on_blockchain(crowdsale.deployed_address)
+    logger.log(`IS DEPLOYED GET THE DATA!!`)
+    crowdsale = await Crowdsale.findByIdAndUpdate(ID, {
+      ...bc_campaign_data
+    }, 
+    {new:true})
+  }
   res.json(crowdsale);
 };
 

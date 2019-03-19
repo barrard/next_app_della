@@ -22,8 +22,8 @@ const Crowdsale_schema = mongoose.Schema({
   owner: { type: String, default: '0x0000000000000000000000000000' },                                //3
   goal: { type: String, default: '500000' },
   wallet: { type: String, default: '0x0000000000000000000000000000' },                               //5
-  rate: { type: String, default: '100000000000000000' },                                 //6
-  weiRaised: { type: String, default: '100000000000000000' },                            //7
+  TOTAL_RATE: { type: String, default: '100000000000000000' },                                 //6
+  stable_tokens_raised: { type: String, default: '0' },                            //7
   escrow_address: { type: String, default: '0x0000000000000000000000000000' },                                //8
   symbol: { type: String, default: 'QAltFi' },                               //9
   openingTime: Number,                          //10  

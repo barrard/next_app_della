@@ -76,7 +76,19 @@ class Account_Wallet extends React.Component {
     return {};
   }
 
-  componentDidMount() {}
+  componentDidMount() {
+    if(document.getElementById('total_eth_input') &&
+      this.state.number_dst_tokens_purchase == 0) //remoove any CSS from 0 DST
+    document.getElementById('total_eth_input').classList.remove('is_valid','is_invalid')
+
+  }
+
+  componentDidUpdate(){
+    if(this.state.number_dst_tokens_purchase == 0){
+      //remoove any CSS from 0 DST
+      document.getElementById('total_eth_input').classList.remove('is_valid','is_invalid')
+    }
+  }
 
   buy_stable_tokens(){
     // if(!)
@@ -109,7 +121,7 @@ class Account_Wallet extends React.Component {
     const { address } = selected_account;
     //disable UI to prevent double sending
     var btn = e.target;
-    // $(btn).prop("disabled", true);
+    $(btn).prop("disabled", true);
     $("#ether_val_input").prop("disabled", true);
     let default_account = web3.eth.defaultAccount;
     console.log(default_account);
@@ -147,13 +159,23 @@ class Account_Wallet extends React.Component {
         .on("transactionHash", transactionHash => {
           console.log({ transactionHash });
           toastr.success(`Transaction ${transactionHash} was sent`);
+          $(btn).prop("disabled", false);
+          $("#ether_val_input").prop("disabled", false);
         })
         .on("receipt", receipt => {
           console.log({ receipt });
           toastr.success(`Receipt received`);
+          $(btn).prop("disabled", false);
+          $("#ether_val_input").prop("disabled", false);
+          /* dispatch update balances */
+          this.props.dispatch(get_all_browser_addresses_and_balances({ web3 }));
         })
         .on("error", error => {
           console.log({ error });
+          $(btn).prop("disabled", false);
+          $("#ether_val_input").prop("disabled", false);
+          this.props.dispatch(get_all_browser_addresses_and_balances({ web3 }));
+
         });
       // console.log({reciept})
     } catch (err) {
@@ -273,9 +295,9 @@ class Account_Wallet extends React.Component {
   }
 
   async set_selected_account(selected_account) {
+    console.log(selected_account)
     const { web3, browser_wallet_unlocked, type } = this.props.web3;
     const {address, index } = selected_account
-    web3.defaultAccount = address;
     console.log(address, index);
     // let unlocked_account = await web3.eth.personal.unlockAccount(address, '1')
     // console.log({unlocked_account})
@@ -334,6 +356,11 @@ class Account_Wallet extends React.Component {
         make_in_browser_wallet: !has_wallet
       });
       this.props.dispatch(get_all_browser_addresses_and_balances({ web3 }));
+      /* Get dst blalance */
+      const {accounts_data, web3} =  this.props.web3
+      if(!accounts_data.length) return false
+      console.log(this.props.web3.accounts_data)
+      accounts_data.map((data)=>dst_balance_of(this.props.dispatch,web3, data.address))
 
       this.props.dispatch(
         wallet_created({
@@ -473,6 +500,7 @@ class Account_Wallet extends React.Component {
     console.log("set_metamask_wallet");
     try {
       const { web3, has_metamask_wallet } = { ...this.props.web3 };
+      const {dispatch} = this.props
       console.log(this.props.web3.has_metamask_wallet);
       console.log(this.props.web3.has_metamask_wallet);
       console.log(this.props.web3.has_metamask_wallet);
@@ -483,6 +511,7 @@ class Account_Wallet extends React.Component {
       const accounts = await ethereum.enable();
       this.props.dispatch(set_metamask_wallet(web3, accounts[0]));
       this.setState({ metamask_wallet_is_set: true });
+      // dst_balance_of(dispatch, web3, accounts[0])
       // get_all_account_balances(web3, account_addresses)
       return;
     } catch (err) {
@@ -581,8 +610,9 @@ class Account_Wallet extends React.Component {
                     {/* TRANSITION FADE HAS WALLET */}
                     {/* {this.props.web3.has_wallet && ( */}
                     <Wallet_Balance_Details
-                    number_dst_tokens_purchase={this.state.number_dst_tokens_purchase}
-                    buy_stable_tokens={this.buy_stable_tokens}
+                      accounts_set={this.props.web3.accounts_set}
+                      number_dst_tokens_purchase={this.state.number_dst_tokens_purchase}
+                      buy_stable_tokens={this.buy_stable_tokens}
                       eth_price_data={this.props.web3.eth_price_data}
                       remove_account={this.remove_account}
                       selected_account={
