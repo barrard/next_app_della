@@ -8,11 +8,6 @@ import web3 from "web3";
 export const To_Eth = ({ wei }) => {
   if (!wei) return "N/A";
   try{
-    console.log(wei)
-
-    console.log(parseInt(wei))
-    console.log(parseFloat(wei))
-    console.log(wei.toString())
     let val = web3.utils.toBN(wei.toString());
     return parseFloat(web3.utils.fromWei(val.toString(), "ether")).toLocaleString();
   }catch(err){
@@ -285,7 +280,7 @@ export const Learn_More_Nav_Dropdown = props => (
 
         <div className="dropdown-menu" id="learn_more_nav_dropdown">
           <Link prefetch href="/how_it_works" as="/how-it-works">
-            <a
+            <a 
               className={`${
                 props.pathname == "/how_it_works" ? "active " : " "
               }" nav-link dropdown-item"`}
@@ -429,12 +424,20 @@ export const Profile_Nav_Dropdown = props => (
         )}
       </a>
       <div className="dropdown-menu" id="user_profile_nav_dropdown">
-        <a className="nav-link dropdown-item" href="/account-profile">
+      <Link prefetch href="/account-profile">
+
+        <a className="nav-link dropdown-item" >
           {props.user.firstname} {props.user.lastname}
         </a>
-        <a className="nav-link dropdown-item" href="/logout">
+        </Link>
+
+        <Link prefetch href="/logout">
+
+        <a className="nav-link dropdown-item" >
           <i className="fa fa-sign-out" aria-hidden="true" /> Logout
         </a>
+        </Link>
+
         <Link prefetch href="/account-balances">
           <a className="nav-link dropdown-item">Token Balance</a>
         </Link>

@@ -126,9 +126,11 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
     console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
     console.log(`COMPONENT WEB# CLIENT DID MOUNT!!`);
     const web3Location = PRODUCTION
-      ? // ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/9ae38af7e81f42459059c6af302327e8`
-        `https://${BLOCKCHAIN_NETWORK}.infura.io/${INFURA_KEY}`
+      ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
       : `${`http://${location.hostname}`}:${"8545"}`;
+      const ws_web3Location = PRODUCTION
+      ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
+      : `${`ws://${location.hostname}`}:${"8545"}`;
 
     console.log("web3connect");
     // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
@@ -157,9 +159,10 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
         type: WEB3_CONNECTED,
         payload: {
           web3,
+
           ws_web3: new Web3(
             new Web3.providers.WebsocketProvider(
-              `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/9ae38af7e81f42459059c6af302327e8`
+              `${ws_web3Location}`
             )
           ),
           provider,
@@ -175,15 +178,18 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
         payload: {
           ws_web3: new Web3(
             new Web3.providers.WebsocketProvider(
-              `ws://${`${location.hostname}:8545`}`
+              `${ws_web3Location}`
             )
           ),
           web3: new Web3(new Web3.providers.HttpProvider(web3Location)),
+
           provider: "HTTP/Infura",
           isConnected: true
         }
       });
     }
+
+    /* set up automatic infura connection? */
   };
 };
 
@@ -201,7 +207,7 @@ export function web3Connected({ web3, isConnected, ws_web3 }) {
     payload: {
       web3,
       isConnected,
-      ws_web3
+      ws_web3, events_web3
     }
   };
 }
@@ -530,7 +536,7 @@ export default function web3_reducer(state = initialState, action) {
         loading_message: "Loading..."
       };
     case "WEB3_CONNECTED":
-      var { web3, provider, ws_web3 } = action.payload;
+      var { web3, provider, ws_web3, events_web3 } = action.payload;
       console.log("WEB3_CONNECTED");
 
       return {
@@ -538,7 +544,7 @@ export default function web3_reducer(state = initialState, action) {
         isConnected: true,
         web3,
         provider,
-        ws_web3
+        ws_web3, events_web3
       };
     case SET_HAS_WALLET:
       const {

@@ -89,7 +89,8 @@ class Wallet extends React.Component {
   }
 
   async add_to_user_model(address){
-    if(this.props.user.wallet_addresses.indexOf(address.toLowerCase()<0)){
+    if(this.props.user &&
+      this.props.user.wallet_addresses.indexOf(address.toLowerCase()<0)){
       /* add this address to the server */
       let _csrf = this.props.csrf
       let resp = await $.post('/user/add_account_address', {_csrf,address})
@@ -107,7 +108,18 @@ class Wallet extends React.Component {
     console.log('EVENT LISTENERS ACTIVE')
     /* NEW ETH PRICE */
     get_eth_price_on_chain({web3_props, dispatch})
-    // NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch})
+    NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch})
+    // const subscription = web3_props.web3.eth.subscribe('logs'
+    // , 
+    // {
+    //   address:'0x1b1f755C9dE75afe87f7cED03Ea2AA7D74BD5d44',
+    //   topics:['0x85cc2eb6bb4a86ba50c8a6e951f178892950dbf2c37eda26fef47b723fc792d3']
+    // }
+    // , (err, result)=>{
+    //   console.log(result)
+    // })
+    // .on('data', (data)=> console.log(data))
+    // .on('changed', (data)=> console.log(data))
 
   }
 

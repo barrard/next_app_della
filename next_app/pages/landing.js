@@ -3,8 +3,10 @@
 // logger.channel(createConsoleProcessor());
 /* Get this logger thing figured out */
 import React from "react";
+import Link from "next/link";
+
 import { connect } from "react-redux";
-import $ from "jquery";
+// import $ from "jquery";
 
 import Landing_Page_Layout from "../layouts/Landing_Page_Layout.js";
 import Landing_Page_Masthead from "../components/Landing_Page/Landing_Page_Masthead.js";
@@ -344,14 +346,17 @@ class Landing_Page extends React.Component {
                   </div>
                   <div className="col-md-10 col-lg-8 col-xl-7 ">
                     <div className="col-12 col-md-3">
-                      <button
-                        type="submit"
-                        className="btn btn-block btn-lg btn-primary"
-                        data-toggle="modal"
-                        data-target=".signup-modal-lg"
-                      >
-                        Sign up!
-                      </button>
+                    <Link prefetch href="/signup">
+
+<button
+  type="submit"
+  className="btn btn-block btn-lg btn-primary"
+  data-toggle="modal"
+  data-target=".signup-modal-lg"
+>
+  Sign up!
+</button>
+</Link>
                     </div>
                   </div>
                 </div>

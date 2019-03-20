@@ -70,12 +70,12 @@ async function get_events(Eth_Price_Oracle,event, from, to, dispatch) {
 
 export function NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch}) {
   console.log('SETTING UP ETH PRICE EVENT LISTENER')
-  var {ws_web3, web3} = web3_props
+  var {ws_web3, web3, events_web3} = web3_props
   const WS_Eth_Price_Oracle = _make_token_contract(ws_web3);
   const Eth_Price_Oracle = _make_token_contract(web3);
   WS_Eth_Price_Oracle.events.NEW_ETH_PRICE({
     fromBlock:'latest'
-  })
+  }, (err, data)=>console.log({err, data}))
   .on('data', (event_data)=> (dispatch)=> handle_eth_data({event_data, dispatch}))
   .on('changed', (event_changed)=> console.log({event_changed}))
   .on('error', (error)=> console.log({error}))

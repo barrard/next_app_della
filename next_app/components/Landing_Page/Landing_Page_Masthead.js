@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from "next/link";
+
 class Landing_Page_Masthead extends React.Component{
   constructor(props) {
     super(props);
@@ -25,6 +27,8 @@ class Landing_Page_Masthead extends React.Component{
             <input type="email" className="form-control form-control-lg" placeholder="Enter your email...">
           </div> */}
               <div className="col-12 col-md-3">
+              <Link prefetch href="/signup">
+
                 <button
                   type="submit"
                   className="btn btn-block btn-lg btn-primary"
@@ -33,6 +37,8 @@ class Landing_Page_Masthead extends React.Component{
                 >
                   Sign up!
                 </button>
+                </Link>
+
               </div>
             </div>
           </div>

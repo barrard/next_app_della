@@ -19,7 +19,7 @@
 //     const { PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY } = this.props.locals;
 //     console.log(`COMPONENT WEB# CLIENT DID MOUNT!!`);
 //     const provider_url = PRODUCTION
-//       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/${INFURA_KEY}`
+//       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
 //       : "ws://localhost:8545";
 //       console.log(provider_url)
 //       console.log(provider_url)

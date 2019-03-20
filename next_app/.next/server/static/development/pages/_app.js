@@ -9646,8 +9646,8 @@ var web3Connect = function web3Connect(_ref6) {
       INFURA_KEY: INFURA_KEY
     });
     console.log("COMPONENT WEB# CLIENT DID MOUNT!!");
-    var web3Location = PRODUCTION ? // ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/9ae38af7e81f42459059c6af302327e8`
-    "https://".concat(BLOCKCHAIN_NETWORK, ".infura.io/").concat(INFURA_KEY) : "".concat("http://".concat(location.hostname), ":", "8545");
+    var web3Location = PRODUCTION ? "https://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("http://".concat(location.hostname), ":", "8545");
+    var ws_web3Location = PRODUCTION ? "wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("ws://".concat(location.hostname), ":", "8545");
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
     // let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
     // let web3Location = `https://${`rinkeby`}.infura.io/${`TjRTQBJlDPM6sQNN3Yyy`}`;
@@ -9672,7 +9672,7 @@ var web3Connect = function web3Connect(_ref6) {
         type: WEB3_CONNECTED,
         payload: {
           web3: _web,
-          ws_web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.WebsocketProvider("wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/ws/v3/9ae38af7e81f42459059c6af302327e8"))),
+          ws_web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.WebsocketProvider("".concat(ws_web3Location))),
           provider: provider,
           isConnected: true
         }
@@ -9683,13 +9683,15 @@ var web3Connect = function web3Connect(_ref6) {
       dispatch({
         type: WEB3_CONNECTED,
         payload: {
-          ws_web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.WebsocketProvider("ws://".concat("".concat(location.hostname, ":8545")))),
+          ws_web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.WebsocketProvider("".concat(ws_web3Location))),
           web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.HttpProvider(web3Location)),
           provider: "HTTP/Infura",
           isConnected: true
         }
       });
     }
+    /* set up automatic infura connection? */
+
   };
 }; // export function set_accounts_data(accounts_data, web3) {
 //   console.log('set_accounts_data')
@@ -9708,7 +9710,8 @@ function web3Connected(_ref7) {
     payload: {
       web3: web3,
       isConnected: isConnected,
-      ws_web3: ws_web3
+      ws_web3: ws_web3,
+      events_web3: events_web3
     }
   };
 }
@@ -10182,13 +10185,15 @@ function web3_reducer() {
       var _action$payload = action.payload,
           web3 = _action$payload.web3,
           provider = _action$payload.provider,
-          ws_web3 = _action$payload.ws_web3;
+          ws_web3 = _action$payload.ws_web3,
+          events_web3 = _action$payload.events_web3;
       console.log("WEB3_CONNECTED");
       return _objectSpread({}, state, {
         isConnected: true,
         web3: web3,
         provider: provider,
-        ws_web3: ws_web3
+        ws_web3: ws_web3,
+        events_web3: events_web3
       });
 
     case SET_HAS_WALLET:
