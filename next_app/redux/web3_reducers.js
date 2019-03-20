@@ -129,7 +129,7 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
       : `${`http://${location.hostname}`}:${"8545"}`;
       const ws_web3Location = PRODUCTION
-      ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
+      ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/${INFURA_KEY}`
       : `${`ws://${location.hostname}`}:${"8545"}`;
 
     console.log("web3connect");
