@@ -465,7 +465,9 @@ export default function web3_reducer(state = initialState, action) {
       console.log(`set defailt account to ${accounts_data[selected_account_index].address}`);
       web3.eth.defaultAccount = accounts_data[selected_account_index].address;
       if(accounts_set){
-        let combine_accounts_data = state.accounts_data.map((act_data, index)=>({...act_data, ...accounts_data[index]}))
+        let combine_accounts_data = state.accounts_data.map((act_data, index)=>(
+          {...act_data, ...accounts_data[index]})
+        )
         return {
           ...state,
           selected_account: accounts_data[selected_account_index],

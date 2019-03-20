@@ -22,7 +22,7 @@ Eth_Price_Oracle =  new web3.eth.Contract(
   Eth_price_Oracle_abi,
   Eth_price_Oracle_address
 );
-logger.log(Eth_Price_Oracle);
+// logger.log(Eth_Price_Oracle);
 const WS_Eth_Price_Oracle = new wss_web3.eth.Contract(
   Eth_price_Oracle_abi,
   Eth_price_Oracle_address
@@ -209,9 +209,11 @@ async function monitor() {
   /* get balance */
   let current_balance = await web3.eth.getBalance(web3.defaultAccount);
   // logger.log(current_balance)
-  const difference = (last_balance - current_balance).toString();
-  const cost = web3.utils.fromWei(difference, "ether");
-  if (last_balance) total_spent += parseFloat(cost);
+  if(last_balance){
+    const difference = (last_balance - current_balance).toString();
+    const cost = web3.utils.fromWei(difference, "ether");
+    total_spent += parseFloat(cost);
+  }
   // logger.log({cost})
   last_balance = current_balance;
   logger.log({ loops_counter, transaction_counter, total_spent });
