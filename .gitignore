@@ -1,6 +1,7 @@
 node_modules
 .env
-
+next_app/components/contract_abi.js
+next_app/components/es5_contract_abi.js
 .env_*
 next_app/static/crowdsale_uploads/*
 next_app/static/crowdsale_photos/*

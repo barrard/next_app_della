@@ -2,6 +2,8 @@ require('dotenv').config();
 const body_parser = require("body-parser");
 const cookie_parser = require("cookie-parser");
 const csurf = require("csurf");
+var cors = require('cors')
+
 const helmet = require('helmet')
 const session = require("express-session");
 const mongoStore = require("connect-mongo")(session);
@@ -17,6 +19,8 @@ module.exports = (app, next_app) => {
   const {user_router} = require('../routes/User_Router.js')(next_app)
 
   app.use(helmet());
+  app.use(cors())
+
   app.use((req, res, next)=>{
     // logger.log('res.checkBody')
     next()
