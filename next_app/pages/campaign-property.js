@@ -596,11 +596,14 @@ class Edit_Property extends React.Component {
               {/* THIS NEED TO BE MADE A COMPONENT */}
               <div className="form-group light-blue">
                 <label htmlFor="goal">
-                  Funding goal{" "}
+                  Funding goal{" "}$
                   <To_Number num={this.props.user_crowdsale.dollar_goal} />
                 </label>
                 <div className="input-group  col-10">
-                  $
+                <div class="input-group-prepend">
+      <div class="input-group-text">$</div>
+    </div>
+                  
                   <input
                     key={"dollar_goal"}
                     type="text"
@@ -702,7 +705,9 @@ class Edit_Property extends React.Component {
                   <To_Number num={this.props.user_crowdsale.downpayment} />
                 </label>
                 <div className="input-group  col-10">
-                  $
+                <div class="input-group-prepend">
+      <div class="input-group-text">$</div>
+    </div>
                   <input
                     key={"downpayment"}
                     type="text"

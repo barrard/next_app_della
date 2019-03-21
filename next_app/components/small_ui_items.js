@@ -16,9 +16,11 @@ export const To_Eth = ({ wei }) => {
   // return 10;
 };
 
-export const To_Number = ({num}) =>(
+export const To_Number = ({num}) => {
+  if(num && typeof num == 'string')num = parseFloat(num)
+  return (
   num ? (num).toLocaleString('en-US') : 'N/A'
-)
+)}
 
 export const Hover_To_Copy = ({ el_id, value }) => {
   var el = document.querySelector(`#${el_id}`);
@@ -198,36 +200,36 @@ export const My_Story_Preview = ({ crowdsale, parsed_youtube_link }) => {
 export const Campaign_Builder_Breadcrumbs = ({ pathname }) => (
   <ul id="edit_breadcrumb" className="breadcrumb">
     <li>
-      <Link prefetch href="/pre_qualify" as="/pre-qualify">
+      <Link prefetch href="/pre-qualify">
         <a className={`${pathname == "/pre_qualify" ? " active " : ""}`}>
           Pre-Qualify
         </a>
       </Link>
     </li>
     <li>
-      <Link prefetch href="/campaign_property" as="/campaign-property">
-        <a className={`${pathname == "/campaign_property" ? " active " : ""}`}>
+      <Link prefetch href="/campaign-property">
+        <a className={`${pathname == "/campaign-property" ? " active " : ""}`}>
           Property
         </a>
       </Link>
     </li>
     <li>
-      <Link prefetch href="/campaign_story" as="/campaign-story">
-        <a className={`${pathname == "/campaign_story" ? " active " : ""}`}>
+      <Link prefetch href="/campaign-story">
+        <a className={`${pathname == "/campaign-story" ? " active " : ""}`}>
           Story
         </a>
       </Link>
     </li>
     <li>
-      <Link prefetch href="/campaign_contract" as="/campaign-contract">
-        <a className={`${pathname == "/campaign_contract" ? " active " : ""}`}>
+      <Link prefetch href="/campaign-contract">
+        <a className={`${pathname == "/campaign-contract" ? " active " : ""}`}>
           Contract
         </a>
       </Link>
     </li>
     <li className="active">
-      <Link prefetch href="/campaign_finish" as="/campaign-finish">
-        <a className={`${pathname == "/campaign_finish" ? " active " : ""}`}>
+      <Link prefetch href="/campaign-finish">
+        <a className={`${pathname == "/campaign-finish" ? " active " : ""}`}>
           Finish
         </a>
       </Link>
@@ -357,9 +359,9 @@ export const Start_Campaign_Nav_Button = props => (
     {props.user && props.user.crowdsale_init && !props.user.crowdsale_deployed && (
       <li
         className={`
-      ${props.pathname == "/campaign_property" ? " active " : " "} nav-item`}
+      ${props.pathname == "/campaign-property" ? " active " : " "} nav-item`}
       >
-        <Link prefetch href="/campaign_property" as="campaign-property">
+        <Link prefetch href="/campaign-property">
           <a className="nav-link">Edit Property</a>
         </Link>
       </li>
@@ -373,7 +375,7 @@ export const Start_Campaign_Nav_Button = props => (
           props.pathname == "/edit-manage" ? " active " : " "
         } nav-item`}
       >
-        <Link prefetch href="/campaign_manage" as="campaign-manage">
+        <Link prefetch href="campaign-manage">
           <a className="nav-link">Manage Campaign</a>
         </Link>
       </li>

@@ -42,6 +42,23 @@ import { run_transaction } from "./transaction_helper.js";
 //   }
 // }
 
-function _make_campaign_contract({ web3, campaign_address }) {
+function handle_Tokens_received_For_Tokens({dispatch, err, data}){
+  console.log('DOING IT AND DOIG IT AND DOING IT WELL!!!')
+  console.log({err, data})
+}
+
+export async function listen_for_campaign_tokens_purchased({web3_props, dispatch, campaign_address}) {
+  console.log('SETTING UP ETH PRICE EVENT LISTENER')
+  var {ws_web3, web3, events_web3} = web3_props
+  const WS_campaign_crowdsale = _make_campaign_contract(ws_web3, campaign_address);
+  const Tokens_received_For_Tokens = await WS_campaign_crowdsale.events.Tokens_received_For_Tokens({
+    fromBlock:'latest'
+  }, (err, data)=>handle_Tokens_received_For_Tokens({dispatch, err, data}) )
+
+  return Tokens_received_For_Tokens
+
+}
+
+function _make_campaign_contract( web3, campaign_address ) {
   return new web3.eth.Contract(Campaign_Crowdsale_abi, campaign_address);
 }

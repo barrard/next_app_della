@@ -476,7 +476,7 @@ export default function web3_reducer(state = initialState, action) {
         )
         return {
           ...state,
-          selected_account: accounts_data[selected_account_index],
+          selected_account: combine_accounts_data[selected_account_index],
           accounts_data:combine_accounts_data,
         };
 

@@ -4,7 +4,7 @@ node_modules
 .env_*
 next_app/static/crowdsale_uploads/*
 next_app/static/crowdsale_photos/*
-
+next_app/.next/*
 next_app/static/user_profile_pics/*
 next_app/static/listing_photos/*
 google_drive_key.json

@@ -66,7 +66,15 @@ async function get_events(Eth_Price_Oracle,event, from, to, dispatch) {
   }
 }
 
-
+function handle_new_eth_price_data({dispatch, err, data}){
+  if(err)return err
+  console.log({err, data})
+  const {price, price_timestamp}=data.returnValues
+  dispatch({
+    type:'NEW_ETH_PRICE',
+      eth_price:price/100, eth_price_time:price_timestamp
+  })
+}
 
 export function NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch}) {
   console.log('SETTING UP ETH PRICE EVENT LISTENER')
@@ -75,13 +83,13 @@ export function NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch}) {
   const Eth_Price_Oracle = _make_token_contract(web3);
   WS_Eth_Price_Oracle.events.NEW_ETH_PRICE({
     fromBlock:'latest'
-  }, (err, data)=>console.log({err, data}))
-  .on('data', (event_data)=> (dispatch)=> handle_eth_data({event_data, dispatch}))
-  .on('changed', (event_changed)=> console.log({event_changed}))
-  .on('error', (error)=> console.log({error}))
+  }, (err, data)=>handle_new_eth_price_data({dispatch, err, data}) )
+  // .on('data', (event_data)=> (dispatch)=> handle_eth_data({event_data, dispatch}))
+  // .on('changed', (event_changed)=> console.log({event_changed}))
+  // .on('error', (error)=> console.log({error}))
 
   // setInterval(()=>{
-    get_events(Eth_Price_Oracle, "NEW_ETH_PRICE", "latest", "latest", dispatch);
+    // get_events(Eth_Price_Oracle, "NEW_ETH_PRICE", "latest", "latest", dispatch);
   // }, 10000)
 
 }

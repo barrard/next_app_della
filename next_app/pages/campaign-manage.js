@@ -15,7 +15,7 @@ import {
   Formatted_Date_Time
 } from "../components/small_ui_items.js";
 
-class CAmpaign_Manage extends React.Component {
+class Campaign_Manage extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -392,8 +392,7 @@ class CAmpaign_Manage extends React.Component {
                   <h4>Campaign Address</h4>
                   <Link
                     href={`
-                  /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
-                    as={`/campaign-view/${this.props.user_crowdsale._id}`}
+                  /campaign-view?campaign_id=${this.props.user_crowdsale._id}`}
                   >
                     <a>
                       <p className="hidden-off-screen" id="crowdsale_address">
@@ -423,8 +422,7 @@ class CAmpaign_Manage extends React.Component {
                 <div className="col-sm-6">
                   <h4>Token Address</h4>
                   <Link prefetch href={`
-                  /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
-                    as={`/campaign-view/${this.props.user_crowdsale._id}`}>
+                  /campaign-view?campaign_id=${this.props.user_crowdsale._id}`}>
                   <a >
                     <p className="hidden-off-screen" id="token_address">
                       {this.props.user_crowdsale.token_address}
@@ -479,8 +477,7 @@ class CAmpaign_Manage extends React.Component {
                       View{" "}
                       <Link
                     href={`
-                  /campaign_view?campaign_id=${this.props.user_crowdsale._id}`}
-                    as={`/campaign-view/${this.props.user_crowdsale._id}`}
+                  /campaign-view?campaign_id=${this.props.user_crowdsale._id}`}
                   >
                     <a>
                       HERE
@@ -891,4 +888,4 @@ function mapStateToProps(state) {
   return { ...user, ...csrf, ...locals, ...crowdsales, web3 };
 }
 
-export default connect(mapStateToProps)(withRouter(CAmpaign_Manage));
+export default connect(mapStateToProps)(withRouter(Campaign_Manage));

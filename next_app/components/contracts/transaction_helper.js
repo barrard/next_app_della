@@ -135,7 +135,9 @@ async function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
     switch (key) {
       /* Campaign deployed */
       case "Campaign_Deployed":{
-      let {new_crowdsale_data, updated_user}=await set_campaign_deployed_flag({ _csrf, receipt });
+      let campaign_deployed_data =await set_campaign_deployed_flag({ _csrf, receipt });
+      if(!campaign_deployed_data) return toastr.error("Sorry an error occured")
+      const {new_crowdsale_data, updated_user} = campaign_deployed_data
       console.log(new_crowdsale_data)
       console.log(updated_user)
       
@@ -211,6 +213,7 @@ async function set_campaign_deployed_flag({ _csrf, receipt }) {
   if (resp.err) {
     // toastr.error(resp.err);
     console.log(`ERROR set_campaign_deployed_flag ${resp.err}`);
+    return {new_crowdsale_data:null, updated_user:null}
   } else {
     console.log(resp);
     const {new_crowdsale_data, updated_user} = resp

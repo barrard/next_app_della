@@ -164,7 +164,7 @@ function upload_img(_csrf,formData, url, cb) {
       console.log('upload successful!');
       // console.log(updated_photos_array)
       cb(updated_photos_array)
-      // edit_campaign_vue.crowdsale.photos = updated_photos_array
+
       new Toast('Photos uploaded!', Toast.TYPE_DONE, 3000)
 
     },

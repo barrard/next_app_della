@@ -6,6 +6,7 @@ import web3 from "web3";
 import { get_token_details_data } from "../components/contracts/Della_Token.js";
 // import { buy_campaign_tokens } from "../components/contracts/Della_Campaign.js";
 import { send_dst_tokens } from "../components/contracts/Della_Stable_Token.js";
+import { listen_for_campaign_tokens_purchased } from "../components/contracts/Della_Campaign.js";
 import Like_Btn from "../components/user/Like_Btn.js";
 import moment from "moment";
 import Main_Layout from "../layouts/Main_Layout.js";
@@ -69,9 +70,25 @@ class Campaign extends React.Component {
 
     return { campaign_view_data, campaign_owner };
   }
+componentWillUnmount(){
+  console.log('UNMOUNTING CAMPAING VIEW!!!!!')
+  this.state.Tokens_received_For_Tokens_subscription.unsubscribe((err, success)=>console.log({err, success}))
 
+}
   componentWillMount() {
     console.log("MOUNTED");
+    retry('waiting for web3 to start event listener for campaign tokens purchase',
+    2000, async ()=>{
+      const campaign_address = this.props.campaign_view_data.deployed_address
+      const web3_props = this.props.web3
+      const {dispatch} = this.props
+      if(!web3_props.web3)return false
+      if(this.state.Tokens_received_For_Tokens_subscription)return true
+       this.setState({
+         Tokens_received_For_Tokens_subscription: await listen_for_campaign_tokens_purchased({web3_props, dispatch, campaign_address})})
+      console.log(Tokens_received_For_Tokens)
+      return true
+    })
     /* TODO SET UP SOCKETS!! */
     // socket.on("token_purchase_confirm", updated_crowdsale_data => {
     //   console.log("");
@@ -183,6 +200,9 @@ class Campaign extends React.Component {
         return true;
       });
     }
+
+    /* Listn for token purchase events on this campaign */
+
   }
 
   claim_refund() {
@@ -467,12 +487,7 @@ class Campaign extends React.Component {
     });
     if (!token_details) return toastr.error("Error getting token delatils");
     console.log(token_details)
-    console.log(token_details)
-    console.log(token_details)
-    console.log(token_details)
-    console.log(token_details)
-    console.log(token_details)
-    console.log(token_details)
+
     this.setState({
       token_details_fetching: false
     });
@@ -558,7 +573,6 @@ class Campaign extends React.Component {
   }
 
   render() {
-    console.log(this.props);
     return (
       <Main_Layout>
         {/* <!-- SHARE THIS --> */}

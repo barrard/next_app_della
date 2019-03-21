@@ -11,12 +11,12 @@ module.exports = () => {
 
     '/admin':{page:'/admin'},
     '/campaign':{page:'/campaign'},
-    '/campaign-contract':{page:'/campaign_contract'},
-    '/campaign-finish':{page:'/campaign_finish'},
-    '/campaign-manage':{page:'/campaign_manage'},
-    '/campaign-property':{page:'/campaign_property'},
-    '/campaign-story':{page:'/campaign_story'},
-    // '/campaign-view':{page:'/campaign_view'},
+    '/campaign-contract':{page:'/campaign-contract'},
+    '/campaign-finish':{page:'/campaign-finish'},
+    '/campaign-manage':{page:'/campaign-manage'},
+    '/campaign-property':{page:'/campaign-property'},
+    '/campaign-story':{page:'/campaign-story'},
+    '/campaign-view':{page:'/campaign-view'},//handled by server as dynamic route
     '/explore':{page:'/explore'},
     '/how-it-works':{page:'/how_it_works'},
     '/faqs':{page:'/faqs'},

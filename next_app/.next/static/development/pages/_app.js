@@ -77096,7 +77096,7 @@ var Campaign_Deployer_abi = [{
   "type": "function",
   "signature": "0x8587be6e"
 }];
-var Campaign_Deployer_address = "0xA762DD61A60f53d0747A79D6877D04eaBe707687";
+var Campaign_Deployer_address = "0xb7Da85e3Ce4296A4c236239FC0a1FCf2ce48f489";
 var Campaign_Deployer_interface_abi = [{
   "constant": false,
   "inputs": [{
@@ -77835,7 +77835,7 @@ var Data_Storage_abi = [{
   "type": "function",
   "signature": "0xf03ecbb4"
 }];
-var Data_Storage_address = "0x2d5273FC2389dEF7b1a48B0b573fDdA00c912e3c";
+var Data_Storage_address = "0x95f57c1beFcedCD88216eA64Cc29FFa901244DD4";
 var Data_Storage_Contract_abi = [{
   "constant": false,
   "inputs": [{
@@ -78361,7 +78361,7 @@ var Della_abi = [{
   "type": "function",
   "signature": "0x6e736dca"
 }];
-var Della_address = "0xf2383C5A2388a68734D1b65c03aD593e95652050";
+var Della_address = "0x457F84559236FA49CE47a7018D9E21B9C249db20";
 var Della_Security_Token_abi = [{
   "constant": false,
   "inputs": [{
@@ -79863,7 +79863,7 @@ var Della_Stable_Token_abi = [{
   "type": "function",
   "signature": "0xdd62ed3e"
 }];
-var Della_Stable_Token_address = "0x8c3ba48b517fF0F3DFB60C96B56B7C8154E57776";
+var Della_Stable_Token_address = "0x443bf2D188C33a5F213b61D6bE3015c6F7D94Ae6";
 var Della_campaign_abi = [{
   "constant": true,
   "inputs": [],
@@ -81922,7 +81922,7 @@ var ERC820Registry_abi = [{
   "type": "function",
   "signature": "0xb7056765"
 }];
-var ERC820Registry_address = "0xc5d24E9a838E4F87C37De044771A53334D13c63A";
+var ERC820Registry_address = "0x6b7A01be9d082cb3d4Ef9D0ed2C215598CaBA1Cb";
 var ERC820Registry_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -82249,7 +82249,7 @@ var Eth_price_Oracle_abi = [{
   "type": "function",
   "signature": "0xb7ea88cc"
 }];
-var Eth_price_Oracle_address = "0x81520420B363a65bBCE6f4aa1A5553457294B729";
+var Eth_price_Oracle_address = "0x1b1f755C9dE75afe87f7cED03Ea2AA7D74BD5d44";
 var ExampleClient_abi = [{
   "inputs": [],
   "payable": false,
@@ -82909,7 +82909,7 @@ var Migrations_abi = [{
   "type": "function",
   "signature": "0x0900f010"
 }];
-var Migrations_address = "0xCD8666a8bC5c48046C7145d496E1656aE2392d9e";
+var Migrations_address = "0xA26c370e4B409E7458a141BAD52865cAf9B43CdA";
 var MinterRole_abi = [{
   "inputs": [],
   "payable": false,
@@ -83936,7 +83936,7 @@ var Token_Creator_abi = [{
   "type": "function",
   "signature": "0xdc0f5107"
 }];
-var Token_Creator_address = "0x39a523cFf2170B881abDb5929dde6c01F8959290";
+var Token_Creator_address = "0x3CDCbc8Bc6a67Da8d02fc26C1ac68df1b7321156";
 var Token_creator_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -85657,7 +85657,7 @@ var web3Connect = function web3Connect(_ref6) {
     });
     console.log("COMPONENT WEB# CLIENT DID MOUNT!!");
     var web3Location = PRODUCTION ? "https://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("http://".concat(location.hostname), ":", "8545");
-    var ws_web3Location = PRODUCTION ? "wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("ws://".concat(location.hostname), ":", "8545");
+    var ws_web3Location = PRODUCTION ? "wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/ws/v3/").concat(INFURA_KEY) : "".concat("ws://".concat(location.hostname), ":", "8545");
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
     // let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
     // let web3Location = `https://${`rinkeby`}.infura.io/${`TjRTQBJlDPM6sQNN3Yyy`}`;
@@ -86123,7 +86123,7 @@ function web3_reducer() {
             return _objectSpread({}, act_data, _accounts_data3[index]);
           });
           return _objectSpread({}, state, {
-            selected_account: _accounts_data3[selected_account_index],
+            selected_account: combine_accounts_data[selected_account_index],
             accounts_data: combine_accounts_data
           });
         } else {

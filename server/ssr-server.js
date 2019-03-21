@@ -48,7 +48,7 @@ next_app
 
     /* Render dynamic campaign_id */
     server.get("/campaign-view/:campaign_id", (req, res) => {
-      return next_app.render(req, res, "/campaign_view", {
+      return next_app.render(req, res, "/campaign-view", {
         campaign_id: req.params.campaign_id
       });
     });

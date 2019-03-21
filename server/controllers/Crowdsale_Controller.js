@@ -861,7 +861,7 @@ module.exports.get_campaign = async (req, res, next) => {
   // crowdsale = {...crowdsale, ...bc_campaign_data} 
   
   // logger.log(crowdsale)
-  if(crowdsale.is_deployed){
+  if(crowdsale && crowdsale.is_deployed){
     let bc_campaign_data = await get_current_state_of_crowdsale_on_blockchain(crowdsale.deployed_address)
     logger.log(`IS DEPLOYED GET THE DATA!!`)
     crowdsale = await Crowdsale.findByIdAndUpdate(ID, {

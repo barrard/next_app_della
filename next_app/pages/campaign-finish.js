@@ -53,7 +53,7 @@ class Campaign_Finish extends React.Component {
 
   async componentDidMount() {
     if (this.props.user.crowdsale_deployed) {
-      Router.push("/campaign_manage");
+      Router.push("/campaign-manage");
     }
     /* Get IP */
     console.log("get IP");
@@ -115,7 +115,7 @@ class Campaign_Finish extends React.Component {
 
     if (this.props.user_crowdsale.is_deployed) {
       console.log("IT DEPLOYED");
-      Router.push("/campaign_manage");
+      Router.push("/campaign-manage");
     }
 
     const pdf_options = {
