@@ -84,7 +84,8 @@ class Account_Wallet extends React.Component {
   }
 
   componentDidUpdate(){
-    if(this.state.number_dst_tokens_purchase == 0){
+    if(document.getElementById('total_eth_input') &&
+      this.state.number_dst_tokens_purchase == 0){
       //remoove any CSS from 0 DST
       document.getElementById('total_eth_input').classList.remove('is_valid','is_invalid')
     }
