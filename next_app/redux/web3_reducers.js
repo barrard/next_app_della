@@ -124,11 +124,11 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
     console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
     console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
     console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
-    console.log(`COMPONENT WEB# CLIENT DID MOUNT!!`);
+
     const web3Location = PRODUCTION
       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
       : `${`http://${location.hostname}`}:${"8545"}`;
-      const ws_web3Location = PRODUCTION
+    const ws_web3Location = PRODUCTION
       ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/${INFURA_KEY}`
       : `${`ws://${location.hostname}`}:${"8545"}`;
 
@@ -181,7 +181,11 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
               `${ws_web3Location}`
             )
           ),
-          web3: new Web3(new Web3.providers.HttpProvider(web3Location)),
+          web3: new Web3(
+            new Web3.providers.WebsocketProvider(
+              `${ws_web3Location}`
+            )
+          ),
 
           provider: "HTTP/Infura",
           isConnected: true
@@ -189,17 +193,10 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
       });
     }
 
-    /* set up automatic infura connection? */
+
   };
 };
 
-// export function set_accounts_data(accounts_data, web3) {
-//   console.log('set_accounts_data')
-//   return {
-//     type: SET_ACCOUNTS_DATA,
-//     accounts_data, web3
-//   };
-// }
 
 export function web3Connected({ web3, isConnected, ws_web3 }) {
   return {
@@ -242,7 +239,7 @@ export const get_all_browser_addresses_and_balances = ({ web3 }) => {
   return async dispatch => {
     retry(
       "get_all_browser_addresses_and_balances waiting for web3",
-      1000,
+      2000,
       async () => {
         // const { web3 } = this.props.web3;
         console.log(web3);
@@ -261,6 +258,8 @@ export const get_all_browser_addresses_and_balances = ({ web3 }) => {
             console.log({ accounts_data });
           })
         );
+        /* Dont forget metamask account */
+        
         /* Add the addresses  */
         dispatch({
           type: "SET_ACCOUNTS_DATA",

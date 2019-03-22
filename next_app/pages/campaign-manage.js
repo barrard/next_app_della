@@ -452,12 +452,12 @@ class Campaign_Manage extends React.Component {
             <div className="col-sm-6 card">
               <h5 className="center-text">Campaign status</h5>
               {this.props.user_crowdsale.hasClosed &&
-                !this.props.user_crowdsale.goal_reached && (
+                !(this.props.user_crowdsale.goal == this.props.user_crowdsale.stable_tokens_raised) && (
                   <div>
                     <strong>
                       Your campaign has{" "}
-                      <span className="text-danger">closed</span>, and the{" "}
-                      <span text-info>goal</span> was{" "}
+                      <span className="text-danger">closed</span>, and the
+                      goal was{" "}
                       <span className="text-danger">not reached</span>
                     </strong>
                     <p>Please try again soon</p>
@@ -535,8 +535,9 @@ class Campaign_Manage extends React.Component {
                   </div>
                 )}
 
-              {this.props.user_crowdsale.goal_reached &&
-                this.props.user_crowdsale.isFinalized == false && (
+              {(this.props.user_crowdsale.goal == this.props.user_crowdsale.stable_tokens_raised) &&
+                this.props.user_crowdsale.finalized == true &&
+                this.props.user_crowdsale.hasClosed == true && (
                   <div className="col-sm-12 center-text">
                     <h3>The goal has been reached!</h3>
                     <p>
@@ -547,14 +548,14 @@ class Campaign_Manage extends React.Component {
                       This will also enable the tokens to be tradeable on the
                       <a href="/marketplace">Market Place</a>
                     </p>
-                    <button
+                    {/* <button
                       onClick={this.finalize_campaign}
                       type="button"
                       disabled={this.transaction_in_progress}
                       className="btn btn-success btn-lg"
                     >
                       Finalize Campaign
-                    </button>
+                    </button> */}
                   </div>
                 )}
 

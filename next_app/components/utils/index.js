@@ -46,7 +46,7 @@ let ran;
     try {
       count++
       ran = await fn()
-      // console.log({ran})
+      // console.log({ran, name})
     
       if (ran) {
         // console.log(`Clearing retry interval fpr ${name}`)

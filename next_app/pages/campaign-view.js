@@ -72,7 +72,8 @@ class Campaign extends React.Component {
   }
 componentWillUnmount(){
   console.log('UNMOUNTING CAMPAING VIEW!!!!!')
-  this.state.Tokens_received_For_Tokens_subscription.unsubscribe((err, success)=>console.log({err, success}))
+  if(this.state.Tokens_received_For_Tokens_subscription)
+      this.state.Tokens_received_For_Tokens_subscription.unsubscribe((err, success)=>console.log({err, success}))
 
 }
   componentWillMount() {

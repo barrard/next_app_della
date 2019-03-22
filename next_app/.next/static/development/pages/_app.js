@@ -84400,7 +84400,7 @@ function retry(name, time, fn) {
           case 5:
             ran = _context.sent;
 
-            // console.log({ran})
+            // console.log({ran, name})
             if (ran) {
               // console.log(`Clearing retry interval fpr ${name}`)
               clearInterval(try_again);
@@ -85655,7 +85655,6 @@ var web3Connect = function web3Connect(_ref6) {
       BLOCKCHAIN_NETWORK: BLOCKCHAIN_NETWORK,
       INFURA_KEY: INFURA_KEY
     });
-    console.log("COMPONENT WEB# CLIENT DID MOUNT!!");
     var web3Location = PRODUCTION ? "https://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("http://".concat(location.hostname), ":", "8545");
     var ws_web3Location = PRODUCTION ? "wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/ws/v3/").concat(INFURA_KEY) : "".concat("ws://".concat(location.hostname), ":", "8545");
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
@@ -85694,23 +85693,14 @@ var web3Connect = function web3Connect(_ref6) {
         type: WEB3_CONNECTED,
         payload: {
           ws_web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.WebsocketProvider("".concat(ws_web3Location))),
-          web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.HttpProvider(web3Location)),
+          web3: new web3__WEBPACK_IMPORTED_MODULE_1___default.a(new web3__WEBPACK_IMPORTED_MODULE_1___default.a.providers.WebsocketProvider("".concat(ws_web3Location))),
           provider: "HTTP/Infura",
           isConnected: true
         }
       });
     }
-    /* set up automatic infura connection? */
-
   };
-}; // export function set_accounts_data(accounts_data, web3) {
-//   console.log('set_accounts_data')
-//   return {
-//     type: SET_ACCOUNTS_DATA,
-//     accounts_data, web3
-//   };
-// }
-
+};
 function web3Connected(_ref7) {
   var web3 = _ref7.web3,
       isConnected = _ref7.isConnected,
@@ -85762,7 +85752,7 @@ var get_all_browser_addresses_and_balances = function get_all_browser_addresses_
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
-                Object(_components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__["retry"])("get_all_browser_addresses_and_balances waiting for web3", 1000,
+                Object(_components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__["retry"])("get_all_browser_addresses_and_balances waiting for web3", 2000,
                 /*#__PURE__*/
                 _asyncToGenerator(
                 /*#__PURE__*/
@@ -85831,6 +85821,8 @@ var get_all_browser_addresses_and_balances = function get_all_browser_addresses_
                           }()));
 
                         case 7:
+                          /* Dont forget metamask account */
+
                           /* Add the addresses  */
                           dispatch({
                             type: "SET_ACCOUNTS_DATA",
