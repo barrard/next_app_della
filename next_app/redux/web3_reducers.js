@@ -4,7 +4,7 @@
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
 import { retry } from "../components/utils/index.js";
-import {dst_balance_of} from '../components/contracts/Della_Stable_Token.js'
+import {dst_balance_of} from '../components/contracts/Della_Stable_Token_balance.js'
 
 // ------------------------------------
 // Constants

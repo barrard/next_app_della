@@ -17,7 +17,7 @@ import {
   // get_eth_balance
 } from "../../redux/web3_reducers.js";
 import { NEW_ETH_PRICE_EVENT_INIT, get_eth_price_on_chain } from "../contracts/Eth_Price_Oracle.js";
-import {dst_balance_of} from '../contracts/Della_Stable_Token.js'
+import {dst_balance_of} from '../contracts/Della_Stable_Token_balance.js'
 
 class Wallet extends React.Component {
   constructor(props) {

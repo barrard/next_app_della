@@ -6,7 +6,7 @@ import web3 from "web3";
 import { get_token_details_data } from "../components/contracts/Della_Token.js";
 // import { buy_campaign_tokens } from "../components/contracts/Della_Campaign.js";
 import { send_dst_tokens } from "../components/contracts/Della_Stable_Token.js";
-import { listen_for_campaign_tokens_purchased } from "../components/contracts/Della_Campaign.js";
+import { listen_for_campaign_tokens_purchased, get_refund } from "../components/contracts/Della_Campaign.js";
 import Like_Btn from "../components/user/Like_Btn.js";
 import moment from "moment";
 import Main_Layout from "../layouts/Main_Layout.js";
@@ -222,7 +222,9 @@ componentWillUnmount(){
     const refund_btn = $("#refund_btn");
 
     disable_ui(refund_btn);
-    const crowdsale_address = this.props.campaign_view_data.deployed_address;
+    const campaign_address = this.props.campaign_view_data.deployed_address;
+    const {props} = this
+    get_refund({campaign_address, props})
 
     // $.post(`/claim_refund/`, {
     //   two_factor_auth,

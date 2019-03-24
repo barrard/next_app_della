@@ -1,6 +1,6 @@
 import { Campaign_Crowdsale_abi } from "../contract_abi.js";
 import { run_transaction } from "./transaction_helper.js";
-import { get_wallet_balance_details } from "../../redux/web3_reducers.js";
+// import { get_wallet_balance_details } from "../../redux/web3_reducers.js";
 
 
 // export async function buy_campaign_tokens({ token_amount, props }) {
@@ -43,6 +43,22 @@ import { get_wallet_balance_details } from "../../redux/web3_reducers.js";
 //     throw err;
 //   }
 // }
+
+export async  function get_refund({campaign_address,props}){
+  const web3_props = props.web3
+  const {web3} = web3_props
+  const user_address = web3.eth.defaultAccount
+
+  const della_campaign = await _make_campaign_contract(web3, campaign_address)
+
+      const resp = await run_transaction({
+      to: campaign_address,
+      fn: della_campaign.methods.claimRefund(user_address),
+      value: 0,
+      props
+    });
+
+}
 
 async function handle_Tokens_received_For_Tokens({get_token_details, props, err, data}){
   try {

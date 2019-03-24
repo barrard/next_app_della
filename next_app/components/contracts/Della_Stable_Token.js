@@ -24,27 +24,29 @@ export async function send_dst_tokens({to, amount, props, onReceipt}){
 
 }
 
-export async function dst_balance_of( dispatch, web3, address) {
-  console.log({ address})
-  console.log({ address})
-  console.log({ address})
-  console.log({ address})
-  console.log({ address})
+//This breaks web3 reducers
 
-  const token = _make_token_contract(web3);
-  try {
-    console.log(`Get DST balance of ${address}`)
-    let balance = await token.methods.balanceOf(address).call();
-    console.log({balance})
-    dispatch({ 
-      type: "DST_BALANCE" ,
-      address, balance
-    });
-    return balance
-  } catch (error) {
-    return error;
-  }
-}
+// export async function dst_balance_of( dispatch, web3, address) {
+//   console.log({ address})
+//   console.log({ address})
+//   console.log({ address})
+//   console.log({ address})
+//   console.log({ address})
+
+//   const token = _make_token_contract(web3);
+//   try {
+//     console.log(`Get DST balance of ${address}`)
+//     let balance = await token.methods.balanceOf(address).call();
+//     console.log({balance})
+//     dispatch({ 
+//       type: "DST_BALANCE" ,
+//       address, balance
+//     });
+//     return balance
+//   } catch (error) {
+//     return error;
+//   }
+// }
 
 export async function buy_della_stable_tokens(props, eth_val){
   if( eth_val.toString() == 'NaN') return console.log(eth_val)

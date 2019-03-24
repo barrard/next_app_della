@@ -84240,24 +84240,19 @@ var della1400_token_iface_abi = [{
 
 /***/ }),
 
-/***/ "./components/contracts/Della_Stable_Token.js":
-/*!****************************************************!*\
-  !*** ./components/contracts/Della_Stable_Token.js ***!
-  \****************************************************/
-/*! exports provided: send_dst_tokens, dst_balance_of, buy_della_stable_tokens, update_wallet */
+/***/ "./components/contracts/Della_Stable_Token_balance.js":
+/*!************************************************************!*\
+  !*** ./components/contracts/Della_Stable_Token_balance.js ***!
+  \************************************************************/
+/*! exports provided: dst_balance_of */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "send_dst_tokens", function() { return send_dst_tokens; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "dst_balance_of", function() { return dst_balance_of; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "buy_della_stable_tokens", function() { return buy_della_stable_tokens; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "update_wallet", function() { return update_wallet; });
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "../node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _contract_abi_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../contract_abi.js */ "./components/contract_abi.js");
-/* harmony import */ var _transaction_helper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./transaction_helper.js */ "./components/contracts/transaction_helper.js");
-/* harmony import */ var _redux_web3_reducers_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../redux/web3_reducers.js */ "./redux/web3_reducers.js");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -84265,89 +84260,28 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
-
- // import {set_dst_balance} from '../../redux/web3_reducers.js'
-
-function send_dst_tokens(_x) {
-  return _send_dst_tokens.apply(this, arguments);
-}
-
-function _send_dst_tokens() {
-  _send_dst_tokens = _asyncToGenerator(
-  /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(_ref) {
-    var to, amount, props, onReceipt, web3, Della_Stable_Token, dispatch, campaign_view_data, TOTAL_RATE, total_dst_tokens_to_send, resp;
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-      while (1) {
-        switch (_context.prev = _context.next) {
-          case 0:
-            to = _ref.to, amount = _ref.amount, props = _ref.props, onReceipt = _ref.onReceipt;
-            web3 = props.web3.web3;
-            Della_Stable_Token = _make_token_contract(web3);
-            dispatch = props.dispatch, campaign_view_data = props.campaign_view_data;
-            TOTAL_RATE = campaign_view_data.TOTAL_RATE;
-            total_dst_tokens_to_send = web3.utils.toWei((amount * TOTAL_RATE).toString(), 'ether');
-            console.log({
-              total_dst_tokens_to_send: total_dst_tokens_to_send
-            });
-            _context.next = 9;
-            return Object(_transaction_helper_js__WEBPACK_IMPORTED_MODULE_2__["run_transaction"])({
-              to: _contract_abi_js__WEBPACK_IMPORTED_MODULE_1__["Della_Stable_Token_address"],
-              fn: Della_Stable_Token.methods.send(to, total_dst_tokens_to_send, web3.utils.utf8ToHex("Purchasing Campaign Security Token")),
-              value: 0,
-              props: props,
-              onReceipt: onReceipt
-            });
-
-          case 9:
-            resp = _context.sent;
-
-          case 10:
-          case "end":
-            return _context.stop();
-        }
-      }
-    }, _callee, this);
-  }));
-  return _send_dst_tokens.apply(this, arguments);
-}
-
-function dst_balance_of(_x2, _x3, _x4) {
+function dst_balance_of(_x, _x2, _x3) {
   return _dst_balance_of.apply(this, arguments);
 }
 
 function _dst_balance_of() {
   _dst_balance_of = _asyncToGenerator(
   /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2(dispatch, web3, address) {
+  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(dispatch, web3, address) {
     var token, balance;
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
       while (1) {
-        switch (_context2.prev = _context2.next) {
+        switch (_context.prev = _context.next) {
           case 0:
-            console.log({
-              address: address
-            });
-            console.log({
-              address: address
-            });
-            console.log({
-              address: address
-            });
-            console.log({
-              address: address
-            });
-            console.log({
-              address: address
-            });
+            // console.log({token_address, address})
             token = _make_token_contract(web3);
-            _context2.prev = 6;
+            _context.prev = 1;
             console.log("Get DST balance of ".concat(address));
-            _context2.next = 10;
+            _context.next = 5;
             return token.methods.balanceOf(address).call();
 
-          case 10:
-            balance = _context2.sent;
+          case 5:
+            balance = _context.sent;
             console.log({
               balance: balance
             });
@@ -84356,578 +84290,25 @@ function _dst_balance_of() {
               address: address,
               balance: balance
             });
-            return _context2.abrupt("return", balance);
-
-          case 16:
-            _context2.prev = 16;
-            _context2.t0 = _context2["catch"](6);
-            return _context2.abrupt("return", _context2.t0);
-
-          case 19:
-          case "end":
-            return _context2.stop();
-        }
-      }
-    }, _callee2, this, [[6, 16]]);
-  }));
-  return _dst_balance_of.apply(this, arguments);
-}
-
-function buy_della_stable_tokens(_x5, _x6) {
-  return _buy_della_stable_tokens.apply(this, arguments);
-}
-
-function _buy_della_stable_tokens() {
-  _buy_della_stable_tokens = _asyncToGenerator(
-  /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3(props, eth_val) {
-    var web3, address, weiValue, Della_Stable_Token, resp;
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
-      while (1) {
-        switch (_context3.prev = _context3.next) {
-          case 0:
-            if (!(eth_val.toString() == 'NaN')) {
-              _context3.next = 2;
-              break;
-            }
-
-            return _context3.abrupt("return", console.log(eth_val));
-
-          case 2:
-            web3 = props.web3.web3;
-            address = web3.eth.defaultAccount;
-            weiValue = web3.utils.toWei(eth_val.toString(), 'ether');
-            _context3.next = 7;
-            return _make_token_contract(web3);
-
-          case 7:
-            Della_Stable_Token = _context3.sent;
-            console.log({
-              weiValue: weiValue
-            });
-            console.log({
-              address: address
-            });
-            _context3.next = 12;
-            return Object(_transaction_helper_js__WEBPACK_IMPORTED_MODULE_2__["run_transaction"])({
-              to: _contract_abi_js__WEBPACK_IMPORTED_MODULE_1__["Della_Stable_Token_address"],
-              fn: Della_Stable_Token.methods.buy_DST(address, address),
-              value: weiValue,
-              props: props,
-              // onTxHash:()=>update_wallet(address, props),
-              onReceipt: function onReceipt() {
-                return update_wallet(address, props);
-              }
-            });
-
-          case 12:
-            resp = _context3.sent;
-
-          case 13:
-          case "end":
-            return _context3.stop();
-        }
-      }
-    }, _callee3, this);
-  }));
-  return _buy_della_stable_tokens.apply(this, arguments);
-}
-
-function update_wallet(address, props) {
-  var dispatch = props.dispatch;
-  var web3 = props.web3;
-  var selected_account = web3.selected_account;
-  var wallet_index = selected_account.wallet_index;
-  dst_balance_of(dispatch, web3.web3, address);
-  dispatch(Object(_redux_web3_reducers_js__WEBPACK_IMPORTED_MODULE_3__["get_user_balance"])(web3.web3, address, wallet_index));
-}
-
-function _make_token_contract(web3) {
-  return new web3.eth.Contract(_contract_abi_js__WEBPACK_IMPORTED_MODULE_1__["Della_Stable_Token_abi"], _contract_abi_js__WEBPACK_IMPORTED_MODULE_1__["Della_Stable_Token_address"]);
-}
-
-/***/ }),
-
-/***/ "./components/contracts/transaction_helper.js":
-/*!****************************************************!*\
-  !*** ./components/contracts/transaction_helper.js ***!
-  \****************************************************/
-/*! exports provided: run_transaction */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "run_transaction", function() { return run_transaction; });
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "../node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _redux_store_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../redux/store.js */ "./redux/store.js");
-/* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-redux-toastr */ "../node_modules/react-redux-toastr/lib/index.js");
-/* harmony import */ var react_redux_toastr__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! next/router */ "../node_modules/next/router.js");
-/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _Della_Stable_Token_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Della_Stable_Token.js */ "./components/contracts/Della_Stable_Token.js");
-
-
-function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; var ownKeys = Object.keys(source); if (typeof Object.getOwnPropertySymbols === 'function') { ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) { return Object.getOwnPropertyDescriptor(source, sym).enumerable; })); } ownKeys.forEach(function (key) { _defineProperty(target, key, source[key]); }); } return target; }
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
-
-
-
- // import $ from "jquery";
-
-function run_transaction(_x) {
-  return _run_transaction.apply(this, arguments);
-}
-
-function _run_transaction() {
-  _run_transaction = _asyncToGenerator(
-  /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4(_ref) {
-    var props, fn, to, value, onReceipt, onTxHash, onError, web3_store, web3, selected_account, browser_wallet_unlocked, _csrf, dispatch, default_account, address_type, tx_data, gas, chainId, transaction_obj, transactionHash;
-
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
-      while (1) {
-        switch (_context4.prev = _context4.next) {
-          case 0:
-            props = _ref.props, fn = _ref.fn, to = _ref.to, value = _ref.value, onReceipt = _ref.onReceipt, onTxHash = _ref.onTxHash, onError = _ref.onError;
-            web3_store = props.web3;
-            web3 = web3_store.web3, selected_account = web3_store.selected_account, browser_wallet_unlocked = web3_store.browser_wallet_unlocked;
-            _csrf = props.csrf;
-            dispatch = props.dispatch;
-            default_account = web3.eth.defaultAccount;
-            console.log({
-              default_account: default_account
-            });
-            console.log(default_account ? true : false);
-
-            if (default_account) {
-              _context4.next = 10;
-              break;
-            }
-
-            return _context4.abrupt("return", react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__["toastr"].error("Need to set an account"));
-
-          case 10:
-            address_type = selected_account.type;
-            console.log(address_type == "BROWSER" && !browser_wallet_unlocked);
-
-            if (!(address_type == "BROWSER" && !browser_wallet_unlocked)) {
-              _context4.next = 15;
-              break;
-            }
-
-            /* opwn modal to unlock wallet */
-            $('#unlock_wallet_modal').modal('show');
-            return _context4.abrupt("return");
-
-          case 15:
-            tx_data = {
-              from: default_account,
-              to: to,
-              value: value,
-              data: fn ? fn.encodeABI() : ''
-            };
-            /* 6043924 gas needed to deploy a campaign, this has been giving me errors */
-            // nonce, //default is web3.eth.getTransactionCount().
-            // chainId, // default will use web3.eth.net.getId().
-            // to, //The recevier of the transaction, can be empty when deploying a contract.
-            // data, //The call data of the transaction, can be empty for simple value transfers.
-            // value, //The value of the transaction in wei.
-            // gasPrice //default web3.eth.getGasPrice
-            // console.log(tx_data)
-
-            _context4.prev = 16;
-            _context4.next = 19;
-            return web3.eth.estimateGas(tx_data);
-
-          case 19:
-            gas = _context4.sent;
-            console.log({
-              gas: gas
-            });
-            tx_data.gas = Math.ceil(gas + gas * .05); //adding 5% to gas becauase deploy campaign needs it smh
-            // tx_data.gas = gas;
-
-            _context4.next = 24;
-            return web3.eth.net.getId();
-
-          case 24:
-            chainId = _context4.sent;
-            _context4.next = 27;
-            return web3.eth.getGasPrice();
-
-          case 27:
-            tx_data.gasPrice = _context4.sent;
-            _context4.next = 30;
-            return web3.eth.getTransactionCount(default_account);
-
-          case 30:
-            tx_data.nonce = _context4.sent;
-            tx_data.chainId = chainId;
-            console.log(tx_data);
-            transaction_obj = _objectSpread({}, tx_data);
-            console.log({
-              transaction_obj: transaction_obj
-            }); // if(!web3.browser_wallet_unlocked) return toastr()
-
-            fn.send(transaction_obj).on("transactionHash",
-            /*#__PURE__*/
-            function () {
-              var _ref5 = _asyncToGenerator(
-              /*#__PURE__*/
-              _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2(transactionHash) {
-                return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-                  while (1) {
-                    switch (_context2.prev = _context2.next) {
-                      case 0:
-                        transactionHash = transactionHash;
-                        console.log(transactionHash);
-                        dispatch({
-                          type: "WEB3_TRANSACTION_IN_PROGRESS",
-                          flag: true
-                        });
-                        /* TODO possible push these to server, or save somewehre, local storage? */
-
-                        _context2.next = 5;
-                        return $.post("/add_transactionHash_to_account", {
-                          transactionHash: transactionHash,
-                          default_account: default_account,
-                          _csrf: _csrf
-                        });
-
-                      case 5:
-                        check_if_mined(transactionHash, web3);
-                        if (onTxHash) onTxHash({
-                          transactionHash: transactionHash
-                        }); // console.log({resp})
-
-                        /* Metamask will give me this hash, but not tell me when its mined */
-
-                        /* Need to check if wallet type = metamask */
-
-                        /* If it is, set interval to check for mined transaction hash */
-
-                        /* TODO */
-
-                      case 7:
-                      case "end":
-                        return _context2.stop();
-                    }
-                  }
-                }, _callee2, this);
-              }));
-
-              return function (_x4) {
-                return _ref5.apply(this, arguments);
-              };
-            }()).on("receipt",
-            /*#__PURE__*/
-            function () {
-              var _ref6 = _asyncToGenerator(
-              /*#__PURE__*/
-              _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3(receipt) {
-                return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
-                  while (1) {
-                    switch (_context3.prev = _context3.next) {
-                      case 0:
-                        dispatch({
-                          type: "WEB3_TRANSACTION_IN_PROGRESS",
-                          flag: false
-                        });
-                        console.log(receipt);
-                        /* DECIDED NOT TO DO< BUT SAVING :P */
-                        // var receipt = JSON.stringify(receipt)
-                        // const resp = await $.post('/add_receipt_to_account', {
-                        //   receipt, default_account, _csrf
-                        // }, {dataType:'json'})
-                        // console.log({resp})
-
-                        update_ui_based_on_events({
-                          receipt: receipt,
-                          dispatch: dispatch,
-                          _csrf: _csrf,
-                          props: props
-                        });
-                        /* TODO add a large switch statement  */
-
-                        /* here to catch events and update UI accordingly */
-
-                        if (onReceipt) onReceipt({
-                          receipt: receipt
-                        });
-
-                      case 4:
-                      case "end":
-                        return _context3.stop();
-                    }
-                  }
-                }, _callee3, this);
-              }));
-
-              return function (_x5) {
-                return _ref6.apply(this, arguments);
-              };
-            }()).on("error", function (error) {
-              dispatch({
-                type: "WEB3_TRANSACTION_IN_PROGRESS",
-                flag: false
-              });
-              /* No need to await, we dont care for response */
-              // $.post('/add_failed_transactionHash_to_account', {
-              //   transactionHash, default_account, _csrf
-              // })
-
-              if (error.message) react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__["toastr"].error("".concat(error.message));else react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__["toastr"].error("Sorry an error occured"); // console.log((error.split(' ')));
-              // console.log(error.Error);
-
-              console.log(error);
-              if (onError) onError({
-                error: error
-              });
-              console.log(error.message);
-              react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__["toastr"].error(error.message); //TODO set up a a switch to handle these?
-              //Returned error: sender account not recognized //Means we need to unlick wallet
-
-              /* Errors some times not enough gas, so retry with little more gas? */
-              // return {error}
-            });
-            _context4.next = 43;
-            break;
-
-          case 38:
-            _context4.prev = 38;
-            _context4.t0 = _context4["catch"](16);
-            console.log(_context4.t0);
-            if (onError) onError({
-              error: _context4.t0
-            });
-            return _context4.abrupt("return", false);
-
-          case 43:
-          case "end":
-            return _context4.stop();
-        }
-      }
-    }, _callee4, this, [[16, 38]]);
-  }));
-  return _run_transaction.apply(this, arguments);
-}
-
-function update_ui_based_on_events(_x2) {
-  return _update_ui_based_on_events.apply(this, arguments);
-}
-
-function _update_ui_based_on_events() {
-  _update_ui_based_on_events = _asyncToGenerator(
-  /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5(_ref2) {
-    var receipt, dispatch, _csrf, props, events, key, campaign_deployed_data, new_crowdsale_data, updated_user;
-
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
-      while (1) {
-        switch (_context5.prev = _context5.next) {
-          case 0:
-            receipt = _ref2.receipt, dispatch = _ref2.dispatch, _csrf = _ref2._csrf, props = _ref2.props;
-
-            /* update walelt data dst and eth balance */
-            Object(_Della_Stable_Token_js__WEBPACK_IMPORTED_MODULE_4__["update_wallet"])(props.web3.web3.eth.defaultAccount, props);
-            events = receipt.events;
-            _context5.t0 = _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.keys(events);
-
-          case 4:
-            if ((_context5.t1 = _context5.t0()).done) {
-              _context5.next = 26;
-              break;
-            }
-
-            key = _context5.t1.value;
-            _context5.t2 = key;
-            _context5.next = _context5.t2 === "Campaign_Deployed" ? 9 : _context5.t2 === "Terms_and_agreement_signed" ? 23 : 24;
-            break;
-
-          case 9:
-            _context5.next = 11;
-            return set_campaign_deployed_flag({
-              _csrf: _csrf,
-              receipt: receipt
-            });
+            return _context.abrupt("return", balance);
 
           case 11:
-            campaign_deployed_data = _context5.sent;
-
-            if (campaign_deployed_data) {
-              _context5.next = 14;
-              break;
-            }
-
-            return _context5.abrupt("return", react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__["toastr"].error("Sorry an error occured"));
+            _context.prev = 11;
+            _context.t0 = _context["catch"](1);
+            return _context.abrupt("return", _context.t0);
 
           case 14:
-            new_crowdsale_data = campaign_deployed_data.new_crowdsale_data, updated_user = campaign_deployed_data.updated_user;
-
-            if (!(!new_crowdsale_data || !updated_user)) {
-              _context5.next = 17;
-              break;
-            }
-
-            return _context5.abrupt("return", react_redux_toastr__WEBPACK_IMPORTED_MODULE_2__["toastr"].error('Sorry an error occured!!'));
-
-          case 17:
-            console.log(new_crowdsale_data);
-            console.log(updated_user);
-            dispatch(Object(_redux_store_js__WEBPACK_IMPORTED_MODULE_1__["SET_USER"])(updated_user));
-            dispatch(Object(_redux_store_js__WEBPACK_IMPORTED_MODULE_1__["SET_USER_CROWDSALE"])(new_crowdsale_data));
-            next_router__WEBPACK_IMPORTED_MODULE_3___default.a.push("/campaign-manage");
-            return _context5.abrupt("break", 24);
-
-          case 23:
-            return _context5.abrupt("return", dispatch(Object(_redux_store_js__WEBPACK_IMPORTED_MODULE_1__["UPDATE_USER_PROFILE"])({
-              key: "signed_terms_and_agreement",
-              value: true
-            })));
-
-          case 24:
-            _context5.next = 4;
-            break;
-
-          case 26:
-          case "end":
-            return _context5.stop();
-        }
-      }
-    }, _callee5, this);
-  }));
-  return _update_ui_based_on_events.apply(this, arguments);
-}
-
-function display_receipt(receipt) {
-  console.log("display_receipt");
-  var gasPrice = receipt.gasPrice,
-      gas = receipt.gas,
-      blockNumber = receipt.blockNumber; // const { NEW_ETH_PRICE } = events;
-  // const { returnValues } = NEW_ETH_PRICE;
-
-  console.log(receipt);
-  console.log({
-    gas: gas,
-    gasPrice: gasPrice,
-    blockNumber: blockNumber
-  }); // get_events("NEW_ETH_PRICE", blockNumber - 30, "latest");
-  // listen_for_events()
-
-  return;
-}
-
-function check_if_mined(hash, web3) {
-  var null_blockNumber_bug_count = 0;
-  var miner_timer = setInterval(
-  /*#__PURE__*/
-  _asyncToGenerator(
-  /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-    var receipt;
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-      while (1) {
-        switch (_context.prev = _context.next) {
-          case 0:
-            _context.next = 2;
-            return web3.eth.getTransaction(hash);
-
-          case 2:
-            receipt = _context.sent;
-
-            if (receipt.blockNumber) {
-              _context.next = 7;
-              break;
-            }
-
-            null_blockNumber_bug_count++;
-            console.log({
-              null_blockNumber_bug_count: null_blockNumber_bug_count
-            });
-            return _context.abrupt("return");
-
-          case 7:
-            clearInterval(miner_timer);
-            display_receipt(receipt);
-
-          case 9:
           case "end":
             return _context.stop();
         }
       }
-    }, _callee, this);
-  })), 3000);
-}
-
-function set_campaign_deployed_flag(_x3) {
-  return _set_campaign_deployed_flag.apply(this, arguments);
-}
-
-function _set_campaign_deployed_flag() {
-  _set_campaign_deployed_flag = _asyncToGenerator(
-  /*#__PURE__*/
-  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6(_ref4) {
-    var _csrf, receipt, transactionHash, blockNumber, events, deployed_campaign_data, campaign_address, token_address, wallet_address, resp, new_crowdsale_data, updated_user;
-
-    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
-      while (1) {
-        switch (_context6.prev = _context6.next) {
-          case 0:
-            _csrf = _ref4._csrf, receipt = _ref4.receipt;
-            transactionHash = receipt.transactionHash, blockNumber = receipt.blockNumber, events = receipt.events;
-            deployed_campaign_data = events.Campaign_Deployed.returnValues;
-            console.log(deployed_campaign_data);
-            campaign_address = deployed_campaign_data.campaign_address, token_address = deployed_campaign_data.token_address, wallet_address = deployed_campaign_data.wallet_address;
-            _context6.next = 7;
-            return $.post("/user/set_campaign_deployed", {
-              campaign_address: campaign_address,
-              token_address: token_address,
-              wallet_address: wallet_address,
-              _csrf: _csrf,
-              transactionHash: transactionHash,
-              blockNumber: blockNumber
-            });
-
-          case 7:
-            resp = _context6.sent;
-
-            if (!resp.err) {
-              _context6.next = 13;
-              break;
-            }
-
-            // toastr.error(resp.err);
-            console.log("ERROR set_campaign_deployed_flag ".concat(resp.err));
-            return _context6.abrupt("return", {
-              new_crowdsale_data: null,
-              updated_user: null
-            });
-
-          case 13:
-            console.log(resp);
-            new_crowdsale_data = resp.new_crowdsale_data, updated_user = resp.updated_user;
-            /* Need to get the user_crowdsale data resp.user_crowdsale? */
-
-            return _context6.abrupt("return", {
-              new_crowdsale_data: new_crowdsale_data,
-              updated_user: updated_user
-            });
-
-          case 16:
-          case "end":
-            return _context6.stop();
-        }
-      }
-    }, _callee6, this);
+    }, _callee, this, [[1, 11]]);
   }));
-  return _set_campaign_deployed_flag.apply(this, arguments);
+  return _dst_balance_of.apply(this, arguments);
+}
+
+function _make_token_contract(web3) {
+  return new web3.eth.Contract(_contract_abi_js__WEBPACK_IMPORTED_MODULE_1__["Della_Stable_Token_abi"], _contract_abi_js__WEBPACK_IMPORTED_MODULE_1__["Della_Stable_Token_address"]);
 }
 
 /***/ }),
@@ -86057,7 +85438,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var web3__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! web3 */ "../node_modules/web3/src/index.js");
 /* harmony import */ var web3__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(web3__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _components_utils_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/utils/index.js */ "./components/utils/index.js");
-/* harmony import */ var _components_contracts_Della_Stable_Token_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/contracts/Della_Stable_Token.js */ "./components/contracts/Della_Stable_Token.js");
+/* harmony import */ var _components_contracts_Della_Stable_Token_balance_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/contracts/Della_Stable_Token_balance.js */ "./components/contracts/Della_Stable_Token_balance.js");
 
 
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _nonIterableSpread(); }
@@ -86445,7 +85826,7 @@ var get_wallet_balance_details = function get_wallet_balance_details(_ref9) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                Object(_components_contracts_Della_Stable_Token_js__WEBPACK_IMPORTED_MODULE_3__["dst_balance_of"])(dispatch, web3, address);
+                Object(_components_contracts_Della_Stable_Token_balance_js__WEBPACK_IMPORTED_MODULE_3__["dst_balance_of"])(dispatch, web3, address);
 
               case 1:
               case "end":
@@ -86514,7 +85895,7 @@ var get_all_browser_addresses_and_balances = function get_all_browser_addresses_
 
                                     case 3:
                                       balance = _context6.sent;
-                                      Object(_components_contracts_Della_Stable_Token_js__WEBPACK_IMPORTED_MODULE_3__["dst_balance_of"])(dispatch, web3, address);
+                                      Object(_components_contracts_Della_Stable_Token_balance_js__WEBPACK_IMPORTED_MODULE_3__["dst_balance_of"])(dispatch, web3, address);
                                       type = "BROWSER";
                                       wallet_index = index;
                                       account_data = {
