@@ -1,8 +1,9 @@
 // import {Transition} from 'react-transition-group';
 import { toastr } from "react-redux-toastr";
 import { Fade_Up, Fade_Left } from "../components/transitions/Slide_Transition.js";
-import { To_Eth } from "./small_ui_items.js";
+import { To_Eth, To_Number } from "./small_ui_items.js";
 import { Block_Spinner } from "../components/transitions/spinners.js";
+
 
 const Type_Badge = ({ type }) => {
   var color;
@@ -159,7 +160,7 @@ export const Wallet_Balance_Details = ({
                       className="center-text"
                       data-account_balance={account_data.address}
                     >
-                      {account_data.balance}
+                      <To_Number num={account_data.balance}/>
                     </td>
                     <td className="center-text">
                       <To_Eth wei={account_data.dst_balance} />
@@ -303,7 +304,7 @@ export const Wallet_Balance_Details = ({
                 </div>
                 <div className="col-sm-12">
                   <div className="row justify-content-center align-items-center">
-                    Your current Balance = {selected_account.balance}
+                    Your current Balance = <To_Number num={selected_account.balance} />
                   </div>
                 </div>
                 <div className="col-sm-12">
@@ -316,9 +317,9 @@ export const Wallet_Balance_Details = ({
                         : " is_invalid "
                     }row justify-content-center align-items-center`}
                   >
-                    Total:{number_dst_tokens_purchase} / $
-                    {eth_price_data.eth_price} ={" "}
-                    {number_dst_tokens_purchase / eth_price_data.eth_price} ETH
+                    Total:<To_Number num={number_dst_tokens_purchase}/> / $
+                    <To_Number num={eth_price_data.eth_price} /> ={" "}
+                    <To_Number num={number_dst_tokens_purchase / eth_price_data.eth_price}/> ETH
                   </div>
                 </div>
                 <div className="col-sm-12">

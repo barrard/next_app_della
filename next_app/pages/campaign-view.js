@@ -16,6 +16,7 @@ import {
   To_Eth,
   To_Number
 } from "../components/small_ui_items.js";
+import {set_campaign_view_data} from "../redux/store.js"
 
 class Campaign extends React.Component {
   constructor(props) {
@@ -65,28 +66,39 @@ class Campaign extends React.Component {
     `);
     console.log("campaign_owner_data");
     const campaign_owner = await campaign_owner_data.json();
-
+    
     console.log({ campaign_view_data, campaign_owner });
 
     return { campaign_view_data, campaign_owner };
   }
 componentWillUnmount(){
   console.log('UNMOUNTING CAMPAING VIEW!!!!!')
-  if(this.state.Tokens_received_For_Tokens_subscription)
-      this.state.Tokens_received_For_Tokens_subscription.unsubscribe((err, success)=>console.log({err, success}))
+  if(this.state.Tokens_received_For_Tokens_subscription){
+    console.log('UNsubscribing from tokens for tokens event')
+    console.log(this.state.Tokens_received_For_Tokens_subscription)
+    console.log(this.state.Tokens_received_For_Tokens_subscription.unsubscribe())
+    this.state.Tokens_received_For_Tokens_subscription.unsubscribe((err, success)=>console.log({err, success}))
+  }
+      
 
 }
   componentWillMount() {
+    this.props.dispatch(set_campaign_view_data(this.props.campaign_view_data))
+    
     console.log("MOUNTED");
     retry('waiting for web3 to start event listener for campaign tokens purchase',
     2000, async ()=>{
       const campaign_address = this.props.campaign_view_data.deployed_address
       const web3_props = this.props.web3
-      const {dispatch} = this.props
+      const {props} =  this
       if(!web3_props.web3)return false
+      console.log(this.state.Tokens_received_For_Tokens_subscription?true:false)
       if(this.state.Tokens_received_For_Tokens_subscription)return true
+      let get_token_details= this.get_token_details
        this.setState({
-         Tokens_received_For_Tokens_subscription: await listen_for_campaign_tokens_purchased({web3_props, dispatch, campaign_address})})
+         Tokens_received_For_Tokens_subscription: await listen_for_campaign_tokens_purchased(
+           {get_token_details, props, campaign_address}
+          )})
       console.log(Tokens_received_For_Tokens)
       return true
     })
@@ -574,6 +586,8 @@ componentWillUnmount(){
   }
 
   render() {
+    const {campaign_view_data} = this.props
+  
     return (
       <Main_Layout>
         {/* <!-- SHARE THIS --> */}
@@ -641,11 +655,9 @@ componentWillUnmount(){
                       <div className="row">
                         {this.props.campaign_view_data.is_deployed && (
                           <div className="col-sm-6">
-                            <p className="mb-1 text-muted">Eth Raised</p>
-                            <h3>{this.stable_tokens_raised()}</h3>
-                            <p className="mb-1">
-                              Calculated USD ${this.calculated_dollar_raised()}
-                            </p>
+                            <p className="mb-1 text-muted">Amount Raised</p>
+                            <h3>$<To_Number num ={this.props.crowdsales.campaign_view_data.stable_tokens_raised} /></h3>
+                       
                           </div>
                         )}
 
@@ -1299,7 +1311,7 @@ componentWillUnmount(){
                                     placeholder="# of tokens"
                                   />
                                   <p className="form-text text-muted">
-                                    Della Stable Token balance{" "}
+                                    Your Della Stable Token balance{" "}
                                     <strong>
                                       <To_Eth
                                         wei={
@@ -1595,8 +1607,8 @@ componentWillUnmount(){
   }
 }
 function mapStateToProps(state) {
-  const { user, csrf, locals, web3 } = state;
-  return { ...user, ...csrf, ...locals, web3 };
+  const { user, csrf, locals, web3, crowdsales } = state;
+  return { ...user, ...csrf, ...locals, web3, crowdsales };
 }
 
 export default connect(mapStateToProps)(Campaign);

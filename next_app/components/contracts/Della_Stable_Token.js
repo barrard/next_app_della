@@ -25,7 +25,11 @@ export async function send_dst_tokens({to, amount, props, onReceipt}){
 }
 
 export async function dst_balance_of( dispatch, web3, address) {
-  // console.log({token_address, address})
+  console.log({ address})
+  console.log({ address})
+  console.log({ address})
+  console.log({ address})
+  console.log({ address})
 
   const token = _make_token_contract(web3);
   try {
@@ -63,7 +67,7 @@ export async function buy_della_stable_tokens(props, eth_val){
   
 }
 
-function update_wallet(address, props){
+export function update_wallet(address, props){
   const {dispatch} = props;
   const web3 = props.web3
   const {selected_account} = web3

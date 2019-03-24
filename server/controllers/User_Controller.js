@@ -228,11 +228,7 @@ module.exports.get_campaign_owner = async (req, res, next)=>{
   const {campaign_owner_id}=req.params
   let campaign_owner = await User.findById(campaign_owner_id);
   logger.log("campaign_owner")
-  logger.log("campaign_owner")
-  logger.log("campaign_owner")
-  logger.log("campaign_owner")
-  logger.log("campaign_owner")
-  logger.log("campaign_owner")
+
   res.json(campaign_owner)
   
 }
@@ -538,7 +534,7 @@ module.exports.add_account_address = async (req, res, next)=>{
   try {
     const {id} = req.user
     const {address}=req.body
-    let saved = await User.findOneAndUpdate(id, {$push:{wallet_addresses:address.toLowerCase()}})
+    let saved = await User.findOneAndUpdate(id, {$addToSet:{wallet_addresses:address.toLowerCase()}})
     if(!saved)throw"error saving new wallet address"
     res.send({ok:'ok'})
 

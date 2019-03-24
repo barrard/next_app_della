@@ -4,7 +4,7 @@
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
 import { retry } from "../components/utils/index.js";
-import {dst_balance_of} from '../components/contracts/Della_Stable_Token_balance.js'
+import {dst_balance_of} from '../components/contracts/Della_Stable_Token.js'
 
 // ------------------------------------
 // Constants
@@ -127,14 +127,14 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
 
     const web3Location = PRODUCTION
       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
-      : `${`http://${location.hostname}`}:${"8545"}`;
+      : `${`http://${`192.168.0.12`}`}:${"8545"}`;
     const ws_web3Location = PRODUCTION
       ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/${INFURA_KEY}`
-      : `${`ws://${location.hostname}`}:${"8545"}`;
+      : `${`ws://${`192.168.0.12`}`}:${"8545"}`;
 
     console.log("web3connect");
     // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
-    // let web3Location = `${`http://${location.hostname}`}:${"8545"}`;
+    // let web3Location = `${`http://${`192.168.0.12`}`}:${"8545"}`;
     // let web3Location = `https://${`rinkeby`}.infura.io/${`TjRTQBJlDPM6sQNN3Yyy`}`;
 
     // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
@@ -233,6 +233,24 @@ export function stop_loading() {
   return {
     type: STOP_LOADING
   };
+}
+
+export const get_wallet_balance_details =({web3}) => {
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  console.log('get_wallet_balance_details')
+  const address = web3.eth.defaultAccount
+  return async dispatch =>{
+    dst_balance_of(dispatch, web3, address)
+
+  }
 }
 
 export const get_all_browser_addresses_and_balances = ({ web3 }) => {

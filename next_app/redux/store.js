@@ -34,7 +34,8 @@ const InitialState = {
   locals: {},
   crowdsales: {
     user_crowdsale: {},
-    crowdsales: []
+    crowdsales: [],
+    campaign_view_data:{}
   }
 };
 
@@ -66,6 +67,16 @@ const initial_crowdsale_state={
     crowdsale_youtube_link:''
   },
   crowdsales:[],
+  campaign_view_data:{}
+
+}
+
+export const set_campaign_view_data = (campaign_view_data)=>{
+  return async dispatch =>{
+    dispatch({
+      type:"SET_CAMPAIGN_VIEW_DATA", campaign_view_data
+    })
+  }
 
 }
 
@@ -75,6 +86,25 @@ const crowdsale_reducer = (state = {}, action) => {
     //   return{
     //     ...state, campaign_view_data
     //   }
+    case "SET_CAMPAIGN_VIEW_DATA_PROPERTY":{
+      const {property, value} = action
+      console.log({property, value})
+      return{
+     
+        ...state, campaign_view_data:{
+        ...state.campaign_view_data,
+        [property]:value
+        }
+        
+      }
+
+    }
+    case "SET_CAMPAIGN_VIEW_DATA":{
+      const {campaign_view_data}=action
+      return{
+        ...state, campaign_view_data
+      }
+    }
     case "SET_MAIN_USER_CROWDSALE_IMGS":
       return {
         ...state, user_crowdsale:{

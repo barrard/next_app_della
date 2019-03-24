@@ -26,6 +26,9 @@ module.exports = {
     
     logger.log("Getting current state of crowdsale on blockchain".yellow);
     let crowdsale_data = {};
+    /* last_block_updated */
+    let last_block_updated = await web3.eth.getBlockNumber()
+    crowdsale_data.last_block_updated=last_block_updated
     const data_array = [
       "goal",
       "TOTAL_RATE",

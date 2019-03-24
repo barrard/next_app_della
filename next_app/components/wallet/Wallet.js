@@ -136,8 +136,7 @@ class Wallet extends React.Component {
       this.props.dispatch(loading({ flag, message }));
       const { web3 } = this.props.web3;
       console.log(web3.eth.accounts.wallet)
-      console.log(web3.eth.accounts.wallet.utils)
-      console.log(web3.eth.accounts.wallet.accountsModule)
+
       const wallet = await web3.eth.accounts.wallet.load(wallet_password);
       console.log(wallet)
       if (!wallet.length) throw "No Address found"; //No account_address found

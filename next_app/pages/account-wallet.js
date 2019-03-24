@@ -161,7 +161,7 @@ class Account_Wallet extends React.Component {
     //   tx_data, privKey
     // );
     // console.log(signed_tx)
-    console.log(tx_data);
+    // console.log(tx_data);
     try {
       const reciept = await web3.eth
         .sendTransaction(tx_data)

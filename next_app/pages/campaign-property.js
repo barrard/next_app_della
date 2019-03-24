@@ -455,7 +455,7 @@ class Edit_Property extends React.Component {
                     placeholder="Begin typing address"
                     aria-label="Username"
                     aria-describedby="basic-addon1"
-                    onChange={(event) =>
+                    onChange={event =>
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
@@ -596,21 +596,21 @@ class Edit_Property extends React.Component {
               {/* THIS NEED TO BE MADE A COMPONENT */}
               <div className="form-group light-blue">
                 <label htmlFor="goal">
-                  Funding goal{" "}$
+                  Funding goal $
                   <To_Number num={this.props.user_crowdsale.dollar_goal} />
                 </label>
                 <div className="input-group  col-10">
-                <div class="input-group-prepend">
-      <div class="input-group-text">$</div>
-    </div>
-                  
+                  <div className="input-group-prepend">
+                    <div className="input-group-text">$</div>
+                  </div>
+
                   <input
                     key={"dollar_goal"}
                     type="text"
                     className="form-control form-control-lg"
                     placeholder="The total price on the property"
                     value={this.props.user_crowdsale.dollar_goal}
-                    onChange={(event) =>
+                    onChange={event =>
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
@@ -628,93 +628,103 @@ class Edit_Property extends React.Component {
                   Network
                 </p>
                 <hr />
-                <div class="row justify-content-center align-items-center">
-                  <div class="col-sm-6 ">
-                    <h2 className="">
-                      <span className="float-right badge badge-secondary ">
-                        Token Rate:
-                      </span>
-                    </h2>{" "}
+                <div className="row sm-center justify-content-center align-items-center">
+                  <div className="col-sm-6 ">
+                    <div className="row sm-center justify-content-end align-items-center">
+                      <h2 className="">
+                        <span className="float-right badge badge-secondary ">
+                          Token Rate:
+                        </span>
+                      </h2>
+                    </div>
                   </div>
-                  <div class="col-sm-6 ">
-                    <h3 className="">
-                      <span className="float-left badge badge-info ">
-                        {" "}
-                        ${" "}
-                        <To_Number
-                          num={this.props.locals.DOLLARS_PER_TOKEN}
-                        />{" "}
-                      </span>
-                      <span className="float-left badge badge-success ">
+                  <div className="col-sm-6 ">
+                    <div className="row justify-content-start align-items-center sm-center">
+                      <h3 className='ml-2 '>
+                        <span className="float-left badge badge-info ">
+                          $
+                          <To_Number
+                            num={this.props.locals.DOLLARS_PER_TOKEN}
+                          />
+                        </span>
+                        {/* <span className="float-left badge badge-success ">
                         Per/Token
-                      </span>
-                    </h3>
+                      </span> */}
+                      </h3>
+                    </div>
                   </div>
                 </div>
 
                 <br />
-                <div class="row justify-content-center align-items-center">
-                  <div class="col-sm-6">
-                    <h2>
-                      <span className=" float-right  badge  badge-secondary">
-                        Total Tokens
-                      </span>
-                    </h2>{" "}
-                  </div>
-                  <div class="col-sm-6">
-                    <h3>
-                      <span className="float-left  badge badge-info">
-                        <To_Number num={this.calculated_amount_tokens()} />
-                      </span>
-                    </h3>
-                  </div>
-                </div>
-                <hr />
-
-                <div class="row justify-content-center">
-                  <div class="row justify-content-center align-items-center">
-                    <div class="col-sm-6">
+                <div className="row justify-content-center align-items-center">
+                  <div className="col-sm-6">
+                    <div className="row sm-center justify-content-end align-items-center">
                       <h2>
                         <span className=" float-right  badge  badge-secondary">
-                          Target Goal
+                          Total Tokens
                         </span>
-                      </h2>{" "}
+                      </h2>
                     </div>
-                    <div class="col-sm-6">
-                      <h3>
-                        <span className="float-left  badge badge-info">
-                          $
-                          <To_Number
-                            num={
-                              this.calculated_total_eth() *
-                              this.props.locals.CURRENT_ETH_PRICE
-                            }
-                          />
+                  </div>
+                  <div className="col-sm-6">
+                    <div className="row sm-center justify-content-start align-items-center">
+                      <h3 className='ml-2'>
+                        <span className="  badge badge-info">
+                          <To_Number num={this.calculated_amount_tokens()} />
                         </span>
                       </h3>
                     </div>
                   </div>
                 </div>
+
+                <hr />
+
+                  <div className="row justify-content-center align-items-center">
+                    <div className="col-sm-6">
+                      <div className="row sm-center justify-content-end align-items-center">
+                        <h2>
+                          <span className="   badge  badge-secondary">
+                            Target Goal
+                          </span>
+                        </h2>
+                      </div>
+                    </div>
+                    <div className="col-sm-6 ">
+                      <div className="row sm-center justify-content-start align-items-center">
+                        <h3 className='ml-2'>
+                          <span className="float-left  badge badge-info">
+                            $
+                            <To_Number
+                              num={
+                                this.calculated_total_eth() *
+                                this.props.locals.CURRENT_ETH_PRICE
+                              }
+                            />
+                          </span>
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
               </div>
               {/* END OF FUNDING GOAL */}
 
-{/* START DOWNPAYMENT COMPOENT */}
+              {/* START DOWNPAYMENT COMPOENT */}
               <div className="form-group light-blue">
                 <label htmlFor="downpayment">
                   Downpayment $
                   <To_Number num={this.props.user_crowdsale.downpayment} />
                 </label>
                 <div className="input-group  col-10">
-                <div class="input-group-prepend">
-      <div class="input-group-text">$</div>
-    </div>
+                  <div className="input-group-prepend">
+                    <div className="input-group-text">$</div>
+                  </div>
                   <input
                     key={"downpayment"}
                     type="text"
                     className="form-control form-control-lg"
                     placeholder="Your Downpyment"
                     value={this.props.user_crowdsale.downpayment}
-                    onChange={(event) =>
+                    onChange={event =>
                       this.handle_input(
                         event.target.value,
                         "UPDATE_CROWDSALE",
@@ -732,16 +742,11 @@ class Edit_Property extends React.Component {
                   </span>
                 </p>
                 <div className="justify-content-center alert alert-info">
-
                   To Start your Campaign, you will need to send $
-                  <To_Number
-                    num={
-                      this.props.user_crowdsale.downpayment
-                    }
-                  />
+                  <To_Number num={this.props.user_crowdsale.downpayment} />
                 </div>
               </div>
-{/* DOWNPAYMENT COMPOENT END */}
+              {/* DOWNPAYMENT COMPOENT END */}
 
               <div className="form-group light-blue">
                 <label htmlFor="crowdsale_tax_id">Property Tax ID</label>
@@ -751,7 +756,7 @@ class Edit_Property extends React.Component {
                   className="form-control form-control-lg"
                   id="crowdsale_tax_id"
                   value={this.props.user_crowdsale.tax_id}
-                  onChange={(event) =>
+                  onChange={event =>
                     this.handle_input(
                       event.target.value,
                       "UPDATE_CROWDSALE",
@@ -772,7 +777,7 @@ class Edit_Property extends React.Component {
                 <textarea
                   key={"description"}
                   value={this.props.user_crowdsale.description}
-                  onChange={(event) =>
+                  onChange={event =>
                     this.handle_input(
                       event.target.value,
                       "UPDATE_CROWDSALE",

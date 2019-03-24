@@ -135,6 +135,7 @@ export default App => {
               ${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}
               `)
               let user_crowdsale = await crowdsale.json()
+
               // log(user_crowdsale)
               /* SET_CROWDSALE in store!!! */
               reduxStore.dispatch(SET_USER_CROWDSALE(user_crowdsale));

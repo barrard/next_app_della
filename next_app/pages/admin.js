@@ -643,8 +643,8 @@ class Admin extends React.Component {
           </div>
 
           <div className="row main" id="main_content">
-          <div class='row justify-content-center'>
-            <div class='col-sm-12'>
+          <div className='row justify-content-center'>
+            <div className='col-sm-12'>
             <Can_Start_Campaign 
                     send_allow_campaign_data={this.send_allow_campaign_data}
                     address_to_allow={this.state.address_to_allow}

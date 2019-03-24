@@ -1,6 +1,7 @@
 import { UPDATE_USER_PROFILE, SET_USER_CROWDSALE,SET_USER } from "../../redux/store.js";
 import { toastr } from "react-redux-toastr";
 import Router from "next/router";
+import {update_wallet} from './Della_Stable_Token.js'
 // import $ from "jquery";
 
 export async function run_transaction({
@@ -96,7 +97,7 @@ export async function run_transaction({
       //   receipt, default_account, _csrf
       // }, {dataType:'json'})
       // console.log({resp})
-      update_ui_based_on_events({ receipt, dispatch, _csrf });
+      update_ui_based_on_events({ receipt, dispatch, _csrf, props });
       /* TODO add a large switch statement  */
       /* here to catch events and update UI accordingly */
       if(onReceipt) onReceipt({ receipt });
@@ -129,7 +130,9 @@ export async function run_transaction({
   }
 }
 
-async function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
+async function update_ui_based_on_events({ receipt, dispatch, _csrf, props }) {
+  /* update walelt data dst and eth balance */
+  update_wallet(props.web3.web3.eth.defaultAccount, props)
   let { events } = receipt;
   for (let key in events) {
     switch (key) {
@@ -138,6 +141,7 @@ async function update_ui_based_on_events({ receipt, dispatch, _csrf }) {
       let campaign_deployed_data =await set_campaign_deployed_flag({ _csrf, receipt });
       if(!campaign_deployed_data) return toastr.error("Sorry an error occured")
       const {new_crowdsale_data, updated_user} = campaign_deployed_data
+      if(!new_crowdsale_data || !updated_user)return toastr.error('Sorry an error occured!!')
       console.log(new_crowdsale_data)
       console.log(updated_user)
       

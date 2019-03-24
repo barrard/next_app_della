@@ -26,6 +26,13 @@
 
 }
 
+@media screen and (max-width: 768px) {
+  .sm-center {
+    /* display: none; */
+    justify-content: center !important;
+  }
+}
+
 .sc-btn {
   display: inline-block;
   position: relative;

@@ -12,7 +12,8 @@ import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 import {
   Short_Address,
   Click_To_Copy,
-  Formatted_Date_Time
+  Formatted_Date_Time,
+  To_Number
 } from "../components/small_ui_items.js";
 
 class Campaign_Manage extends React.Component {
@@ -65,6 +66,32 @@ class Campaign_Manage extends React.Component {
     this.activate_update_text = this.activate_update_text.bind(this);
     this.update_title_long_enough = this.update_title_long_enough.bind(this);
     this.update_text_long_enough = this.update_text_long_enough.bind(this);
+  }
+
+  static async getInitialProps( ctx) {
+    /* Spaghetti code to ensure we have the blockchain DATA */
+    // if(ctx.req){
+    //   logger.log(ctx.req.user?'got user':'NO USER??')
+    // }
+    // if(!ctx.req ){
+    //   console.log(ctx.reduxStore.getState().user)
+    // }
+    // const API_SERVER = "http://localhost:3000";
+
+    // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
+    // let campaign = await fetch(`
+    // ${API_SERVER}/crowdsale/get_campaign/${query.campaign_id}
+    // `);
+    // let campaign_view_data = await campaign.json();
+    // const campaign_owner_data = await fetch(`
+    // ${API_SERVER}/user/get_campaign_owner/${campaign_view_data.user_id}
+    // `);
+    // console.log("campaign_owner_data");
+    // const campaign_owner = await campaign_owner_data.json();
+
+    // console.log({ campaign_view_data, campaign_owner });
+
+    return {  };
   }
 
   componentDidMount() {
@@ -485,9 +512,9 @@ class Campaign_Manage extends React.Component {
                   </Link>
                     </p>
                     Percent to goal: %
-                    {(this.props.user_crowdsale.stable_tokens_raised /
+                    <To_Number num={(this.props.user_crowdsale.stable_tokens_raised /
                       this.props.user_crowdsale.goal) *
-                      100}
+                      100}/>
                     {!this.props.user_crowdsale.hasClosed && (
                       <div className="row ">
                         <div className="col-sm-12 center-text">

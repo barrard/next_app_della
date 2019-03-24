@@ -15,7 +15,7 @@ module.exports.check_id = async _id => {
       if (!_id) reject("no id given");
       if (_id.startsWith("0x")) {
         logger.log(`_id startsWith 0X ${_id}`);
-        let crowdsale = await Crowdsale.findOne({ deployed_address: _id });
+        let crowdsale = await Crowdsale.findOne({ deployed_address: _id.toLowerCase() });
         logger.log(crowdsale._id);
         return(crowdsale._id);
       } else {
@@ -23,7 +23,7 @@ module.exports.check_id = async _id => {
       }
     } catch (err) {
       logger.log("ERRR");
-      logger.log("cant find crowdsale with address" + _id);
+      logger.log("cant find crowdsale with address " + _id);
       logger.log(
         "This error occurs on request ether transactions..... and is ignored"
       );

@@ -6,10 +6,11 @@ import { toastr } from "react-redux-toastr";
 import web3 from "web3";
 
 export const To_Eth = ({ wei }) => {
+
   if (!wei) return "N/A";
   try{
-    let val = web3.utils.toBN(wei.toString());
-    return parseFloat(web3.utils.fromWei(val.toString(), "ether")).toLocaleString();
+    let eth = parseFloat(web3.utils.fromWei(wei.toString(), "ether")).toLocaleString('en-US');
+    return eth
   }catch(err){
     return "Err"
   }
@@ -385,7 +386,7 @@ export const Start_Campaign_Nav_Button = props => (
 
 export const Logout_btn = props => (
   <li className="nav-item">
-    <Link prefetch href="/logout">
+    <Link href="/logout">
       <a
         className="nav-link"
         // data-toggle="modal"

@@ -94,13 +94,3 @@ export function NEW_ETH_PRICE_EVENT_INIT({web3_props, dispatch}) {
 
 }
 
-function handle_eth_data({event_data, dispatch}){
-  console.log('DID THIS REALLY WORK?')
-  console.log(event_data)
-
-}
-function handle_eth_changed({event_data, dispatch}){
-  console.log('DID THIS REALLY WORK?')
-  console.log(event_data)
-
-}

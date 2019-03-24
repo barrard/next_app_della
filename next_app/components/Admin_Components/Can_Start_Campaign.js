@@ -27,7 +27,7 @@ const State_Input = ({ name, handle_state_input, value, type }) => {
   return (
     <form>
             <div className="form-group">
-      <label for={name}>{name}</label>
+      <label htmlFor={name}>{name}</label>
 
 <input
   className="form-control"

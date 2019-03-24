@@ -111,6 +111,11 @@ class Start_Campaign extends React.Component {
                   How much money would you like to raise?: <br />
                   ${this.parsed_dollar_goal()}.00
                 </label>
+                <div class="input-group mb-3">
+
+<div class="input-group-prepend">
+<span class="input-group-text" id="basic-addon1">$</span>
+</div>
                 <input
                   type="number"
                   className="form-control form-control-lg"
@@ -119,15 +124,16 @@ class Start_Campaign extends React.Component {
                     this.setState({ dollar_goal: event.target.value })
                   }
                   aria-describedby="dollar goal"
-                  placeholder="500000"
+                  placeholder="$500,000"
                 />
-                <p>
-                  Current dollar value of Etherium:
+                </div>
+                {/* <p>
+                  Current dollar value of Etherum:
                   <span>${this.props.locals.CURRENT_ETH_PRICE}</span> @
                   <span id="eth_price_timestamp">
                     <Formatted_Date_Time />
                   </span>
-                </p>
+                </p> */}
               </div>
                 </div>
               </div>
@@ -138,6 +144,11 @@ class Start_Campaign extends React.Component {
                   How much do you have for a downpayment <br />
                    ${this.parsed_downpayment()}.00
                 </label>
+                <div class="input-group mb-3">
+
+                <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">$</span>
+  </div>
                 <input
                   type="number"
                   className="form-control form-control-lg"
@@ -146,8 +157,9 @@ class Start_Campaign extends React.Component {
                     this.setState({ downpayment: event.target.value })
                   }
                   aria-describedby="downpayment"
-                  placeholder="100000 "
+                  placeholder="$10,000 "
                 />
+                </div>
                 <p id="passwordHelpBlock" className="form-text text-muted" />
               </div>
                 </div>

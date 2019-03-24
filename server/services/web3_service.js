@@ -11,7 +11,7 @@ const protocol = production ? "https" : "http";
 const blockchain_host = production
   ? `${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
   : // ? `${BLOCKCHAIN_NETWORK}.infura.io/v3/9ae38af7e81f42459059c6af302327e8`
-    `localhost:8545`;
+    `192.168.0.12:8545`;
 const web3 = new Web3(
   new Web3.providers.HttpProvider(`${protocol}://${blockchain_host}`)
 );
