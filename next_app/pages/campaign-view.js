@@ -6,7 +6,11 @@ import web3 from "web3";
 import { get_token_details_data } from "../components/contracts/Della_Token.js";
 // import { buy_campaign_tokens } from "../components/contracts/Della_Campaign.js";
 import { send_dst_tokens } from "../components/contracts/Della_Stable_Token.js";
-import { listen_for_campaign_tokens_purchased, get_refund } from "../components/contracts/Della_Campaign.js";
+import {
+  listen_for_campaign_tokens_purchased,
+  get_refund,
+  check_depositsOf
+} from "../components/contracts/Della_Campaign.js";
 import Like_Btn from "../components/user/Like_Btn.js";
 import moment from "moment";
 import Main_Layout from "../layouts/Main_Layout.js";
@@ -16,7 +20,7 @@ import {
   To_Eth,
   To_Number
 } from "../components/small_ui_items.js";
-import {set_campaign_view_data} from "../redux/store.js"
+import { set_campaign_view_data } from "../redux/store.js";
 
 class Campaign extends React.Component {
   constructor(props) {
@@ -46,7 +50,7 @@ class Campaign extends React.Component {
       campaign_events: [],
       campaign_socket_room: {}
     };
-
+this.check_refund = this.check_refund.bind(this)
     this.get_token_details = this.get_token_details.bind(this);
     this.buy_tokens = this.buy_tokens.bind(this);
     // this.get_token_details = this.get_token_details.bind(this)
@@ -66,42 +70,50 @@ class Campaign extends React.Component {
     `);
     console.log("campaign_owner_data");
     const campaign_owner = await campaign_owner_data.json();
-    
+
     console.log({ campaign_view_data, campaign_owner });
 
     return { campaign_view_data, campaign_owner };
   }
-componentWillUnmount(){
-  console.log('UNMOUNTING CAMPAING VIEW!!!!!')
-  if(this.state.Tokens_received_For_Tokens_subscription){
-    console.log('UNsubscribing from tokens for tokens event')
-    console.log(this.state.Tokens_received_For_Tokens_subscription)
-    console.log(this.state.Tokens_received_For_Tokens_subscription.unsubscribe())
-    this.state.Tokens_received_For_Tokens_subscription.unsubscribe((err, success)=>console.log({err, success}))
+  componentWillUnmount() {
+    console.log("UNMOUNTING CAMPAING VIEW!!!!!");
+    if (this.state.Tokens_received_For_Tokens_subscription) {
+      console.log("UNsubscribing from tokens for tokens event");
+      console.log(this.state.Tokens_received_For_Tokens_subscription);
+      console.log(
+        this.state.Tokens_received_For_Tokens_subscription.unsubscribe()
+      );
+      this.state.Tokens_received_For_Tokens_subscription.unsubscribe(
+        (err, success) => console.log({ err, success })
+      );
+    }
   }
-      
-
-}
   componentWillMount() {
-    this.props.dispatch(set_campaign_view_data(this.props.campaign_view_data))
-    
+    this.props.dispatch(set_campaign_view_data(this.props.campaign_view_data));
+
     console.log("MOUNTED");
-    retry('waiting for web3 to start event listener for campaign tokens purchase',
-    2000, async ()=>{
-      const campaign_address = this.props.campaign_view_data.deployed_address
-      const web3_props = this.props.web3
-      const {props} =  this
-      if(!web3_props.web3)return false
-      console.log(this.state.Tokens_received_For_Tokens_subscription?true:false)
-      if(this.state.Tokens_received_For_Tokens_subscription)return true
-      let get_token_details= this.get_token_details
-       this.setState({
-         Tokens_received_For_Tokens_subscription: await listen_for_campaign_tokens_purchased(
-           {get_token_details, props, campaign_address}
-          )})
-      console.log(Tokens_received_For_Tokens)
-      return true
-    })
+    retry(
+      "waiting for web3 to start event listener for campaign tokens purchase",
+      2000,
+      async () => {
+        const campaign_address = this.props.campaign_view_data.deployed_address;
+        const web3_props = this.props.web3;
+        const { props } = this;
+        if (!web3_props.web3) return false;
+        console.log(
+          this.state.Tokens_received_For_Tokens_subscription ? true : false
+        );
+        if (this.state.Tokens_received_For_Tokens_subscription) return true;
+        let get_token_details = this.get_token_details;
+        this.setState({
+          Tokens_received_For_Tokens_subscription: await listen_for_campaign_tokens_purchased(
+            { get_token_details, props, campaign_address }
+          )
+        });
+        console.log(Tokens_received_For_Tokens);
+        return true;
+      }
+    );
     /* TODO SET UP SOCKETS!! */
     // socket.on("token_purchase_confirm", updated_crowdsale_data => {
     //   console.log("");
@@ -215,7 +227,6 @@ componentWillUnmount(){
     }
 
     /* Listn for token purchase events on this campaign */
-
   }
 
   claim_refund() {
@@ -223,8 +234,8 @@ componentWillUnmount(){
 
     disable_ui(refund_btn);
     const campaign_address = this.props.campaign_view_data.deployed_address;
-    const {props} = this
-    get_refund({campaign_address, props})
+    const { props } = this;
+    get_refund({ campaign_address, props });
 
     // $.post(`/claim_refund/`, {
     //   two_factor_auth,
@@ -296,22 +307,26 @@ componentWillUnmount(){
   }
 
   check_refund() {
-    this.token_details_fetching = true;
-    $.get(`/check_refund_balance/${this.props.campaign_view_data.vault}`).then(
-      balance => {
-        this.token_details_fetching = false;
-        console.log(balance);
-        console.log(balance.resp);
-        this.setState({
-          refund_value: web3.utils.fromWei(balance.resp, "ether")
-        });
-      }
-    );
+    this.setState({
+      token_details_fetching : true});
+    console.log("depositsOf");
+    const { props } = this;
+    const campaign_address = this.props.campaign_view_data.deployed_address
+    check_depositsOf({campaign_address, props });
+    // $.get(`/check_refund_balance/${this.props.campaign_view_data.vault}`).then(
+    //   balance => {
+    //     this.token_details_fetching = false;
+    //     console.log(balance);
+    //     console.log(balance.resp);
+    //     this.setState({
+    //       refund_value: web3.utils.fromWei(balance.resp, "ether")
+    //     });
+    //   }
+    // );
   }
 
-  async sent_dst_to_campaign(r){
-
-
+  async sent_dst_to_campaign(r) {
+    console.log(r);
   }
 
   async buy_tokens(e) {
@@ -333,13 +348,15 @@ componentWillUnmount(){
       const token_amount = this.state.number_tokens_to_purchase;
 
       const { props } = this;
-      let to = props.campaign_view_data.deployed_address
+      let to = props.campaign_view_data.deployed_address;
       let amount = token_amount;
       let resp = await send_dst_tokens({
         props,
-        amount, to, onReceipt:this.sent_dst_to_campaign
+        amount,
+        to,
+        onReceipt: this.sent_dst_to_campaign
       });
-      console.log({resp})
+      console.log({ resp });
 
       $(btn).prop("disabled", false);
       $("#number_tokens_to_purchase_input").prop("disabled", false);
@@ -501,7 +518,7 @@ componentWillUnmount(){
       user_address
     });
     if (!token_details) return toastr.error("Error getting token delatils");
-    console.log(token_details)
+    console.log(token_details);
 
     this.setState({
       token_details_fetching: false
@@ -588,8 +605,8 @@ componentWillUnmount(){
   }
 
   render() {
-    const {campaign_view_data} = this.props
-  
+    const { campaign_view_data } = this.props;
+
     return (
       <Main_Layout>
         {/* <!-- SHARE THIS --> */}
@@ -636,7 +653,14 @@ componentWillUnmount(){
                       <h3>{this.props.campaign_view_data.formatted_address}</h3>
                       <br />
                       <p className="mb-1">
-                        {this.calculated_percent_funded()}%{" "}
+                        <To_Number
+                                num={
+                                  (this.props.crowdsales.campaign_view_data
+                                    .stable_tokens_raised/
+                                    this.props.crowdsales.campaign_view_data
+                                    .goal)*100
+                                }
+                              />%{" "}
                         {this.props.campaign_view_data.is_deployed
                           ? "Raised"
                           : "funded"}
@@ -646,7 +670,10 @@ componentWillUnmount(){
                           className="progress-bar"
                           role="progressbar"
                           style={{
-                            width: `${this.calculated_percent_funded()}%`
+                            width: `${(this.props.crowdsales.campaign_view_data
+                              .stable_tokens_raised/
+                              this.props.crowdsales.campaign_view_data
+                              .goal)*100}%`
                           }}
                           aria-valuenow={`${this.calculated_percent_funded()}`}
                           aria-valuemin="0"
@@ -658,8 +685,15 @@ componentWillUnmount(){
                         {this.props.campaign_view_data.is_deployed && (
                           <div className="col-sm-6">
                             <p className="mb-1 text-muted">Amount Raised</p>
-                            <h3>$<To_Number num ={this.props.crowdsales.campaign_view_data.stable_tokens_raised} /></h3>
-                       
+                            <h3>
+                              $
+                              <To_Number
+                                num={
+                                  this.props.crowdsales.campaign_view_data
+                                    .stable_tokens_raised
+                                }
+                              />
+                            </h3>
                           </div>
                         )}
 
@@ -704,10 +738,11 @@ componentWillUnmount(){
                         <div className="col-sm-6 text-right">
                           <p className="mb-1">Goal</p>
                           <h3>
-                            $<To_Number
-                            num ={this.props.campaign_view_data.dollar_goal}
+                            $
+                            <To_Number
+                              num={this.props.campaign_view_data.dollar_goal}
                             />
-                            </h3>
+                          </h3>
                         </div>
 
                         <div className="row justify-content-center">
@@ -1293,11 +1328,12 @@ componentWillUnmount(){
                               <div className="form-group">
                                 <label htmlFor="number_tokens_to_purchase_input">
                                   # Tokens
-                                </label>{' '}
+                                </label>{" "}
                                 <To_Number
-                                num={parseInt(this.state.number_tokens_to_purchase)}
+                                  num={parseInt(
+                                    this.state.number_tokens_to_purchase
+                                  )}
                                 />
-                                
                                 <div>
                                   <input
                                     id="number_tokens_to_purchase_input"
@@ -1328,8 +1364,7 @@ componentWillUnmount(){
                                     Token Rate:{" "}
                                     <strong>
                                       {this.props.campaign_view_data.TOTAL_RATE}
-                                    </strong>
-                                    {' '}
+                                    </strong>{" "}
                                     Della Stable Tokens
                                   </p>
                                   {/* <p className="form-text text-muted">
@@ -1341,17 +1376,27 @@ componentWillUnmount(){
                                   </p> */}
                                   <p className="form-text text-muted">
                                     Total Della Stable Tokens{" "}
-                                    <strong className={ this.state.number_tokens_to_purchase &&
-                                      web3.utils.fromWei(
-                                        this.props.web3.selected_account.dst_balance ?
-                                        this.props.web3.selected_account.dst_balance.toString():
-                                        '0', 'ether'
-                                      ) >  (this.props.campaign_view_data.TOTAL_RATE * this.state.number_tokens_to_purchase) ?
-                                      "is_valid":"is_invalid"
-                                    }>
+                                    <strong
+                                      className={
+                                        this.state.number_tokens_to_purchase &&
+                                        web3.utils.fromWei(
+                                          this.props.web3.selected_account
+                                            .dst_balance
+                                            ? this.props.web3.selected_account.dst_balance.toString()
+                                            : "0",
+                                          "ether"
+                                        ) >
+                                          this.props.campaign_view_data
+                                            .TOTAL_RATE *
+                                            this.state.number_tokens_to_purchase
+                                          ? "is_valid"
+                                          : "is_invalid"
+                                      }
+                                    >
                                       <To_Number
                                         num={
-                                          (this.props.campaign_view_data.TOTAL_RATE) *
+                                          this.props.campaign_view_data
+                                            .TOTAL_RATE *
                                           this.state.number_tokens_to_purchase
                                         }
                                       />
@@ -1540,14 +1585,18 @@ componentWillUnmount(){
                           <div className="row ">
                             <div className="col-sm-12 center-text">
                               <strong>Tokens Sold:</strong>{" "}
-
                               <To_Number
                                 num={
-                                  (web3.utils.fromWei(this.state.total_token_supply.toString(), 'ether') -
-                                  web3.utils.fromWei(this.state.crowdsale_token_balance.toString(), 'ether'))
+                                  web3.utils.fromWei(
+                                    this.state.total_token_supply.toString(),
+                                    "ether"
+                                  ) -
+                                  web3.utils.fromWei(
+                                    this.state.crowdsale_token_balance.toString(),
+                                    "ether"
+                                  )
                                 }
-                                />
-
+                              />
                             </div>
                           </div>
                         </div>

@@ -589,6 +589,17 @@ module.exports.get_all_tradeable_crowdsales = cb => {
     }
   );
 };
+
+module.exports.get_all_campaigns = async(req, res, next)=>{
+  try {
+    let all_campaigns = await Crowdsale.find({})
+    if(!all_campaigns) throw("Coulnd't get all campaigns")
+    res.json(all_campaigns)
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }  
+}
 module.exports.add_new_update = async (req, res, next) => {
   const { text, title } = req.body;
   const {id, crowdsale_id} = req.user

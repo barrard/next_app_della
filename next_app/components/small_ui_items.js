@@ -434,7 +434,7 @@ export const Profile_Nav_Dropdown = props => (
         </a>
         </Link>
 
-        <Link prefetch href="/logout">
+        <Link href="/logout">
 
         <a className="nav-link dropdown-item" >
           <i className="fa fa-sign-out" aria-hidden="true" /> Logout

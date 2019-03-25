@@ -1203,6 +1203,11 @@ table tr th {
 
 /* END funding-PROGRESS BAR */
 
+.progress-bar{
+  background: linear-gradient(to bottom, #d2ff52 0%,#91e842 100%); 
+  height: 100%;
+}
+
 /* Tabs badge */
 
 .nav-tabs {

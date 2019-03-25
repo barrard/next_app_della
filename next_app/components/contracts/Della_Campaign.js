@@ -1,4 +1,4 @@
-import { Campaign_Crowdsale_abi } from "../contract_abi.js";
+import { Campaign_Crowdsale_abi, RefundEscrow_abi } from "../contract_abi.js";
 import { run_transaction } from "./transaction_helper.js";
 // import { get_wallet_balance_details } from "../../redux/web3_reducers.js";
 
@@ -43,6 +43,22 @@ import { run_transaction } from "./transaction_helper.js";
 //     throw err;
 //   }
 // }
+
+export async function check_depositsOf({campaign_address, props}){
+  const web3_props = props.web3
+  const {web3} = web3_props
+  const user_Address = web3.eth.defaultAccount
+  const campaign = await _make_campaign_contract(web3, campaign_address)
+  const refund_Address = await campaign.methods.escrow_address().call()
+  console.log({refund_Address})
+  const escrow = await _make_escrow_contract(web3, refund_Address)
+  const refund_balance = await escrow.methods.depositsOf(user_Address).call()
+  console.log(refund_balance)
+  console.log(refund_balance)
+  console.log(refund_balance)
+
+
+}
 
 export async  function get_refund({campaign_address,props}){
   const web3_props = props.web3
@@ -190,6 +206,12 @@ export async function get_current_state_of_campaign_on_blockchain(web3, crowdsal
 function _make_campaign_contract( web3, campaign_address ) {
   return new web3.eth.Contract(Campaign_Crowdsale_abi, campaign_address);
 }
+
+function _make_escrow_contract( web3, escrow_address ) {
+  return new web3.eth.Contract(RefundEscrow_abi, escrow_address);
+}
+
+RefundEscrow_abi
 
 async function get_property(della_campaign, property) {
 

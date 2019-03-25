@@ -97,7 +97,7 @@ module.exports =
 /*!************************************!*\
   !*** ./components/contract_abi.js ***!
   \************************************/
-/*! exports provided: Address_abi, Arrays_abi, CD_Della_Token_iface_abi, CS_Della_Stable_Token_abi, CS_ERC777Token_abi, Campaign_Crowdsale_abi, Campaign_Deployer_abi, Campaign_Deployer_address, Campaign_Deployer_interface_abi, CappedCrowdsale_abi, CapperRole_abi, ConditionalEscrow_abi, Crowdsale_abi, Data_Storage_abi, Data_Storage_address, Data_Storage_Contract_abi, Della_abi, Della_address, Della_Security_Token_abi, Della_Stable_Token_abi, Della_Stable_Token_address, Della_campaign_abi, Della_stable_token_iface_for_campaign_refund_abi, ERC1400_abi, ERC1644Controllable_abi, ERC165_abi, ERC165MappingImplementation_abi, ERC777ReferenceToken_abi, ERC777Token_iface_abi, ERC777TokensRecipient_proto_abi, ERC777TokensSender_proto_abi, ERC820Client_abi, ERC820ImplementerInterface_abi, ERC820Registry_abi, ERC820Registry_address, ERC820Registry_iface_abi, Escrow_abi, Eth_Price_Oracle_iface_abi, Eth_price_Oracle_abi, Eth_price_Oracle_address, ExampleClient_abi, ExampleImplementer_abi, ExampleTokensRecipient_abi, FinalizableCrowdsale_abi, Homer_abi, IndividuallyCappedCrowdsale_abi, KindMath_abi, LegacyCBNoReturn_abi, LegacyCBReturnFalse_abi, LegacyCBReturnTrue_abi, LegacyNoCB_abi, Lisa_abi, Math_abi, Migrations_abi, Migrations_address, MinterRole_abi, Ownable_abi, PauserRole_abi, ReentrancyGuard_abi, RefundEscrow_abi, RefundableCrowdsale_abi, Roles_abi, SafeMath_abi, Secondary_abi, SignerRole_abi, Simpson_abi, TimedCrowdsale_abi, Token_Creator_abi, Token_Creator_address, Token_creator_iface_abi, WhitelistAdminRole_abi, WhitelistedRole_abi, _Della_abi, campaign_crowdsale_della_security_token_proto_abi, della1400_token_iface_abi */
+/*! exports provided: Address_abi, Arrays_abi, CD_Della_Token_iface_abi, CS_Della_Stable_Token_abi, CS_ERC777Token_abi, Campaign_Crowdsale_abi, Campaign_Deployer_abi, Campaign_Deployer_address, Campaign_Deployer_interface_abi, CappedCrowdsale_abi, CapperRole_abi, ConditionalEscrow_abi, Crowdsale_abi, Data_Storage_abi, Data_Storage_address, Data_Storage_Contract_abi, Della_abi, Della_address, Della_Security_Token_abi, Della_Stable_Token_abi, Della_Stable_Token_address, Della_campaign_abi, Della_stable_token_iface_for_campaign_refund_abi, ERC1400_abi, ERC1644Controllable_abi, ERC165_abi, ERC165MappingImplementation_abi, ERC777ReferenceToken_abi, ERC777Token_iface_abi, ERC777TokensRecipient_proto_abi, ERC777TokensSender_proto_abi, ERC820Client_abi, ERC820ImplementerInterface_abi, ERC820Registry_abi, ERC820Registry_address, ERC820Registry_iface_abi, Escrow_abi, Eth_Price_Oracle_iface_abi, Eth_price_Oracle_abi, Eth_price_Oracle_address, ExampleClient_abi, ExampleImplementer_abi, ExampleTokensRecipient_abi, FinalizableCrowdsale_abi, Homer_abi, IndividuallyCappedCrowdsale_abi, KindMath_abi, LegacyCBNoReturn_abi, LegacyCBReturnFalse_abi, LegacyCBReturnTrue_abi, LegacyNoCB_abi, Lisa_abi, Math_abi, Migrations_abi, Migrations_address, MinterRole_abi, Ownable_abi, PauserRole_abi, ReentrancyGuard_abi, RefundEscrow_abi, RefundableCrowdsale_abi, Refundable_dst_Token_abi, Roles_abi, SafeMath_abi, Secondary_abi, SignerRole_abi, Simpson_abi, TimedCrowdsale_abi, Token_Creator_abi, Token_Creator_address, Token_creator_iface_abi, WhitelistAdminRole_abi, WhitelistedRole_abi, _Della_abi, campaign_crowdsale_della_security_token_proto_abi, della1400_token_iface_abi */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -163,6 +163,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ReentrancyGuard_abi", function() { return ReentrancyGuard_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "RefundEscrow_abi", function() { return RefundEscrow_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "RefundableCrowdsale_abi", function() { return RefundableCrowdsale_abi; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Refundable_dst_Token_abi", function() { return Refundable_dst_Token_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Roles_abi", function() { return Roles_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SafeMath_abi", function() { return SafeMath_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Secondary_abi", function() { return Secondary_abi; });
@@ -609,7 +610,11 @@ var Campaign_Crowdsale_abi = [{
     "type": "address"
   }, {
     "indexed": true,
-    "name": "_amount",
+    "name": "amount",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "name": "token_free",
     "type": "uint256"
   }, {
     "indexed": true,
@@ -1102,7 +1107,7 @@ var Campaign_Deployer_abi = [{
   "type": "function",
   "signature": "0x8587be6e"
 }];
-var Campaign_Deployer_address = "0x9710e3B1079840Fd71B238f09020F45e82C70f5f";
+var Campaign_Deployer_address = "0xb7Da85e3Ce4296A4c236239FC0a1FCf2ce48f489";
 var Campaign_Deployer_interface_abi = [{
   "constant": false,
   "inputs": [{
@@ -1300,6 +1305,20 @@ var ConditionalEscrow_abi = [{
   "stateMutability": "nonpayable",
   "type": "function"
 }, {
+  "constant": false,
+  "inputs": [{
+    "name": "payee",
+    "type": "address"
+  }, {
+    "name": "dst_amount",
+    "type": "uint256"
+  }],
+  "name": "deposit",
+  "outputs": [],
+  "payable": false,
+  "stateMutability": "nonpayable",
+  "type": "function"
+}, {
   "constant": true,
   "inputs": [],
   "name": "primary",
@@ -1323,17 +1342,6 @@ var ConditionalEscrow_abi = [{
   }],
   "payable": false,
   "stateMutability": "view",
-  "type": "function"
-}, {
-  "constant": false,
-  "inputs": [{
-    "name": "payee",
-    "type": "address"
-  }],
-  "name": "deposit",
-  "outputs": [],
-  "payable": true,
-  "stateMutability": "payable",
   "type": "function"
 }, {
   "anonymous": false,
@@ -1391,7 +1399,10 @@ var ConditionalEscrow_abi = [{
     "type": "address"
   }],
   "name": "withdraw",
-  "outputs": [],
+  "outputs": [{
+    "name": "",
+    "type": "uint256"
+  }],
   "payable": false,
   "stateMutability": "nonpayable",
   "type": "function"
@@ -1841,7 +1852,7 @@ var Data_Storage_abi = [{
   "type": "function",
   "signature": "0xf03ecbb4"
 }];
-var Data_Storage_address = "0xC38C669Dfb79e2B060Ea0EdCC07c7bD07FC59C26";
+var Data_Storage_address = "0x95f57c1beFcedCD88216eA64Cc29FFa901244DD4";
 var Data_Storage_Contract_abi = [{
   "constant": false,
   "inputs": [{
@@ -2367,7 +2378,7 @@ var Della_abi = [{
   "type": "function",
   "signature": "0x6e736dca"
 }];
-var Della_address = "0x0c8dfC7c372E31eE2724928D615F85823F1d7979";
+var Della_address = "0x457F84559236FA49CE47a7018D9E21B9C249db20";
 var Della_Security_Token_abi = [{
   "constant": false,
   "inputs": [{
@@ -3869,7 +3880,7 @@ var Della_Stable_Token_abi = [{
   "type": "function",
   "signature": "0xdd62ed3e"
 }];
-var Della_Stable_Token_address = "0x104C54aB2d0Bc28DdBfFf2eFB63469F0Bea251b1";
+var Della_Stable_Token_address = "0x443bf2D188C33a5F213b61D6bE3015c6F7D94Ae6";
 var Della_campaign_abi = [{
   "constant": true,
   "inputs": [],
@@ -5928,7 +5939,7 @@ var ERC820Registry_abi = [{
   "type": "function",
   "signature": "0xb7056765"
 }];
-var ERC820Registry_address = "0x2E217447eb13d3a9b39d50d82B6F116977DA46A9";
+var ERC820Registry_address = "0x6b7A01be9d082cb3d4Ef9D0ed2C215598CaBA1Cb";
 var ERC820Registry_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -6068,11 +6079,14 @@ var Escrow_abi = [{
   "inputs": [{
     "name": "payee",
     "type": "address"
+  }, {
+    "name": "dst_amount",
+    "type": "uint256"
   }],
   "name": "deposit",
   "outputs": [],
-  "payable": true,
-  "stateMutability": "payable",
+  "payable": false,
+  "stateMutability": "nonpayable",
   "type": "function"
 }, {
   "constant": false,
@@ -6081,7 +6095,10 @@ var Escrow_abi = [{
     "type": "address"
   }],
   "name": "withdraw",
-  "outputs": [],
+  "outputs": [{
+    "name": "",
+    "type": "uint256"
+  }],
   "payable": false,
   "stateMutability": "nonpayable",
   "type": "function"
@@ -6255,7 +6272,7 @@ var Eth_price_Oracle_abi = [{
   "type": "function",
   "signature": "0xb7ea88cc"
 }];
-var Eth_price_Oracle_address = "0xdA991aDc216417D92df3D050DdAC89aa64E98D2B";
+var Eth_price_Oracle_address = "0x1b1f755C9dE75afe87f7cED03Ea2AA7D74BD5d44";
 var ExampleClient_abi = [{
   "inputs": [],
   "payable": false,
@@ -6915,7 +6932,7 @@ var Migrations_abi = [{
   "type": "function",
   "signature": "0x0900f010"
 }];
-var Migrations_address = "0xCbC6Fa4B58913f83234490EC34d06d1490666370";
+var Migrations_address = "0xA26c370e4B409E7458a141BAD52865cAf9B43CdA";
 var MinterRole_abi = [{
   "inputs": [],
   "payable": false,
@@ -7114,7 +7131,10 @@ var RefundEscrow_abi = [{
     "type": "address"
   }],
   "name": "withdraw",
-  "outputs": [],
+  "outputs": [{
+    "name": "",
+    "type": "uint256"
+  }],
   "payable": false,
   "stateMutability": "nonpayable",
   "type": "function"
@@ -7223,11 +7243,14 @@ var RefundEscrow_abi = [{
   "inputs": [{
     "name": "refundee",
     "type": "address"
+  }, {
+    "name": "dst_amount",
+    "type": "uint256"
   }],
   "name": "deposit",
   "outputs": [],
-  "payable": true,
-  "stateMutability": "payable",
+  "payable": false,
+  "stateMutability": "nonpayable",
   "type": "function"
 }, {
   "constant": false,
@@ -7246,12 +7269,15 @@ var RefundEscrow_abi = [{
   "stateMutability": "nonpayable",
   "type": "function"
 }, {
-  "constant": false,
+  "constant": true,
   "inputs": [],
   "name": "beneficiaryWithdraw",
-  "outputs": [],
+  "outputs": [{
+    "name": "",
+    "type": "bool"
+  }],
   "payable": false,
-  "stateMutability": "nonpayable",
+  "stateMutability": "view",
   "type": "function"
 }, {
   "constant": true,
@@ -7445,6 +7471,9 @@ var RefundableCrowdsale_abi = [{
   }, {
     "name": "wallet",
     "type": "address"
+  }, {
+    "name": "dst_token_address",
+    "type": "address"
   }],
   "payable": false,
   "stateMutability": "nonpayable",
@@ -7569,6 +7598,24 @@ var RefundableCrowdsale_abi = [{
   }],
   "payable": false,
   "stateMutability": "view",
+  "type": "function"
+}];
+var Refundable_dst_Token_abi = [{
+  "constant": false,
+  "inputs": [{
+    "name": "_to",
+    "type": "address"
+  }, {
+    "name": "_amount",
+    "type": "uint256"
+  }, {
+    "name": "_userData",
+    "type": "bytes"
+  }],
+  "name": "send",
+  "outputs": [],
+  "payable": false,
+  "stateMutability": "nonpayable",
   "type": "function"
 }];
 var Roles_abi = [];
@@ -7942,7 +7989,7 @@ var Token_Creator_abi = [{
   "type": "function",
   "signature": "0xdc0f5107"
 }];
-var Token_Creator_address = "0x48B9195970736EE404f36f29809D00Ef2F553616";
+var Token_Creator_address = "0x3CDCbc8Bc6a67Da8d02fc26C1ac68df1b7321156";
 var Token_creator_iface_abi = [{
   "constant": false,
   "inputs": [{

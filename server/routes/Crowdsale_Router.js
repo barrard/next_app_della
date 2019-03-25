@@ -19,6 +19,12 @@ class Crowdsale_Router {
 
   buildRoutes(next_app) {
 
+    /* get all campaigns */
+    this.crowdsale_router.get(
+      "/get_all_campaigns",
+      Crowdsale_Controller.get_all_campaigns
+    )
+
     /* add_new_update */
     this.crowdsale_router.post(
       "/add_new_update",

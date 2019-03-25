@@ -26,7 +26,9 @@ import {
   // get_eth_balance,
   wallet_created
 } from "../redux/web3_reducers.js";
-import { buy_della_stable_tokens, dst_balance_of } from "../components/contracts/Della_Stable_Token.js";
+
+import {  dst_balance_of } from "../components/contracts/Della_Stable_Token_balance.js";
+import { buy_della_stable_tokens } from "../components/contracts/Della_Stable_Token.js";
 import { retry } from "../components/utils/index.js";
 // import Web3_Client from '../components/web3/Web3_Client.js'
 

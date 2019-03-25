@@ -17,7 +17,7 @@ export const Property_Edit_Box = ({
   // console.log((!photo_count() && !crowdsale.main_crowdsale_img) ? true : false)
 
   function calculated_amount_tokens() {
-    return Math.ceil(crowdsale.dollar_goal / DOLLARS_PER_TOKEN); //TODO hard foded price in USD per token
+    return Math.ceil(crowdsale.goal / DOLLARS_PER_TOKEN); //TODO hard foded price in USD per token
   }
   function calculated_eth_per_token() {
     // console.log({DOLLARS_PER_TOKEN, current_eth_price})

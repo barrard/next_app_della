@@ -112,7 +112,7 @@ function check_price_change(PENNIES) {
 
 var last_pennies = 0;
 var last_transaction_done = true;
-async function update_current_eth_price() {
+async function update_current_eth_price(loops_counter) {
   try {
     const url =
       "https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD";
@@ -122,11 +122,13 @@ async function update_current_eth_price() {
     // logger.log(USD_price)
     const PENNIES = parseFloat(parseFloat(USD_price * 100).toFixed(2));
     // console.log({PENNIES})
-    const price_check = check_price_change(PENNIES);
+    var price_check = check_price_change(PENNIES);
     // logger.log({price_check})
     logger.log({ price_check, last_transaction_done });
-    // if (!price_check || !last_transaction_done) return;
-    if (!last_transaction_done) return;//dev only
+    if(loops_counter%20 == 0 ) {price_check = true
+      last_transaction_done = true }
+    if (!price_check || !last_transaction_done) return;
+    // if (!last_transaction_done) return;//dev only
     logger.log("------------  SETTIG ETH PRICE  -----------------".yellow);
     last_pennies = PENNIES;
     last_transaction_done = false;
@@ -199,7 +201,7 @@ async function start_loop() {
   logger.log(web3.defaultAccount);
   logger.log({ current_balance });
   setInterval(() => {
-    update_current_eth_price();
+    update_current_eth_price(loops_counter);
 
     monitor();
   }, 1000 * 10); //every 10 seconds

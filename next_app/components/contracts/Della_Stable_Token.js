@@ -2,7 +2,7 @@ import { Della_Stable_Token_abi,
   Della_Stable_Token_address } from "../contract_abi.js";
 import { run_transaction } from "./transaction_helper.js";
 import {get_user_balance} from '../../redux/web3_reducers.js'
-// import {set_dst_balance} from '../../redux/web3_reducers.js'
+import { dst_balance_of } from "./Della_Stable_Token_balance.js";
 
 export async function send_dst_tokens({to, amount, props, onReceipt}){
   const web3 = props.web3.web3
@@ -24,29 +24,6 @@ export async function send_dst_tokens({to, amount, props, onReceipt}){
 
 }
 
-//This breaks web3 reducers
-
-// export async function dst_balance_of( dispatch, web3, address) {
-//   console.log({ address})
-//   console.log({ address})
-//   console.log({ address})
-//   console.log({ address})
-//   console.log({ address})
-
-//   const token = _make_token_contract(web3);
-//   try {
-//     console.log(`Get DST balance of ${address}`)
-//     let balance = await token.methods.balanceOf(address).call();
-//     console.log({balance})
-//     dispatch({ 
-//       type: "DST_BALANCE" ,
-//       address, balance
-//     });
-//     return balance
-//   } catch (error) {
-//     return error;
-//   }
-// }
 
 export async function buy_della_stable_tokens(props, eth_val){
   if( eth_val.toString() == 'NaN') return console.log(eth_val)
