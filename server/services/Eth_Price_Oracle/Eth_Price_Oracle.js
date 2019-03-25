@@ -102,7 +102,7 @@ function listen_for_events() {
 }
 
 function check_price_change(PENNIES) {
-  const price_change_limit = 1; //pennies
+  const price_change_limit = 10; //pennies
 
   const diff = last_pennies - PENNIES;
   const abs = Math.abs(diff);
