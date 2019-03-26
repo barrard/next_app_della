@@ -88,6 +88,7 @@ export async function run_transaction({
     })
 
     .on("receipt", async receipt => {
+      console.log('onRecept event')
       dispatch({ type: "WEB3_TRANSACTION_IN_PROGRESS", flag: false });
 
       console.log(receipt);

@@ -26,6 +26,7 @@ export async function send_dst_tokens({to, amount, props, onReceipt}){
 
 
 export async function buy_della_stable_tokens(props, eth_val){
+  console.log({eth_val})
   if( eth_val.toString() == 'NaN') return console.log(eth_val)
   const {web3}=props.web3
   const address = web3.eth.defaultAccount

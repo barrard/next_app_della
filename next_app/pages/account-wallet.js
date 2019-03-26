@@ -109,6 +109,7 @@ class Account_Wallet extends React.Component {
     const { eth_price } = this.props.web3.eth_price_data;
     /* BUY DELLA STABLE TOKENS */
     const eth_val = number_dst_tokens_purchase / eth_price;
+    console.log({eth_val})
     buy_della_stable_tokens(this.props, eth_val);
   }
 
