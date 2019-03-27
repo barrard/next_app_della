@@ -605,6 +605,8 @@ this.check_refund = this.check_refund.bind(this)
   }
 
   render() {
+    const {web3} = this.props.web3
+
     const { campaign_view_data } = this.props;
 
     return (
@@ -1352,6 +1354,7 @@ this.check_refund = this.check_refund.bind(this)
                                     Your Della Stable Token balance{" "}
                                     <strong>
                                       <To_Eth
+                                      web3={web3}
                                         wei={
                                           this.props.web3.selected_account
                                             .dst_balance
@@ -1370,6 +1373,7 @@ this.check_refund = this.check_refund.bind(this)
                                   {/* <p className="form-text text-muted">
                                     ETH/Token{" "}
                                     <To_Eth
+                                     web3={web3}
                                       wei={this.props.campaign_view_data.rate}
                                     />
                                     .
@@ -1559,7 +1563,7 @@ this.check_refund = this.check_refund.bind(this)
                           <div className="row ">
                             <div className="col-sm-12 center-text">
                               <strong>Total Token Supply:</strong>{" "}
-                              <To_Eth wei={this.state.total_token_supply} />
+                              <To_Eth  web3={web3} wei={this.state.total_token_supply} />
                             </div>
                           </div>
                           <div className="row ">
@@ -1578,6 +1582,7 @@ this.check_refund = this.check_refund.bind(this)
                             <div className="col-sm-12 center-text">
                               <strong>Tokens Remaining:</strong>{" "}
                               <To_Eth
+                               web3={web3}
                                 wei={this.state.crowdsale_token_balance}
                               />
                             </div>

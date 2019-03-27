@@ -64,7 +64,7 @@ class Wallet_Details extends React.Component {
   }
   render() {
     // console.log(this.props);
-    const { browser_wallet_unlocked, has_wallet } = this.props;
+    const { browser_wallet_unlocked, has_wallet, web3 } = this.props;
 
     return (
       <>
@@ -94,7 +94,7 @@ class Wallet_Details extends React.Component {
                   {this.state.fetching_balance && `Loading..`}
                   {!this.state.fetching_balance && (
                     <>
-                    <To_Eth wei={this.state.balance}/>{' '} 
+                    <To_Eth web3={web3} wei={this.state.balance}/>{' '} 
                     ETH
                     </>
                   )}

@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
 import Head from "next/head";
-import $ from "jquery";
+// import $ from "jquery";
 
 import {Can_Start_Campaign} from '../components/Admin_Components/Can_Start_Campaign.js'
 import  View_Allowed_Campaign from "../components/Admin_Components/View_Allowed_Campaign.js";
@@ -181,8 +181,8 @@ class Admin extends React.Component {
     let resp = await Della_Contract.methods.set_authorized_investor(
       address, true
     ).send({
-      // from:"0x82BF2A0Cb4939F3BC865a5b47A0863856895c163"//metamask account 2
-      from:"0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6"//ganache account
+      from:"0x82BF2A0Cb4939F3BC865a5b47A0863856895c163"//metamask account 2
+      // from:"0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6"//ganache account
       // from:"0x763D9dD7401266BCEAB676a57935606808083a58"//metamask account
     })
     .on('transactionHash', (transactionHash)=> console.log(transactionHash))
@@ -961,7 +961,7 @@ class Admin extends React.Component {
                   <p>
                     <strong>value:</strong>{" "}
                     
-                    <To_Eth wei={this.state.single_data.value}/>
+                    <To_Eth  wei={this.state.single_data.value}/>
                      Ether.
                   </p>
                   <p>

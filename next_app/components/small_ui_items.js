@@ -3,15 +3,16 @@ import React, { Fragment, Component } from "react";
 import Link from "next/link";
 import Moment from "react-moment";
 import { toastr } from "react-redux-toastr";
-import web3 from "web3";
+import * as Utils from 'web3-utils';
 
-export const To_Eth = ({ wei }) => {
-
+export const To_Eth = ({  wei }) => {
   if (!wei) return "N/A";
   try{
-    let eth = parseFloat(web3.utils.fromWei(wei.toString(), "ether")).toLocaleString('en-US');
+    let eth = parseFloat(Utils.fromWei(wei.toString(), "ether")).toLocaleString('en-US');
     return eth
   }catch(err){
+  
+    console.log(err)
     return "Err"
   }
   // return 10;
@@ -19,6 +20,7 @@ export const To_Eth = ({ wei }) => {
 
 export const To_Number = ({num}) => {
   if(num && typeof num == 'string')num = parseFloat(num)
+  if(num == 0) return 0
   return (
   num ? (num).toLocaleString('en-US') : 'N/A'
 )}

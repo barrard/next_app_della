@@ -5,7 +5,7 @@ const Web3 = require("web3");
 const INFURA_KEY = process.env.INFURA_KEY;
 const BLOCKCHAIN_NETWORK = process.env.BLOCKCHAIN_NETWORK;
 const node_env = process.env.NODE_ENV;
-const production = node_env == "production";
+const production = node_env !== "production";
 logger.log({ production });
 const protocol = production ? "https" : "http";
 const blockchain_host = production

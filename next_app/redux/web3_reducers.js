@@ -1,6 +1,4 @@
-// ------------------------------------
-// Constants
-// ------------------------------------
+
 import Web3 from "web3";
 // import truffleConfig from '../../truffle.js'
 import { retry } from "../components/utils/index.js";
@@ -26,18 +24,8 @@ export const SET_SELECTED_ACCOUNT = "SET_SELECTED_ACCOUNT";
 // Actions
 // ------------------------------------
 
-// export const set_dst_balance = ({address, balance}) => {
-//   console.log('SET set_dst_balance')
-//   console.log('SET set_dst_balance')
-//   console.log('SET set_dst_balance')
-//   console.log('SET set_dst_balance')
-//     dispatch({ 
-//       type: "DST_BALANCE" ,
-//       address, balance
-//     });
-//     // let dst_balance = await dst_balance_of(address)
-//     // console.log({dst_balance})
-// };
+
+
 
 export const REMOVE_ADDRESS_FROM_WALLET = address => {
   return dispatch => {
@@ -125,10 +113,10 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
     console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
     console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
 
-    const web3Location = PRODUCTION
+    const web3Location = !PRODUCTION
       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
       : `${`http://${`192.168.0.12`}`}:${"8545"}`;
-    const ws_web3Location = PRODUCTION
+    const ws_web3Location = !PRODUCTION
       ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/${INFURA_KEY}`
       : `${`ws://${`192.168.0.12`}`}:${"8545"}`;
 
@@ -139,8 +127,9 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
 
     // this.state.web3 = new Web3(Web3.givenProvider || "ws://localhost:8545");
     /* Use Metamask */
-    if (typeof web3 !== "undefined") {
-      console.log("this.state.web3 is enabled");
+    // if (false) {
+      if (typeof web3 !== "undefined") {
+        console.log("this.state.web3 is enabled");
       const web3 = new Web3(Web3.givenProvider);
       console.log(web3);
       console.log(web3.currentProvider);
@@ -182,8 +171,8 @@ export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
             )
           ),
           web3: new Web3(
-            new Web3.providers.WebsocketProvider(
-              `${ws_web3Location}`
+            new Web3.providers.HttpProvider(
+              `${web3Location}`
             )
           ),
 

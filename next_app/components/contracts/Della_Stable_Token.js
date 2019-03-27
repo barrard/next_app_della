@@ -27,9 +27,13 @@ export async function send_dst_tokens({to, amount, props, onReceipt}){
 
 export async function buy_della_stable_tokens(props, eth_val){
   console.log({eth_val})
+  //
+  var eth_val = Math.ceil(parseFloat(eth_val).toFixed(7)*1000000)/1000000
   if( eth_val.toString() == 'NaN') return console.log(eth_val)
   const {web3}=props.web3
   const address = web3.eth.defaultAccount
+  console.log(eth_val)
+  console.log(Math.ceil(parseFloat(eth_val).toFixed(7)*1000000)/1000000)
   const weiValue = web3.utils.toWei(eth_val.toString(), 'ether')
   const Della_Stable_Token = await _make_token_contract(web3)
   console.log({weiValue})

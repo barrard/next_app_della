@@ -163,7 +163,7 @@ export const Wallet_Balance_Details = ({
                       <To_Number num={account_data.balance}/>
                     </td>
                     <td className="center-text">
-                      <To_Eth wei={account_data.dst_balance} />
+                      <To_Eth  web3={web3.web3} wei={account_data.dst_balance} />
                     </td>
                     {/* <td className="center-text">
         
