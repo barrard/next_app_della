@@ -5,9 +5,9 @@ export const Property_Edit_Box = ({
   current_eth_price,
   DOLLARS_PER_TOKEN
 }) => {
-  console.log({
-    crowdsale, current_eth_price, DOLLARS_PER_TOKEN
-  })
+  // console.log({
+  //   crowdsale, current_eth_price, DOLLARS_PER_TOKEN
+  // })
   function photo_count() {
     return crowdsale.photos.length;
   }
@@ -17,7 +17,7 @@ export const Property_Edit_Box = ({
   // console.log((!photo_count() && !crowdsale.main_crowdsale_img) ? true : false)
 
   function calculated_amount_tokens() {
-    return Math.ceil(crowdsale.goal / DOLLARS_PER_TOKEN); //TODO hard foded price in USD per token
+    return Math.ceil(crowdsale.dollar_goal / DOLLARS_PER_TOKEN); //TODO hard foded price in USD per token
   }
   function calculated_eth_per_token() {
     // console.log({DOLLARS_PER_TOKEN, current_eth_price})
@@ -47,9 +47,6 @@ export const Property_Edit_Box = ({
         )}
       {(!photo_count() && !crowdsale.main_crowdsale_img) && (
         <div className="text-center">
-          <span className="">
-            <strong>Upload some images</strong>
-          </span>
 
           <img src="/static/img/house-placeholder.jpg" className="img-fluid" />
         </div>
@@ -97,7 +94,7 @@ export const Property_Edit_Box = ({
           <div className="col text-center my-2">
             <p className="underline-blue mb-1">Goal</p>
             <h6 className="mt-0 mb-0">
-              $<strong> <To_Number num={crowdsale.dollar_goal} /></strong>
+              $<strong><To_Number num={crowdsale.dollar_goal} /></strong>
             </h6>
           </div>
 
@@ -105,22 +102,11 @@ export const Property_Edit_Box = ({
             <p className="underline-blue mb-1">Tokens</p>
             <h6 className="mt-0 mb-0">
               <strong>
-                {parseInt(calculated_amount_tokens()).toLocaleString("en-US")}
+                          <To_Number num={calculated_amount_tokens()} />
               </strong>
             </h6>
           </div>
-          <div className="col text-center my-2">
-            <p className="underline-blue mb-1">$/token</p>
-            <h6 className="mt-0 mb-0">
-              $<strong>{DOLLARS_PER_TOKEN}</strong>
-            </h6>
-          </div>
-          <div className="col text-center my-2">
-            <p className="underline-blue mb-1">USD/ETH</p>
-            <h6 className="mt-0 mb-0">
-              <strong>${current_eth_price}</strong>
-            </h6>
-          </div>
+
         </div>
         {/* <div className="col text-center my-2">
           <p className="underline-blue mb-1">Total ETH</p>

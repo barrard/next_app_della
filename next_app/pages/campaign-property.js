@@ -37,7 +37,7 @@ class Edit_Property extends React.Component {
   static async getInitialProps(app) {
     let { reduxStore } = app;
     let state = reduxStore.getState();
-    console.log(state);
+    // console.log(state);
 
     var { user } = state;
     var { user } = user;
@@ -46,10 +46,10 @@ class Edit_Property extends React.Component {
     /* If we have an ID, we beter have the object in store? */
     if (crowdsale_id) {
       let { crowdsales } = state;
-      console.log(crowdsales);
+      // console.log(crowdsales);
       let { user_crowdsale } = crowdsales;
-      console.log(user_crowdsale);
-      console.log(user_crowdsale);
+      // console.log(user_crowdsale);
+      // console.log(user_crowdsale);
       // if(!Object.keys(user_crowdsale).length){
       //   console.log('Better go get it')
       // }
@@ -145,7 +145,7 @@ class Edit_Property extends React.Component {
     return Math.ceil(
       this.props.user_crowdsale.dollar_goal /
         this.props.locals.DOLLARS_PER_TOKEN
-    ); //TODO hard foded price in USD per token
+    ); 
   }
   calculated_eth_per_token() {
     return (
@@ -822,7 +822,6 @@ class Edit_Property extends React.Component {
           <br />
           <br />
         </div>
-        */}
       </Main_Layout>
     );
   }

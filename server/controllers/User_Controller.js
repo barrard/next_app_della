@@ -8,7 +8,6 @@ const Socket_emitter = () => {
   logger.log("Socet emitter");
 };
 
-
 var mongoose = require("mongoose");
 
 var user_schema = require("../models/user_schema.js");
@@ -30,6 +29,27 @@ module.exports = User;
 //     throw err;
 //   }
 // }
+
+
+module.exports.get_user_comment_data = async (req, res, next) => {
+  try {
+    logger.log(req.params)
+    logger.log(req.params)
+    logger.log(req.params)
+    logger.log(req.params)
+    logger.log(req.params)
+    let{id} = req.params
+    let user_comment_data = await User.findById(id, {
+      firstname:1,
+lastname:1,main_profile_img:1
+    })
+    res.json( user_comment_data )
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+  
+}
 
 module.exports.add_transactionHash_to_account = async (req, res, next) => {
   try {
@@ -224,14 +244,13 @@ module.exports.check_id = user_id => {
   });
 };
 
-module.exports.get_campaign_owner = async (req, res, next)=>{
-  const {campaign_owner_id}=req.params
+module.exports.get_campaign_owner = async (req, res, next) => {
+  const { campaign_owner_id } = req.params;
   let campaign_owner = await User.findById(campaign_owner_id);
-  logger.log("campaign_owner")
+  logger.log("campaign_owner");
 
-  res.json(campaign_owner)
-  
-}
+  res.json(campaign_owner);
+};
 
 module.exports.set_campaign_deployed = async (req, res, next) => {
   const user_id = req.user.id;
@@ -243,19 +262,23 @@ module.exports.set_campaign_deployed = async (req, res, next) => {
     blockNumber
   } = req.body;
   try {
-    logger.log({  campaign_address,
+    logger.log({
+      campaign_address,
       token_address,
       wallet_address,
       transactionHash,
-      blockNumber})
+      blockNumber
+    });
     let user = await User.findById(user_id);
     /* Sanity Check look up to make sure the wallet address matches */
-    let wallet_index = user.wallet_addresses.indexOf(wallet_address.toLowerCase());
+    let wallet_index = user.wallet_addresses.indexOf(
+      wallet_address.toLowerCase()
+    );
     if (wallet_index < 0)
       return res.send({ err: "Sorry, this doesn't belong to you" });
     user.crowdsale_deployed = true;
     let updated_user = await user.save();
-    const {crowdsale_id} = user
+    const { crowdsale_id } = user;
     let blockchain_crowdsale_data = await get_current_state_of_crowdsale_on_blockchain(
       campaign_address
     );
@@ -530,37 +553,69 @@ module.exports.update_user_profile = async (req, res, next) => {
   }
 };
 
-module.exports.add_account_address = async (req, res, next)=>{
+/* Save token address to user who recived the token */
+/* Used to keep track of who owns what token address */
+/* and the balance can be obtained with web3 */
+module.exports.save_token_transfer_data = async receipt_data => {
+  // logger.log(receipt_data)
+  let { returnValues, transactionHash, address } = receipt_data;
+  let { to, from, amount } = returnValues;
+  logger.log({to, from, amount, address, transactionHash})
+  let users = await User.updateMany(
+    {
+      /* Multiple users may have the same wallet? */
+      wallet_addresses: {
+        $in: [to.toLowerCase()]
+      }
+    },
+    {
+      /* Add transaction has */
+      $addToSet: {
+        transactionHashes: transactionHash
+      },
+      /* add token address to lower case */
+      $addToSet: {
+        user_held_token_addresses: address.toLowerCase()
+      }
+    }
+  );
+  logger.log(users)
+};
+
+module.exports.add_account_address = async (req, res, next) => {
   try {
-    const {id} = req.user
-    const {address}=req.body
-    let saved = await User.findOneAndUpdate(id, {$addToSet:{wallet_addresses:address.toLowerCase()}})
-    if(!saved)throw"error saving new wallet address"
-    res.send({ok:'ok'})
-
+    const { _id } = req.user;
+    const { address } = req.body;
+    logger.log(address);
+    let saved = await User.findOneAndUpdate(
+      { _id },
+      { $addToSet: { wallet_addresses: address.toLowerCase() } }
+    );
+    if (!saved) throw "error saving new wallet address";
+    res.send({ ok: "ok" });
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
-    res.send({err})
+    logger.log("err".bgRed);
+    logger.log(err);
+    res.send({ err });
   }
-}
+};
 
-
-
-module.exports.remove_account_address = async (req, res, next)=>{
+module.exports.remove_account_address = async (req, res, next) => {
   try {
-    const {id} = req.user
-    const {address}=req.body
-    let saved = await User.findOneAndUpdate(id, {$pull:{wallet_addresses:address.toLowerCase()}})
-    if(!saved)throw"error saving new wallet address"
-    res.send({ok:'ok'})
-
+    const { _id } = req.user;
+    const { address } = req.body;
+    let saved = await User.findOneAndUpdate(
+      { _id },
+      { $pull: { wallet_addresses: address.toLowerCase() } }
+    );
+    if (!saved) throw "error saving new wallet address";
+    res.send({ ok: "ok" });
   } catch (err) {
-    logger.log('err'.bgRed)
-    logger.log(err)
-    res.send({err})
+    logger.log("err".bgRed);
+    logger.log(err);
+    res.send({ err });
   }
-}
+};
 
 module.exports.get_user_by_address = async user_address => {
   try {

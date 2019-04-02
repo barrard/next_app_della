@@ -20,7 +20,6 @@ const Crowdsale_schema = mongoose.Schema({
   // title:{type:String,default:''},
   token_address: { type: String, default: '0x0000000000000000000000000000' },                                //2
   owner: { type: String, default: '0x0000000000000000000000000000' },                                //3
-  goal: { type: String, default: '500000' },
   wallet: { type: String, default: '0x0000000000000000000000000000' },                               //5
   TOTAL_RATE: { type: String, default: '100000000000000000' },                                 //6
   stable_tokens_raised: { type: String, default: '0' },                            //7
@@ -29,7 +28,7 @@ const Crowdsale_schema = mongoose.Schema({
   openingTime: Number,                          //10  
   closingTime: Number,                          //11
   name: { type: String, default: 'Name: QAltFi' },                                 //12
-  goal_reached: Boolean,                        //13
+  goalReached:{ type: Boolean, default: false },                        //13
   is_canceled: { type: Boolean, default: false },                          //14
   hasClosed: { type: Boolean, default: false },                            //15    
   finalized: { type: Boolean, default: false },                          //16
@@ -60,7 +59,12 @@ const Crowdsale_schema = mongoose.Schema({
   written_story: { type: String, default: 'I written story ethos logos' },
   user_likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User", require: false }],
 
-  comments: [{type:mongoose.Schema.Types.ObjectId, ref:"Comment", require: false }],
+  comments: [ {
+    text: { type: String, require: true },
+    author_id: { type: mongoose.Schema.Types.ObjectId, ref:"User", require: true },
+    crowdsale_id: { type: mongoose.Schema.Types.ObjectId, ref:"Crowdsale", require: true },
+    date: { type: Date, default: Date.now },
+  } ] ,
   updates: [{type:mongoose.Schema.Types.ObjectId, ref:"Update", require: false }],
   events: { type: [String], default: [] },
   token_holders: [{

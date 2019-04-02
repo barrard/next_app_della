@@ -45,8 +45,8 @@ class Login extends React.Component {
     async handle_login(data) {
       //TODO start some spinner?
       try {
-        console.log(this.props)
-        console.log(this.state)
+        // console.log(this.props)
+        // console.log(this.state)
         const _csrf = this.props.csrf
         console.log({_csrf})
   
@@ -109,7 +109,7 @@ class Login extends React.Component {
   
 
   render() {
-    console.log(this.props)
+    // console.log(this.props)
     return (
       <Landing_Page_Layout className="container">
         <br />

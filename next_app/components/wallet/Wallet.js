@@ -91,10 +91,12 @@ class Wallet extends React.Component {
   async add_to_user_model(address){
     if(this.props.user &&
       this.props.user.wallet_addresses.indexOf(address.toLowerCase()<0)){
+        console.log("ADDING ADDRESS TO ACCOUINT")
       /* add this address to the server */
       let _csrf = this.props.csrf
       let resp = await $.post('/user/add_account_address', {_csrf,address})
       if(!resp.ok)toastr.error(`Couldnt add ${address}`)
+      console.log(resp)
     }
     
 
@@ -191,7 +193,7 @@ class Wallet extends React.Component {
 
   render() {
     console.log('WA::ETT')
-    console.log(this.props)
+    // console.log(this.props)
     return <>
           <Unlock_Browsar_Wallet_Modal
             unlock_wallet={this.unlock_wallet}

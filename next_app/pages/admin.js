@@ -38,7 +38,10 @@ class Admin extends React.Component {
       balance: 100, //if not already present....
       transaction_processing: false,
       verifying_wallet_password: false,
-      incorrect_wallet_password: false
+      incorrect_wallet_password: false,
+      // ADMIN_ACCOUNT_ADDRESS:"0x82BF2A0Cb4939F3BC865a5b47A0863856895c163"//metamask account 2
+      ADMIN_ACCOUNT_ADDRESS:"0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6"//ganache account
+      // ADMIN_ACCOUNT_ADDRESS:"0x763D9dD7401266BCEAB676a57935606808083a58"//metamask account
     };
     this.send_allow_campaign_data =this.send_allow_campaign_data.bind(this)
     this.handle_state_input = this.handle_state_input.bind(this)
@@ -129,9 +132,7 @@ class Admin extends React.Component {
     let resp = await Della_Contract.methods.set_can_start_campaign(
       address_to_allow, allowed_campaign_goal
     ).send({
-      from:"0x82BF2A0Cb4939F3BC865a5b47A0863856895c163"//metamask account 2
-      // from:"0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6"//ganache account
-      // from:"0x763D9dD7401266BCEAB676a57935606808083a58"//metamask account
+      from:this.state.ADMIN_ACCOUNT_ADDRESS
     })
     .on('transactionHash', (transactionHash)=> console.log(transactionHash))
     // .on('confirmation', function(confNumber, receipt){ 
@@ -181,9 +182,8 @@ class Admin extends React.Component {
     let resp = await Della_Contract.methods.set_authorized_investor(
       address, true
     ).send({
-      from:"0x82BF2A0Cb4939F3BC865a5b47A0863856895c163"//metamask account 2
-      // from:"0x8acb9cfc0a1884d4cfe58d738a4479d693b87be6"//ganache account
-      // from:"0x763D9dD7401266BCEAB676a57935606808083a58"//metamask account
+      from:this.state.ADMIN_ACCOUNT_ADDRESS
+
     })
     .on('transactionHash', (transactionHash)=> console.log(transactionHash))
     // .on('confirmation', function(confNumber, receipt){ 

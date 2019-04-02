@@ -14,7 +14,7 @@ import {
   make_tokenized_campaign
 } from "../components/contracts/Della.js";
 import { retry } from "../components/utils/index.js";
-import {Block_Spinner} from '../components/transitions/spinners.js'
+import { Block_Spinner } from "../components/transitions/spinners.js";
 import { UPDATE_USER_PROFILE } from "../redux/store.js";
 import Two_Factor_auth from "../components/modals/Two_Factor_auth.js";
 import Transaction_Popup from "../components/forms/Transaction_Popup.js";
@@ -285,29 +285,27 @@ class Campaign_Finish extends React.Component {
     // this.transaction_sent = true;
     var btn = e.target;
     // $(btn).prop("disabled", true);
-    console.log(this.props);
+    // console.log(this.props);
     console.log(this.props.user_crowdsale);
     const { web3 } = this.props.web3;
     const address = web3.eth.defaultAccount;
     const goal = this.props.user_crowdsale.dollar_goal.toString();
     const _csrf = this.props.csrf;
     console.log({ goal, address, web3 });
-    make_tokenized_campaign(this.props, (resp)=>{
-      const{error, transactionHash, receipt} = resp
+    make_tokenized_campaign(this.props, resp => {
+      const { error, transactionHash, receipt } = resp;
       this.setState({ campaign_is_being_deployed: true });
-      if(error){
-        if(error.message)toastr.error(error.message)
+      if (error) {
+        if (error.message) toastr.error(error.message);
         this.setState({ campaign_is_being_deployed: false });
-      }else if(transactionHash){
-        console.log((transactionHash))
-        toastr.info(`Transaction hash ${transactionHash}`)
-      }else if(receipt){
-        console.log(receipt)
-        toastr.info(`receipt received for ${transactionHash}`)
+      } else if (transactionHash) {
+        console.log(transactionHash);
+        toastr.info(`Transaction hash ${transactionHash}`);
+      } else if (receipt) {
+        console.log(receipt);
+        toastr.info(`receipt received for ${transactionHash}`);
       }
     });
-
-
 
     // const { transactionHash, receipt, error } = campaign_deployed;
     // if(error)toastr.error('And error occured please try again later')
@@ -498,6 +496,15 @@ class Campaign_Finish extends React.Component {
               <div className="col-sm-12 center-text">
                 <h2>Deploy Campaign</h2>
               </div>
+              <div class="col ">
+                <div class="row justify-content-center align-items-center">
+                  <p>
+                  Deploy your campaign to the BlockChan 
+                  Deploy your campaign to the BlockChan 
+                  Deploy your campaign to the BlockChan 
+                  </p>
+                </div>
+              </div>
             </div>
             <div className="row">
               <div className="col-sm-12">
@@ -633,7 +640,10 @@ class Campaign_Finish extends React.Component {
               </h6>
             </div>
 
-            <Fade_Left show={!this.state.campaign_is_being_deployed} key={`campaign_is_not_being_deployed`}>
+            <Fade_Left
+              show={!this.state.campaign_is_being_deployed}
+              key={`campaign_is_not_being_deployed`}
+            >
               <div className="row">
                 <div className="col-sm-12">
                   {/* <transition name="slide-fade"> */}
@@ -740,18 +750,22 @@ class Campaign_Finish extends React.Component {
             </Fade_Left>
             {/* campaign_is_being_deployed */}
 
-            <Fade_Left show={this.state.campaign_is_being_deployed} key={`campaign_is_being_deployed`}>
+            <Fade_Left
+              show={this.state.campaign_is_being_deployed}
+              key={`campaign_is_being_deployed`}
+            >
               <div class="row justify-content-center align-items-center">
                 <div className="alert alert-success center-text">
                   Campaign is being deployed
                 </div>
                 <Block_Spinner />
-
               </div>
             </Fade_Left>
 
+            <div class='row justify-content-center align-items-center'>
             <div className="col-sm-12">
               <Campaign_Builder_Breadcrumbs pathname={pathname} />
+            </div>
             </div>
           </div>
 

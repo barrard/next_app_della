@@ -17,6 +17,10 @@ class User_Router {
   }
 
   buildRoutes() {
+    this.user_router.get(
+      '/get_user_comment_data/:id',
+      User_Controller.get_user_comment_data
+    )
     /* Get campaing owner data */
     this.user_router.get(
       '/get_campaign_owner/:campaign_owner_id',

@@ -53,9 +53,9 @@ export async function check_depositsOf({campaign_address, props}){
   console.log({refund_Address})
   const escrow = await _make_escrow_contract(web3, refund_Address)
   const refund_balance = await escrow.methods.depositsOf(user_Address).call()
-  console.log(refund_balance)
-  console.log(refund_balance)
-  console.log(refund_balance)
+  // console.log(refund_balance)
+  // console.log(refund_balance)
+  // console.log(refund_balance)
 
 
 }
@@ -170,7 +170,7 @@ export async function get_current_state_of_campaign_on_blockchain(web3, crowdsal
     data_array.map(async property => {
       console.log(`looping for this ${property}`);
       let data = await get_property(della_campaign, property);
-      console.log(data);
+      // console.log(data);
 
       // console.log(`WHOGOT THAT D ${data}`.bgYellow);
       switch (property) {

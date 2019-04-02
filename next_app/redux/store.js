@@ -88,7 +88,7 @@ const crowdsale_reducer = (state = {}, action) => {
     //   }
     case "SET_CAMPAIGN_VIEW_DATA_PROPERTY":{
       const {property, value} = action
-      console.log({property, value})
+      // console.log({property, value})
       return{
      
         ...state, campaign_view_data:{
@@ -125,7 +125,7 @@ const crowdsale_reducer = (state = {}, action) => {
         }
       };
       case "SET_CROWDSALE_PHOTOS":
-      console.log(action.photos_array)
+      // console.log(action.photos_array)
         return{
           ...state, 
           user_crowdsale:{
@@ -139,8 +139,8 @@ const crowdsale_reducer = (state = {}, action) => {
       
     case "SET_USER_CROWDSALE":
       console.log("SET_USER_CROWDSALE");
-      console.log(action.user_crowdsale);
-      console.log(state);
+      // console.log(action.user_crowdsale);
+      // console.log(state);
       return { ...state, user_crowdsale: {...action.user_crowdsale} };
     default:
       return state;
@@ -282,7 +282,7 @@ export const UPDATE_TWO_FACTOR_AUTH = ({ key, value }) => dispatch => {
   return dispatch({ type, key, value });
 };
 export const SET_USER_CROWDSALE = user_crowdsale => dispatch => {
-  console.log(user_crowdsale)
+  // console.log(user_crowdsale)
   const type = "SET_USER_CROWDSALE";
   return dispatch({ type, user_crowdsale });
 };

@@ -15,17 +15,19 @@ import Like_Btn from "../components/user/Like_Btn.js";
 import moment from "moment";
 import Main_Layout from "../layouts/Main_Layout.js";
 import { retry } from "../components/utils/index.js";
+import { Profile_Img } from "../components/user/Profile_Img.js";
 import {
   Formatted_Date_Time,
   To_Eth,
   To_Number
 } from "../components/small_ui_items.js";
 import { set_campaign_view_data } from "../redux/store.js";
+import Campaign_Comment from '../components/Campaign_View_Components/Campaign_Comment.js'
 
 class Campaign extends React.Component {
   constructor(props) {
     super(props);
-    console.log(props);
+    // console.log(props);
     this.state = {
       token_details_fetching: false,
       refund_value: null,
@@ -50,7 +52,8 @@ class Campaign extends React.Component {
       campaign_events: [],
       campaign_socket_room: {}
     };
-this.check_refund = this.check_refund.bind(this)
+    this.submit_comment = this.submit_comment.bind(this);
+    this.check_refund = this.check_refund.bind(this);
     this.get_token_details = this.get_token_details.bind(this);
     this.buy_tokens = this.buy_tokens.bind(this);
     // this.get_token_details = this.get_token_details.bind(this)
@@ -71,7 +74,7 @@ this.check_refund = this.check_refund.bind(this)
     console.log("campaign_owner_data");
     const campaign_owner = await campaign_owner_data.json();
 
-    console.log({ campaign_view_data, campaign_owner });
+    // console.log({ campaign_view_data, campaign_owner });
 
     return { campaign_view_data, campaign_owner };
   }
@@ -79,10 +82,10 @@ this.check_refund = this.check_refund.bind(this)
     console.log("UNMOUNTING CAMPAING VIEW!!!!!");
     if (this.state.Tokens_received_For_Tokens_subscription) {
       console.log("UNsubscribing from tokens for tokens event");
-      console.log(this.state.Tokens_received_For_Tokens_subscription);
-      console.log(
-        this.state.Tokens_received_For_Tokens_subscription.unsubscribe()
-      );
+      // console.log(this.state.Tokens_received_For_Tokens_subscription);
+      // console.log(
+      //   this.state.Tokens_received_For_Tokens_subscription.unsubscribe()
+      // );
       this.state.Tokens_received_For_Tokens_subscription.unsubscribe(
         (err, success) => console.log({ err, success })
       );
@@ -308,11 +311,12 @@ this.check_refund = this.check_refund.bind(this)
 
   check_refund() {
     this.setState({
-      token_details_fetching : true});
+      token_details_fetching: true
+    });
     console.log("depositsOf");
     const { props } = this;
-    const campaign_address = this.props.campaign_view_data.deployed_address
-    check_depositsOf({campaign_address, props });
+    const campaign_address = this.props.campaign_view_data.deployed_address;
+    check_depositsOf({ campaign_address, props });
     // $.get(`/check_refund_balance/${this.props.campaign_view_data.vault}`).then(
     //   balance => {
     //     this.token_details_fetching = false;
@@ -339,7 +343,25 @@ this.check_refund = this.check_refund.bind(this)
         toastr.warning("One transaction at a time");
         return;
       }
-
+      if (
+        parseInt(this.state.number_tokens_to_purchase) >
+        parseInt(this.state.crowdsale_token_balance)
+      )
+        return toastr.error(
+          `You can't buy ${
+            this.state.number_tokens_to_purchase
+          } tokens when tere are only ${
+            this.state.crowdsale_token_balance
+          } are remaining`
+        );
+      console.log(
+        this.state.number_tokens_to_purchase,
+        this.state.crowdsale_token_balance
+      );
+      console.log(
+        parseInt(this.state.number_tokens_to_purchase) >
+          parseInt(this.state.crowdsale_token_balance)
+      );
       const btn = e.target;
 
       $(btn).prop("disabled", true);
@@ -441,17 +463,7 @@ this.check_refund = this.check_refund.bind(this)
     //   }
     // }
   }
-  get_time_since(time) {
-    console.log(time);
-    const d = moment.duration(moment().diff(new moment(time)))._data;
-    var timestamp = "";
-    if (d.days) timestamp += `${d.days} days `;
-    if (d.hours) timestamp += `${d.hours} hours `;
-    if (d.minutes) timestamp += `${d.minutes} minutes `;
-    if (d.seconds) timestamp += `${d.seconds} seconds `;
-    timestamp += "ago";
-    return timestamp;
-  }
+
   focus_comment_textarea() {
     const comments_tab = $('[href="#comments"]');
     comments_tab.click();
@@ -459,43 +471,41 @@ this.check_refund = this.check_refund.bind(this)
     textarea.focus();
   }
 
-  submit_comment() {
-    if (this.new_comment.length < 2) return;
-    let text = this.new_comment;
+  async submit_comment() {
+    if (this.state.new_comment.length < 2) return;
+    let _csrf = this.props.csrf;
+    let text = this.state.new_comment;
     let author_id = this.props.user._id;
     let user_img = this.props.user.main_profile_img;
     let author_name = `${this.props.user.firstname} ${
       this.props.user.lastname
     }`;
     let crowdsale_id = this.props.campaign_view_data._id;
-    $.post(
-      "/create_comment",
-      {
-        _csrf,
+    let resp = await $.post("/crowdsale/create_comment", {
+      _csrf,
+      text,
+      author_id,
+      crowdsale_id
+    });
+
+    try {
+      console.log(resp);
+      this.props.campaign_view_data.comments.push({
         text,
-        author_id,
-        crowdsale_id
-      },
-      resp => {
-        if (resp.err) {
-          console.log(resp.err);
-          new Toast("An error occured....", Toast.TYPE_ERROR, 3000);
-        } else {
-          console.log(resp);
-          this.props.campaign_view_data.comments.push({
-            text,
-            date: new Date(),
-            author_id: {
-              main_profile_img: this.props.user.main_profile_img,
-              firstname: this.props.user.firstname,
-              lastname: this.props.user.lastname
-            }
-          });
-          this.new_comment = "";
-          new Toast("Comment Submited!", Toast.TYPE_DONE, 3000);
+        date: new Date(),
+        author_id: {
+          main_profile_img: this.props.user.main_profile_img,
+          firstname: this.props.user.firstname,
+          lastname: this.props.user.lastname
         }
-      }
-    );
+      });
+      this.setState({ new_comment: "" });
+      toastr.info("Comment Submited!");
+    } catch (err) {
+      logger.log("err".bgRed);
+      logger.log(err);
+      toastr.error("An error occured....");
+    }
   }
 
   async get_token_details() {
@@ -510,6 +520,7 @@ this.check_refund = this.check_refund.bind(this)
       token_details_fetching: true
     });
     console.log({ web3, token_address, campaign_address, user_address });
+    console.log(this.props);
 
     let token_details = await get_token_details_data({
       web3,
@@ -529,7 +540,10 @@ this.check_refund = this.check_refund.bind(this)
       var data = token_details;
       this.setState({
         total_token_supply: data.total_supply,
-        crowdsale_token_balance: data.crowdsale_balance
+        crowdsale_token_balance: web3.utils.fromWei(
+          data.crowdsale_balance.toString(),
+          "ether"
+        )
       });
 
       if (data.user_balance || data.user_balance == "0") {
@@ -605,7 +619,7 @@ this.check_refund = this.check_refund.bind(this)
   }
 
   render() {
-    const {web3} = this.props.web3
+    const { web3 } = this.props.web3;
 
     const { campaign_view_data } = this.props;
 
@@ -656,13 +670,14 @@ this.check_refund = this.check_refund.bind(this)
                       <br />
                       <p className="mb-1">
                         <To_Number
-                                num={
-                                  (this.props.crowdsales.campaign_view_data
-                                    .stable_tokens_raised/
-                                    this.props.crowdsales.campaign_view_data
-                                    .goal)*100
-                                }
-                              />%{" "}
+                          num={
+                            (this.props.crowdsales.campaign_view_data
+                              .stable_tokens_raised /
+                              this.props.crowdsales.campaign_view_data.goal) *
+                            100
+                          }
+                        />
+                        %{" "}
                         {this.props.campaign_view_data.is_deployed
                           ? "Raised"
                           : "funded"}
@@ -673,9 +688,9 @@ this.check_refund = this.check_refund.bind(this)
                           role="progressbar"
                           style={{
                             width: `${(this.props.crowdsales.campaign_view_data
-                              .stable_tokens_raised/
-                              this.props.crowdsales.campaign_view_data
-                              .goal)*100}%`
+                              .stable_tokens_raised /
+                              this.props.crowdsales.campaign_view_data.goal) *
+                              100}%`
                           }}
                           aria-valuenow={`${this.calculated_percent_funded()}`}
                           aria-valuemin="0"
@@ -702,39 +717,11 @@ this.check_refund = this.check_refund.bind(this)
                         {!this.props.campaign_view_data.is_deployed && (
                           <div className="col-sm-6">
                             <p className="mb-1 text-muted">Downpayment</p>
-                            <h3>${this.downpayment}</h3>
-                            {this.props.user && (
-                              <div>
-                                {this.props.user.liked_crowdsales.indexOf(
-                                  "<%= this.props.campaign_view_data._id%>"
-                                ) == -1 && (
-                                  <span
-                                    onClick={() =>
-                                      this.like(
-                                        this.props.campaign_view_data._id
-                                      )
-                                    }
-                                    className="badge badge-pill badge-primary"
-                                  >
-                                    <i className="fa fa-thumbs-up" />
-                                  </span>
-                                )}
-
-                                {this.props.user.liked_crowdsales.indexOf(
-                                  "<%= this.props.campaign_view_data._id%>"
-                                ) !== -1 && (
-                                  <span
-                                    className="badge badge-pill badge-info"
-                                    style={{
-                                      marginLeft: "5px",
-                                      marginTop: "5px"
-                                    }}
-                                  >
-                                    Liked
-                                  </span>
-                                )}
-                              </div>
-                            )}
+                            <h3>
+                              <To_Number
+                                num={this.props.campaign_view_data.downpayment}
+                              />
+                            </h3>
                           </div>
                         )}
                         <div className="col-sm-6 text-right">
@@ -1132,64 +1119,12 @@ this.check_refund = this.check_refund.bind(this)
                           <ul className="comment-section mt-0">
                             {/* <!-- check if comment author == this.props.campaign_view_data.user_id --> */}
                             {this.props.campaign_view_data.comments.map(
-                              comment => (
-                                <li
-                                  className="comment row"
-                                  className={
-                                    comment.author_id ==
-                                    this.props.campaign_view_data.user_id
-                                      ? "author-comment"
-                                      : "user-comment"
-                                  }
-                                >
-                                  <div className="col-sm-7">
-                                    <p>{comment.text}</p>
-                                  </div>
-
-                                  <div className="col-sm-5">
-                                    <div className="row">
-                                      <div className="col-sm-5">
-                                        <a className="avatar" href="#">
-                                          {comment.author_id.main_profile_img !=
-                                            "" && (
-                                            <img
-                                              src={`/user_profile_imgs/${
-                                                comment.author_id
-                                                  .main_profile_img
-                                              }`}
-                                              width="35"
-                                              alt="Profile Avatar"
-                                              title={`${
-                                                comment.author_id.firstname
-                                              } ${comment.author_id.lastname}`}
-                                            />
-                                          )}
-                                          {!comment.author_id
-                                            .main_profile_img != "" && (
-                                            <img
-                                              src="/static/img/profile-placeholder.jpg"
-                                              width="55"
-                                              alt="profile-placeholder"
-                                              title="profile-placeholder"
-                                            />
-                                          )}
-                                        </a>
-                                      </div>
-                                      <div className="col-sm-7">
-                                        <div className="info">
-                                          <a href="#">{`${
-                                            comment.author_id.firstname
-                                          } ${comment.author_id.lastname}`}</a>
-                                          <span>
-                                            {this.get_time_since(
-                                              new Date(comment.date).getTime()
-                                            )}
-                                          </span>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </li>
+                              (comment, key) => (
+                                <Campaign_Comment 
+                                key={key}
+                                comment={comment}
+                                campaign_owner_id_data={campaign_view_data.user_id}
+                                />
                               )
                             )}
                             {/* <!-- end v-for comment loop --> */}
@@ -1203,35 +1138,20 @@ this.check_refund = this.check_refund.bind(this)
                                   <textarea
                                     id="comment_textarea"
                                     placeholder="Write your comment here"
-                                    v-model="new_comment"
+                                    value={this.state.new_comment}
+                                    onChange={event =>
+                                      this.handle_state_input(
+                                        "new_comment",
+                                        event.target.value
+                                      )
+                                    }
                                   />
 
                                   <div>
-                                    {this.props.user.main_profile_img && (
-                                      <img
-                                        src={`/user_profile_imgs/${
-                                          user.main_profile_img
-                                        }`}
-                                        width="35"
-                                        alt={
-                                          this.props.user.firstname +
-                                          " " +
-                                          this.props.user.lastname
-                                        }
-                                        title={
-                                          this.props.user.firstname +
-                                          " " +
-                                          this.props.user.lastname
-                                        }
-                                      />
-                                    )}
-                                    {!this.props.user.main_profile_img && (
-                                      <img
-                                        width="35"
-                                        alt="new user"
-                                        title="new user"
-                                      />
-                                    )}
+                                    <Profile_Img
+                                      width="35"
+                                      user={this.props.user}
+                                    />
                                     <button
                                       onClick={this.submit_comment}
                                       className="btn btn-primary"
@@ -1322,55 +1242,102 @@ this.check_refund = this.check_refund.bind(this)
                         </div>
                       </div>
 
-                      {!this.props.campaign_view_data.goal_reached &&
+                      {!this.props.campaign_view_data.goalReached &&
                         this.props.user &&
                         !this.props.campaign_view_data.hasClosed && (
                           <div className="row ">
                             <div className="col-sm-12">
-                              <div className="form-group">
-                                <label htmlFor="number_tokens_to_purchase_input">
-                                  # Tokens
-                                </label>{" "}
-                                <To_Number
-                                  num={parseInt(
-                                    this.state.number_tokens_to_purchase
-                                  )}
-                                />
-                                <div>
-                                  <input
-                                    id="number_tokens_to_purchase_input"
-                                    className="form-control"
-                                    type="number"
-                                    onChange={event =>
-                                      this.handle_state_input(
-                                        "number_tokens_to_purchase",
-                                        event.target.value
-                                      )
+                              <p className="form-text text-muted">
+                                Your Della Stable Token balance{" "}
+                                <strong>
+                                  <To_Eth
+                                    web3={web3}
+                                    wei={
+                                      this.props.web3.selected_account
+                                        .dst_balance
                                     }
-                                    value={this.state.number_tokens_to_purchase}
-                                    placeholder="# of tokens"
                                   />
-                                  <p className="form-text text-muted">
-                                    Your Della Stable Token balance{" "}
-                                    <strong>
-                                      <To_Eth
-                                      web3={web3}
-                                        wei={
-                                          this.props.web3.selected_account
-                                            .dst_balance
-                                        }
-                                      />
-                                    </strong>
-                                    .
-                                  </p>
-                                  <p className="form-text text-muted">
-                                    Token Rate:{" "}
-                                    <strong>
-                                      {this.props.campaign_view_data.TOTAL_RATE}
-                                    </strong>{" "}
-                                    Della Stable Tokens
-                                  </p>
-                                  {/* <p className="form-text text-muted">
+                                </strong>
+                                .
+                              </p>
+                              <div className="form-group">
+                                <p className="form-text text-muted alert-success">
+                                  Each token costs:{" "}
+                                  <strong>
+                                    {this.props.campaign_view_data.TOTAL_RATE}
+                                  </strong>{" "}
+                                  Della Stable Tokens
+                                </p>
+                                <label
+                                  className="alert alert-primary"
+                                  htmlFor="number_tokens_to_purchase_input"
+                                >
+                                  <h4>
+                                    Please enter the amount of tokens you's like
+                                    to buy.
+                                  </h4>
+                                </label>{" "}
+                                <input
+                                  id="number_tokens_to_purchase_input"
+                                  className="form-control"
+                                  type="number"
+                                  onChange={event =>
+                                    this.handle_state_input(
+                                      "number_tokens_to_purchase",
+                                      event.target.value
+                                    )
+                                  }
+                                  value={this.state.number_tokens_to_purchase}
+                                  placeholder="# of tokens"
+                                />
+                                <p className="form-text text-muted">
+                                  Total Della Stable Tokens{" "}
+                                  <strong
+                                    className={
+                                      this.state.number_tokens_to_purchase <=
+                                      parseInt(
+                                        this.state.crowdsale_token_balance
+                                      )
+                                        ? "is_valid"
+                                        : "is_invalid"
+                                    }
+                                  >
+                                    <To_Number
+                                      num={parseInt(
+                                        this.state.number_tokens_to_purchase
+                                      )}
+                                    />
+                                  </strong>{" "}
+                                  X{" "}
+                                  <strong>
+                                    {this.props.campaign_view_data.TOTAL_RATE}
+                                  </strong>{" "}
+                                  ={" "}
+                                  <strong
+                                    className={
+                                      web3.utils.fromWei(
+                                        this.props.web3.selected_account
+                                          .dst_balance
+                                          ? this.props.web3.selected_account.dst_balance.toString()
+                                          : "0",
+                                        "ether"
+                                      ) >
+                                      this.props.campaign_view_data.TOTAL_RATE *
+                                        this.state.number_tokens_to_purchase
+                                        ? "is_valid"
+                                        : "is_invalid"
+                                    }
+                                  >
+                                    <To_Number
+                                      num={
+                                        this.props.campaign_view_data
+                                          .TOTAL_RATE *
+                                        this.state.number_tokens_to_purchase
+                                      }
+                                    />
+                                  </strong>
+                                </p>
+                                {/* <p className="form-text text-muted">
                                     ETH/Token{" "}
                                     <To_Eth
                                      web3={web3}
@@ -1378,36 +1345,6 @@ this.check_refund = this.check_refund.bind(this)
                                     />
                                     .
                                   </p> */}
-                                  <p className="form-text text-muted">
-                                    Total Della Stable Tokens{" "}
-                                    <strong
-                                      className={
-                                        this.state.number_tokens_to_purchase &&
-                                        web3.utils.fromWei(
-                                          this.props.web3.selected_account
-                                            .dst_balance
-                                            ? this.props.web3.selected_account.dst_balance.toString()
-                                            : "0",
-                                          "ether"
-                                        ) >
-                                          this.props.campaign_view_data
-                                            .TOTAL_RATE *
-                                            this.state.number_tokens_to_purchase
-                                          ? "is_valid"
-                                          : "is_invalid"
-                                      }
-                                    >
-                                      <To_Number
-                                        num={
-                                          this.props.campaign_view_data
-                                            .TOTAL_RATE *
-                                          this.state.number_tokens_to_purchase
-                                        }
-                                      />
-                                    </strong>
-                                    .
-                                  </p>
-                                </div>
                               </div>
                               <div className="col-sm-12 center-text">
                                 <button
@@ -1423,7 +1360,7 @@ this.check_refund = this.check_refund.bind(this)
                         )}
 
                       {this.props.campaign_view_data.is_deployed &&
-                        !this.props.campaign_view_data.goal_reached &&
+                        !this.props.campaign_view_data.goalReached &&
                         this.props.campaign_view_data.hasClosed && (
                           <div className="row">
                             <div className="col-sm-12 center-text">
@@ -1495,12 +1432,14 @@ this.check_refund = this.check_refund.bind(this)
                           </div>
                         )}
 
-                      {this.props.campaign_view_data.goal_reached && (
+                      {this.props.campaign_view_data.goalReached && (
                         <div className="row">
-                          <div className="col-sm-12 center-text">
-                            <strong>
-                              This Campaign's goal has been reached!
-                            </strong>
+                          <div className="col-sm-12 center-text alert alert-della della-shadow">
+                            <h5>
+                              <strong>
+                                This Campaign's goal has been reached!
+                              </strong>
+                            </h5>
                           </div>
                         </div>
                       )}
@@ -1563,7 +1502,10 @@ this.check_refund = this.check_refund.bind(this)
                           <div className="row ">
                             <div className="col-sm-12 center-text">
                               <strong>Total Token Supply:</strong>{" "}
-                              <To_Eth  web3={web3} wei={this.state.total_token_supply} />
+                              <To_Eth
+                                web3={web3}
+                                wei={this.state.total_token_supply}
+                              />
                             </div>
                           </div>
                           <div className="row ">
@@ -1581,27 +1523,22 @@ this.check_refund = this.check_refund.bind(this)
                           <div className="row ">
                             <div className="col-sm-12 center-text">
                               <strong>Tokens Remaining:</strong>{" "}
-                              <To_Eth
-                               web3={web3}
-                                wei={this.state.crowdsale_token_balance}
-                              />
+                              {this.state.crowdsale_token_balance}
                             </div>
                           </div>
                           <div className="row ">
                             <div className="col-sm-12 center-text">
                               <strong>Tokens Sold:</strong>{" "}
-                              <To_Number
-                                num={
-                                  web3.utils.fromWei(
-                                    this.state.total_token_supply.toString(),
-                                    "ether"
-                                  ) -
-                                  web3.utils.fromWei(
-                                    this.state.crowdsale_token_balance.toString(),
-                                    "ether"
-                                  )
-                                }
-                              />
+                              {web3 /* May only be a dev bug, but this need to be defined before we can do any more */ && (
+                                <To_Number
+                                  num={
+                                    web3.utils.fromWei(
+                                      this.state.total_token_supply.toString(),
+                                      "ether"
+                                    ) - this.state.crowdsale_token_balance
+                                  }
+                                />
+                              )}
                             </div>
                           </div>
                         </div>

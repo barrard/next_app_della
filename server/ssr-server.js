@@ -25,6 +25,8 @@ const handle = next_app.getRequestHandler();
 
 const get_routes = require("./routes");
 const routes = get_routes();
+require('./services/Blockchain_Data.js')
+require('./services/web3_service.js')
 
 /* ORACLE here? */
 // const oracle = require('./services/Eth_Price_Oracle/Eth_Price_Oracle.js')

@@ -5,7 +5,7 @@ import {toastr} from 'react-redux-toastr'
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
-import Profile_Img from "../components/user/Profile_Img.js";
+import {Profile_Img} from "../components/user/Profile_Img.js";
 import {SET_FIRST_NAME, SET_PROFILE_IMGS} from '../redux/store.js'
 
 
@@ -104,8 +104,9 @@ if(typeof google !== 'undefined'){//make sure google is loaded
     console.log("Account profiles");
     const all_inputs = document.querySelectorAll("input");
     const all_selects = document.querySelectorAll("select");
+    const all_textarea = document.querySelectorAll("textarea");
 
-    [...all_inputs, ...all_selects].forEach(input => {
+    [...all_inputs, ...all_textarea, ...all_selects].forEach(input => {
       input.addEventListener("input", () => {
         console.log("input");
         this.state.save_state = false;
@@ -263,7 +264,7 @@ if(typeof google !== 'undefined'){//make sure google is loaded
     // console.log('this.props')
     // console.log('this.props')
     console.log('account profile render() this.props')
-    console.log(this.props)
+    // console.log(this.props)
     // console.log('this.props')
     // console.log('this.props')
     // const user_imgs = ''
@@ -337,13 +338,15 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                         type="file"
                         value=""
                       />
-                      <Profile_Img img={this.props.user.main_profile_img} />
+                      <Profile_Img 
+                      
+                        user={this.props.user} />
 
                       <div className="progress">
                         <div className="progress-bar" role="progressbar" />
                       </div>
                     </div>
-                    {this.props.user.profile_imgs.length && (
+                    {this.props.user.profile_imgs.length > 0 && (
                       <div className="form-group">
                         <label htmlFor="set main profile pic">
                           Set main profile pic
@@ -355,6 +358,7 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                         </div>
                       </div>
                     )}
+                    
 
                     <div className="form-group">
                       <label htmlFor="biography">Biography</label>

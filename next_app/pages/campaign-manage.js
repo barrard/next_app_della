@@ -95,12 +95,12 @@ class Campaign_Manage extends React.Component {
   }
 
   componentDidMount() {
-    setTimeout(()=>{
-      console.log(this.props)
-      const {web3} = this.props.web3
-      console.log(web3)
-      console.log(web3.utils.toBN(11111111111))
-    }, 3000)
+    // setTimeout(()=>{
+      // console.log(this.props)
+      // const {web3} = this.props.web3
+      // console.log(web3)
+      // console.log(web3.utils.toBN(11111111111))
+    // }, 3000)
     // socket.on('notification', (data) => {
     //   if (data.transaction_type == "Campaign Finalized") {
     //     this.props.user_crowdsale.isFinalized = true

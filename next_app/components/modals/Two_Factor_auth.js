@@ -93,7 +93,7 @@ class Two_Factor_Auth extends React.Component {
   submit_singed_tansaction() {
     hide_modal('two_factor_auth_modal')
     console.log('SEND IT!')
-    console.log(this.props.two_factor_auth.fn_data)
+    // console.log(this.props.two_factor_auth.fn_data)
     let fn = this.props.two_factor_auth.fn_data.fn
     let args = this.props.two_factor_auth.fn_data.args
     fn(...args)

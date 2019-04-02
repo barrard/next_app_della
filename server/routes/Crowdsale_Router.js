@@ -19,6 +19,12 @@ class Crowdsale_Router {
 
   buildRoutes(next_app) {
 
+    this.crowdsale_router.post(
+      '/create_comment',
+      [ensure_authenticated],
+      Crowdsale_Controller.create_comment
+    )
+
     /* get all campaigns */
     this.crowdsale_router.get(
       "/get_all_campaigns",

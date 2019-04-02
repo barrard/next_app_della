@@ -233,12 +233,9 @@ const user_schema = mongoose.Schema({
     type:Boolean,
     default:false
   },
-  tokens: [{
-    token_address: String,
-    crowdsale_address: String,
-    // transactionHash:{type:[String], default:[]},
-    amount: Number
-  }],
+  user_held_token_addresses: [
+     String,
+  ],
   bids_for_tokens: [{
     token_address: String,
     bidder_address: String,

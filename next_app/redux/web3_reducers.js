@@ -106,17 +106,17 @@ export const add_new_account_address = ({ web3, address }) => {
   };
 };
 
-export const web3Connect = ({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
+export const web3Connect = ({ BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY }) => {
   return dispatch => {
-    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
-    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
-    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
-    console.log({ PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY });
+    console.log({ BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY });
 
-    const web3Location = !PRODUCTION
+    const web3Location = BLOCKCHAIN_ENV
       ? `https://${BLOCKCHAIN_NETWORK}.infura.io/v3/${INFURA_KEY}`
       : `${`http://${`192.168.0.12`}`}:${"8545"}`;
-    const ws_web3Location = !PRODUCTION
+    const ws_web3Location = BLOCKCHAIN_ENV
       ? `wss://${BLOCKCHAIN_NETWORK}.infura.io/ws/v3/${INFURA_KEY}`
       : `${`ws://${`192.168.0.12`}`}:${"8545"}`;
 
@@ -510,9 +510,9 @@ export default function web3_reducer(state = initialState, action) {
     }
     case "USER_BALANCE":{
       console.log("USER_BALANCE");
-      console.log({ action });
-      console.log('wtf')
-      console.log(state.accounts_data)
+      // console.log({ action });
+      // console.log('wtf')
+      // console.log(state.accounts_data)
       const { account_index, balance } = action;
       const accounts_data = [...state.accounts_data];
       accounts_data[account_index].balance = balance;
@@ -524,7 +524,7 @@ export default function web3_reducer(state = initialState, action) {
     }
     case LOADING:
       console.log("LOADING");
-      console.log("LOADING");
+      // console.log("LOADING");
 
       const { flag, message } = action;
       console.log({ flag, message });

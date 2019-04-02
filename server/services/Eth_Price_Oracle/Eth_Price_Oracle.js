@@ -67,7 +67,7 @@ module.exports = init;
 async function init() {
 
   logger.log({ Eth_price_Oracle_address });
-  var wallet = web3.eth.accounts.wallet;
+  // var wallet = web3.eth.accounts.wallet;
   // logger.log({ wallet });
   // logger.log({METAMASK_PRIVATE_KEY, GANACHE_PRIVATE_KEY})
   private_key =
@@ -84,10 +84,10 @@ async function init() {
   web3.defaultAccount = address;
 
   start_loop();
-  listen_for_events();
+  listen_for_NEW_ETH_PRICE_events();
 }
 
-function listen_for_events() {
+function listen_for_NEW_ETH_PRICE_events() {
   WS_Eth_Price_Oracle.events
     .NEW_ETH_PRICE({
 
@@ -262,7 +262,7 @@ function display_receipt(receipt) {
 
   transaction_counter++;
   // get_events("NEW_ETH_PRICE", blockNumber - 30, "latest");
-  // listen_for_events()
+  // listen_for_NEW_ETH_PRICE_events()
   return;
 }
 

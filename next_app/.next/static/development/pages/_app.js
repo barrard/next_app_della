@@ -76106,7 +76106,7 @@ function extend() {
 /*!************************************!*\
   !*** ./components/contract_abi.js ***!
   \************************************/
-/*! exports provided: Address_abi, Arrays_abi, CD_Della_Token_iface_abi, CS_Della_Stable_Token_abi, CS_ERC777Token_abi, Campaign_Crowdsale_abi, Campaign_Deployer_abi, Campaign_Deployer_address, Campaign_Deployer_interface_abi, CappedCrowdsale_abi, CapperRole_abi, ConditionalEscrow_abi, Crowdsale_abi, Data_Storage_abi, Data_Storage_address, Data_Storage_Contract_abi, Della_abi, Della_address, Della_Security_Token_abi, Della_Stable_Token_abi, Della_Stable_Token_address, Della_campaign_abi, Della_stable_token_iface_for_campaign_refund_abi, ERC1400_abi, ERC1644Controllable_abi, ERC165_abi, ERC165MappingImplementation_abi, ERC777ReferenceToken_abi, ERC777Token_iface_abi, ERC777TokensRecipient_proto_abi, ERC777TokensSender_proto_abi, ERC820Client_abi, ERC820ImplementerInterface_abi, ERC820Registry_abi, ERC820Registry_address, ERC820Registry_iface_abi, Escrow_abi, Eth_Price_Oracle_iface_abi, Eth_price_Oracle_abi, Eth_price_Oracle_address, ExampleClient_abi, ExampleImplementer_abi, ExampleTokensRecipient_abi, FinalizableCrowdsale_abi, Homer_abi, IndividuallyCappedCrowdsale_abi, KindMath_abi, LegacyCBNoReturn_abi, LegacyCBReturnFalse_abi, LegacyCBReturnTrue_abi, LegacyNoCB_abi, Lisa_abi, Math_abi, Migrations_abi, Migrations_address, MinterRole_abi, Ownable_abi, PauserRole_abi, ReentrancyGuard_abi, RefundEscrow_abi, RefundableCrowdsale_abi, Refundable_dst_Token_abi, Roles_abi, SafeMath_abi, Secondary_abi, SignerRole_abi, Simpson_abi, TimedCrowdsale_abi, Token_Creator_abi, Token_Creator_address, Token_creator_iface_abi, WhitelistAdminRole_abi, WhitelistedRole_abi, _Della_abi, campaign_crowdsale_della_security_token_proto_abi, della1400_token_iface_abi */
+/*! exports provided: Address_abi, Arrays_abi, CD_Della_Token_iface_abi, CS_Della_Stable_Token_abi, CS_ERC777Token_abi, Campaign_Crowdsale_abi, Campaign_Deployer_abi, Campaign_Deployer_address, Campaign_Deployer_interface_abi, CappedCrowdsale_abi, CapperRole_abi, ConditionalEscrow_abi, Crowdsale_abi, Data_Storage_abi, Data_Storage_address, Data_Storage_Contract_abi, Data_Storage_Interface_abi, Della_abi, Della_address, Della_Security_Token_abi, Della_Stable_Token_abi, Della_Stable_Token_address, Della_campaign_abi, Della_stable_token_iface_for_campaign_refund_abi, ERC1400_abi, ERC1644Controllable_abi, ERC165_abi, ERC165MappingImplementation_abi, ERC777ReferenceToken_abi, ERC777Token_iface_abi, ERC777TokensRecipient_proto_abi, ERC777TokensSender_proto_abi, ERC820Client_abi, ERC820ImplementerInterface_abi, ERC820Registry_abi, ERC820Registry_address, ERC820Registry_iface_abi, Escrow_abi, Eth_Price_Oracle_iface_abi, Eth_price_Oracle_abi, Eth_price_Oracle_address, ExampleClient_abi, ExampleImplementer_abi, ExampleTokensRecipient_abi, FinalizableCrowdsale_abi, Homer_abi, IndividuallyCappedCrowdsale_abi, KindMath_abi, LegacyCBNoReturn_abi, LegacyCBReturnFalse_abi, LegacyCBReturnTrue_abi, LegacyNoCB_abi, Lisa_abi, Math_abi, Migrations_abi, Migrations_address, MinterRole_abi, Ownable_abi, PauserRole_abi, ReentrancyGuard_abi, RefundEscrow_abi, RefundableCrowdsale_abi, Refundable_dst_Token_abi, Roles_abi, SafeMath_abi, Secondary_abi, SignerRole_abi, Simpson_abi, TimedCrowdsale_abi, Token_Creator_abi, Token_Creator_address, Token_creator_iface_abi, WhitelistAdminRole_abi, WhitelistedRole_abi, _Della_abi, campaign_crowdsale_della_security_token_proto_abi, della1400_token_iface_abi */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -76127,6 +76127,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Data_Storage_abi", function() { return Data_Storage_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Data_Storage_address", function() { return Data_Storage_address; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Data_Storage_Contract_abi", function() { return Data_Storage_Contract_abi; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Data_Storage_Interface_abi", function() { return Data_Storage_Interface_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Della_abi", function() { return Della_abi; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Della_address", function() { return Della_address; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Della_Security_Token_abi", function() { return Della_Security_Token_abi; });
@@ -77116,7 +77117,7 @@ var Campaign_Deployer_abi = [{
   "type": "function",
   "signature": "0x8587be6e"
 }];
-var Campaign_Deployer_address = "0x7A50B25A4e699c74720ec8817dD6b51266381059";
+var Campaign_Deployer_address = "0x9710e3B1079840Fd71B238f09020F45e82C70f5f";
 var Campaign_Deployer_interface_abi = [{
   "constant": false,
   "inputs": [{
@@ -77861,8 +77862,155 @@ var Data_Storage_abi = [{
   "type": "function",
   "signature": "0xf03ecbb4"
 }];
-var Data_Storage_address = "0xc4709E9236D0576E70c88Cf5c2662faE90D87f5a";
+var Data_Storage_address = "0xC38C669Dfb79e2B060Ea0EdCC07c7bD07FC59C26";
 var Data_Storage_Contract_abi = [{
+  "constant": false,
+  "inputs": [{
+    "name": "token_address",
+    "type": "address"
+  }, {
+    "name": "campaign_address",
+    "type": "address"
+  }],
+  "name": "add_token_and_campaign",
+  "outputs": [],
+  "payable": false,
+  "stateMutability": "nonpayable",
+  "type": "function"
+}, {
+  "constant": true,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }],
+  "name": "get_terms_and_agreement_signed",
+  "outputs": [{
+    "name": "",
+    "type": "bool"
+  }],
+  "payable": false,
+  "stateMutability": "view",
+  "type": "function"
+}, {
+  "constant": false,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }, {
+    "name": "name",
+    "type": "string"
+  }, {
+    "name": "IP",
+    "type": "string"
+  }],
+  "name": "set_terms_and_agreement_signed",
+  "outputs": [],
+  "payable": false,
+  "stateMutability": "nonpayable",
+  "type": "function"
+}, {
+  "constant": true,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }],
+  "name": "is_authorized",
+  "outputs": [{
+    "name": "",
+    "type": "bool"
+  }],
+  "payable": false,
+  "stateMutability": "view",
+  "type": "function"
+}, {
+  "constant": true,
+  "inputs": [{
+    "name": "fundraiser_address",
+    "type": "address"
+  }, {
+    "name": "goal",
+    "type": "uint256"
+  }],
+  "name": "can_start_campaign",
+  "outputs": [{
+    "name": "",
+    "type": "bool"
+  }],
+  "payable": false,
+  "stateMutability": "view",
+  "type": "function"
+}, {
+  "constant": true,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }],
+  "name": "get_authorized_investor",
+  "outputs": [{
+    "name": "",
+    "type": "bool"
+  }],
+  "payable": false,
+  "stateMutability": "view",
+  "type": "function"
+}, {
+  "constant": false,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }, {
+    "name": "flag",
+    "type": "bool"
+  }],
+  "name": "set_authorized_investor",
+  "outputs": [],
+  "payable": false,
+  "stateMutability": "nonpayable",
+  "type": "function"
+}, {
+  "constant": true,
+  "inputs": [{
+    "name": "token_address",
+    "type": "address"
+  }],
+  "name": "get_campaign_for_token",
+  "outputs": [{
+    "name": "",
+    "type": "address"
+  }],
+  "payable": false,
+  "stateMutability": "view",
+  "type": "function"
+}, {
+  "constant": false,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }, {
+    "name": "goal",
+    "type": "uint256"
+  }],
+  "name": "set_can_start_campaign",
+  "outputs": [],
+  "payable": false,
+  "stateMutability": "nonpayable",
+  "type": "function"
+}, {
+  "constant": true,
+  "inputs": [{
+    "name": "investor_address",
+    "type": "address"
+  }],
+  "name": "get_can_start_campaign",
+  "outputs": [{
+    "name": "",
+    "type": "uint256"
+  }],
+  "payable": false,
+  "stateMutability": "view",
+  "type": "function"
+}];
+var Data_Storage_Interface_abi = [{
   "constant": false,
   "inputs": [{
     "name": "token_address",
@@ -78387,7 +78535,7 @@ var Della_abi = [{
   "type": "function",
   "signature": "0x6e736dca"
 }];
-var Della_address = "0xA0F495b0Aee861d684F2d347d8FA9765105bA996";
+var Della_address = "0x0c8dfC7c372E31eE2724928D615F85823F1d7979";
 var Della_Security_Token_abi = [{
   "constant": false,
   "inputs": [{
@@ -79889,7 +80037,7 @@ var Della_Stable_Token_abi = [{
   "type": "function",
   "signature": "0xdd62ed3e"
 }];
-var Della_Stable_Token_address = "0x877f98FA482ec8ab23e250f8a524D9bF24326cA0";
+var Della_Stable_Token_address = "0x104C54aB2d0Bc28DdBfFf2eFB63469F0Bea251b1";
 var Della_campaign_abi = [{
   "constant": true,
   "inputs": [],
@@ -81948,7 +82096,7 @@ var ERC820Registry_abi = [{
   "type": "function",
   "signature": "0xb7056765"
 }];
-var ERC820Registry_address = "0xc212Afe12683772e259F2Dd91E2CF5DF6b275F3B";
+var ERC820Registry_address = "0x2E217447eb13d3a9b39d50d82B6F116977DA46A9";
 var ERC820Registry_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -82281,7 +82429,7 @@ var Eth_price_Oracle_abi = [{
   "type": "function",
   "signature": "0xb7ea88cc"
 }];
-var Eth_price_Oracle_address = "0xA1E830B9Cfe40E9205B456b5D2a878abDf259193";
+var Eth_price_Oracle_address = "0xdA991aDc216417D92df3D050DdAC89aa64E98D2B";
 var ExampleClient_abi = [{
   "inputs": [],
   "payable": false,
@@ -82941,7 +83089,7 @@ var Migrations_abi = [{
   "type": "function",
   "signature": "0x0900f010"
 }];
-var Migrations_address = "0x33779bFa9B079Bd1A766cce0e1bb537307Bb1acc";
+var Migrations_address = "0xCbC6Fa4B58913f83234490EC34d06d1490666370";
 var MinterRole_abi = [{
   "inputs": [],
   "payable": false,
@@ -83998,7 +84146,7 @@ var Token_Creator_abi = [{
   "type": "function",
   "signature": "0xdc0f5107"
 }];
-var Token_Creator_address = "0xb0d8CCEaAa50B67275287aE7b6a6de2Db720086F";
+var Token_Creator_address = "0x48B9195970736EE404f36f29809D00Ef2F553616";
 var Token_creator_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -85156,11 +85304,8 @@ var crowdsale_reducer = function crowdsale_reducer() {
     case "SET_CAMPAIGN_VIEW_DATA_PROPERTY":
       {
         var property = action.property,
-            value = action.value;
-        console.log({
-          property: property,
-          value: value
-        });
+            value = action.value; // console.log({property, value})
+
         return _objectSpread({}, state, {
           campaign_view_data: _objectSpread({}, state.campaign_view_data, _defineProperty({}, property, value))
         });
@@ -85191,7 +85336,7 @@ var crowdsale_reducer = function crowdsale_reducer() {
       });
 
     case "SET_CROWDSALE_PHOTOS":
-      console.log(action.photos_array);
+      // console.log(action.photos_array)
       return _objectSpread({}, state, {
         user_crowdsale: _objectSpread({}, state.user_crowdsale, {
           photos: _toConsumableArray(action.photos_array)
@@ -85204,9 +85349,9 @@ var crowdsale_reducer = function crowdsale_reducer() {
       });
 
     case "SET_USER_CROWDSALE":
-      console.log("SET_USER_CROWDSALE");
-      console.log(action.user_crowdsale);
-      console.log(state);
+      console.log("SET_USER_CROWDSALE"); // console.log(action.user_crowdsale);
+      // console.log(state);
+
       return _objectSpread({}, state, {
         user_crowdsale: _objectSpread({}, action.user_crowdsale)
       });
@@ -85369,7 +85514,7 @@ var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref2) {
 };
 var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
   return function (dispatch) {
-    console.log(user_crowdsale);
+    // console.log(user_crowdsale)
     var type = "SET_USER_CROWDSALE";
     return dispatch({
       type: type,
@@ -85741,32 +85886,32 @@ var add_new_account_address = function add_new_account_address(_ref4) {
   );
 };
 var web3Connect = function web3Connect(_ref6) {
-  var PRODUCTION = _ref6.PRODUCTION,
+  var BLOCKCHAIN_ENV = _ref6.BLOCKCHAIN_ENV,
       BLOCKCHAIN_NETWORK = _ref6.BLOCKCHAIN_NETWORK,
       INFURA_KEY = _ref6.INFURA_KEY;
   return function (dispatch) {
     console.log({
-      PRODUCTION: PRODUCTION,
+      BLOCKCHAIN_ENV: BLOCKCHAIN_ENV,
       BLOCKCHAIN_NETWORK: BLOCKCHAIN_NETWORK,
       INFURA_KEY: INFURA_KEY
     });
     console.log({
-      PRODUCTION: PRODUCTION,
+      BLOCKCHAIN_ENV: BLOCKCHAIN_ENV,
       BLOCKCHAIN_NETWORK: BLOCKCHAIN_NETWORK,
       INFURA_KEY: INFURA_KEY
     });
     console.log({
-      PRODUCTION: PRODUCTION,
+      BLOCKCHAIN_ENV: BLOCKCHAIN_ENV,
       BLOCKCHAIN_NETWORK: BLOCKCHAIN_NETWORK,
       INFURA_KEY: INFURA_KEY
     });
     console.log({
-      PRODUCTION: PRODUCTION,
+      BLOCKCHAIN_ENV: BLOCKCHAIN_ENV,
       BLOCKCHAIN_NETWORK: BLOCKCHAIN_NETWORK,
       INFURA_KEY: INFURA_KEY
     });
-    var web3Location = !PRODUCTION ? "https://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("http://".concat("192.168.0.12"), ":", "8545");
-    var ws_web3Location = !PRODUCTION ? "wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/ws/v3/").concat(INFURA_KEY) : "".concat("ws://".concat("192.168.0.12"), ":", "8545");
+    var web3Location = BLOCKCHAIN_ENV ? "https://".concat(BLOCKCHAIN_NETWORK, ".infura.io/v3/").concat(INFURA_KEY) : "".concat("http://".concat("192.168.0.12"), ":", "8545");
+    var ws_web3Location = BLOCKCHAIN_ENV ? "wss://".concat(BLOCKCHAIN_NETWORK, ".infura.io/ws/v3/").concat(INFURA_KEY) : "".concat("ws://".concat("192.168.0.12"), ":", "8545");
     console.log("web3connect"); // let web3Location = `http://${truffleConfig.rpc.host}:${truffleConfig.rpc.port}`
     // let web3Location = `${`http://${`192.168.0.12`}`}:${"8545"}`;
     // let web3Location = `https://${`rinkeby`}.infura.io/${`TjRTQBJlDPM6sQNN3Yyy`}`;
@@ -86295,12 +86440,10 @@ function web3_reducer() {
 
     case "USER_BALANCE":
       {
-        console.log("USER_BALANCE");
-        console.log({
-          action: action
-        });
-        console.log('wtf');
-        console.log(state.accounts_data);
+        console.log("USER_BALANCE"); // console.log({ action });
+        // console.log('wtf')
+        // console.log(state.accounts_data)
+
         var _account_index = action.account_index,
             _balance2 = action.balance;
 
@@ -86313,8 +86456,8 @@ function web3_reducer() {
       }
 
     case LOADING:
-      console.log("LOADING");
-      console.log("LOADING");
+      console.log("LOADING"); // console.log("LOADING");
+
       var flag = action.flag,
           message = action.message;
       console.log({

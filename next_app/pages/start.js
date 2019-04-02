@@ -34,7 +34,7 @@ class Start_Campaign extends React.Component {
     let {crowdsale_init} = user
     if(crowdsale_init)Router.push('/campaign-property')
     
-    console.log(user)
+    // console.log(user)
 
   }
 
@@ -83,8 +83,8 @@ class Start_Campaign extends React.Component {
           })
           
           setTimeout(() => {
-            Router.push('/campaign-property');
-          }, 3000);
+            this.props.router.push('/campaign-property');
+          }, 2000);
           this.props.router.prefetch('/campaign-property')
         }
       }
@@ -111,10 +111,10 @@ class Start_Campaign extends React.Component {
                   How much money would you like to raise?: <br />
                   ${this.parsed_dollar_goal()}.00
                 </label>
-                <div class="input-group mb-3">
+                <div className="input-group mb-3">
 
-<div class="input-group-prepend">
-<span class="input-group-text" id="basic-addon1">$</span>
+<div className="input-group-prepend">
+<span className="input-group-text" id="basic-addon1">$</span>
 </div>
                 <input
                   type="number"
@@ -144,10 +144,10 @@ class Start_Campaign extends React.Component {
                   How much do you have for a downpayment <br />
                    ${this.parsed_downpayment()}.00
                 </label>
-                <div class="input-group mb-3">
+                <div className="input-group mb-3">
 
-                <div class="input-group-prepend">
-    <span class="input-group-text" id="basic-addon1">$</span>
+                <div className="input-group-prepend">
+    <span className="input-group-text" id="basic-addon1">$</span>
   </div>
                 <input
                   type="number"

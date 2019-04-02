@@ -5,7 +5,7 @@ import Link from "next/link";
 import { toastr } from "react-redux-toastr";
 import { home_styles } from "../components/utils/index.js";
 // import $ from "jquery";
-import { Formatted_Date_Time } from "../components/small_ui_items.js";
+import { Formatted_Date_Time, To_Number } from "../components/small_ui_items.js";
 
 import Main_Layout from "../layouts/Main_Layout.js";
 
@@ -44,10 +44,10 @@ class Explore extends React.Component {
     let all_campaigns = await fetch(`
     ${API_SERVER}/crowdsale/get_all_campaigns
 		`);
-    console.log(all_campaigns);
+    // console.log(all_campaigns);
     console.log("hi");
     let all_campaigns_data = await all_campaigns.json();
-    console.log(all_campaigns_data);
+    // console.log(all_campaigns_data);
     // const campaign_owner_data = await fetch(`
     // ${API_SERVER}/user/get_campaign_owner/${campaign_view_data.user_id}
     // `);
@@ -204,18 +204,18 @@ class Explore extends React.Component {
     });
 
     const filtered = this.props.all_campaigns_data.filter(crowdsale => {
-      console.log(crowdsale);
+      // console.log(crowdsale);
       return crowdsale.zillow_data.home_style == style;
     });
     console.log(`homes of style ${style}`);
-    console.log(filtered);
+    // console.log(filtered);
     this.setState({
       crowdsales: [...this.state.crowdsales, ...filtered]
     });
   }
 
   render() {
-    console.log(this.props);
+    // console.log(this.props);
     return (
       <Main_Layout>
         <div className="container inner mt-5">
@@ -542,7 +542,7 @@ class Explore extends React.Component {
 
                         <Link
                           href={`
-                  /campaign-view?campaign_id=${this.props.user_crowdsale._id}`}
+                  /campaign-view?campaign_id=${crowdsale._id}`}
                         >
                           <a className="text-center">
                             {!crowdsale.main_crowdsale_img && (
@@ -584,7 +584,7 @@ class Explore extends React.Component {
                             Created
                             <strong>
                               <Formatted_Date_Time
-                                data={crowdsale.time_user_created}
+                                date={crowdsale.time_user_created}
                               />
                             </strong>
                           </p>
@@ -637,18 +637,23 @@ class Explore extends React.Component {
                                     className="progress-bar"
                                     role="progressbar"
                                     style={{
-                                      width: `${(crowdsale.weiRaised /
-                                        crowdsale.goal) *
-                                        100}%`
+                                      width: `${
+                                        (crowdsale.stable_tokens_raised / crowdsale.dollar_goal) *
+                                    100
+                                      }%`
                                     }}
                                   />
                                 </div>
                                 <p className="mb-1">
-                                  {(
-                                    (crowdsale.weiRaised / crowdsale.goal) *
+                                <To_Number
+                                  num={
+                                    (crowdsale.stable_tokens_raised / crowdsale.dollar_goal) *
                                     100
-                                  ).toFixed(2)}
+                                  }
+                                  />
                                   % Funded
+
+                                  
                                 </p>
                               </div>
                             )}

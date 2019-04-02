@@ -18,15 +18,15 @@ class Layout extends React.Component {
   }
 
   async componentDidMount() {
-    console.log(this.props)
+    // console.log(this.props)
 
 
     if (!this.props.web3.isConnected) {
-      const { PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY } = this.props.locals;
-      console.log({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY})
+      const { BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY } = this.props.locals;
+      console.log({BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY})
 
 
-      this.props.dispatch(web3Connect({PRODUCTION, BLOCKCHAIN_NETWORK, INFURA_KEY}));
+      this.props.dispatch(web3Connect({BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY}));
     } else {
       console.log("Already connected to web3!!!");
       // const {web3}=this.props.web3

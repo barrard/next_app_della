@@ -8,6 +8,7 @@ const HOUSE_DATA_SERVER = process.env.HOUSE_DATA_SERVER;
 const { web3 } = require("../services/web3_service.js");
 const Update = require("../models/Update.js");
 const Crowdsale = (module.exports = crowdsale_schema);
+const {get_current_block_number}=require('../models/blockchain_data_model.js')
 const {get_current_state_of_crowdsale_on_blockchain} = require('../services/campaign_functions.js')
 module.exports.check_id = async _id => {
   // return new Promise(async function(resolve, reject) {
@@ -600,6 +601,29 @@ module.exports.get_all_campaigns = async(req, res, next)=>{
     logger.log(err)
   }  
 }
+
+module.exports.create_comment = async (req, res, next)=>{
+    // logger.log(req.body)
+    try {
+      let {text, author_id, crowdsale_id} = req.body
+  
+      let new_comment = await Crowdsale.findByIdAndUpdate(crowdsale_id, {
+        $push:{
+          comments:{text, author_id, crowdsale_id}
+        }
+      })
+      if(!new_comment)throw'error saving new comment'
+  
+      // logger.log(new_comment)
+      res.send({ok:'ok'})
+    } catch (err) {
+      logger.log('err'.bgRed)
+      logger.log(err)
+      res.send({err}) 
+    }
+    
+}
+
 module.exports.add_new_update = async (req, res, next) => {
   const { text, title } = req.body;
   const {id, crowdsale_id} = req.user
@@ -730,7 +754,7 @@ module.exports.get_homepage_crowdsales = cb => {
       address_line1: 1,
       user_likes: 1,
       formatted_address: 1,
-      is_deployed: 1,
+
       isFinalized: 1,
       is_canceled: 1,
       is_deployed: 1,
@@ -769,6 +793,7 @@ module.exports.add_crowdsale_created_to_db = async ({
     // wallet: wallet_address.toLowerCase(),
     last_block_updated: current_block_number.toString(),
     is_deployed: true,
+    last_block_updated:current_block_number,
     block_deployed: current_block_number,
     ...blockchain_crowdsale_data
   };
@@ -859,6 +884,18 @@ module.exports.upload_crowdsale_photos = (req, res, next) => {
   //
 };
 
+async function  check_crowdsale_data_age(crowdsale){
+  try {
+        /* Check current BlockID */
+        const {current_block_number} = await get_current_block_number()
+        if(current_block_number == crowdsale.last_block_updated) return false;
+        return true
+  } catch (err) {
+    logger.log('err'.bgRed)
+    logger.log(err)
+  }
+}
+
 module.exports.get_campaign = async (req, res, next) => {
   // logger.log("TESETERTESER");
   let { campaign_id } = req.params;
@@ -866,13 +903,12 @@ module.exports.get_campaign = async (req, res, next) => {
   /* check if its HEX or not..... */
   let ID = await module.exports.check_id(campaign_id)
   logger.log(ID)
-  /* GET CURRENT BLOCKCHAIN DATA */
   var crowdsale = await Crowdsale.findById(ID);
-  // logger.log(bc_campaign_data)
-  // crowdsale = {...crowdsale, ...bc_campaign_data} 
-  
-  // logger.log(crowdsale)
+
   if(crowdsale && crowdsale.is_deployed){
+    /* Check age of data */
+    if(! await check_crowdsale_data_age(crowdsale)) return   res.json(crowdsale);
+
     let bc_campaign_data = await get_current_state_of_crowdsale_on_blockchain(crowdsale.deployed_address)
     logger.log(`IS DEPLOYED GET THE DATA!!`)
     crowdsale = await Crowdsale.findByIdAndUpdate(ID, {

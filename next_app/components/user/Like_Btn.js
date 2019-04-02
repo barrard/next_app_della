@@ -31,7 +31,7 @@ class Like_Btn extends React.Component {
         if (resp.resp) {
           //updated_crowdsale_user_likes, updated_user_likes
           this.props.user.liked_crowdsales = resp.resp.updated_user_likes;
-          this.props.campaign_data.user_likes =
+          this.props.user_likes =
             resp.resp.updated_crowdsale_user_likes;
         }
         // console.log(this.props.user)
@@ -39,11 +39,11 @@ class Like_Btn extends React.Component {
     );
   }
   render() {
-    console.log(this.props);
-    console.log(this.props);
-    console.log(this.props);
-    console.log(this.props);
-    console.log(this.props);
+    // console.log(this.props);
+    // console.log(this.props);
+    // console.log(this.props);
+    // console.log(this.props);
+    // console.log(this.props);
     return (
       <>
         {this.props.user && (
