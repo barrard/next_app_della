@@ -3,6 +3,7 @@ import { connect } from "react-redux";
 import { toastr } from "react-redux-toastr";
 import { withRouter } from "next/router";
 import $ from "jquery";
+import {add_liked_crowdsale_to_user} from '../../redux/store.js'
 
 class Like_Btn extends React.Component {
   constructor(props) {
@@ -30,9 +31,12 @@ class Like_Btn extends React.Component {
         }
         if (resp.resp) {
           //updated_crowdsale_user_likes, updated_user_likes
-          this.props.user.liked_crowdsales = resp.resp.updated_user_likes;
-          this.props.user_likes =
-            resp.resp.updated_crowdsale_user_likes;
+          /* user reducer */
+          this.props.dispatch(
+            add_liked_crowdsale_to_user(crowdsale_id)
+          )    
+ 
+          
         }
         // console.log(this.props.user)
       }
@@ -40,10 +44,7 @@ class Like_Btn extends React.Component {
   }
   render() {
     // console.log(this.props);
-    // console.log(this.props);
-    // console.log(this.props);
-    // console.log(this.props);
-    // console.log(this.props);
+
     return (
       <>
         {this.props.user && (

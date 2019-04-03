@@ -71,6 +71,14 @@ const initial_crowdsale_state={
 
 }
 
+export const add_liked_crowdsale_to_user = (campaign_id)=>{
+  return async dispatch =>{
+    dispatch({
+      type:"ADD_LIKED_CROWDSALE", campaign_id
+    })
+  }
+}
+
 export const set_campaign_view_data = (campaign_view_data)=>{
   return async dispatch =>{
     dispatch({
@@ -149,6 +157,19 @@ const crowdsale_reducer = (state = {}, action) => {
 
 const user_reducer = (state = {}, action) => {
   switch (action.type) {
+    case "ADD_LIKED_CROWDSALE":{
+      let {campaign_id} = action
+      let liked_crowdsales = [...state.user.liked_crowdsales]
+      liked_crowdsales.push(campaign_id)
+      console.log(liked_crowdsales)
+      console.log(state)
+      return{
+        ...state, user:{
+          ...state.user, liked_crowdsales
+        }
+
+      }
+    }
     case "ADD_PUBLIC_ACCOUNT_ADDRESS":
       return{
         ...state,

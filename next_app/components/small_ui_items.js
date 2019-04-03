@@ -3,27 +3,27 @@ import React, { Fragment, Component } from "react";
 import Link from "next/link";
 import Moment from "react-moment";
 import { toastr } from "react-redux-toastr";
-import * as Utils from 'web3-utils';
+import * as Utils from "web3-utils";
 
-export const To_Eth = ({  wei }) => {
+export const To_Eth = ({ wei }) => {
   if (!wei) return "N/A";
-  try{
-    let eth = parseFloat(Utils.fromWei(wei.toString(), "ether")).toLocaleString('en-US');
-    return eth
-  }catch(err){
-  
-    console.log(err)
-    return "Err"
+  try {
+    let eth = parseFloat(Utils.fromWei(wei.toString(), "ether")).toLocaleString(
+      "en-US"
+    );
+    return eth;
+  } catch (err) {
+    console.log(err);
+    return "Err";
   }
   // return 10;
 };
 
-export const To_Number = ({num}) => {
-  if(num && typeof num == 'string')num = parseFloat(num)
-  if(num == 0) return 0
-  return (
-  num ? (num).toLocaleString('en-US') : 'N/A'
-)}
+export const To_Number = ({ num }) => {
+  if (num && typeof num == "string") num = parseFloat(num);
+  if (num == 0) return 0;
+  return num ? num.toLocaleString("en-US") : "N/A";
+};
 
 export const Hover_To_Copy = ({ el_id, value }) => {
   var el = document.querySelector(`#${el_id}`);
@@ -58,8 +58,10 @@ export const Hover_To_Copy = ({ el_id, value }) => {
 
   return (
     <Fragment>
-      <p onMouseEnter={() => copy(el_id)} id={`${el_id}`}
-      onMouseLeave={() =>       el.classList.remove("highlight")    }
+      <p
+        onMouseEnter={() => copy(el_id)}
+        id={`${el_id}`}
+        onMouseLeave={() => el.classList.remove("highlight")}
       >
         {value}
       </p>
@@ -69,7 +71,6 @@ export const Hover_To_Copy = ({ el_id, value }) => {
     {value}
       </p> */}
       <style jsx>{`
-
         @keyframes highlightBg {
           0% {
             background: #fff;
@@ -142,12 +143,8 @@ export const Short_Address = ({ address }) => {
 };
 
 export const My_Story_Preview = ({ crowdsale, parsed_youtube_link }) => {
-  const {
-    crowdsale_youtube_link,
-    written_story,
-    risk_factors
-  } = crowdsale;
-  console.log({parsed_youtube_link})
+  const { crowdsale_youtube_link, written_story, risk_factors } = crowdsale;
+  console.log({ parsed_youtube_link });
   return (
     <div className="card">
       {!parsed_youtube_link && (
@@ -272,8 +269,9 @@ export const Learn_More_Nav_Dropdown = props => (
     <ul className="navbar-nav">
       <li className="nav-item dropdown pr-5">
         <a
+          onClick={() => $(".learn-more-dropdown-toggle").dropdown("toggle")}
           href="#"
-          className="nav-link dropdown-toggle"
+          className="nav-link learn-more-dropdown-toggle dropdown-toggle"
           data-toggle="dropdown"
           href="#"
           role="button"
@@ -285,7 +283,7 @@ export const Learn_More_Nav_Dropdown = props => (
 
         <div className="dropdown-menu" id="learn_more_nav_dropdown">
           <Link prefetch href="/how_it_works" as="/how-it-works">
-            <a 
+            <a
               className={`${
                 props.pathname == "/how_it_works" ? "active " : " "
               }" nav-link dropdown-item"`}
@@ -404,8 +402,9 @@ export const Profile_Nav_Dropdown = props => (
   <ul className="navbar-nav">
     <li className="nav-item dropdown pr-5">
       <a
+        onClick={() => $(".profile-dropdown-toggle").dropdown("toggle")}
         href="#"
-        className="avatar nav-link dropdown-toggle"
+        className="avatar nav-link dropdown-toggle profile-dropdown-toggle"
         data-toggle="dropdown"
         href="#"
         role="button"
@@ -429,18 +428,16 @@ export const Profile_Nav_Dropdown = props => (
         )}
       </a>
       <div className="dropdown-menu" id="user_profile_nav_dropdown">
-      <Link prefetch href="/account-profile">
-
-        <a className="nav-link dropdown-item" >
-          {props.user.firstname} {props.user.lastname}
-        </a>
+        <Link prefetch href="/account-profile">
+          <a className="nav-link dropdown-item">
+            {props.user.firstname} {props.user.lastname}
+          </a>
         </Link>
 
         <Link href="/logout">
-
-        <a className="nav-link dropdown-item" >
-          <i className="fa fa-sign-out" aria-hidden="true" /> Logout
-        </a>
+          <a className="nav-link dropdown-item">
+            <i className="fa fa-sign-out" aria-hidden="true" /> Logout
+          </a>
         </Link>
 
         <Link prefetch href="/account-balances">

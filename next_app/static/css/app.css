@@ -826,7 +826,9 @@ ul {
   justify-content: center;
   align-items: center;
 }
-
+.no_wrap_text{
+  white-space: nowrap;
+}
 .inline_block {
   display: inline-block;
 }
@@ -1103,6 +1105,10 @@ table tr th {
   position: absolute; */
 }
 
+.card-light{
+  border: 1px solid  #eee;
+  border-radius: 5px;
+}
 .carousel-indicator-position-override {
   bottom: 2.5em;
 }

@@ -7344,27 +7344,7 @@ body {
   background-color: #e2f8ff;
   order: 1; }
 
-.user-comment p:after {
-  content: '';
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  border: 2px solid #f3f3f3;
-  left: -8px;
-  top: 18px; }
 
-.author-comment p:after {
-  content: '';
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  border: 2px solid #e2f8ff;
-  right: -8px;
-  top: 18px; }
 
 /* Comment form */
 .write-new {
@@ -7435,13 +7415,7 @@ body {
     padding: 15px 10px 0 18px;
     width: auto; }
 
-  .comment.user-comment p:after,
-  .comment.author-comment p:after {
-    width: 12px;
-    height: 12px;
-    top: initial;
-    left: 28px;
-    bottom: -6px; }
+
 
   .write-new {
     width: 100%; } }

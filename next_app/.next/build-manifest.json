@@ -11,7 +11,15 @@
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/campaign-view": [
+    "/campaign-manage": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/explore": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/admin": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

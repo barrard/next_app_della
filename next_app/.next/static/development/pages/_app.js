@@ -77117,7 +77117,7 @@ var Campaign_Deployer_abi = [{
   "type": "function",
   "signature": "0x8587be6e"
 }];
-var Campaign_Deployer_address = "0x9710e3B1079840Fd71B238f09020F45e82C70f5f";
+var Campaign_Deployer_address = "0xb7Da85e3Ce4296A4c236239FC0a1FCf2ce48f489";
 var Campaign_Deployer_interface_abi = [{
   "constant": false,
   "inputs": [{
@@ -77862,7 +77862,7 @@ var Data_Storage_abi = [{
   "type": "function",
   "signature": "0xf03ecbb4"
 }];
-var Data_Storage_address = "0xC38C669Dfb79e2B060Ea0EdCC07c7bD07FC59C26";
+var Data_Storage_address = "0x95f57c1beFcedCD88216eA64Cc29FFa901244DD4";
 var Data_Storage_Contract_abi = [{
   "constant": false,
   "inputs": [{
@@ -78535,7 +78535,7 @@ var Della_abi = [{
   "type": "function",
   "signature": "0x6e736dca"
 }];
-var Della_address = "0x0c8dfC7c372E31eE2724928D615F85823F1d7979";
+var Della_address = "0x457F84559236FA49CE47a7018D9E21B9C249db20";
 var Della_Security_Token_abi = [{
   "constant": false,
   "inputs": [{
@@ -80037,7 +80037,7 @@ var Della_Stable_Token_abi = [{
   "type": "function",
   "signature": "0xdd62ed3e"
 }];
-var Della_Stable_Token_address = "0x104C54aB2d0Bc28DdBfFf2eFB63469F0Bea251b1";
+var Della_Stable_Token_address = "0x443bf2D188C33a5F213b61D6bE3015c6F7D94Ae6";
 var Della_campaign_abi = [{
   "constant": true,
   "inputs": [],
@@ -82096,7 +82096,7 @@ var ERC820Registry_abi = [{
   "type": "function",
   "signature": "0xb7056765"
 }];
-var ERC820Registry_address = "0x2E217447eb13d3a9b39d50d82B6F116977DA46A9";
+var ERC820Registry_address = "0x6b7A01be9d082cb3d4Ef9D0ed2C215598CaBA1Cb";
 var ERC820Registry_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -82429,7 +82429,7 @@ var Eth_price_Oracle_abi = [{
   "type": "function",
   "signature": "0xb7ea88cc"
 }];
-var Eth_price_Oracle_address = "0xdA991aDc216417D92df3D050DdAC89aa64E98D2B";
+var Eth_price_Oracle_address = "0x1b1f755C9dE75afe87f7cED03Ea2AA7D74BD5d44";
 var ExampleClient_abi = [{
   "inputs": [],
   "payable": false,
@@ -83089,7 +83089,7 @@ var Migrations_abi = [{
   "type": "function",
   "signature": "0x0900f010"
 }];
-var Migrations_address = "0xCbC6Fa4B58913f83234490EC34d06d1490666370";
+var Migrations_address = "0xA26c370e4B409E7458a141BAD52865cAf9B43CdA";
 var MinterRole_abi = [{
   "inputs": [],
   "payable": false,
@@ -84146,7 +84146,7 @@ var Token_Creator_abi = [{
   "type": "function",
   "signature": "0xdc0f5107"
 }];
-var Token_Creator_address = "0x48B9195970736EE404f36f29809D00Ef2F553616";
+var Token_Creator_address = "0x3CDCbc8Bc6a67Da8d02fc26C1ac68df1b7321156";
 var Token_creator_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -85145,12 +85145,13 @@ function getOrCreateStore(initialState) {
 /*!************************!*\
   !*** ./redux/store.js ***!
   \************************/
-/*! exports provided: actionTypes, set_campaign_view_data, SET_MAIN_USER_CROWDSALE_IMGS, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
+/*! exports provided: actionTypes, add_liked_crowdsale_to_user, set_campaign_view_data, SET_MAIN_USER_CROWDSALE_IMGS, UPDATE_TWO_FACTOR_AUTH, SET_USER_CROWDSALE, UPDATE_USER_PROFILE, SET_PROFILE_IMGS, SET_FIRST_NAME, SET_CSRF, SET_USER, SET_LOCALS, is_window, initializeStore */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "actionTypes", function() { return actionTypes; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "add_liked_crowdsale_to_user", function() { return add_liked_crowdsale_to_user; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "set_campaign_view_data", function() { return set_campaign_view_data; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "SET_MAIN_USER_CROWDSALE_IMGS", function() { return SET_MAIN_USER_CROWDSALE_IMGS; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "UPDATE_TWO_FACTOR_AUTH", function() { return UPDATE_TWO_FACTOR_AUTH; });
@@ -85261,7 +85262,7 @@ var initial_crowdsale_state = {
   crowdsales: [],
   campaign_view_data: {}
 };
-var set_campaign_view_data = function set_campaign_view_data(campaign_view_data) {
+var add_liked_crowdsale_to_user = function add_liked_crowdsale_to_user(campaign_id) {
   return (
     /*#__PURE__*/
     function () {
@@ -85273,8 +85274,8 @@ var set_campaign_view_data = function set_campaign_view_data(campaign_view_data)
             switch (_context.prev = _context.next) {
               case 0:
                 dispatch({
-                  type: "SET_CAMPAIGN_VIEW_DATA",
-                  campaign_view_data: campaign_view_data
+                  type: "ADD_LIKED_CROWDSALE",
+                  campaign_id: campaign_id
                 });
 
               case 1:
@@ -85287,6 +85288,36 @@ var set_campaign_view_data = function set_campaign_view_data(campaign_view_data)
 
       return function (_x) {
         return _ref.apply(this, arguments);
+      };
+    }()
+  );
+};
+var set_campaign_view_data = function set_campaign_view_data(campaign_view_data) {
+  return (
+    /*#__PURE__*/
+    function () {
+      var _ref2 = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2(dispatch) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                dispatch({
+                  type: "SET_CAMPAIGN_VIEW_DATA",
+                  campaign_view_data: campaign_view_data
+                });
+
+              case 1:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, this);
+      }));
+
+      return function (_x2) {
+        return _ref2.apply(this, arguments);
       };
     }()
   );
@@ -85366,6 +85397,22 @@ var user_reducer = function user_reducer() {
   var action = arguments.length > 1 ? arguments[1] : undefined;
 
   switch (action.type) {
+    case "ADD_LIKED_CROWDSALE":
+      {
+        var campaign_id = action.campaign_id;
+
+        var liked_crowdsales = _toConsumableArray(state.user.liked_crowdsales);
+
+        liked_crowdsales.push(campaign_id);
+        console.log(liked_crowdsales);
+        console.log(state);
+        return _objectSpread({}, state, {
+          user: _objectSpread({}, state.user, {
+            liked_crowdsales: liked_crowdsales
+          })
+        });
+      }
+
     case "ADD_PUBLIC_ACCOUNT_ADDRESS":
       return _objectSpread({}, state, {
         user: _objectSpread({}, state.user, {
@@ -85500,9 +85547,9 @@ var SET_MAIN_USER_CROWDSALE_IMGS = function SET_MAIN_USER_CROWDSALE_IMGS(img) {
     });
   };
 };
-var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref2) {
-  var key = _ref2.key,
-      value = _ref2.value;
+var UPDATE_TWO_FACTOR_AUTH = function UPDATE_TWO_FACTOR_AUTH(_ref3) {
+  var key = _ref3.key,
+      value = _ref3.value;
   return function (dispatch) {
     var type = "UPDATE_TWO_FACTOR_AUTH";
     return dispatch({
@@ -85522,9 +85569,9 @@ var SET_USER_CROWDSALE = function SET_USER_CROWDSALE(user_crowdsale) {
     });
   };
 };
-var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref3) {
-  var key = _ref3.key,
-      value = _ref3.value;
+var UPDATE_USER_PROFILE = function UPDATE_USER_PROFILE(_ref4) {
+  var key = _ref4.key,
+      value = _ref4.value;
   return function (dispatch) {
     var type = "UPDATE_USER_PROFILE";
     return dispatch({

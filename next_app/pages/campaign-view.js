@@ -148,7 +148,7 @@ class Campaign extends React.Component {
       parsed_event.blockNumber = event_details.blockNumber;
       parsed_event.blockHash = event_details.blockHash;
       parsed_event.transactionHash = event_details.transactionHash;
-      for (key in event_details.returnValues) {
+      for (let key in event_details.returnValues) {
         if (isNaN(key)) {
           parsed_event[key] = event_details.returnValues[key];
         }
@@ -1119,9 +1119,10 @@ class Campaign extends React.Component {
                           <ul className="comment-section mt-0">
                             {/* <!-- check if comment author == this.props.campaign_view_data.user_id --> */}
                             {this.props.campaign_view_data.comments.map(
-                              (comment, key) => (
+                              (comment, index) => (
                                 <Campaign_Comment 
-                                key={key}
+                                index={index}
+                                key={index}
                                 comment={comment}
                                 campaign_owner_id_data={campaign_view_data.user_id}
                                 />
@@ -1243,7 +1244,7 @@ class Campaign extends React.Component {
                       </div>
 
                       {!this.props.campaign_view_data.goalReached &&
-                        this.props.user &&
+                        this.props.user && this.props.campaign_view_data.is_deployed &&
                         !this.props.campaign_view_data.hasClosed && (
                           <div className="row ">
                             <div className="col-sm-12">

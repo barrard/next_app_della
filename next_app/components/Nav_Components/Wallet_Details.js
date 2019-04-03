@@ -7,7 +7,7 @@ import { To_Eth } from "../../components/small_ui_items.js";
 import { Hover_To_Copy } from "../../components/small_ui_items.js";
 
 class Wallet_Details extends React.Component {
-  _is_mounted = false
+  _is_mounted = false;
   constructor(props) {
     super(props);
     this.state = {
@@ -18,7 +18,7 @@ class Wallet_Details extends React.Component {
   }
 
   componentDidMount() {
-    this._is_mounted = true
+    this._is_mounted = true;
     this.get_balance();
   }
   componentWillUnmount() {
@@ -34,11 +34,11 @@ class Wallet_Details extends React.Component {
       console.log("WHATS THE BALANCE??");
       // console.log(this.props);
       if (!this.props.web3) return false;
-      console.log(`DOES GET BALANCE EVER FINISH?`)
+      console.log(`DOES GET BALANCE EVER FINISH?`);
 
       let balance = await this.props.web3.eth.getBalance(address);
       console.log(balance);
-      if(!this._is_mounted) return true
+      if (!this._is_mounted) return true;
       this.setState({ balance });
       this.setState({ fetching_balance: false });
 
@@ -72,8 +72,9 @@ class Wallet_Details extends React.Component {
           <ul onMouseEnter={() => this.get_balance()} className="navbar-nav">
             <li className="nav-item dropdown">
               <a
+                onClick={() => $(".wallet-dropdown-toggle").dropdown("toggle")}
                 href="#"
-                className="avatar nav-link dropdown-toggle"
+                className="avatar nav-link wallet-dropdown-toggle dropdown-toggle"
                 data-toggle="dropdown"
                 href="#"
                 role="button"
@@ -94,8 +95,7 @@ class Wallet_Details extends React.Component {
                   {this.state.fetching_balance && `Loading..`}
                   {!this.state.fetching_balance && (
                     <>
-                    <To_Eth web3={web3} wei={this.state.balance}/>{' '} 
-                    ETH
+                      <To_Eth web3={web3} wei={this.state.balance} /> ETH
                     </>
                   )}
                 </div>

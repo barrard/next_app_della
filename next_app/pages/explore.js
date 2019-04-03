@@ -5,9 +5,13 @@ import Link from "next/link";
 import { toastr } from "react-redux-toastr";
 import { home_styles } from "../components/utils/index.js";
 // import $ from "jquery";
-import { Formatted_Date_Time, To_Number } from "../components/small_ui_items.js";
+import {
+  Formatted_Date_Time,
+  To_Number
+} from "../components/small_ui_items.js";
 
 import Main_Layout from "../layouts/Main_Layout.js";
+import Like_Btn from "../components/user/Like_Btn.js";
 
 class Explore extends React.Component {
   constructor(props) {
@@ -62,7 +66,7 @@ class Explore extends React.Component {
   componentDidMount() {
     // const sorted_crowdsales = {}
     if (this.props.all_campaigns_data)
-      this.props.all_campaigns_data.forEach(crowdsale => {
+      this.props.all_campaigns_data.forEach((crowdsale, key) => {
         const style = crowdsale.zillow_data.home_style;
         if (this.state.sorted_crowdsales[style]) {
           /* push styles into each own array */
@@ -90,31 +94,31 @@ class Explore extends React.Component {
     return Date.now() > end * 1000 ? true : false;
   }
 
-  status_labels(crowdsale) {
+  status_labels(crowdsale, key) {
     var status_label = [];
 
     if (!crowdsale.is_deployed) {
       status_label.push(
-        <span className="badge badge-pill badge-warning">Not Deployed</span>
+        <span key={`${key}-not-deployed`} className="badge badge-pill badge-warning">Not Deployed</span>
       );
     } else {
       if (crowdsale.goal_reached) {
         status_label.push(
-          <span className="badge badge-pill badge-success">Goal Reached</span>
+          <span key={`${key}-goal-reached`} className="badge badge-pill badge-success">Goal Reached</span>
         );
 
         if (crowdsale.isFinalized) {
           status_label.push(
-            <span className="badge badge-pill badge-secondary">Finalized</span>
+            <span key={`${key}-finalized`} className="badge badge-pill badge-secondary">Finalized</span>
           );
         } else {
           status_label.push(
-            <span className="badge badge-pill badge-danger">Not Finalized</span>
+            <span key={`${key}-not-finalized`} className="badge badge-pill badge-danger">Not Finalized</span>
           );
         }
       } else {
         status_label.push(
-          <span className="badge badge-pill badge-warning">
+          <span key={`${key}-goal-not-reached`} className="badge badge-pill badge-warning">
             Goal Not Reached
           </span>
         );
@@ -126,17 +130,17 @@ class Explore extends React.Component {
         !this.has_closed(crowdsale.closingTime)
       ) {
         status_label.push(
-          <span className="badge badge-pill badge-success">Active</span>
+          <span key={`${key}-active`} className="badge badge-pill badge-success">Active</span>
         );
       } else {
         status_label.push(
-          <span className="badge badge-pill badge-info">Ended</span>
+          <span key={`${key}-ended`} className="badge badge-pill badge-info">Ended</span>
         );
       }
 
       if (crowdsale.is_canceled) {
         status_label.push(
-          <span className="badge badge-pill badge-danger">Canceled</span>
+          <span key={`${key}-canceled`} className="badge badge-pill badge-danger">Canceled</span>
         );
       }
     }
@@ -534,10 +538,10 @@ class Explore extends React.Component {
               this.props.all_campaigns_data.length > 0 && (
                 <>
                   {this.props.all_campaigns_data.map((crowdsale, count) => (
-                    <div className="col-sm-6 col-md-4 mb-4">
+                    <div key={count} className="col-sm-6 col-md-4 mb-4">
                       <div className="card flex">
                         <div className="status_label">
-                          {this.status_labels(crowdsale)}
+                          {this.status_labels(crowdsale, count)}
                         </div>
 
                         <Link
@@ -637,23 +641,21 @@ class Explore extends React.Component {
                                     className="progress-bar"
                                     role="progressbar"
                                     style={{
-                                      width: `${
-                                        (crowdsale.stable_tokens_raised / crowdsale.dollar_goal) *
-                                    100
-                                      }%`
+                                      width: `${(crowdsale.stable_tokens_raised /
+                                        crowdsale.dollar_goal) *
+                                        100}%`
                                     }}
                                   />
                                 </div>
                                 <p className="mb-1">
-                                <To_Number
-                                  num={
-                                    (crowdsale.stable_tokens_raised / crowdsale.dollar_goal) *
-                                    100
-                                  }
+                                  <To_Number
+                                    num={
+                                      (crowdsale.stable_tokens_raised /
+                                        crowdsale.dollar_goal) *
+                                      100
+                                    }
                                   />
                                   % Funded
-
-                                  
                                 </p>
                               </div>
                             )}
@@ -665,43 +667,11 @@ class Explore extends React.Component {
                             <div className="col-12">
                               <div className="row">
                                 <div className="col-2 text-center">
-                                  {/* <!-- like button --> */}
-                                  {this.props.user && (
-                                    <div>
-                                      {/* <transition name="side-fade"> */}
-                                      {this.props.user.liked_crowdsales.indexOf(
-                                        `${crowdsale._id}`
-                                      ) == -1 && (
-                                        <span
-                                          key="not-liked"
-                                          onClick={() =>
-                                            this.like(
-                                              `${crowdsale._id}`,
-                                              `${count}`
-                                            )
-                                          }
-                                          className="badge badge-pill badge-primary clickable"
-                                        >
-                                          <i className="fa fa-thumbs-up" />
-                                        </span>
-                                      )}
-                                      {this.props.user.liked_crowdsales.indexOf(
-                                        `${crowdsale._id}`
-                                      ) > -1 && (
-                                        <span
-                                          key="liked"
-                                          className="badge badge-pill badge-info"
-                                          style={{
-                                            marginLeft: "5px",
-                                            marginTop: "5px"
-                                          }}
-                                        >
-                                          Liked
-                                        </span>
-                                      )}
-                                      {/* </transition> */}
-                                    </div>
-                                  )}
+                                  <Like_Btn
+                                    campaign_id={
+                                      crowdsale._id
+                                    }
+                                  />
                                 </div>
                                 <div className="col-10 text-center">
                                   <p className="mt-0 mb-0">
