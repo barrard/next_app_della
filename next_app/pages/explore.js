@@ -45,7 +45,10 @@ class Explore extends React.Component {
     const { reduxStore} = ctx
     const state = reduxStore.getState()
     
-    const API_SERVER = state.locals.API_SERVER
+    const API_SERVER = state.locals.locals.API_SERVER
+    // const API_SERVER = "http://localhost:3000";
+
+    console.log({API_SERVER})
     // console.log(query);
     // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
     let all_campaigns = await fetch(`
