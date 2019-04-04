@@ -64,8 +64,8 @@ class Campaign extends React.Component {
     const {query, reduxStore} = ctx
     const state = reduxStore.getState()
     
-    const API_SERVER = state.locals.API_SERVER
-
+    const API_SERVER = state.locals.locals.API_SERVER
+    console.log({API_SERVER})
     console.log(query);
     // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
     let campaign = await fetch(`
