@@ -60,8 +60,12 @@ class Campaign extends React.Component {
     // this.get_token_details = this.get_token_details.bind(this)
   }
 
-  static async getInitialProps({ query }) {
-    const API_SERVER = "http://localhost:3000";
+  static async getInitialProps( ctx) {
+    const {query, reduxStore} = ctx
+    const state = reduxStore.getState()
+    
+    const API_SERVER = state.locals.API_SERVER
+
     console.log(query);
     // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
     let campaign = await fetch(`

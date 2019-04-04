@@ -112,6 +112,7 @@ app.use((req, res, next) => {
   res.locals.INFURA_KEY = process.env.INFURA_KEY
   res.locals.PRODUCTION = process.env.NODE_ENV =="production"
   res.locals.BLOCKCHAIN_ENV = process.env.BLOCKCHAIN_ENV =="production"
+  res.locals.API_SERVER = process.env.API_SERVER
   
   res.locals.ETHERSCAN_URL = process.env.ETHERSCAN_URL
   res.locals.CURRENT_ETH_PRICE = 100 /* DATA.get('current_eth_price') || '0' */

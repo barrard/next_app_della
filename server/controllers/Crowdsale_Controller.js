@@ -309,7 +309,7 @@ module.exports.get_zillow_data = async formatted_address => {
   var city_state_zip = encodeURIComponent([city, state_zip].join(" "));
 
   logger.log({ address, city_state_zip });
-  const API_SERVER = "http://localhost:3000";
+  const API_SERVER = process.env.API_SERVER;
   // console.log(`address=${address}&citystatezip=${city_state_zip}`)
   // let resp = rp(`${API_SERVER}/crowdsale/get_house_data/${address}/${city_state_zip}`)
   let resp = await module.exports.get_house_data({ address, city_state_zip });

@@ -128,8 +128,14 @@ export default App => {
             let { crowdsale_id } = user;
             const {user_crowdsale} = state.crowdsales
             if (crowdsale_id && !Object.keys(user_crowdsale).length) {
-              // log("GET IT~~~~");
-              const API_SERVER = 'http://localhost:3000'
+              log("GET IT~~~~");
+              log("GET IT~~~~");
+              log("GET IT~~~~");
+              log("GET IT~~~~");
+              log("GET IT~~~~");
+              log("GET IT~~~~");
+              log(state.locals)
+              const API_SERVER = process.env.API_SERVER
               // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
               let crowdsale = await fetch(`
               ${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}

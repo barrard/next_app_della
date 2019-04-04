@@ -41,8 +41,11 @@ class Explore extends React.Component {
     this.search_crowdsales = this.search_crowdsales.bind(this);
   }
 
-  static async getInitialProps() {
-    const API_SERVER = "http://localhost:3000";
+  static async getInitialProps(ctx) {
+    const { reduxStore} = ctx
+    const state = reduxStore.getState()
+    
+    const API_SERVER = state.locals.API_SERVER
     // console.log(query);
     // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
     let all_campaigns = await fetch(`

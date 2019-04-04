@@ -1108,7 +1108,7 @@ var Campaign_Deployer_abi = [{
   "type": "function",
   "signature": "0x8587be6e"
 }];
-var Campaign_Deployer_address = "0xb7Da85e3Ce4296A4c236239FC0a1FCf2ce48f489";
+var Campaign_Deployer_address = "0x7A50B25A4e699c74720ec8817dD6b51266381059";
 var Campaign_Deployer_interface_abi = [{
   "constant": false,
   "inputs": [{
@@ -1853,7 +1853,7 @@ var Data_Storage_abi = [{
   "type": "function",
   "signature": "0xf03ecbb4"
 }];
-var Data_Storage_address = "0x95f57c1beFcedCD88216eA64Cc29FFa901244DD4";
+var Data_Storage_address = "0xc4709E9236D0576E70c88Cf5c2662faE90D87f5a";
 var Data_Storage_Contract_abi = [{
   "constant": false,
   "inputs": [{
@@ -2526,7 +2526,7 @@ var Della_abi = [{
   "type": "function",
   "signature": "0x6e736dca"
 }];
-var Della_address = "0x457F84559236FA49CE47a7018D9E21B9C249db20";
+var Della_address = "0xA0F495b0Aee861d684F2d347d8FA9765105bA996";
 var Della_Security_Token_abi = [{
   "constant": false,
   "inputs": [{
@@ -4028,7 +4028,7 @@ var Della_Stable_Token_abi = [{
   "type": "function",
   "signature": "0xdd62ed3e"
 }];
-var Della_Stable_Token_address = "0x443bf2D188C33a5F213b61D6bE3015c6F7D94Ae6";
+var Della_Stable_Token_address = "0x877f98FA482ec8ab23e250f8a524D9bF24326cA0";
 var Della_campaign_abi = [{
   "constant": true,
   "inputs": [],
@@ -6087,7 +6087,7 @@ var ERC820Registry_abi = [{
   "type": "function",
   "signature": "0xb7056765"
 }];
-var ERC820Registry_address = "0x6b7A01be9d082cb3d4Ef9D0ed2C215598CaBA1Cb";
+var ERC820Registry_address = "0xc212Afe12683772e259F2Dd91E2CF5DF6b275F3B";
 var ERC820Registry_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -6420,7 +6420,7 @@ var Eth_price_Oracle_abi = [{
   "type": "function",
   "signature": "0xb7ea88cc"
 }];
-var Eth_price_Oracle_address = "0x1b1f755C9dE75afe87f7cED03Ea2AA7D74BD5d44";
+var Eth_price_Oracle_address = "0xA1E830B9Cfe40E9205B456b5D2a878abDf259193";
 var ExampleClient_abi = [{
   "inputs": [],
   "payable": false,
@@ -7080,7 +7080,7 @@ var Migrations_abi = [{
   "type": "function",
   "signature": "0x0900f010"
 }];
-var Migrations_address = "0xA26c370e4B409E7458a141BAD52865cAf9B43CdA";
+var Migrations_address = "0x33779bFa9B079Bd1A766cce0e1bb537307Bb1acc";
 var MinterRole_abi = [{
   "inputs": [],
   "payable": false,
@@ -8137,7 +8137,7 @@ var Token_Creator_abi = [{
   "type": "function",
   "signature": "0xdc0f5107"
 }];
-var Token_Creator_address = "0x3CDCbc8Bc6a67Da8d02fc26C1ac68df1b7321156";
+var Token_Creator_address = "0xb0d8CCEaAa50B67275287aE7b6a6de2Db720086F";
 var Token_creator_iface_abi = [{
   "constant": false,
   "inputs": [{
@@ -8947,7 +8947,7 @@ function getOrCreateStore(initialState) {
 
 
                     if (!(appContext.ctx && appContext.ctx.pathname && appContext.ctx.reduxStore)) {
-                      _context.next = 31;
+                      _context.next = 38;
                       break;
                     }
 
@@ -8964,7 +8964,7 @@ function getOrCreateStore(initialState) {
                     //TODO make thiss a function, and just pass in app,  path?
 
                     if (!(user && Object.keys(user).length)) {
-                      _context.next = 29;
+                      _context.next = 36;
                       break;
                     }
 
@@ -8986,7 +8986,7 @@ function getOrCreateStore(initialState) {
                       next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push("/account-profile");
                     }
 
-                    _context.next = 27;
+                    _context.next = 34;
                     break;
 
                   case 14:
@@ -8997,22 +8997,28 @@ function getOrCreateStore(initialState) {
                     user_crowdsale = state.crowdsales.user_crowdsale;
 
                     if (!(crowdsale_id && !Object.keys(user_crowdsale).length)) {
-                      _context.next = 27;
+                      _context.next = 34;
                       break;
                     }
 
-                    // log("GET IT~~~~");
-                    API_SERVER = 'http://localhost:3000'; // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
+                    log("GET IT~~~~");
+                    log("GET IT~~~~");
+                    log("GET IT~~~~");
+                    log("GET IT~~~~");
+                    log("GET IT~~~~");
+                    log("GET IT~~~~");
+                    log(state.locals);
+                    API_SERVER = process.env.API_SERVER; // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
 
-                    _context.next = 20;
+                    _context.next = 27;
                     return isomorphic_fetch__WEBPACK_IMPORTED_MODULE_4___default()("\n              ".concat(API_SERVER, "/crowdsale/get_campaign/").concat(crowdsale_id, "\n              "));
 
-                  case 20:
+                  case 27:
                     crowdsale = _context.sent;
-                    _context.next = 23;
+                    _context.next = 30;
                     return crowdsale.json();
 
-                  case 23:
+                  case 30:
                     _user_crowdsale = _context.sent;
 
                     // log(user_crowdsale)
@@ -9020,14 +9026,14 @@ function getOrCreateStore(initialState) {
                     /* SET_CROWDSALE in store!!! */
                     _reduxStore.dispatch(Object(_store__WEBPACK_IMPORTED_MODULE_3__["SET_USER_CROWDSALE"])(_user_crowdsale));
 
-                    _context.next = 27;
+                    _context.next = 34;
                     break;
 
-                  case 27:
-                    _context.next = 31;
+                  case 34:
+                    _context.next = 38;
                     break;
 
-                  case 29:
+                  case 36:
                     log("NO USER HERE"); // //paths a non-user can ONLY go?
 
                     if (pathname != "/login" && pathname != "/signup" && pathname != "/landing" && pathname != "/explore" && pathname != "/about" && pathname != "/faqs" && pathname != "/how_it_works") {
@@ -9046,28 +9052,28 @@ function getOrCreateStore(initialState) {
 
                     }
 
-                  case 31:
+                  case 38:
                     // if(appContext.ctx.res)logger.log(reduxStore.getState())
                     // else log(reduxStore.getState())
                     appProps = {};
 
                     if (!(typeof App.getInitialProps === "function")) {
-                      _context.next = 36;
+                      _context.next = 43;
                       break;
                     }
 
-                    _context.next = 35;
+                    _context.next = 42;
                     return App.getInitialProps(appContext);
 
-                  case 35:
+                  case 42:
                     appProps = _context.sent;
 
-                  case 36:
+                  case 43:
                     return _context.abrupt("return", _objectSpread({}, appProps, {
                       initialReduxState: reduxStore.getState()
                     }));
 
-                  case 37:
+                  case 44:
                   case "end":
                     return _context.stop();
                 }
@@ -9100,7 +9106,7 @@ function getOrCreateStore(initialState) {
             reduxStore: this.reduxStore,
             __source: {
               fileName: _jsxFileName,
-              lineNumber: 199
+              lineNumber: 205
             },
             __self: this
           }));
