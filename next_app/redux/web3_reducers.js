@@ -172,7 +172,12 @@ export const web3Connect = ({ BLOCKCHAIN_ENV, BLOCKCHAIN_NETWORK, INFURA_KEY }) 
           ),
           web3: new Web3(
             new Web3.providers.HttpProvider(
-              `${web3Location}`
+              `${web3Location}`,{
+                headers: [{
+                  name: 'Access-Control-Allow-Origin',
+                  value: '${web3Location}'
+                }]
+              }
             )
           ),
 
