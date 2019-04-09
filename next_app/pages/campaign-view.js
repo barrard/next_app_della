@@ -1205,7 +1205,7 @@ class Campaign extends React.Component {
                           {this.props.campaign_owner.main_profile_img && (
                             <div className="">
                               <img
-                                src={`/user_profile_imgs/${
+                                src={`/static/user_profile_imgs/${
                                   this.props.campaign_owner.main_profile_img
                                 }`}
                                 style={{ maxHeight: "300px" }}
