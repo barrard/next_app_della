@@ -149,11 +149,11 @@ async function update_current_eth_price(loops_counter) {
     const transaction_obj = { ...tx_data };
     // logger.log({ tx_data });
 
-    Eth_Price_Oracle.methods
+    let set_eth_price = await Eth_Price_Oracle.methods
       .set_price(PENNIES)
       .send(transaction_obj)
 
-      .on("transactionHash", read_transaction)
+      set_eth_price.on("transactionHash", read_transaction)
       // .on('confirmation', function(confNumber, receipt){
       //   console.log('CONFIRMATION')
       //   console.log({confNumber, receipt})
@@ -178,7 +178,7 @@ async function update_current_eth_price(loops_counter) {
       // })
 
       // .on('receipt', display_receipt)
-      .on("error", error => console.log(error));
+      set_eth_price.on("error", error => console.log(error));
     // logger.log(update_price)
 
     // DATA.set('current_eth_price', USD_price)
