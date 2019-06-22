@@ -472,6 +472,7 @@ module.exports.upload_profile_imgs = async (req, res, next) => {
   const form = new formidable.IncomingForm();
   form.multiples = true;
   form.uploadDir = __dirname + "/../../next_app/static/user_profile_imgs";
+  let updated_photos_array;
 
   // every time a file has been uploaded successfully,
   // rename it to it's orignal name
@@ -501,7 +502,8 @@ module.exports.upload_profile_imgs = async (req, res, next) => {
       (err, updated_user_profile) => {
         if (err) throw "error saving uploaded crowdsale photo";
         logger.log("Image uploaded");
-        res.send(updated_user_profile.profile_imgs);
+        updated_photos_array = updated_user_profile.profile_imgs;
+
       }
     );
 
@@ -515,13 +517,16 @@ module.exports.upload_profile_imgs = async (req, res, next) => {
   // once all the files have been uploaded, send a response to the client
   form.on("end", function() {
     logger.log("end");
-    setTimeout(() => {}, 1000);
+    setTimeout(() => {
+      res.send(updated_photos_array);
+
+    }, 1000);
   });
 
   // parse the incoming request containing the form data
   form.parse(req);
   // logger.log(form)
-  logger.log(req.file);
+  logger.log(req.uploads);
   logger.log(req.files);
 };
 

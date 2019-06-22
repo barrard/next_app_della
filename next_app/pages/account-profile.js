@@ -337,6 +337,7 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                         onChange={this.handle_profile_img_upload}
                         type="file"
                         value=""
+                        multiple
                       />
                       <Profile_Img 
                       

@@ -7,6 +7,7 @@ next_app/components/es5_contract_abi.js
 next_app/static/crowdsale_uploads/*
 next_app/static/crowdsale_photos/*
 next_app/.next/*
+next_app/.next
 next_app/static/user_profile_pics/*
 next_app/static/user_profile_imgs/*
 next_app/static/listing_photos/*

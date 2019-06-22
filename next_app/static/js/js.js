@@ -212,28 +212,29 @@ function handle_img_upload(_csrf, input, url, cb) {
 
     let files = event.target.files
     var formData = new FormData();
-    // console.log(files.length)
+    let total_files = files.length
+
     console.log(files)
     var counter2 = 0
-    for (let counter = 0; counter < files.length; counter++) {
+    for (let counter = 0; counter < total_files; counter++) {
 
       console.log(files[counter])
-      
+
       var data_sent = false
       var dup_obj_preventer = {}
       setup_filereader(files[counter], (file) => {
         counter2++
-        console.log('counter2.length')
+        console.log('counter2')
         console.log(counter2)
-        console.log('files.length')
-        console.log(files.length)
-        console.log(({ file }))
+        console.log('total_files')
+        console.log(total_files)
+        console.log({total_files})
         if (!dup_obj_preventer[file.name]) {
           dup_obj_preventer[file.name] = true
           formData.append('uploads[]', file)
-          if (!data_sent) cb({ img_processing: (counter2.length / files.length * 100).toFixed(1) })
-          console.log('TTTEEEEESSSTTING')
-          if (counter2 == files.length && !data_sent) {
+          if (!data_sent) cb({ img_processing: (counter2 / total_files * 100).toFixed(1) })
+
+          if (counter2 == total_files && !data_sent) {
             data_sent = true
             // clearInterval(canvas_loop_interval)
             console.log('@@@@@@@@@@@@@@@2             Calling upload img @@@@@@@@@@@@@@@@@@@@@@@@@@@@2')
