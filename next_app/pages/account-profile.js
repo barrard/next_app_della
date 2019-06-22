@@ -1,19 +1,18 @@
 import React from "react";
 import { connect } from "react-redux";
 import fetch from "isomorphic-fetch";
-import {toastr} from 'react-redux-toastr'
+import { toastr } from "react-redux-toastr";
 
 import Main_Layout from "../layouts/Main_Layout.js";
 import Account_Menu from "../components/user/Account_Menu.js";
-import {Profile_Img} from "../components/user/Profile_Img.js";
-import {SET_FIRST_NAME, SET_PROFILE_IMGS} from '../redux/store.js'
-
+import { Profile_Img } from "../components/user/Profile_Img.js";
+import { SET_FIRST_NAME, SET_PROFILE_IMGS } from "../redux/store.js";
 
 class Account_Profile extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      save_state: true,
+      save_state: true
       // user: {},
       // user_address: {},
       // address_printout: "",
@@ -23,30 +22,30 @@ class Account_Profile extends React.Component {
       // user_youtube_link: ""
     };
 
-    this.handle_input = this.handle_input.bind(this)
-    this.handle_profile_img_upload = this.handle_profile_img_upload.bind(this)
-    this.set_main_img = this.set_main_img.bind(this)
+    this.handle_input = this.handle_input.bind(this);
+    this.handle_profile_img_upload = this.handle_profile_img_upload.bind(this);
+    this.set_main_img = this.set_main_img.bind(this);
   }
-  componentDidMount(){
+  componentDidMount() {
     /* Init google maps and other things */
-    this.init_on_load()
+    this.init_on_load();
   }
-      /* Component, router, ctx */
+  /* Component, router, ctx */
   static async getInitialProps(appContext) {
     // err, req, res, pathname, query, aspPath
     //asPath, pathname, query, reduxStore
     // console.log(appContext)
-    let {reduxStore} = appContext
+    let { reduxStore } = appContext;
     console.log("ACCOUNT PROFILE");
-    let state = reduxStore.getState()
+    let state = reduxStore.getState();
     // console.log({state})
 
     return {};
   }
 
   handle_input(value, type, key) {
-    console.log({value, type, key})
-    this.props.dispatch({type, value, key});
+    console.log({ value, type, key });
+    this.props.dispatch({ type, value, key });
 
     // this.setState({ [type]: input });
     // this.props.handle_input(input, type)
@@ -71,35 +70,36 @@ class Account_Profile extends React.Component {
       };
     }
 
-if(typeof google !== 'undefined'){//make sure google is loaded
-  var map = new google.maps.Map(
-    document.getElementById("account_profile_map"),
-    {
-      zoom: 16,
-      center: map_marker,
-      disableDefaultUI: true
+    if (typeof google !== "undefined") {
+      //make sure google is loaded
+      var map = new google.maps.Map(
+        document.getElementById("account_profile_map"),
+        {
+          zoom: 16,
+          center: map_marker,
+          disableDefaultUI: true
+        }
+      );
+      var map1_marker = new google.maps.Marker({
+        position: map_marker,
+        map: map
+        // icon: place.icon
+        // icon: iconBase + 'icon23.png'
+      });
+      const input = document.getElementById("address_search");
+      const autocomplete_options = {
+        types: ["address"]
+      };
+      var autocomplete = new google.maps.places.Autocomplete(
+        input,
+        autocomplete_options
+      );
+      autocomplete.addListener("place_changed", () => {
+        // console.log('account_profile_map')
+        var place = autocomplete.getPlace();
+        this.get_place(place, map);
+      });
     }
-  );
-  var map1_marker = new google.maps.Marker({
-    position: map_marker,
-    map: map
-    // icon: place.icon
-    // icon: iconBase + 'icon23.png'
-  });
-  const input = document.getElementById("address_search");
-  const autocomplete_options = {
-    types: ["address"]
-  };
-  var autocomplete = new google.maps.places.Autocomplete(
-    input,
-    autocomplete_options
-  );
-  autocomplete.addListener("place_changed", () => {
-    // console.log('account_profile_map')
-    var place = autocomplete.getPlace();
-    this.get_place(place, map);
-  });
-}
 
     console.log("Account profiles");
     const all_inputs = document.querySelectorAll("input");
@@ -136,21 +136,31 @@ if(typeof google !== 'undefined'){//make sure google is loaded
 
   handle_profile_img_upload(e) {
     var input = e.target;
-    handle_img_upload(this.props.csrf, input, "/upload_profile_imgs", photo_array => {
-      console.log(photo_array)
-      if(photo_array.hasOwnProperty('img_processing')) {
-        return console.log(`img is in process ${photo_array.img_procesing}`)
-      }
-      if (this.props.user.profile_imgs.length == 0 && Array.isArray(photo_array)){
-        console.log(`User needs a main photo, so this is it ${photo_array[0]}`)
-        this.set_main_img(photo_array[0]);
-      }
-        
+    handle_img_upload(
+      this.props.csrf,
+      input,
+      "/upload_profile_imgs",
+      photo_array => {
+        console.log(photo_array);
+        if (photo_array.hasOwnProperty("img_processing")) {
+          return console.log(`img is in process ${photo_array.img_procesing}`);
+        }
+        if (
+          this.props.user.profile_imgs.length == 0 &&
+          Array.isArray(photo_array)
+        ) {
+          console.log(
+            `User needs a main photo, so this is it ${photo_array[0]}`
+          );
+          this.set_main_img(photo_array[0]);
+        }
+
         //TODO dispatch user action to update profile_imgs
-        console.log('DISPATCH THE PHOTO ARRAY!!')
-        console.log(photo_array)
-        this.props.dispatch(SET_PROFILE_IMGS(photo_array)) 
-    });
+        console.log("DISPATCH THE PHOTO ARRAY!!");
+        console.log(photo_array);
+        this.props.dispatch(SET_PROFILE_IMGS(photo_array));
+      }
+    );
   }
 
   auto_save() {
@@ -182,13 +192,13 @@ if(typeof google !== 'undefined'){//make sure google is loaded
   }
 
   parse_address(place) {
-    console.log(place)
+    console.log(place);
     // var street_number, route, locality,region,postal_code,country
     place.address_components.forEach(addr_compont => {
       let types = addr_compont.types;
-      console.log(this.props.user.current_address)
-      let {current_address} = this.props.user
-      console.log(current_address)
+      console.log(this.props.user.current_address);
+      let { current_address } = this.props.user;
+      console.log(current_address);
       if (types.indexOf("street_number") != -1) {
         this.props.user.current_address.street_number = addr_compont.short_name;
       }
@@ -223,7 +233,7 @@ if(typeof google !== 'undefined'){//make sure google is loaded
   }
 
   set_main_img(img) {
-    this.handle_input(img, 'UPDATE_USER_PROFILE', 'main_profile_img')
+    this.handle_input(img, "UPDATE_USER_PROFILE", "main_profile_img");
     // this.props.user.main_profile_img = img;
     this.state.save_state = false;
 
@@ -247,12 +257,11 @@ if(typeof google !== 'undefined'){//make sure google is loaded
         user_youtube_link: this.props.user.user_youtube_link
       })
     });
-    
-    let json = await resp.json()
-    if(json.updated_user) toastr.success(`Profile Saved`)
 
-    console.log(json.updated_user)
+    let json = await resp.json();
+    if (json.updated_user) toastr.success(`Profile Saved`);
 
+    console.log(json.updated_user);
 
     //   toast('Profile Saved!!!', "DONE")
     // }else{
@@ -263,36 +272,24 @@ if(typeof google !== 'undefined'){//make sure google is loaded
   render() {
     // console.log('this.props')
     // console.log('this.props')
-    console.log('account profile render() this.props')
+    console.log("account profile render() this.props");
     // console.log(this.props)
     // console.log('this.props')
     // console.log('this.props')
     // const user_imgs = ''
-    const user_imgs = this.props.user.profile_imgs.map((img, key) => (
-      <div key={key}>{/* Need this div wrapper for styyylees */}
-      <img
-        className="thumbnail"
-        onClick={()=> this.set_main_img(img)}
-        src={`/static/user_profile_imgs/${img}`}
-        alt="user profile image"
-      /></div>
-    ));
     return (
       <Main_Layout>
-     
         <div className="container-fluid" id="account_profile_vue">
           <div className="row">
             <div className="col-sm-12">
-            <br />
-            <div className='row hidden-sm-down'>
+              <br />
+              <div className="row hidden-sm-down">
                 <br />
               </div>
               <h1>Profile</h1>
               <br />
               <br />
-              <Account_Menu 
-                has_wallet={this.props.user.has_wallet}
-              />
+              <Account_Menu has_wallet={this.props.user.has_wallet} />
               <br />
               <br />
 
@@ -304,7 +301,13 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                       <label htmlFor="firstname">First Name</label>
                       <div>
                         <input
-                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'firstname')}
+                          onChange={() =>
+                            this.handle_input(
+                              event.target.value,
+                              "UPDATE_USER_PROFILE",
+                              "firstname"
+                            )
+                          }
                           className="form-control"
                           type="text"
                           value={this.props.user.firstname}
@@ -319,7 +322,13 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                       <label htmlFor="lastname">Last Name</label>
                       <div>
                         <input
-                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'lastname')}
+                          onChange={() =>
+                            this.handle_input(
+                              event.target.value,
+                              "UPDATE_USER_PROFILE",
+                              "lastname"
+                            )
+                          }
                           className="form-control"
                           type="text"
                           value={this.props.user.lastname}
@@ -332,16 +341,16 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="main_profile_img">Main Profile image</label>
+                      <label htmlFor="main_profile_img">
+                        Main Profile image
+                      </label>
                       <input
                         onChange={this.handle_profile_img_upload}
                         type="file"
                         value=""
                         multiple
                       />
-                      <Profile_Img 
-                      
-                        user={this.props.user} />
+                      <Profile_Img user={this.props.user} />
 
                       <div className="progress">
                         <div className="progress-bar" role="progressbar" />
@@ -355,11 +364,20 @@ if(typeof google !== 'undefined'){//make sure google is loaded
 
                         <div className="flex overflow-x">
                           {/* Container to display imgs */}
-                          {user_imgs}
+                          {this.props.user.profile_imgs.map((img, key) => (
+                            <div key={key}>
+                              {/* Need this div wrapper for styyylees */}
+                              <img
+                                className="thumbnail"
+                                onClick={() => this.set_main_img(img)}
+                                src={`/static/user_profile_imgs/${img}`}
+                                alt="user profile image"
+                              />
+                            </div>
+                          ))}
                         </div>
                       </div>
                     )}
-                    
 
                     <div className="form-group">
                       <label htmlFor="biography">Biography</label>
@@ -368,10 +386,15 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                           className="form-control"
                           name="biography"
                           rows="3"
-                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'biography')}
+                          onChange={() =>
+                            this.handle_input(
+                              event.target.value,
+                              "UPDATE_USER_PROFILE",
+                              "biography"
+                            )
+                          }
                           value={this.props.user.biography}
                         >
-                          
                           {/* {this.props.user.biography} */}
                         </textarea>
                         <p className="form-text text-muted">
@@ -384,13 +407,21 @@ if(typeof google !== 'undefined'){//make sure google is loaded
 
                   <div className="col-sm-5 offset-sm-1 float-md-right">
                     <div className="form-group">
-                      <label htmlFor="example-url-input">YouTube&nbsp;URL</label>
+                      <label htmlFor="example-url-input">
+                        YouTube&nbsp;URL
+                      </label>
                       <div>
                         <input
                           className="form-control"
                           type="url"
                           value={this.props.user.user_youtube_link}
-                          onChange={()=> this.handle_input(event.target.value, "UPDATE_USER_PROFILE", 'user_youtube_link')}
+                          onChange={() =>
+                            this.handle_input(
+                              event.target.value,
+                              "UPDATE_USER_PROFILE",
+                              "user_youtube_link"
+                            )
+                          }
                           name="user_youtube_link"
                         />
                         <p className="form-text text-muted">
@@ -408,24 +439,28 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                         <div className="input-group-prepend">
                           <span className="input-group-text" id="basic-addon1">
                             <i
-                              style={{fontSize: '30px'}}
+                              style={{ fontSize: "30px" }}
                               className="fa fa-search pr-1"
                               aria-hidden="true"
                             />
                           </span>
                         </div>
                         <input
-                          value={this.props.user.current_address.formatted_address}
+                          value={
+                            this.props.user.current_address.formatted_address
+                          }
                           id="address_search"
                           type="text"
                           className="form-control"
                           placeholder="Begin typing address"
                           aria-label="Username"
                           aria-describedby="basic-addon1"
-                          onChange={()=> 
-                            this.handle_input(event.target.value,
-                              "UPDATE_USER_CURRENT_ADDRESS")
-                            }
+                          onChange={() =>
+                            this.handle_input(
+                              event.target.value,
+                              "UPDATE_USER_CURRENT_ADDRESS"
+                            )
+                          }
                         />
                       </div>
                     </div>
@@ -433,7 +468,7 @@ if(typeof google !== 'undefined'){//make sure google is loaded
                     <div className="card">
                       <div id="account_profile_map" />
                     </div>
-                    <div className="card">{ this.state.address_printout }</div>
+                    <div className="card">{this.state.address_printout}</div>
                   </div>
                 </div>
                 <hr />
@@ -453,6 +488,6 @@ if(typeof google !== 'undefined'){//make sure google is loaded
 }
 function mapStateToProps(state) {
   const { user, csrf } = state;
-  return {...user, ...csrf };
+  return { ...user, ...csrf };
 }
 export default connect(mapStateToProps)(Account_Profile);
