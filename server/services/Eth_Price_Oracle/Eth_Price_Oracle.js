@@ -153,7 +153,7 @@ async function update_current_eth_price(loops_counter) {
       .set_price(PENNIES)
       .send(transaction_obj)
 
-      set_eth_price.on("transactionHash", read_transaction)
+      .on("transactionHash", check_if_mined)
       // .on('confirmation', function(confNumber, receipt){
       //   console.log('CONFIRMATION')
       //   console.log({confNumber, receipt})
@@ -178,7 +178,7 @@ async function update_current_eth_price(loops_counter) {
       // })
 
       // .on('receipt', display_receipt)
-      set_eth_price.on("error", error => console.log(error));
+      .on("error", error => console.log(error));
     // logger.log(update_price)
 
     // DATA.set('current_eth_price', USD_price)
@@ -222,10 +222,11 @@ async function monitor() {
 }
 
 async function read_transaction(transactionHash) {
-  let transaction = await web3.eth.getTransaction(transactionHash);
-  const { gas, gasPrice } = transaction;
-
-  logger.log({ gas, gasPrice, transactionHash });
+  //logger.log({transactionHash})
+  //let transaction = await web3.eth.getTransaction(transactionHash);
+ // const { gas, gasPrice } = transaction;
+  //logger.log(transaction)
+  //logger.log({ gas, gasPrice, transactionHash });
   check_if_mined(transactionHash);
 }
 
@@ -233,8 +234,8 @@ function check_if_mined(hash) {
   var null_blockNumber_bug_count = 0;
   const miner_timer = setInterval(async () => {
     const receipt = await web3.eth.getTransaction(hash);
-    // logger.log({receipt})
-    if (!receipt.blockNumber) {
+    logger.log({receipt})
+    if (!receipt || !receipt.blockNumber) {
       null_blockNumber_bug_count++;
       logger.log({ null_blockNumber_bug_count });
       return;
