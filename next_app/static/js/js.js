@@ -212,7 +212,7 @@ function handle_img_upload(_csrf, input, url, cb) {
 
     let files = event.target.files
     var formData = new FormData();
-
+    // console.log(files.length)
     console.log(files)
     var counter2 = 0
     for (let counter = 0; counter < files.length; counter++) {

@@ -1,125 +1,23 @@
 {
-  "devFiles": [],
+  "devFiles": [
+    "static/development/dll/dll_704a39911c0bfe3dbdb0.js"
+  ],
   "pages": {
     "/_app": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/about": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/account-balances": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/account-notifications": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/account-profile": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/account-wallet": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/account": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/admin": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/campaign-contract": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/campaign-finish": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/campaign-manage": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/campaign-property": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/campaign-story": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/campaign-view": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/explore": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/faqs": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/how_it_works": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/landing": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/login": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/marketplace": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/pre_qualify": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/signup": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
-    ],
-    "/start": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ],
     "/_error": [
-      "static/runtime/webpack-42652fa8b82c329c0559.js",
-      "static/chunks/commons.6a846360c20f3abbdf83.js",
-      "static/runtime/main-19cebf212d547a0ff3cb.js"
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/account-profile": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/account-wallet": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ]
   }
 }
