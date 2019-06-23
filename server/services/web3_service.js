@@ -45,8 +45,8 @@ async function check_block_number_timer() {
       let blockNumber = await web3.eth.getBlockNumber();
     set_current_block_number(blockNumber)
     } catch (err) {
-      logger.log('err'.bgRed)
-      logger.log(err)
+      logger.log('err web3service'.bgRed)
+      // logger.log(err)
     }
   }, 15000)
 }

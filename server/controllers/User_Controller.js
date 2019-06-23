@@ -541,7 +541,7 @@ module.exports.update_user_profile = async (req, res, next) => {
       current_address,
       user_youtube_link
     } = req.body);
-
+    logger.log(data.main_profile_img)
     logger.log(_id);
     let updated_user = await User.findOneAndUpdate(
       {

@@ -233,8 +233,9 @@ class Account_Profile extends React.Component {
   }
 
   set_main_img(img) {
+    console.log(img)
+    this.props.user.main_profile_img = img;
     this.handle_input(img, "UPDATE_USER_PROFILE", "main_profile_img");
-    // this.props.user.main_profile_img = img;
     this.state.save_state = false;
 
     this.auto_save();
@@ -271,12 +272,9 @@ class Account_Profile extends React.Component {
 
   render() {
     // console.log('this.props')
-    // console.log('this.props')
+
     console.log("account profile render() this.props");
-    // console.log(this.props)
-    // console.log('this.props')
-    // console.log('this.props')
-    // const user_imgs = ''
+
     return (
       <Main_Layout>
         <div className="container-fluid" id="account_profile_vue">
