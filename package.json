@@ -71,7 +71,7 @@
     "tracer": "^0.9.8",
     "truffle-contract": "^4.0.8",
     "twilio": "^3.28.0",
-    "web3": "1.0.0-beta.35",
+    "web3": "1.0.0-beta.34",
     "websocket": "^1.0.28"
   },
   "devDependencies": {
