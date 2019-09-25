@@ -27,7 +27,7 @@ export default App => {
       function log(msg) {
         const isServer = appContext.ctx.req ? true : false;
         if(isServer) return logger.log(msg)
-        // else return console.log(msg)
+        else return console.log(msg)
 
         
       }
@@ -137,6 +137,7 @@ export default App => {
               log(state.locals)
               const API_SERVER = process.env.API_SERVER
               // log(`${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}`)
+              log({API_SERVER})
               let crowdsale = await fetch(`
               ${API_SERVER}/crowdsale/get_campaign/${crowdsale_id}
               `)
