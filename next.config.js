@@ -1,6 +1,8 @@
+require('dotenv').config()
 // const withSass = require("@zeit/next-sass");
 const withBundleAnalyzer = require("@zeit/next-bundle-analyzer");
-require('dotenv').config()
+const webpack = require('webpack')
+
 
 module.exports =
 withBundleAnalyzer({
