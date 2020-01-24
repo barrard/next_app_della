@@ -236,7 +236,7 @@ function check_if_mined(hash) {
   var null_blockNumber_bug_count = 0;
   const miner_timer = setInterval(async () => {
     const receipt = await web3.eth.getTransaction(hash);
-    logger.log({ receipt });
+    // logger.log({ receipt });
     if (!receipt || !receipt.blockNumber) {
       null_blockNumber_bug_count++;
       logger.log({ null_blockNumber_bug_count });
