@@ -113,7 +113,7 @@ function check_price_change(PENNIES) {
 async function update_current_eth_price(loops_counter) {
   try {
     const url =
-      "https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD";
+      "https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD&api_key=9e1cb3271ce802eee46790fd81242764ab53a8cbedf8c637d03365351fb5bdcf";
     let eth_price = await rp(url);
     logger.log(eth_price);
     const USD_price = JSON.parse(eth_price).USD;
