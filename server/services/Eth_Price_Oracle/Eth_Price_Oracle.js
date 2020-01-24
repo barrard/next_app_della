@@ -18,7 +18,7 @@ const {
   Eth_price_Oracle_address
 } = require("../../../next_app/components/es5_contract_abi.js");
 var Eth_Price_Oracle;
-Eth_Price_Oracle =  new web3.eth.Contract(
+Eth_Price_Oracle = new web3.eth.Contract(
   Eth_price_Oracle_abi,
   Eth_price_Oracle_address
 );
@@ -65,7 +65,6 @@ init();
 
 module.exports = init;
 async function init() {
-
   logger.log({ Eth_price_Oracle_address });
   // var wallet = web3.eth.accounts.wallet;
   // logger.log({ wallet });
@@ -90,7 +89,6 @@ async function init() {
 function listen_for_NEW_ETH_PRICE_events() {
   WS_Eth_Price_Oracle.events
     .NEW_ETH_PRICE({
-
       fromBlock: "latest"
     })
     .once("data", event_data => logger.log({ event_data }))
@@ -101,32 +99,34 @@ function listen_for_NEW_ETH_PRICE_events() {
   // );
 }
 
-function check_price_change(PENNIES) {
-  const price_change_limit = 10; //pennies
-
-  const diff = last_pennies - PENNIES;
-  const abs = Math.abs(diff);
-  // logger.log({price_change_limit, diff, abs})
-  return abs > price_change_limit ? true : false;
-}
-
 var last_pennies = 0;
 var last_transaction_done = true;
+
+function check_price_change(PENNIES) {
+  const price_change_limit = 10; //pennies
+  const absDiff = Math.abs(last_pennies - PENNIES);
+  logger.log({ price_change_limit, absDiff });
+
+  return absDiff > price_change_limit ? true : false;
+}
+
 async function update_current_eth_price(loops_counter) {
   try {
     const url =
       "https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD";
     let eth_price = await rp(url);
-    // logger.log(eth_price)
+    logger.log(eth_price);
     const USD_price = JSON.parse(eth_price).USD;
-    // logger.log(USD_price)
+    logger.log(USD_price);
     const PENNIES = parseFloat(parseFloat(USD_price * 100).toFixed(2));
-    // console.log({PENNIES})
+    console.log({ PENNIES });
     var price_check = check_price_change(PENNIES);
-    // logger.log({price_check})
+    logger.log({ price_check });
     logger.log({ price_check, last_transaction_done });
-    if(loops_counter%20 == 0 ) {price_check = true
-      last_transaction_done = true }
+    if (loops_counter % 20 == 0) {
+      price_check = true;
+      last_transaction_done = true;
+    }
     if (!price_check || !last_transaction_done) return;
     // if (!last_transaction_done) return;//dev only
     logger.log("------------  SETTIG ETH PRICE  -----------------".yellow);
@@ -196,6 +196,7 @@ var loops_counter = 0;
 var transaction_counter = 0;
 var last_balance = 0;
 var total_spent = 0;
+
 async function start_loop() {
   let current_balance = await web3.eth.getBalance(web3.defaultAccount);
   logger.log(web3.defaultAccount);
@@ -206,12 +207,13 @@ async function start_loop() {
     monitor();
   }, 1000 * 10); //every 10 seconds
 }
+
 async function monitor() {
   loops_counter++;
   /* get balance */
   let current_balance = await web3.eth.getBalance(web3.defaultAccount);
   // logger.log(current_balance)
-  if(last_balance){
+  if (last_balance) {
     const difference = (last_balance - current_balance).toString();
     const cost = web3.utils.fromWei(difference, "ether");
     total_spent += parseFloat(cost);
@@ -224,7 +226,7 @@ async function monitor() {
 async function read_transaction(transactionHash) {
   //logger.log({transactionHash})
   //let transaction = await web3.eth.getTransaction(transactionHash);
- // const { gas, gasPrice } = transaction;
+  // const { gas, gasPrice } = transaction;
   //logger.log(transaction)
   //logger.log({ gas, gasPrice, transactionHash });
   check_if_mined(transactionHash);
@@ -234,7 +236,7 @@ function check_if_mined(hash) {
   var null_blockNumber_bug_count = 0;
   const miner_timer = setInterval(async () => {
     const receipt = await web3.eth.getTransaction(hash);
-    logger.log({receipt})
+    logger.log({ receipt });
     if (!receipt || !receipt.blockNumber) {
       null_blockNumber_bug_count++;
       logger.log({ null_blockNumber_bug_count });

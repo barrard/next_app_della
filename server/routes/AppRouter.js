@@ -53,24 +53,24 @@ class AppRouter {
         let updated_user_likes = await User_Controller.like({user_id, crowdsale_id})
         let updated_crowdsale_user_likes = await Crowdsale_Controller.like({user_id, crowdsale_id})
         logger.log({updated_crowdsale_user_likes, updated_user_likes})
-    
+
         res.send({ resp: {updated_crowdsale_user_likes, updated_user_likes} })
-        
+
       } catch (err) {
         logger.log('err'.bgRed)
         logger.log(err)
         res.send({ err })
       }
-    
+
     })
-    
+
 
     /* Add transactionHash to account */
-    this.router.post("/add_transactionHash_to_account", [ensure_authenticated], 
+    this.router.post("/add_transactionHash_to_account", [ensure_authenticated],
     User_Controller.add_transactionHash_to_account);
 
     /* Add receipt to account */
-    this.router.post("/add_receipt_to_account", [ensure_authenticated], 
+    this.router.post("/add_receipt_to_account", [ensure_authenticated],
     User_Controller.add_receipt_to_account);
 
     /* Signature DATA for IP */
@@ -83,31 +83,31 @@ class AppRouter {
     })
 
     /* verify_email */
-    this.router.get("/verify_email", [ensure_authenticated], 
+    this.router.get("/verify_email", [ensure_authenticated],
     User_Controller.verify_email);
 
     /* resend_email_verification */
-    this.router.post("/resend_email_verification", [ensure_authenticated], 
+    this.router.post("/resend_email_verification", [ensure_authenticated],
     User_Controller.resend_email_verification);
 
     /* verify_phone_token */
-    this.router.post("/verify_phone_token", [ensure_authenticated], 
+    this.router.post("/verify_phone_token", [ensure_authenticated],
       User_Controller.verify_phone_token);
 
 
     /* update_user_profile */
-    this.router.post("/send_phone_verification", [ensure_authenticated], 
+    this.router.post("/send_phone_verification", [ensure_authenticated],
       User_Controller.send_phone_verification);
 
 
     /* update_user_profile */
-    this.router.post("/update_user_profile", [ensure_authenticated], 
+    this.router.post("/update_user_profile", [ensure_authenticated],
       User_Controller.update_user_profile);
 
     /* Handle usre profile img uploads */
-    this.router.post("/upload_profile_imgs", [ensure_authenticated], 
+    this.router.post("/upload_profile_imgs", [ensure_authenticated],
     User_Controller.upload_profile_imgs);
-    
+
     /* GET LOGIN */
 
     this.router.get("/login", [ensure_not_logged_in], (req, res) => {
