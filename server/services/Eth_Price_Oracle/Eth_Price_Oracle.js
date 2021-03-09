@@ -205,7 +205,7 @@ async function start_loop() {
     update_current_eth_price(loops_counter);
 
     monitor();
-  }, 1000 * 10); //every 10 seconds
+  }, 1000 * 60*5); //every 5 minues//edited 03/12/20 due to over api limit
 }
 
 async function monitor() {
