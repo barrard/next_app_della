@@ -17,3 +17,6 @@ dump/*
 dump
 server/web_scrapers/saved_data
 server/web_scrapers/house_supply_scrapper.js
+
+core
+core.*
